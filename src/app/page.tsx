@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BrandLogo from "@/components/BrandLogo";
 import LeadModal, { ModalMode } from "@/components/LeadModal";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import RwandaInteractiveMap from "@/components/RwandaInteractiveMap";
@@ -167,15 +168,9 @@ export default function HomePage() {
           {/* LEFT: Brand Hierarchy */}
           <div className="space-y-8">
 
-            {/* Brand Logo — displayed as a brand asset in the hero */}
-            <div className={`flex items-center gap-3 transition-all duration-700 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-              <div className="w-12 h-12 rounded-full bg-[#FF004F] flex items-center justify-center shadow-2xl shadow-[#FF004F]/50">
-                <span className="text-white font-black text-2xl leading-none" style={{ fontFamily: "Montserrat, sans-serif" }}>a</span>
-              </div>
-              <div className="leading-tight">
-                <span className="text-white font-bold text-xl tracking-wide block" style={{ fontFamily: "Montserrat, sans-serif" }}>Accelerate</span>
-                <span className="text-[#FF004F] font-extrabold text-xs tracking-[0.3em] uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>Media</span>
-              </div>
+            {/* Official Brand Logo asset in Hero */}
+            <div className={`transition-all duration-700 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+              <BrandLogo size="lg" showTagline={true} />
             </div>
 
             {/* Poster-style editorial headline */}

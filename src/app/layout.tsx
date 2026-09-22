@@ -50,6 +50,13 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  icons: {
+    icon: [
+      { url: "/icon.png" },
+      { url: "/favicon.ico" }
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: "Accelerate Media Rwanda | In-Bus Digital Advertising Network",
     description: "Captive commuter attention. 850k+ daily reach across 11 commercial districts. Modernize your brand share of voice.",
@@ -59,7 +66,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Accelerate Media Rwanda - In-Bus Digital Advertising Network",
@@ -70,6 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Accelerate Media Rwanda | Rwanda's First In-Bus Digital Advertising Network",
     description: "Reach thousands of commuters daily through high-impact digital screens across Rwanda's leading transport routes.",
+    images: ["/og-image.png"],
     creator: "@AccelerateMediaRW",
   },
   robots: {
