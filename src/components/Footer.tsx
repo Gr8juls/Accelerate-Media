@@ -15,6 +15,7 @@ import {
   Globe 
 } from "lucide-react";
 import { COMPANY_PROFILE } from "@/data/companyData";
+import BrandLogo from "./BrandLogo";
 
 interface FooterProps {
   onRequestProposal: (mode?: 'proposal' | 'planner' | 'consultation' | 'mediakit') => void;
@@ -61,19 +62,7 @@ export default function Footer({ onRequestProposal }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Column 1: Company Profile & Credentials */}
           <div className="lg:col-span-2 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-[#FF004F] flex items-center justify-center shadow-md shadow-[#FF004F]/30">
-                <Tv className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-bold text-white font-heading">
-                  ACCELERATE<span className="text-[#FF004F]">MEDIA</span>
-                </span>
-                <span className="text-[10px] uppercase tracking-wider text-[#94A3B8]">
-                  Rwanda In-Bus Digital Network
-                </span>
-              </div>
-            </div>
+            <BrandLogo size="lg" showTagline={true} />
 
             <p className="text-sm text-slate-400 leading-relaxed pr-6">
               Accelerate Media Rwanda operates Rwanda's premier digital transit media infrastructure, delivering high-definition synchronized commercials to over 850,000 daily commuters across 11 key commercial districts.
