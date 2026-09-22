@@ -1,3 +1,9 @@
+/**
+ * Network route data for Accelerate Media Rwanda.
+ * All passenger, impression, and audience figures are PROJECTED ESTIMATES
+ * based on route operator capacity data and are subject to change.
+ * They do NOT represent independently audited or verified measurements.
+ */
 export interface RouteData {
   id: string;
   name: string;
@@ -201,9 +207,12 @@ export const RWANDA_ROUTES: RouteData[] = [
 export const NETWORK_TOTALS = {
   totalBuses: 520,
   totalScreens: 1040,
-  dailyVerifiedAudience: "850,000+",
-  monthlyEstimatedImpressions: "25,500,000+",
+  /** Projected based on fleet capacity — not independently audited */
+  dailyEstimatedAudience: "Est. 500,000–850,000",
+  /** Projected gross impressions — subject to fleet size and route frequency */
+  monthlyEstimatedImpressions: "Est. 15M–25M+",
   coverageProvinces: 5,
   districtsConnected: 30,
-  networkUptime: "99.8%"
+  /** Internal fleet SLA target — not third-party certified */
+  networkUptimeSLA: "99% Target"
 };

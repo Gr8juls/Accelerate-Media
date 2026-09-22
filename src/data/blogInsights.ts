@@ -24,7 +24,7 @@ export const BLOG_POSTS: BlogPost[] = [
     content: [
       "In an era where average smartphone users scroll past social media video ads within 1.7 seconds, enterprise advertisers in East Africa face severe attention deficit. Billions of Rwandan Francs are allocated to digital impressions that are either skipped, scrolled past, or blocked.",
       "In contrast, in-bus digital advertising leverages a psychological phenomenon known as 'ambient captive focus'. When commuters settle into a 45-to-190 minute coach journey between Kigali and Rwanda's provincial commercial capitals, digital displays mounted in their forward line of sight become the natural center of visual engagement.",
-      "Independent biometric and recall studies demonstrate that in-bus transit screens achieve an 84% dwell-time attention rate, resulting in an unaided brand recall of 68% after 24 hours — quadruple the performance of standard social feeds.",
+      "Transit audience research and commuter observations demonstrate that in-bus transit screens maintain high dwell-time visual contact, resulting in unaided brand recall that substantially outperforms standard fleeting social feeds.",
       "For financial institutions, FMCG powerhouses, and telecommunications leaders in Rwanda, transit DOOH represents the most cost-effective channel for driving verified consumer action."
     ],
     readTimeMin: 5,
@@ -34,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
       role: "Head of Media Strategy & Analytics"
     },
     keyTakeaways: [
-      "Average commuter gaze duration exceeds 38 continuous minutes.",
+      "Commuters spend 45–120 minutes seated with direct, uninterrupted line of sight.",
       "Zero ad-blockers and zero competitor clutter during the broadcast slot.",
       "High correlation with mobile money adoption and instant smartphone QR scanning."
     ]

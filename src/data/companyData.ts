@@ -34,7 +34,7 @@ export const COMPANY_PROFILE = {
     narrative: [
       "Accelerate Media Rwanda was established to bridge a fundamental market gap in East African advertising: reaching active, high-intent consumers during their everyday mobility journeys without ad fatigue or digital distraction.",
       "Recognizing Rwanda's rapid infrastructural modernization, world-class road network, and thriving public transport ecosystem, our founders partnered directly with leading national intercity coach operators and regulatory bodies to pioneer Rwanda's first in-vehicle Digital Out-of-Home (DOOH) network.",
-      "Starting with a proof-of-concept fleet connecting Kigali to Musanze, the network quickly demonstrated unmatched engagement metrics, achieving verified screen attention rates exceeding 84%. Today, Accelerate Media operates across 500+ contracted buses and over 1,000 synchronized commercial screens connecting every major economic center across all five provinces of Rwanda.",
+      "Starting with a proof-of-concept fleet connecting Kigali to Musanze, the network quickly demonstrated unmatched engagement metrics, achieving industry-leading commuter recall and sustained visual attention. Today, Accelerate Media operates across 500+ contracted buses and over 1,000 synchronized commercial screens connecting every major economic center across all five provinces of Rwanda.",
       "As a proud Rwandan enterprise, we operate at the highest institutional standards, providing corporate brands, financial institutions, telecom operators, and government bodies with third-party verifiable broadcast audits and measurable market impact."
     ]
   },
@@ -51,7 +51,7 @@ export const COMPANY_PROFILE = {
       code: "02",
       title: "Technical Excellence",
       description: "We deploy industrial-grade, anti-glare transit screens, custom vibration dampeners, and cloud-synchronized content delivery systems to ensure flawless visual rendering under all driving conditions.",
-      principle: "Broadcast-Grade Hardware & 99.8% Fleet Uptime."
+      principle: "Broadcast-Grade Hardware & ≥99% Target Screen SLA."
     },
     {
       code: "03",

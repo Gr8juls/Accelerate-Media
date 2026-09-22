@@ -422,8 +422,8 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
           <div className="text-lg font-bold text-white font-heading">{NETWORK_TOTALS.totalScreens}+</div>
         </div>
         <div>
-          <div className="text-xs text-slate-400">Daily Verified Reach</div>
-          <div className="text-lg font-bold text-[#FF004F] font-heading">{NETWORK_TOTALS.dailyVerifiedAudience}</div>
+          <div className="text-xs text-slate-400">Daily Est. Reach</div>
+          <div className="text-lg font-bold text-[#FF004F] font-heading">{NETWORK_TOTALS.dailyEstimatedAudience}</div>
         </div>
         <div>
           <div className="text-xs text-slate-400">Monthly Gross Impressions</div>
