@@ -39,7 +39,8 @@ import {
   FileText,
   BadgePercent,
   Compass,
-  Briefcase
+  Briefcase,
+  Eye
 } from "lucide-react";
 
 export default function HomePage() {
