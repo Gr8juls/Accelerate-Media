@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { COMPANY_PROFILE } from "@/data/companyData";
 import BrandLogo from "./BrandLogo";
+import BrandWave from "./BrandWave";
 
 interface FooterProps {
   onRequestProposal: (mode?: 'proposal' | 'planner' | 'consultation' | 'mediakit') => void;
@@ -195,8 +196,13 @@ export default function Footer({ onRequestProposal }: FooterProps) {
           </div>
         </div>
 
+        {/* Brand Wave Divider */}
+        <div className="-mx-4 sm:-mx-8 mt-12 mb-6">
+          <BrandWave intensity="medium" />
+        </div>
+
         {/* Bottom Legal & Compliance Row */}
-        <div className="mt-14 pt-8 border-t border-[#1E273D] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-4 border-t border-[#1E273D] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             © {new Date().getFullYear()} Accelerate Media Rwanda Ltd. All rights reserved. Registered with the Rwanda Development Board (RDB).
           </div>

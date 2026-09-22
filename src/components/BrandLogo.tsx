@@ -10,30 +10,35 @@ interface BrandLogoProps {
   showTagline?: boolean;
 }
 
-export default function BrandLogo({ size = "md", className = "", showTagline = false }: BrandLogoProps) {
-  // Height options
+export default function BrandLogo({
+  size = "md",
+  className = "",
+  showTagline = false,
+}: BrandLogoProps) {
   const heightMap = {
-    sm: "h-9",
-    md: "h-11 sm:h-12",
+    sm: "h-8",
+    md: "h-10 sm:h-11",
     lg: "h-14 sm:h-16",
   };
 
   return (
     <Link href="/" className={`inline-flex items-center gap-3 shrink-0 group ${className}`}>
-      <div className="relative flex items-center justify-center overflow-hidden rounded-md transition-transform duration-200 group-hover:scale-[1.02]">
+      {/* Official Accelerate Media Brand Logo */}
+      <div className="relative flex items-center justify-center overflow-hidden rounded-md transition-transform duration-200 group-hover:scale-[1.01]">
         <img
           src="/logo.png"
           alt="Accelerate Media Rwanda"
-          className={`${heightMap[size]} w-auto object-contain mix-blend-screen brightness-110 contrast-125`}
+          className={`${heightMap[size]} w-auto object-contain brightness-110 contrast-125`}
         />
       </div>
+
       {showTagline && (
-        <div className="hidden xl:block border-l border-white/10 pl-3 leading-tight">
-          <span className="block text-[11px] font-semibold text-slate-300 tracking-wider uppercase">
+        <div className="hidden xl:block border-l border-white/15 pl-3.5 leading-tight">
+          <span className="block text-[11px] font-bold text-slate-200 tracking-wider uppercase">
             In-Bus Digital Network
           </span>
-          <span className="block text-[9px] text-[#FF004F] font-bold tracking-widest uppercase">
-            Rwanda
+          <span className="block text-[9px] text-[#FF004F] font-extrabold tracking-widest uppercase mt-0.5">
+            Rwanda • East Africa
           </span>
         </div>
       )}
