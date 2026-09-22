@@ -1,0 +1,141 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  CLOSED_WON
+  CLOSED_LOST
+}
+
+enum CampaignType {
+  IN_BUS_DIGITAL
+  VIDEO_LOOP
+  BRAND_AWARENESS
+  PRODUCT_LAUNCH
+  EVENT_PROMOTION
+  PUBLIC_AWARENESS
+}
+
+enum PriorityTier {
+  STANDARD
+  PRIME_TIME
+  EXCLUSIVE_TAKEOVER
+  NATIONAL_ROADSHOW
+}
+
+model Lead {
+  id              String          @id @default(uuid())
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  companyName     String
+  contactName     String
+  workEmail       String
+  phone           String
+  industry        String
+  companySize     String?
+  status          LeadStatus      @default(NEW)
+  notes           String?
+  hubspotSyncId   String?
+
+  proposals       ProposalRequest[]
+  consultations   Consultation[]
+  mediaKitDownloads MediaKitDownload[]
+
+  @@index([workEmail])
+  @@index([companyName])
+  @@index([status])
+}
+
+model ProposalRequest {
+  id                String        @id @default(uuid())
+  createdAt         DateTime      @default(now())
+  leadId            String
+  lead              Lead          @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  campaignType      CampaignType  @default(IN_BUS_DIGITAL)
+  targetRoutes      String[]      // e.g. ["Kigali-Musanze", "Kigali-Rubavu", "Kigali Urban"]
+  estimatedBudgetRwf String       // e.g. "5,000,000 - 15,000,000 RWF"
+  durationWeeks     Int           @default(4)
+  estimatedScreens  Int           @default(50)
+  targetAudience    String?
+  startDate         DateTime?
+  status            String        @default("PENDING_REVIEW")
+
+  @@index([leadId])
+}
+
+model Consultation {
+  id            String      @id @default(uuid())
+  createdAt     DateTime    @default(now())
+  leadId        String
+  lead          Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  preferredDate DateTime
+  preferredTime String
+  agenda        String?
+  status        String      @default("SCHEDULED")
+
+  @@index([leadId])
+}
+
+model MediaKitDownload {
+  id            String      @id @default(uuid())
+  createdAt     DateTime    @default(now())
+  leadId        String
+  lead          Lead        @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  downloadVersion String    @default("2026-Q1")
+
+  @@index([leadId])
+}
+
+model Route {
+  id                 String     @id @default(uuid())
+  code               String     @unique // e.g. "RW-KGL-MSZ"
+  name               String     // e.g. "Kigali – Musanze Expressway"
+  originCity         String     @default("Kigali")
+  destinationCity    String     // e.g. "Musanze"
+  distanceKm         Float
+  transitDurationMins Int
+  activeBuses        Int
+  screensPerBus      Int        @default(2)
+  dailyAudience      Int
+  monthlyImpressions Int
+  fareClass          String     @default("Executive Express")
+  corridorType       String     // "Intercity Express", "Urban Core", "Regional Trunk"
+  status             String     @default("ACTIVE")
+}
+
+model CaseStudy {
+  id              String      @id @default(uuid())
+  slug            String      @unique
+  title           String
+  client          String
+  industry        String
+  objective       String
+  execution       String
+  resultsSummary  String
+  coverage        String
+  impressions     String
+  conversionLift  String
+  featuredImage   String
+  publishedAt     DateTime    @default(now())
+}
+
+model Article {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  title       String
+  category    String    // Advertising, Marketing, Digital Media, Consumer Trends, Rwanda Business
+  summary     String
+  content     String
+  author      String
+  readTimeMin Int       @default(5)
+  publishedAt DateTime  @default(now())
+}
