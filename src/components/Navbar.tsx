@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 
 interface NavbarProps {
   onRequestProposal: (mode?: 'proposal' | 'planner' | 'consultation' | 'mediakit') => void;
@@ -46,17 +47,8 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-8">
-        {/* Brand Wordmark */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          {/* Circular "a" icon — brand mark */}
-          <div className="w-8 h-8 rounded-full bg-[#FF004F] flex items-center justify-center shadow-lg shadow-[#FF004F]/40">
-            <span className="text-white font-black text-base leading-none font-heading" style={{ fontFamily: "Montserrat, sans-serif" }}>a</span>
-          </div>
-          <div className="leading-none">
-            <span className="text-white font-bold text-sm tracking-wide" style={{ fontFamily: "Montserrat, sans-serif" }}>Accelerate</span>
-            <span className="block text-[#FF004F] font-extrabold text-[10px] tracking-[0.25em] uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>Media</span>
-          </div>
-        </Link>
+        {/* Official Brand Logo */}
+        <BrandLogo size="md" showTagline={true} />
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-1">
