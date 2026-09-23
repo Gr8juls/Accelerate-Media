@@ -31,7 +31,7 @@ export default function ContactForm() {
     setError("");
 
     try {
-      const res = await fetch("/api/leads/consultation", {
+      const res = await fetch("/api/leads/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -44,7 +44,10 @@ export default function ContactForm() {
         })
       });
 
-      if (!res.ok) throw new Error("Failed to submit inquiry. Please try again.");
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.error || "Failed to submit inquiry. Please try again.");
+      }
       setSuccess(true);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Network error. Please try again or reach out on WhatsApp.");

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { persistLead } from "@/lib/leads";
 
 export async function POST(request: Request) {
   try {
@@ -21,31 +22,25 @@ export async function POST(request: Request) {
       );
     }
 
-    // Enterprise CRM Payload structure (HubSpot / Webhook integration simulation)
-    const crmPayload = {
-      leadSource: "Accelerate Media Web Portal - Proposal RFP",
-      properties: {
-        company: companyName,
-        firstname: contactName.split(" ")[0] || contactName,
-        lastname: contactName.split(" ").slice(1).join(" ") || "",
-        email: workEmail,
-        phone: phone,
-        industry: industry,
-        budget_range_rwf: budgetRwf,
-        target_routes: selectedRoutes,
-        campaign_notes: notes,
-        lead_quality_score: "TIER_1_ENTERPRISE",
-        submitted_at: new Date().toISOString()
-      }
-    };
+    const rfpReference = `AM-RFP-${Math.floor(100000 + Math.random() * 900000)}`;
 
-    console.log("[Accelerate Media CRM Relay] Proposal Request Logged:", crmPayload);
+    await persistLead("proposals", {
+      rfpReference,
+      companyName,
+      contactName,
+      workEmail,
+      phone,
+      industry: industry || "General Commercial",
+      budgetRwf: budgetRwf || "Not specified",
+      selectedRoutes: selectedRoutes || [],
+      notes: notes || "",
+    });
 
     return NextResponse.json(
       { 
         success: true, 
         message: "Proposal request logged successfully. Our corporate accounts team will issue an audited media plan within 24 business hours.",
-        rfpReference: `AM-RFP-${Math.floor(100000 + Math.random() * 900000)}`
+        rfpReference
       },
       { status: 200 }
     );

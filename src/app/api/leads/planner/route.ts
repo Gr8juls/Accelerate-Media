@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { persistLead } from "@/lib/leads";
 
 export async function POST(request: Request) {
   try {
@@ -7,26 +8,28 @@ export async function POST(request: Request) {
       companyName, 
       contactName, 
       workEmail, 
+      email,
       phone, 
       industry, 
       plannerCalculations 
     } = body;
 
-    if (!companyName || !workEmail || !phone) {
+    const targetEmail = workEmail || email;
+
+    if (!companyName || !targetEmail || !phone) {
       return NextResponse.json(
         { error: "Required corporate contact parameters missing" },
         { status: 400 }
       );
     }
 
-    console.log("[Accelerate Media CRM] Campaign Planner Submission:", {
+    await persistLead("planner_submissions", {
       companyName,
-      contactName,
-      workEmail,
+      contactName: contactName || "",
+      workEmail: targetEmail,
       phone,
-      industry,
-      plannerCalculations,
-      timestamp: new Date().toISOString()
+      industry: industry || "General Commercial",
+      plannerCalculations: plannerCalculations || {},
     });
 
     return NextResponse.json({
@@ -35,6 +38,7 @@ export async function POST(request: Request) {
       calculationSummary: plannerCalculations
     });
   } catch (error) {
+    console.error("[API Planner Error]", error);
     return NextResponse.json({ error: "Failed to process campaign plan" }, { status: 500 });
   }
 }

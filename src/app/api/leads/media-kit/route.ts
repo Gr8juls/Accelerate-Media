@@ -1,24 +1,27 @@
 import { NextResponse } from "next/server";
+import { persistLead } from "@/lib/leads";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { companyName, contactName, workEmail, phone, industry } = body;
+    const { companyName, contactName, workEmail, email, phone, industry } = body;
 
-    if (!workEmail || !companyName) {
+    const targetEmail = workEmail || email;
+
+    if (!targetEmail || !companyName) {
       return NextResponse.json(
         { error: "Work email and company required for official rate card access" },
         { status: 400 }
       );
     }
 
-    console.log("[Accelerate Media Rate Card] Gated Download Requested:", {
+    await persistLead("media_kit_downloads", {
       companyName,
-      contactName,
-      workEmail,
-      phone,
-      industry,
-      timestamp: new Date().toISOString()
+      contactName: contactName || "",
+      workEmail: targetEmail,
+      phone: phone || "",
+      industry: industry || "General Commercial",
+      downloadVersion: "2026-Q1-Official",
     });
 
     return NextResponse.json({
@@ -28,6 +31,7 @@ export async function POST(request: Request) {
       message: "Media Kit unlocked. Direct download URL authorized."
     });
   } catch (error) {
+    console.error("[API Media Kit Error]", error);
     return NextResponse.json({ error: "Failed to authorize media kit download" }, { status: 500 });
   }
 }

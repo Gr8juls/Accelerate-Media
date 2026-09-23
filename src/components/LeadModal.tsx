@@ -193,15 +193,14 @@ export default function LeadModal({
                     <div className="text-[11px] text-slate-400">PDF Document • 4.8 MB</div>
                   </div>
                   <a
-                    href="#download"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      alert("Simulating automated download: Accelerate Media Rwanda 2026 Media Kit & Route Spec Sheet.");
-                    }}
-                    className="p-2 bg-[#FF004F] text-white rounded-lg hover:bg-[#E60046] flex items-center gap-1 text-xs font-bold"
+                    href="/media/Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
+                    download="Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-2 bg-[#FF004F] text-white rounded-lg hover:bg-[#E60046] flex items-center gap-1.5 text-xs font-bold shadow-md shadow-[#FF004F]/30 transition-colors"
                   >
                     <Download className="w-4 h-4" />
-                    Download
+                    Download PDF
                   </a>
                 </div>
               )}

@@ -27,6 +27,21 @@ export default function AudienceCharts() {
   const [activeDemographicTab, setActiveDemographicTab] = useState<'age' | 'income' | 'sectors'>('age');
   const [activePeakMetric, setActivePeakMetric] = useState<string>("all");
 
+  const handleExportCsv = () => {
+    const headers = ["Express Corridor,Daily Commuters,Active Screens,Avg Duration (mins),Peak Occupancy,Audience Composition"];
+    const rows = ROUTE_PERFORMANCE_METRICS.map(row => 
+      `"${row.route}",${row.dailyPassengers},${row.screensCount},${row.avgTransitMins},"${row.peakOccupancyRate}","${row.dominantClass}"`
+    );
+    const csvContent = "data:text/csv;charset=utf-8," + [headers, ...rows].join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "Accelerate_Media_Transit_Telemetry_2026.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="space-y-8">
       {/* Top 4 KPI Dashboard Cards */}
@@ -314,7 +329,7 @@ export default function AudienceCharts() {
             </p>
           </div>
           <button
-            onClick={() => alert("Enterprise Data Export: Generating CSV audit summary...")}
+            onClick={handleExportCsv}
             className="px-3.5 py-2 text-xs font-semibold text-slate-200 bg-[#141C2E] hover:bg-[#1E273D] border border-[#2A3750] rounded-lg transition-all flex items-center gap-1.5 self-start sm:self-auto"
           >
             <Download className="w-3.5 h-3.5 text-[#FF004F]" />
