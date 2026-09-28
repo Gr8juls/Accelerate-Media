@@ -74,7 +74,7 @@ export default function WhatsAppFloatingButton() {
 
           <div className="bg-[#090D18] px-4 py-2 border-t border-[#1E273D] text-[10px] text-slate-400 flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Official WhatsApp Business: +250 788 310 900</span>
+            <span>Official WhatsApp Business: +250 796 883 398</span>
           </div>
         </div>
       )}

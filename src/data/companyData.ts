@@ -22,11 +22,11 @@ export const COMPANY_PROFILE = {
     street: "KG 7 Ave, Kimihurura",
     city: "Kigali, Rwanda",
     poBox: "P.O. Box 7120 Kigali",
-    phone: "+250 788 310 900",
-    phoneSecondary: "+250 788 310 901",
-    email: "commercial@acceleratemedia.rw",
-    rfpEmail: "proposals@acceleratemedia.rw",
-    whatsapp: "+250788310900",
+    phone: "+250 796 883 398",
+    phoneSecondary: "+250 796 883 398",
+    email: "hello@acceleratemedia.rw",
+    rfpEmail: "hello@acceleratemedia.rw",
+    whatsapp: "+250796883398",
     workingHours: "Monday – Friday: 08:00 – 18:00 CAT | Sat: 09:00 – 13:00 CAT"
   },
   story: {

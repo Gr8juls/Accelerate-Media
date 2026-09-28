@@ -13,6 +13,7 @@ import RwandaInteractiveMap from "@/components/RwandaInteractiveMap";
 import AudienceCharts from "@/components/AudienceCharts";
 import CaseStudyModal from "@/components/CaseStudyModal";
 import MediaLightbox from "@/components/MediaLightbox";
+import Phase1LandingPage from "@/components/landing/Phase1LandingPage";
 
 import { ADVERTISING_SOLUTIONS } from "@/data/advertisingSolutions";
 import { CASE_STUDIES, CaseStudy } from "@/data/caseStudies";
@@ -138,6 +139,23 @@ const SOLUTION_ICONS: Record<string, React.FC<{ className?: string }>> = {
 /*  HOMEPAGE COMPONENT                                                      */
 /* ════════════════════════════════════════════════════════════════════════ */
 export default function HomePage() {
+  const [siteMode, setSiteMode] = useState<"phase1" | "full">(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("preview") === "full" || params.get("view") === "full" || params.get("site") === "full") {
+        return "full";
+      }
+    }
+    return (process.env.NEXT_PUBLIC_SITE_MODE as "phase1" | "full") || "phase1";
+  });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("preview") === "full" || params.get("view") === "full" || params.get("site") === "full") {
+      setSiteMode("full");
+    }
+  }, []);
+
   const [modalOpen, setModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<ModalMode>("proposal");
   const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
@@ -148,8 +166,27 @@ export default function HomePage() {
     setModalOpen(true);
   };
 
+  if (siteMode === "phase1") {
+    return <Phase1LandingPage onToggleFullSite={() => setSiteMode("full")} />;
+  }
+
   return (
     <div className="min-h-screen bg-[#050810] text-white font-sans selection:bg-[#FF004F] selection:text-white overflow-x-hidden">
+      {/* Top Banner when viewing Full Site in preview mode */}
+      <aside 
+        aria-label="Preview Controls" 
+        className="bg-[#141A2A] border-b border-[#232F46] py-2 px-4 text-center text-xs text-slate-300 flex items-center justify-center gap-3 z-50 sticky top-0"
+      >
+        <span className="font-semibold text-amber-400">Full Corporate Website Preview Mode</span>
+        <span className="text-slate-600">|</span>
+        <button
+          onClick={() => setSiteMode("phase1")}
+          className="text-[#FF004F] hover:underline font-bold transition-colors cursor-pointer"
+        >
+          ← Return to Phase 1 Lead Generation Landing Page
+        </button>
+      </aside>
+
       {/* SECTION 5: ENTERPRISE NAVIGATION */}
       <Navbar onRequestProposal={openModal} />
 
