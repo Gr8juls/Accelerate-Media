@@ -18,10 +18,10 @@ export default function WhatsAppFloatingButton() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
       {/* Popover Bubble */}
       {isOpen && (
-        <div className="mb-3 w-80 bg-[#0D1424] border border-[#2B3A54] rounded-2xl shadow-2xl overflow-hidden animate-fadeIn text-slate-200">
+        <div className="mb-3 w-[calc(100vw-2rem)] max-w-[340px] sm:w-80 bg-[#0D1424] border border-[#2B3A54] rounded-2xl shadow-2xl overflow-hidden animate-fadeIn text-slate-200">
           <div className="bg-[#12192A] p-4 border-b border-[#1E273D] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
@@ -82,10 +82,10 @@ export default function WhatsAppFloatingButton() {
       {/* Floating Action Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-2xl shadow-emerald-900/50 hover:scale-105 transition-all focus:outline-none focus:ring-4 focus:ring-emerald-500/30"
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shadow-2xl shadow-emerald-900/50 hover:scale-105 transition-all focus:outline-none focus:ring-4 focus:ring-emerald-500/30"
         aria-label="Contact via WhatsApp Business"
       >
-        <MessageSquare className="w-6 h-6" />
+        <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6" />
       </button>
     </div>
   );

@@ -101,7 +101,7 @@ export default function LandingHero() {
       </svg>
 
       {/* ── Main content ─────────────────────────────────────────────────── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 md:pt-40 md:pb-28">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-14 sm:pb-20 md:pt-20 md:pb-28">
         <div className="max-w-4xl mx-auto text-center space-y-8">
 
           {/* Badge */}
