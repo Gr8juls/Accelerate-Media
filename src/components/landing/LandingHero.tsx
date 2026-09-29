@@ -17,7 +17,6 @@ import {
   Users,
   TrendingUp,
   MessageCircle,
-  Eye,
 } from "lucide-react";
 
 const HIGHLIGHTS = [
@@ -61,7 +60,7 @@ export default function LandingHero() {
           email: email.trim().toLowerCase(),
           phone: phone.trim() || "Not specified",
           industry: "Transit Advertising Commercial",
-          notes: `Job Title: ${jobTitle.trim()} | Campaign Interest: ${interest} | Option 1 Showcase Hero Lead. Launch Q4 2026.`,
+          notes: `Job Title: ${jobTitle.trim()} | Campaign Interest: ${interest} | Mobile-Optimized Hero Lead. Launch Q4 2026.`,
         }),
       });
 
@@ -88,24 +87,24 @@ export default function LandingHero() {
       id="hero"
       className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#050810] pt-24 pb-12 sm:pt-28 sm:pb-16 lg:py-24"
     >
-      {/* ── Desktop Cinematic Background (Hidden on mobile to eliminate text collision) ── */}
-      <div className="hidden lg:block absolute inset-0 pointer-events-none select-none z-0">
+      {/* ── Fixed Background: Center Aisle + Clean Screen + Kigali Dome ── */}
+      <div className="absolute inset-0 pointer-events-none select-none z-0">
         <Image
           src="/hero-bus-kigali-dome.jpg"
           alt="Rwanda In-Bus Digital Advertising Network - Accelerate Media"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center brightness-[0.82] contrast-[1.08]"
+          className="object-cover object-center brightness-[0.85] sm:brightness-[0.92] contrast-[1.06]"
         />
-        {/* Soft edge masking for desktop left text and right form */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050810]/95 via-[#050810]/40 to-[#050810]/75" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050810] via-transparent to-[#050810]/80" />
+        {/* Natural gradient framing: protects text readability while keeping the bus screen & Kigali dome vibrant */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050810]/90 via-[#050810]/40 to-[#050810]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050810] via-transparent to-[#050810]/60" />
       </div>
 
-      {/* ── Main Container ── */}
+      {/* ── Main Responsive Grid ── */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           {/* ── Left Column: Value Proposition & High-Impact Copy ── */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
@@ -123,7 +122,7 @@ export default function LandingHero() {
 
             {/* Responsive Main Headline */}
             <h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[76px] font-black uppercase text-white tracking-tight leading-[0.98] sm:leading-[0.93] select-none mb-4 drop-shadow-2xl"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[76px] font-black uppercase text-white tracking-tight leading-[0.96] sm:leading-[0.93] select-none mb-4 drop-shadow-2xl"
               style={{ fontFamily: "Montserrat, var(--font-heading), sans-serif" }}
             >
               <span>IN-BUS</span>
@@ -171,52 +170,7 @@ export default function LandingHero() {
               </a>
             </div>
 
-            {/* ── OPTION 1: Mobile Dedicated Visual Showcase Card ── */}
-            {/* The bus interior and Kigali dome are displayed in 100% clarity with zero text clashing */}
-            <div className="block lg:hidden w-full mb-8">
-              <div className="relative w-full rounded-2xl overflow-hidden border border-white/20 shadow-[0_16px_50px_rgba(0,0,0,0.7),0_0_30px_rgba(255,0,79,0.15)] bg-[#0B101E] group">
-                <div className="relative w-full aspect-[16/10] sm:aspect-[16/9]">
-                  <Image
-                    src="/hero-bus-kigali-dome.jpg"
-                    alt="Accelerate Media In-Bus Digital Screen facing Kigali Convention Centre Dome"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                  {/* Subtle inner corner vignettes */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/90 via-transparent to-[#050810]/40 pointer-events-none" />
-
-                  {/* Overlaid Badge: Fleet Preview */}
-                  <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[10px] font-bold text-white uppercase tracking-wider">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>In-Bus Screen Preview</span>
-                  </div>
-
-                  {/* Overlaid Badge: Launch */}
-                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#FF004F] text-[10px] font-black text-white uppercase tracking-wider shadow-sm">
-                    Q4 2026
-                  </div>
-
-                  {/* Bottom Details Bar */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-[11px] font-semibold drop-shadow-md">
-                    <span className="flex items-center gap-1.5 bg-black/50 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10">
-                      <MapPin className="w-3.5 h-3.5 text-[#FF004F]" />
-                      <span>Kigali Convention Centre Corridor</span>
-                    </span>
-                    <span className="hidden sm:inline-flex items-center gap-1 bg-black/50 backdrop-blur-md px-2 py-1 rounded-lg border border-white/10 text-white/80 text-[10px]">
-                      <Eye className="w-3 h-3 text-emerald-400" />
-                      Center Aisle Display
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <p className="text-[11px] text-white/50 text-center mt-2 font-medium">
-                Center aisle view through the windshield facing Kigali Convention Centre
-              </p>
-            </div>
-
-            {/* Sleek Feature Pills */}
+            {/* Sleek Feature Pills (Replaces bulky 2x2 boxes) */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 w-full max-w-xl">
               {HIGHLIGHTS.map((item) => {
                 const Icon = item.icon;
