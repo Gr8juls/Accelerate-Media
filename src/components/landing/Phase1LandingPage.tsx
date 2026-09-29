@@ -21,9 +21,10 @@ export default function Phase1LandingPage({ onToggleFullSite }: Phase1LandingPag
   return (
     <div className="min-h-screen bg-[#050810] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative">
 
-      {/* Navigation with integrated preview banner */}
+      {/* Fixed navigation — sits above everything */}
       <LandingNavbar onToggleFullSite={onToggleFullSite} />
 
+      {/* No padding-top needed — hero handles its own pt internally */}
       <main className="flex-grow">
         {/* 1. Hero — Headline, Stats, Dual CTAs */}
         <LandingHero />
