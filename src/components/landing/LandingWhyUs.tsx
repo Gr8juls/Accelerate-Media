@@ -1,126 +1,128 @@
 "use client";
 
 import React from "react";
-import { Eye, RotateCcw, MapPin, Zap } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Users, Clock, RotateCcw, Zap, ArrowRight } from "lucide-react";
 
-const FEATURES = [
+const BENEFITS = [
   {
-    id: "high-attention",
-    title: "High Attention",
-    desc: "Captures audiences during their daily journeys. Passengers are seated, relaxed, and receptive — giving your brand their undivided focus for the entire ride.",
-    icon: Eye,
-    color: "text-[#FF004F]",
-    glow: "bg-[#FF004F]/10",
-    border: "border-[#FF004F]/30",
-    hoverBorder: "hover:border-[#FF004F]/60",
-    number: "01",
+    icon: Users,
+    title: "Diverse audience",
+    desc: "Reaching working professionals, university students, business owners, and shoppers across all key Kigali demographics.",
   },
   {
-    id: "repeated-exposure",
-    title: "Repeated Exposure",
-    desc: "Builds brand recognition through multiple impressions. Daily commuters encounter your message on every journey, creating powerful brand recall over time.",
+    icon: Clock,
+    title: "Extended dwell time",
+    desc: "Average transit journey of 20 to 45 minutes delivers unskippable, sustained attention with zero ad-blockers.",
+  },
+  {
     icon: RotateCcw,
-    color: "text-cyan-400",
-    glow: "bg-cyan-500/10",
-    border: "border-cyan-500/25",
-    hoverBorder: "hover:border-cyan-500/50",
-    number: "02",
+    title: "Repeated exposure",
+    desc: "Daily morning and evening commute routines generate natural multi-touch frequency and high message recall.",
   },
   {
-    id: "targeted-coverage",
-    title: "Targeted Coverage",
-    desc: "Reach the right audiences across selected routes and areas. Choose the corridors that align with your audience profile and campaign objectives.",
-    icon: MapPin,
-    color: "text-emerald-400",
-    glow: "bg-emerald-500/10",
-    border: "border-emerald-500/25",
-    hoverBorder: "hover:border-emerald-500/50",
-    number: "03",
-  },
-  {
-    id: "built-for-action",
-    title: "Built for Action",
-    desc: "Drive measurable engagement with clear calls to action. Our network is engineered to convert attention into real business outcomes for your brand.",
     icon: Zap,
-    color: "text-amber-400",
-    glow: "bg-amber-500/10",
-    border: "border-amber-500/25",
-    hoverBorder: "hover:border-amber-500/50",
-    number: "04",
+    title: "Drive action",
+    desc: "Direct commuters to action with QR codes, shortcodes, website visits, app downloads, and physical store visits.",
   },
 ];
 
 export default function LandingWhyUs() {
   return (
-    <section id="why-us" className="py-24 md:py-32 bg-[#080C17] relative overflow-hidden">
-      {/* Background accent */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF004F]/5 rounded-full blur-[160px]" />
-      </div>
+    <section id="why-in-bus" className="py-20 md:py-28 bg-[#050810] text-white relative overflow-hidden">
+      {/* Ambient background glow */}
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#FF004F]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-10 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-[11px] font-black uppercase tracking-[0.22em]">
-            Why Accelerate Media
-          </span>
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Four Reasons Brands{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] to-[#FF3370]">
-              Choose Us
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        {/* Top 2-Column Split: Narrative & Angled Screen Photo */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          
+          {/* Left Narrative */}
+          <div className="lg:col-span-6 flex flex-col items-start space-y-6">
+            <span
+              className="text-[#FF004F] text-xs font-black tracking-[0.25em] uppercase"
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              WHY IN-BUS ADVERTISING
             </span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Accelerate Media delivers a unique combination of reach, attention, and measurable
-            impact that no other advertising channel in Rwanda can match.
-          </p>
+
+            <h2
+              className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-[1.08]"
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              A unique and <br className="hidden sm:inline" />
+              captive audience.
+            </h2>
+
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
+              Unlike highway billboards that rush past in seconds, digital in-bus advertising engages 
+              passengers in an environment with high dwell times and zero screen competition.
+            </p>
+
+            {/* Red Accent Divider */}
+            <div className="w-12 h-1 bg-[#FF004F] rounded-full" />
+
+            <div className="pt-2">
+              <Link
+                href="#network"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FF004F] hover:bg-[#e00045] text-white text-sm font-bold tracking-wide transition-all shadow-lg shadow-[#FF004F]/30 hover:scale-105 active:scale-95"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                Our Network
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Image: Angled in-bus screen */}
+          <div className="lg:col-span-6">
+            <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
+              <Image
+                src="/hero-bus-screen-v2.jpg"
+                alt="Accelerate Media Digital In-Bus Advertising Screen in Kigali"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/60 via-transparent to-transparent pointer-events-none" />
+              
+              {/* Subtle badge on image */}
+              <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 px-4 py-2 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-xs font-semibold text-slate-200">
+                1080p Digital Displays • Prime Eyeline Placement
+              </div>
+            </div>
+          </div>
+
         </div>
 
-        {/* Feature cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
-          {FEATURES.map((f) => {
-            const Icon = f.icon;
+        {/* Bottom 4 Benefits Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pt-16 sm:pt-20 border-t border-white/10 mt-16 sm:mt-20">
+          {BENEFITS.map((item) => {
+            const Icon = item.icon;
             return (
               <div
-                key={f.id}
-                className={`group relative p-8 rounded-2xl bg-[#0D1424] border ${f.border} ${f.hoverBorder} hover:bg-[#111B30] transition-all duration-300 overflow-hidden shadow-lg hover:-translate-y-1`}
+                key={item.title}
+                className="p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-[#FF004F]/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-start"
               >
-                {/* Background glow on hover */}
-                <div
-                  className={`absolute top-0 right-0 w-48 h-48 ${f.glow} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
-                />
-
-                <div className="relative z-10 space-y-5">
-                  {/* Icon + number */}
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`w-14 h-14 rounded-xl ${f.glow} border ${f.border} flex items-center justify-center ${f.color} group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <Icon className="w-7 h-7" />
-                    </div>
-                    <span className="text-[11px] font-mono font-black text-slate-600">
-                      {f.number}
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <h3
-                    className="text-xl font-black text-white"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    {f.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-sm text-slate-300 leading-relaxed">{f.desc}</p>
+                <div className="w-12 h-12 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/25 text-[#FF004F] flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6" />
                 </div>
+                <h3
+                  className="text-lg font-black text-white mb-2"
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  {item.title}
+                </h3>
+                <p className="text-sm text-slate-400 leading-relaxed font-normal">
+                  {item.desc}
+                </p>
               </div>
             );
           })}
         </div>
+
       </div>
     </section>
   );

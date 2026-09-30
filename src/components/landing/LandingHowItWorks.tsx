@@ -1,162 +1,110 @@
 "use client";
 
 import React from "react";
-import { Search, MapPin, Wand2, Rocket, BarChart2, TrendingUp, ArrowRight } from "lucide-react";
+import { MessageSquare, Target, Palette, Send, FileCheck } from "lucide-react";
 
-const STEPS = [
+const PROCESS_STEPS = [
   {
-    number: "01",
-    title: "Discovery",
-    desc: "Understanding campaign objectives, audience and requirements. We take the time to understand your brand, goals, and target commuter segments.",
-    icon: Search,
-    color: "text-[#FF004F]",
-    glow: "bg-[#FF004F]/10",
-    border: "border-[#FF004F]/30",
+    num: "01",
+    title: "Enquiry",
+    desc: "Share your brand goals, target commuters, key routes, and desired campaign timeline.",
+    icon: MessageSquare,
   },
   {
-    number: "02",
-    title: "Route Planning",
-    desc: "Selecting the most relevant routes and coverage zones based on your audience profile, campaign objective, and geographic priorities.",
-    icon: MapPin,
-    color: "text-cyan-400",
-    glow: "bg-cyan-500/10",
-    border: "border-cyan-500/25",
+    num: "02",
+    title: "Objectives & Targeting",
+    desc: "We analyze ridership patterns and match your brand to the highest-impact transit corridors.",
+    icon: Target,
   },
   {
-    number: "03",
-    title: "Creative Optimisation",
-    desc: "Preparing content for in-bus digital screens. We help optimise your creative assets for maximum impact in the in-bus environment.",
-    icon: Wand2,
-    color: "text-purple-400",
-    glow: "bg-purple-500/10",
-    border: "border-purple-500/25",
+    num: "03",
+    title: "Creative & Approval",
+    desc: "We review and optimize your motion graphics and video for crisp 1080p in-bus display screens.",
+    icon: Palette,
   },
   {
-    number: "04",
-    title: "Launch",
-    desc: "Campaign goes live across selected routes. Your brand message begins broadcasting to thousands of daily commuters on day one.",
-    icon: Rocket,
-    color: "text-emerald-400",
-    glow: "bg-emerald-500/10",
-    border: "border-emerald-500/25",
+    num: "04",
+    title: "Deployment",
+    desc: "Your campaign launches fleet-wide, broadcasting your message continuously to daily passengers.",
+    icon: Send,
   },
   {
-    number: "05",
-    title: "Monitor & Report",
-    desc: "Performance reporting and campaign insights. We provide transparent data on reach, dwell time, and campaign delivery across all routes.",
-    icon: BarChart2,
-    color: "text-amber-400",
-    glow: "bg-amber-500/10",
-    border: "border-amber-500/25",
-  },
-  {
-    number: "06",
-    title: "Flex & Scale",
-    desc: "Extend or optimise campaigns based on results. We continuously refine your campaign, adding routes or adjusting creative to maximise performance.",
-    icon: TrendingUp,
-    color: "text-rose-400",
-    glow: "bg-rose-500/10",
-    border: "border-rose-500/25",
+    num: "05",
+    title: "Campaign Report",
+    desc: "Receive comprehensive broadcast logs, verified impression counts, and performance metrics.",
+    icon: FileCheck,
   },
 ];
 
 export default function LandingHowItWorks() {
   return (
-    <section id="how-it-works" className="py-24 md:py-32 bg-[#0A0F1C] relative overflow-hidden">
-      {/* Background accents */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-1/3 w-[500px] h-[500px] bg-[#FF004F]/4 rounded-full blur-[160px]" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/4 rounded-full blur-[140px]" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-[11px] font-black uppercase tracking-[0.22em]">
-            How It Works
-          </span>
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight"
+    <section id="how-it-works" className="py-20 md:py-28 bg-white text-slate-900 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 space-y-4">
+          <span
+            className="text-[#FF004F] text-xs font-black tracking-[0.25em] uppercase"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            From Brief to{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] to-[#FF3370]">
-              Live Campaign
-            </span>{" "}
-            in 6 Steps
+            FROM STRATEGY TO SCREEN
+          </span>
+
+          <h2
+            className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight leading-[1.08]"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            A simple process.
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            A simple, structured process designed to get your brand in front of
-            thousands of commuters — quickly and effectively.
+
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
+            From initial strategy to screen deployment across Kigali, we ensure your message 
+            reaches the right passengers with speed and technical precision.
           </p>
+
+          <div className="w-12 h-1 bg-[#FF004F] rounded-full mx-auto mt-2" />
         </div>
 
-        {/* Steps grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-          {STEPS.map((step, idx) => {
-            const Icon = step.icon;
-            const isLast = idx === STEPS.length - 1;
-            return (
-              <div
-                key={step.number}
-                className={`group relative p-7 rounded-2xl bg-[#0D1424] border ${step.border} hover:border-opacity-70 hover:bg-[#111B30] transition-all duration-300 shadow-lg hover:-translate-y-1 overflow-hidden`}
-              >
-                {/* Background glow on hover */}
-                <div
-                  className={`absolute -top-8 -right-8 w-32 h-32 ${step.glow} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none`}
-                />
+        {/* 5-Step Connected Timeline */}
+        <div className="relative">
+          {/* Desktop Connecting Horizontal Line */}
+          <div className="hidden lg:block absolute top-[44px] left-[5%] right-[5%] h-0.5 bg-slate-200 -z-0" />
 
-                <div className="relative z-10 space-y-4">
-                  {/* Number + icon row */}
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="text-[11px] font-mono font-black text-slate-600 tracking-wider"
-                    >
-                      {step.number}
-                    </span>
-                    <div
-                      className={`w-12 h-12 rounded-xl ${step.glow} border ${step.border} flex items-center justify-center ${step.color} group-hover:scale-110 transition-transform duration-300`}
-                    >
-                      <Icon className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6 relative z-10">
+            {PROCESS_STEPS.map((step) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={step.num}
+                  className="flex flex-col items-center text-center group bg-white lg:bg-transparent p-6 lg:p-2 rounded-2xl border border-slate-100 lg:border-none shadow-sm lg:shadow-none"
+                >
+                  {/* Step Number Circle */}
+                  <div className="relative mb-6">
+                    <div className="w-[88px] h-[88px] rounded-full bg-white border-2 border-slate-200 group-hover:border-[#FF004F] flex flex-col items-center justify-center transition-all duration-300 shadow-md group-hover:shadow-lg group-hover:scale-105">
+                      <div className="text-[11px] font-mono font-bold text-[#FF004F] uppercase tracking-wider mb-0.5">
+                        {step.num}
+                      </div>
+                      <Icon className="w-5 h-5 text-slate-700 group-hover:text-[#FF004F] transition-colors" />
                     </div>
                   </div>
 
                   {/* Title */}
                   <h3
-                    className="text-lg font-black text-white"
+                    className="text-lg font-black text-slate-950 mb-2 group-hover:text-[#FF004F] transition-colors"
                     style={{ fontFamily: "Montserrat, sans-serif" }}
                   >
                     {step.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{step.desc}</p>
-
-                  {/* Connector arrow (not on last) */}
-                  {!isLast && (
-                    <div className={`pt-2 flex items-center gap-1.5 ${step.color} text-[10px] font-bold uppercase tracking-wider opacity-50 group-hover:opacity-100 transition-opacity`}>
-                      <span>Next</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </div>
-                  )}
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                    {step.desc}
+                  </p>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-14 text-center">
-          <a
-            href="#consultation-form"
-            id="how-it-works-cta"
-            className="inline-flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-[#FF004F] to-[#E60046] hover:from-[#E60046] hover:to-[#CC003E] text-white font-black rounded-xl shadow-xl shadow-[#FF004F]/35 hover:shadow-[#FF004F]/55 transition-all text-sm uppercase tracking-wide"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            <span>Start Your Campaign</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
       </div>
     </section>
   );

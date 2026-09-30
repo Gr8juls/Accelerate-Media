@@ -5,12 +5,13 @@ import BrandLogo from "@/components/BrandLogo";
 import { MapPin, Mail, MessageCircle, Globe } from "lucide-react";
 
 const QUICK_LINKS = [
-  { label: "About Accelerate Media", href: "#about" },
-  { label: "Why Choose Us", href: "#why-us" },
-  { label: "Our Audience", href: "#audience" },
-  { label: "Route Coverage", href: "#routes" },
+  { label: "Home", href: "#" },
+  { label: "Our Network", href: "#network" },
+  { label: "Why In-Bus", href: "#why-in-bus" },
+  { label: "Industries & Use Cases", href: "#industries" },
   { label: "How It Works", href: "#how-it-works" },
-  { label: "Request Consultation", href: "#consultation-form" },
+  { label: "Contact Us", href: "#contact" },
+  { label: "Enquire Now", href: "#enquire" },
 ];
 
 export default function LandingFooter() {

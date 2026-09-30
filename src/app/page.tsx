@@ -139,15 +139,9 @@ const SOLUTION_ICONS: Record<string, React.FC<{ className?: string }>> = {
 /*  HOMEPAGE COMPONENT                                                      */
 /* ════════════════════════════════════════════════════════════════════════ */
 export default function HomePage() {
-  const [siteMode, setSiteMode] = useState<"phase1" | "full">(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("preview") === "full" || params.get("view") === "full" || params.get("site") === "full") {
-        return "full";
-      }
-    }
-    return (process.env.NEXT_PUBLIC_SITE_MODE as "phase1" | "full") || "phase1";
-  });
+  const [siteMode, setSiteMode] = useState<"phase1" | "full">(
+    (process.env.NEXT_PUBLIC_SITE_MODE as "phase1" | "full") || "phase1"
+  );
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);

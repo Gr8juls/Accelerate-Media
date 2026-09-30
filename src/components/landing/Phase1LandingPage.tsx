@@ -3,13 +3,11 @@
 import React from "react";
 import LandingNavbar from "./LandingNavbar";
 import LandingHero from "./LandingHero";
-import LandingAbout from "./LandingAbout";
+import LandingNetwork from "./LandingNetwork";
 import LandingWhyUs from "./LandingWhyUs";
-import LandingAudience from "./LandingAudience";
-import LandingRoutes from "./LandingRoutes";
+import LandingBrands from "./LandingBrands";
 import LandingHowItWorks from "./LandingHowItWorks";
-import LandingInquiryForm from "./LandingInquiryForm";
-import LandingCTA from "./LandingCTA";
+import LandingContact from "./LandingContact";
 import LandingFooter from "./LandingFooter";
 import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 
@@ -20,41 +18,33 @@ interface Phase1LandingPageProps {
 export default function Phase1LandingPage({ onToggleFullSite }: Phase1LandingPageProps) {
   return (
     <div className="min-h-screen bg-[#050810] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative">
-
-      {/* Fixed navigation — sits above everything */}
+      {/* 5-Tab Sticky Navbar + Enquire Now Button */}
       <LandingNavbar onToggleFullSite={onToggleFullSite} />
 
-      {/* No padding-top needed — hero handles its own pt internally */}
       <main className="flex-grow">
-        {/* 1. Hero — Headline, Stats, Dual CTAs */}
+        {/* Section 1: Hero (Dark) — In-Bus Screen touching roof with YOUR BRAND HERE + See-Through Glass Form */}
         <LandingHero />
 
-        {/* 2. About — In-Bus Network Overview */}
-        <LandingAbout />
+        {/* Section 2: Our Network (Light) — Across Kigali and Beyond, 4 Stats, High-Res Bus Fleet */}
+        <LandingNetwork />
 
-        {/* 3. Why Accelerate Media — 4 Feature Cards */}
+        {/* Section 3: Why In-Bus (Dark) — A Unique & Captive Audience, Angled Screen Photo, 4 Pillars */}
         <LandingWhyUs />
 
-        {/* 4. Our Audience — 4 Audience Segments */}
-        <LandingAudience />
+        {/* Section 4: Brands We Serve (Light) — 4 Industry Visual Badges (Banks, Telcos, Retail, Civic) */}
+        <LandingBrands />
 
-        {/* 5. Route Coverage — 8 Corridors Interactive */}
-        <LandingRoutes />
-
-        {/* 6. How It Works — 6 Steps */}
+        {/* Section 5: From Strategy to Screen (Light) — 5-Step Connected Timeline */}
         <LandingHowItWorks />
 
-        {/* 7. Lead Generation Form — 9 Fields + Google Sheets */}
-        <LandingInquiryForm />
-
-        {/* 8. Final CTA */}
-        <LandingCTA />
+        {/* Section 6: Get In Touch (Dark) — Let's Move Your Brand Forward, Direct Line, Kigali Night Skyline */}
+        <LandingContact />
       </main>
 
       {/* Footer */}
       <LandingFooter />
 
-      {/* Floating WhatsApp */}
+      {/* Floating WhatsApp Action */}
       <WhatsAppFloatingButton />
     </div>
   );

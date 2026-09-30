@@ -161,7 +161,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#0A0F1C] text-slate-100 font-sans selection:bg-[#FF004F] selection:text-white">
+      <body 
+        suppressHydrationWarning 
+        className="min-h-full flex flex-col bg-[#0A0F1C] text-slate-100 font-sans selection:bg-[#FF004F] selection:text-white"
+      >
         {children}
       </body>
     </html>
