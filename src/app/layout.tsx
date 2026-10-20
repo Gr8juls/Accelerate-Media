@@ -23,8 +23,10 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://acceleratemedia.rw";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://acceleratemedia.rw"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Accelerate Media Rwanda | Rwanda's First In-Bus Digital Advertising Network",
     template: "%s | Accelerate Media Rwanda"
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Accelerate Media Rwanda | In-Bus Digital Advertising Network",
     description: "Captive commuter attention. 850k+ daily reach across 11 commercial districts. Modernize your brand share of voice.",
-    url: "https://acceleratemedia.rw",
+    url: siteUrl,
     siteName: "Accelerate Media Rwanda",
     locale: "en_RW",
     type: "website",
@@ -92,7 +94,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://acceleratemedia.rw",
+    canonical: siteUrl,
   }
 };
 
