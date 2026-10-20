@@ -2,8 +2,8 @@ import { MongoClient, Db } from "mongodb";
 
 const uri = process.env.DATABASE_URL || "";
 const options = {
-  serverSelectionTimeoutMS: 6000,
-  connectTimeoutMS: 6000,
+  serverSelectionTimeoutMS: 2500,
+  connectTimeoutMS: 2500,
 };
 
 declare global {

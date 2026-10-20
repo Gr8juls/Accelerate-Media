@@ -11,7 +11,7 @@ export interface BaseLeadPayload {
 }
 
 export async function persistLead(
-  collectionName: "proposals" | "consultations" | "planner_submissions" | "media_kit_downloads" | "general_inquiries",
+  collectionName: "proposals" | "consultations" | "planner_submissions" | "media_kit_downloads" | "general_inquiries" | "waitlist",
   payload: BaseLeadPayload
 ) {
   const timestamp = new Date();
