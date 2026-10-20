@@ -51,7 +51,7 @@ export default function LandingSeeBrand() {
 
               {/* Screen frame indicators */}
               <div className="absolute top-4 left-4 px-2.5 py-1 rounded bg-[#FF004F] text-white text-[9px] font-black uppercase tracking-wider">
-                Live Slot
+                Phase 1 Pilot Slot
               </div>
               <div className="absolute top-4 right-4 px-2.5 py-1 rounded bg-black/60 border border-white/20 text-white text-[9px] font-mono">
                 HD 1080p
@@ -103,13 +103,11 @@ export default function LandingSeeBrand() {
             </div>
 
             <a
-              href={WA_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#join"
               className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[#FF004F] hover:bg-[#e60046] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 hover:scale-[1.02] active:scale-[0.98] transition-all"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              <span>Book a Screen Slot</span>
+              <span>Reserve Launch Slot</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </div>

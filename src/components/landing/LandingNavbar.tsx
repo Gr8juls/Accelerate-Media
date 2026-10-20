@@ -183,12 +183,12 @@ export default function LandingNavbar({ onToggleFullSite: _onToggleFullSite }: L
 
               {/* Action Button */}
               <a
-                href="#enquire"
+                href="#join"
                 onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-center py-3.5 rounded-xl text-xs font-black text-white bg-[#FF004F] hover:bg-[#E60046] uppercase tracking-wider shadow-lg shadow-[#FF004F]/30 transition-all"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                Enquire Now
+                Join Waitlist
               </a>
             </div>
           )}

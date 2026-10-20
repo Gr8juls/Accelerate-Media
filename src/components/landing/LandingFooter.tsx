@@ -6,13 +6,9 @@ import { MapPin, Mail, MessageCircle, Globe } from "lucide-react";
 
 const QUICK_LINKS = [
   { label: "Home", href: "#" },
-  { label: "Our Network", href: "#network" },
-  { label: "Why In-Bus", href: "#why-in-bus" },
-  { label: "Industries & Use Cases", href: "#industries" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Questions & FAQ", href: "#faq" },
-  { label: "Contact Us", href: "#contact" },
-  { label: "Enquire Now", href: "#enquire" },
+  { label: "Join Waitlist", href: "#join" },
 ];
 
 export default function LandingFooter() {

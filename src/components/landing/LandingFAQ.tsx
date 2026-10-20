@@ -30,7 +30,7 @@ const FAQS: FAQItem[] = [
       "We are rolling out across Kigali's primary transit corridors in phased tranches. Like any major public infrastructure rollout, a date we miss is worse than no date at all. Joining our early advertiser waitlist is how you find out the exact week slots open, with first priority on prime route packages before public release.",
     highlight: "Waitlist members receive first notification and priority scheduling the week we go live.",
     actionText: "Join early waitlist",
-    actionHref: "#enquire",
+    actionHref: "#join",
   },
   {
     id: "early-booking",
@@ -40,7 +40,7 @@ const FAQS: FAQItem[] = [
       "Yes. We are onboarding a select cohort of Founding Brand Partners for our Phase 1 deployment. Early partners secure grandfathered introductory rates, guaranteed peak-hour loop share (up to 480 broadcast plays per day per screen), and dedicated pre-launch testing of your video creatives on our physical hardware.",
     highlight: "Founding Brand Partners receive locked introductory rates and guaranteed loop frequency.",
     actionText: "Request pilot rate card",
-    actionHref: "#enquire",
+    actionHref: "#join",
   },
   {
     id: "routes-coverage",
@@ -143,28 +143,6 @@ export default function LandingFAQ() {
           </p>
         </div>
 
-        {/* Category Pills Filter */}
-        <div className="flex items-center justify-center flex-wrap gap-2 pt-2">
-          {FAQ_CATEGORIES.map((cat) => {
-            const isActive = activeCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                id={`faq-tab-${cat.id}`}
-                type="button"
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/30 scale-[1.02]"
-                    : "bg-white/[0.04] text-slate-400 hover:text-white hover:bg-white/[0.08] border border-white/[0.06]"
-                }`}
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
 
         {/* Accordion List — Rushcart Accordion Pattern */}
         <div className="space-y-3 pt-4">
@@ -291,11 +269,11 @@ export default function LandingFAQ() {
 
             <a
               id="faq-enquiry-cta"
-              href="#enquiry"
+              href="#join"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF004F] hover:bg-[#D10030] text-white text-xs font-black tracking-wide shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              <span>Ask Our Team</span>
+              <span>Join Waitlist</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
