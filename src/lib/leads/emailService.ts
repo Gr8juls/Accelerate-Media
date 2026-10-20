@@ -325,6 +325,7 @@ export async function sendWaitlistEmails(data: WaitlistEmailPayload): Promise<{
   if (resendApiKey) {
     try {
       const fromSender = process.env.RESEND_FROM || "Accelerate Media <onboarding@resend.dev>";
+      const adminRecipients = notificationEmail.split(",").map((e) => e.trim()).filter(Boolean);
       
       const adminPromise = fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -334,7 +335,7 @@ export async function sendWaitlistEmails(data: WaitlistEmailPayload): Promise<{
         },
         body: JSON.stringify({
           from: fromSender,
-          to: [notificationEmail],
+          to: adminRecipients,
           reply_to: email,
           subject: adminSubject,
           html: adminHtml,
