@@ -5,11 +5,10 @@ import BrandLogo from "@/components/BrandLogo";
 import { Menu, X, ArrowRight, Phone } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "Our Network", href: "#network" },
-  { label: "Why In-Bus", href: "#why-in-bus" },
-  { label: "Industries", href: "#industries" },
-  { label: "Contact", href: "#contact" },
+  { label: "The Network",  href: "#network"      },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Questions",    href: "#faq"          },
+  { label: "Contact",      href: "#contact"      },
 ];
 
 interface LandingNavbarProps {
@@ -95,13 +94,13 @@ export default function LandingNavbar({ onToggleFullSite: _onToggleFullSite }: L
                 </svg>
               </a>
 
-              {/* Red Pill Enquire Button from Client Inspo */}
+              {/* Primary Join Waitlist CTA — Rushcart Style */}
               <a
-                href="#hero-quick-form"
-                className="px-5 py-2.5 rounded-full text-xs font-black text-white bg-[#FF004F] hover:bg-[#E60046] shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all uppercase tracking-wider ml-1"
+                href="#join"
+                className="px-5 py-2.5 rounded-full text-xs font-black text-white bg-[#FF004F] hover:bg-[#D10030] shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all uppercase tracking-wider ml-1"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                Enquire Now
+                Join Waitlist
               </a>
             </div>
 
@@ -184,12 +183,12 @@ export default function LandingNavbar({ onToggleFullSite: _onToggleFullSite }: L
 
               {/* Action Button */}
               <a
-                href="#hero-quick-form"
+                href="#enquire"
                 onClick={() => setMobileMenuOpen(false)}
                 className="block w-full text-center py-3.5 rounded-xl text-xs font-black text-white bg-[#FF004F] hover:bg-[#E60046] uppercase tracking-wider shadow-lg shadow-[#FF004F]/30 transition-all"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                Enquire for Q4 2026
+                Enquire Now
               </a>
             </div>
           )}

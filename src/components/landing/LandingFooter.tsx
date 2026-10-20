@@ -10,6 +10,7 @@ const QUICK_LINKS = [
   { label: "Why In-Bus", href: "#why-in-bus" },
   { label: "Industries & Use Cases", href: "#industries" },
   { label: "How It Works", href: "#how-it-works" },
+  { label: "Questions & FAQ", href: "#faq" },
   { label: "Contact Us", href: "#contact" },
   { label: "Enquire Now", href: "#enquire" },
 ];

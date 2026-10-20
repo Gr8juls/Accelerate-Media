@@ -178,13 +178,13 @@ export default function Footer({ onRequestProposal }: FooterProps) {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#FF004F] shrink-0" />
-                <a href="tel:+250788310900" className="hover:text-white font-medium">
+                <a href={`tel:${COMPANY_PROFILE.headquarters.phone.replace(/\s+/g, '')}`} className="hover:text-white font-medium">
                   {COMPANY_PROFILE.headquarters.phone}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#FF004F] shrink-0" />
-                <a href="mailto:commercial@acceleratemedia.rw" className="hover:text-white">
+                <a href={`mailto:${COMPANY_PROFILE.headquarters.email}`} className="hover:text-white">
                   {COMPANY_PROFILE.headquarters.email}
                 </a>
               </div>

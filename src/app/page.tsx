@@ -1029,9 +1029,9 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-6 pt-6 text-xs text-slate-400 font-mono">
-            <span>📞 +250 788 310 900</span>
+            <span>📞 +250 796 883 398</span>
             <span>•</span>
-            <span>✉ commercial@acceleratemedia.rw</span>
+            <span>✉ hello@acceleratemedia.rw</span>
             <span>•</span>
             <span>📍 Kigali Heights, Kimihurura</span>
           </div>

@@ -138,8 +138,8 @@ export default function RootLayout({
         "name": "Accelerate Media Rwanda",
         "image": "https://acceleratemedia.rw/og-image.jpg",
         "priceRange": "$$",
-        "telephone": "+250-788-310-900",
-        "email": "commercial@acceleratemedia.rw",
+        "telephone": "+250 796 883 398",
+        "email": "hello@acceleratemedia.rw",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "KG 7 Ave, Kimihurura",

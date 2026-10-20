@@ -164,8 +164,8 @@ export async function sendInquiryEmails(lead: InquiryData): Promise<{
             </p>
 
             <div style="text-align: left; margin-bottom: 32px;">
-              <a href="https://wa.me/250788310900" style="display: inline-block; background: #25D366; color: #0A0F1C; font-size: 13px; font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 8px;">
-                Chat on WhatsApp (+250 788 310 900)
+              <a href="https://wa.me/250796883398" style="display: inline-block; background: #25D366; color: #0A0F1C; font-size: 13px; font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 8px;">
+                Chat on WhatsApp (+250 796 883 398)
               </a>
             </div>
 
@@ -174,7 +174,7 @@ export async function sendInquiryEmails(lead: InquiryData): Promise<{
             <div style="font-size: 12px; color: #64748B; line-height: 1.5;">
               <strong style="color: #94A3B8;">Accelerate Media Rwanda Ltd.</strong><br />
               Kigali Heights, 4th Floor, West Wing, KG 7 Ave, Kigali, Rwanda<br />
-              Email: info@acceleratemedia.rw | Web: acceleratemedia.rw
+              Email: hello@acceleratemedia.rw | Web: acceleratemedia.rw
             </div>
           </div>
         </div>

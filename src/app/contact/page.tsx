@@ -156,7 +156,7 @@ export default function ContactPage() {
                   </p>
                 </div>
                 <a
-                  href={`https://wa.me/250788310900?text=${encodeURIComponent("Hello Accelerate Media Rwanda. I would like to inquire about advertising opportunities for our brand.")}`}
+                  href={`https://wa.me/250796883398?text=${encodeURIComponent("Hello Accelerate Media Rwanda. I would like to inquire about advertising opportunities for our brand.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-md transition-colors shrink-0"

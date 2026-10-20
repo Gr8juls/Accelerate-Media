@@ -1,128 +1,112 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { Users, Clock, RotateCcw, Zap, ArrowRight } from "lucide-react";
+import { Clock, Users, RotateCcw, ShieldCheck } from "lucide-react";
 
-const BENEFITS = [
+const REASONS = [
   {
     icon: Users,
-    title: "Diverse audience",
-    desc: "Reaching working professionals, university students, business owners, and shoppers across all key Kigali demographics.",
+    title: "Captive audience",
+    desc: "Passengers are seated and stationary for the entire journey. No screens to compete with, no scroll to escape.",
   },
   {
     icon: Clock,
     title: "Extended dwell time",
-    desc: "Average transit journey of 20 to 45 minutes delivers unskippable, sustained attention with zero ad-blockers.",
+    desc: "45 to 120 minutes of uninterrupted exposure — compared to 1.2 seconds on social media.",
   },
   {
     icon: RotateCcw,
     title: "Repeated exposure",
-    desc: "Daily morning and evening commute routines generate natural multi-touch frequency and high message recall.",
+    desc: "Daily commuters encounter your brand message twice per day, building natural frequency and recall.",
   },
   {
-    icon: Zap,
-    title: "Drive action",
-    desc: "Direct commuters to action with QR codes, shortcodes, website visits, app downloads, and physical store visits.",
+    icon: ShieldCheck,
+    title: "Zero skip rate",
+    desc: "No ad blockers. No skip button. No algorithm. Just your brand on screen for the full journey.",
   },
 ];
 
 export default function LandingWhyUs() {
   return (
-    <section id="why-in-bus" className="py-20 md:py-28 bg-[#050810] text-white relative overflow-hidden">
-      {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#FF004F]/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none" />
+    <section id="why-in-bus" className="py-24 md:py-32 bg-[#050810] relative overflow-hidden">
+      {/* Ambient glow */}
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#FF004F]/8 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        {/* Top 2-Column Split: Narrative & Angled Screen Photo */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
-          {/* Left Narrative */}
-          <div className="lg:col-span-6 flex flex-col items-start space-y-6">
-            <span
-              className="text-[#FF004F] text-xs font-black tracking-[0.25em] uppercase"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              WHY IN-BUS ADVERTISING
-            </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
 
-            <h2
-              className="text-4xl sm:text-5xl font-black text-white tracking-tight leading-[1.08]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              A unique and <br className="hidden sm:inline" />
-              captive audience.
-            </h2>
+          {/* Left: Bus interior visual */}
+          <div className="lg:col-span-5 order-2 lg:order-1">
+            <div className="relative rounded-3xl overflow-hidden border border-white/10 aspect-[3/4] shadow-2xl shadow-black/60 group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/hero-bus-screen-v2.jpg"
+                alt="In-bus digital advertising screen — Kigali commuters"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/90 via-[#050810]/10 to-transparent" />
 
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl font-normal">
-              Unlike highway billboards that rush past in seconds, digital in-bus advertising engages 
-              passengers in an environment with high dwell times and zero screen competition.
-            </p>
+              {/* Overlay stat */}
+              <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10 space-y-1">
+                <div className="text-[10px] font-mono font-bold text-[#FF004F] uppercase tracking-widest">Dwell Time</div>
+                <div className="text-4xl font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                  45–120<span className="text-2xl text-slate-400"> min</span>
+                </div>
+                <div className="text-xs text-slate-400">Per intercity journey</div>
+              </div>
+            </div>
+          </div>
 
-            {/* Red Accent Divider */}
-            <div className="w-12 h-1 bg-[#FF004F] rounded-full" />
-
-            <div className="pt-2">
-              <Link
-                href="#network"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FF004F] hover:bg-[#e00045] text-white text-sm font-bold tracking-wide transition-all shadow-lg shadow-[#FF004F]/30 hover:scale-105 active:scale-95"
+          {/* Right: Content */}
+          <div className="lg:col-span-7 order-1 lg:order-2 flex flex-col items-start space-y-10">
+            <div className="space-y-5">
+              <span
+                className="text-[#FF004F] text-xs font-black tracking-[0.25em] uppercase"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                Our Network
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Right Image: Angled in-bus screen */}
-          <div className="lg:col-span-6">
-            <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
-              <Image
-                src="/hero-bus-screen-v2.jpg"
-                alt="Accelerate Media Digital In-Bus Advertising Screen in Kigali"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/60 via-transparent to-transparent pointer-events-none" />
-              
-              {/* Subtle badge on image */}
-              <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 px-4 py-2 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 text-xs font-semibold text-slate-200">
-                1080p Digital Displays • Prime Eyeline Placement
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* Bottom 4 Benefits Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pt-16 sm:pt-20 border-t border-white/10 mt-16 sm:mt-20">
-          {BENEFITS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="p-6 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-[#FF004F]/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-start"
+                Why In-Bus
+              </span>
+              <h2
+                className="text-5xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[0.92]"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                <div className="w-12 h-12 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/25 text-[#FF004F] flex items-center justify-center mb-4">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3
-                  className="text-lg font-black text-white mb-2"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {item.title}
-                </h3>
-                <p className="text-sm text-slate-400 leading-relaxed font-normal">
-                  {item.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+                A unique &amp;<br />
+                <span className="text-[#FF004F]">captive audience.</span>
+              </h2>
+              <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-lg">
+                Unlike any other medium, in-bus advertising puts your brand in front of a 
+                physically captive audience — with nowhere else to look.
+              </p>
+            </div>
 
+            {/* 4 reason cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+              {REASONS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-[#FF004F]/35 transition-all duration-300 hover:-translate-y-0.5 flex gap-4"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/25 text-[#FF004F] flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3
+                        className="text-sm font-black text-white mb-1.5"
+                        style={{ fontFamily: "Montserrat, sans-serif" }}
+                      >
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
   );

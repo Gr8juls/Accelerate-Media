@@ -3,102 +3,89 @@
 import React from "react";
 import { MessageSquare, Target, Palette, Send, FileCheck } from "lucide-react";
 
-const PROCESS_STEPS = [
+const STEPS = [
   {
     num: "01",
-    title: "Enquiry",
-    desc: "Share your brand goals, target commuters, key routes, and desired campaign timeline.",
-    icon: MessageSquare,
+    icon: Target,
+    title: "Reserve Your Corridor",
+    desc: "Select your priority routes across Kigali and lock in introductory founding partner rates before public slots release.",
   },
   {
     num: "02",
-    title: "Objectives & Targeting",
-    desc: "We analyze ridership patterns and match your brand to the highest-impact transit corridors.",
-    icon: Target,
+    icon: Palette,
+    title: "Hardware Simulation",
+    desc: "Preview and optimize your 1080p video commercial on physical screen hardware in our Kigali demonstration room.",
   },
   {
     num: "03",
-    title: "Creative & Approval",
-    desc: "We review and optimize your motion graphics and video for crisp 1080p in-bus display screens.",
-    icon: Palette,
-  },
-  {
-    num: "04",
-    title: "Deployment",
-    desc: "Your campaign launches fleet-wide, broadcasting your message continuously to daily passengers.",
     icon: Send,
-  },
-  {
-    num: "05",
-    title: "Campaign Report",
-    desc: "Receive comprehensive broadcast logs, verified impression counts, and performance metrics.",
-    icon: FileCheck,
+    title: "Broadcast On Day One",
+    desc: "Your campaign airs across the bus fleet the moment Phase 1 launches, with audit-ready GPS proof-of-play.",
   },
 ];
 
 export default function LandingHowItWorks() {
   return (
-    <section id="how-it-works" className="py-20 md:py-28 bg-white text-slate-900 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 space-y-4">
+    <section id="how-it-works" className="py-24 md:py-32 bg-[#080C16] relative overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#FF004F]/[0.04] rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-16">
+
+        {/* Header */}
+        <div className="max-w-xl space-y-5">
           <span
             className="text-[#FF004F] text-xs font-black tracking-[0.25em] uppercase"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            FROM STRATEGY TO SCREEN
+            How It Works
           </span>
-
           <h2
-            className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight leading-[1.08]"
+            className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[0.92]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            A simple process.
+            Three steps from<br />
+            <span className="text-[#FF004F]">waitlist to broadcast.</span>
           </h2>
-
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
-            From initial strategy to screen deployment across Kigali, we ensure your message 
-            reaches the right passengers with speed and technical precision.
+          <p className="text-slate-300 text-base leading-relaxed">
+            How founding brand partners secure launch loop frequency before day one.
           </p>
-
-          <div className="w-12 h-1 bg-[#FF004F] rounded-full mx-auto mt-2" />
         </div>
 
-        {/* 5-Step Connected Timeline */}
+        {/* Steps */}
         <div className="relative">
-          {/* Desktop Connecting Horizontal Line */}
-          <div className="hidden lg:block absolute top-[44px] left-[5%] right-[5%] h-0.5 bg-slate-200 -z-0" />
+          {/* Desktop connecting line */}
+          <div className="hidden lg:block absolute top-[52px] left-[15%] right-[15%] h-px bg-white/[0.08]" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6 relative z-10">
-            {PROCESS_STEPS.map((step) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+            {STEPS.map((step) => {
               const Icon = step.icon;
               return (
                 <div
                   key={step.num}
-                  className="flex flex-col items-center text-center group bg-white lg:bg-transparent p-6 lg:p-2 rounded-2xl border border-slate-100 lg:border-none shadow-sm lg:shadow-none"
+                  className="group flex flex-col items-center text-center space-y-5"
                 >
-                  {/* Step Number Circle */}
-                  <div className="relative mb-6">
-                    <div className="w-[88px] h-[88px] rounded-full bg-white border-2 border-slate-200 group-hover:border-[#FF004F] flex flex-col items-center justify-center transition-all duration-300 shadow-md group-hover:shadow-lg group-hover:scale-105">
-                      <div className="text-[11px] font-mono font-bold text-[#FF004F] uppercase tracking-wider mb-0.5">
+                  {/* Circle */}
+                  <div className="relative">
+                    <div className="w-[104px] h-[104px] rounded-full bg-[#0A0F1C] border border-white/[0.08] group-hover:border-[#FF004F]/60 group-hover:bg-[#FF004F]/5 flex flex-col items-center justify-center transition-all duration-300 shadow-lg">
+                      <div className="text-[10px] font-mono font-bold text-[#FF004F] uppercase tracking-wider mb-1">
                         {step.num}
                       </div>
-                      <Icon className="w-5 h-5 text-slate-700 group-hover:text-[#FF004F] transition-colors" />
+                      <Icon className="w-5 h-5 text-slate-400 group-hover:text-[#FF004F] transition-colors" />
                     </div>
                   </div>
 
-                  {/* Title */}
-                  <h3
-                    className="text-lg font-black text-slate-950 mb-2 group-hover:text-[#FF004F] transition-colors"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    {step.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                    {step.desc}
-                  </p>
+                  <div className="space-y-2">
+                    <h3
+                      className="text-sm font-black text-white group-hover:text-[#FF004F] transition-colors"
+                      style={{ fontFamily: "Montserrat, sans-serif" }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p className="text-xs text-slate-400 leading-relaxed max-w-[160px] mx-auto">
+                      {step.desc}
+                    </p>
+                  </div>
                 </div>
               );
             })}

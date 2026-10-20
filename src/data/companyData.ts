@@ -119,14 +119,14 @@ export const COMPANY_PROFILE = {
     }
   ],
   featuredPartners: [
-    { name: "Bank of Kigali", tier: "Corporate Banking Client", logoText: "BK" },
-    { name: "MTN Rwanda", tier: "Telecom & Mobile Money", logoText: "MTN" },
-    { name: "Airtel Rwanda", tier: "Telecommunications", logoText: "AIRTEL" },
-    { name: "Bralirwa Plc", tier: "FMCG / Heineken Group", logoText: "BRALIRWA" },
-    { name: "I&M Bank Rwanda", tier: "Financial Services", logoText: "I&M" },
-    { name: "Cogebanque", tier: "Commercial Banking", logoText: "COGE" },
-    { name: "Canal+ Rwanda", tier: "Digital Pay TV", logoText: "CANAL+" },
-    { name: "Rwanda Development Board (RDB)", tier: "Institutional Partner", logoText: "RDB" }
+    { name: "Tier-1 Commercial Bank", tier: "Corporate Banking", logoText: "BANK" },
+    { name: "Leading Telecom Provider", tier: "Telecom & Mobile Money", logoText: "TELCO" },
+    { name: "National Mobile Network", tier: "Telecommunications", logoText: "MOBILE" },
+    { name: "Major Beverages Conglomerate", tier: "FMCG / Beverages", logoText: "FMCG" },
+    { name: "Regional Financial Group", tier: "Financial Services", logoText: "FINANCE" },
+    { name: "Community Banking Institution", tier: "Commercial Banking", logoText: "CBANK" },
+    { name: "Digital Pay-TV Partner", tier: "Digital Pay TV", logoText: "TV" },
+    { name: "Government Institutional Partner", tier: "Institutional Partner", logoText: "GOV" }
   ],
   clientTestimonials: [
     {
