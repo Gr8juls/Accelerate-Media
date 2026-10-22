@@ -23,16 +23,18 @@ export async function appendToGoogleSheets(
 
   const payload = {
     submissionDate: lead.submissionDate || new Date().toISOString(),
-    fullName: lead.fullName,
-    companyName: lead.companyName,
+    fullName: lead.fullName || (lead as Record<string, unknown>).name || "",
+    companyName: lead.companyName || (lead as Record<string, unknown>).company || "",
     email: lead.email,
-    phone: lead.phone,
+    phone: lead.phone || "",
     industry: lead.industry || "",
-    service: lead.service,          // campaign objective
+    service: lead.service || (lead as Record<string, unknown>).role || "General",
     campaignStartDate: lead.campaignStartDate || "",
     budget: lead.budget || "",
-    message: lead.message,
+    message: lead.message || (lead as Record<string, unknown>).notes || ((lead as Record<string, unknown>).referenceNumber ? `Waitlist Ref: ${(lead as Record<string, unknown>).referenceNumber}` : ""),
     leadStatus: lead.leadStatus || "New",
+    referenceNumber: (lead as Record<string, unknown>).referenceNumber || "",
+    type: (lead as Record<string, unknown>).referenceNumber ? "Waitlist" : "Inquiry",
   };
 
   try {

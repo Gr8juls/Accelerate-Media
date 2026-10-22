@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { persistLead } from "@/lib/leads";
 import { sendWaitlistEmails } from "@/lib/leads/emailService";
+import { appendToGoogleSheets } from "@/lib/leads/googleSheets";
 import { getDatabase } from "@/lib/mongodb";
 
 export async function POST(request: Request) {
@@ -89,6 +90,23 @@ export async function POST(request: Request) {
       emailSent = emailResult.visitorSent || emailResult.adminSent;
     } catch (emailErr) {
       console.warn("[Waitlist API] Email notification warning:", emailErr);
+    }
+
+    // 4. Synchronize to Google Sheets CRM (triggers instant email alert + visitor confirmation via Google Apps Script)
+    try {
+      await appendToGoogleSheets({
+        fullName: trimmedName,
+        companyName: trimmedCompany,
+        email: trimmedEmail,
+        phone: phone || "",
+        industry: roleLabel,
+        service: `Waitlist: ${trimmedRole.toUpperCase()}`,
+        message: `Reference ID: ${referenceNumber}${notes ? " | " + notes : ""}`,
+        submissionDate: new Date().toLocaleString("en-GB", { timeZone: "Africa/Kigali" }),
+        leadStatus: "New Waitlist",
+      });
+    } catch (sheetErr) {
+      console.warn("[Waitlist API] Google Sheets synchronization warning:", sheetErr);
     }
 
     // 4. Return success response with reference details for UI
