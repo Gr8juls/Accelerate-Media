@@ -6,8 +6,18 @@ import { InquiryData } from "./types";
  * Columns: Submission Date | Full Name | Company Name | Email | Phone | Industry |
  *          Campaign Objective | Start Date | Monthly Budget | Additional Notes | Lead Status
  */
+export type SheetLeadInput = Partial<InquiryData> & {
+  name?: string;
+  company?: string;
+  role?: string;
+  notes?: string;
+  referenceNumber?: string;
+  type?: string;
+  email: string;
+};
+
 export async function appendToGoogleSheets(
-  lead: InquiryData
+  lead: SheetLeadInput
 ): Promise<{ success: boolean; error?: string }> {
   const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
 
@@ -23,18 +33,18 @@ export async function appendToGoogleSheets(
 
   const payload = {
     submissionDate: lead.submissionDate || new Date().toISOString(),
-    fullName: lead.fullName || (lead as Record<string, unknown>).name || "",
-    companyName: lead.companyName || (lead as Record<string, unknown>).company || "",
+    fullName: lead.fullName || lead.name || "",
+    companyName: lead.companyName || lead.company || "",
     email: lead.email,
     phone: lead.phone || "",
     industry: lead.industry || "",
-    service: lead.service || (lead as Record<string, unknown>).role || "General",
+    service: lead.service || lead.role || "General",
     campaignStartDate: lead.campaignStartDate || "",
     budget: lead.budget || "",
-    message: lead.message || (lead as Record<string, unknown>).notes || ((lead as Record<string, unknown>).referenceNumber ? `Waitlist Ref: ${(lead as Record<string, unknown>).referenceNumber}` : ""),
+    message: lead.message || lead.notes || (lead.referenceNumber ? `Waitlist Ref: ${lead.referenceNumber}` : ""),
     leadStatus: lead.leadStatus || "New",
-    referenceNumber: (lead as Record<string, unknown>).referenceNumber || "",
-    type: (lead as Record<string, unknown>).referenceNumber ? "Waitlist" : "Inquiry",
+    referenceNumber: lead.referenceNumber || "",
+    type: lead.type || (lead.referenceNumber ? "Waitlist" : "Inquiry"),
   };
 
   try {
