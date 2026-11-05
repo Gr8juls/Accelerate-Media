@@ -27,7 +27,7 @@ interface TransitLine {
   path: string; // SVG path d
   image: string;
   caption: string;
-  advertisers: string[];
+  targetSectors: string[];
 }
 
 const KIGALI_HUBS: CorridorNode[] = [
@@ -56,7 +56,7 @@ const TRANSIT_LINES: TransitLine[] = [
     path: "M 180 190 Q 240 240 290 260 T 420 170 T 580 230",
     image: "/kigali-bus-fleet.jpg",
     caption: "Rwanda's highest-density terminal. Mass commuter boarding for inter-city and metropolitan routes.",
-    advertisers: ["Bank of Kigali", "MTN Rwanda", "Bralirwa"],
+    targetSectors: ["FinTech & Mobile Money", "Telecommunications", "FMCG Brands"],
   },
   {
     id: "artery-2",
@@ -72,7 +72,7 @@ const TRANSIT_LINES: TransitLine[] = [
     path: "M 290 260 Q 440 280 580 230 T 740 270",
     image: "/media/scene5-skyline-pullback.jpg",
     caption: "Connecting Kigali's central financial towers directly with the international airport corridor.",
-    advertisers: ["Equity Bank", "Canal+", "Airtel Rwanda"],
+    targetSectors: ["Corporate Banking", "Airlines & Travel", "Premium Services"],
   },
   {
     id: "artery-3",
@@ -88,7 +88,7 @@ const TRANSIT_LINES: TransitLine[] = [
     path: "M 420 170 Q 520 120 620 130",
     image: "/media/scene1-aerial-kigali.jpg",
     caption: "The retail heart of Kigali. High shopping frequency connecting suburban families to major food & goods markets.",
-    advertisers: ["Inyange Industries", "Skol", "Sultani"],
+    targetSectors: ["Retail & Supermarkets", "Beverages & Dairy", "Consumer Tech"],
   },
   {
     id: "artery-4",
@@ -104,7 +104,7 @@ const TRANSIT_LINES: TransitLine[] = [
     path: "M 580 230 Q 660 250 740 270",
     image: "/media/v2-scene2-bus-street.jpg",
     caption: "High-income sports and entertainment hub. Servicing BK Arena events, national stadium fixtures & airport travelers.",
-    advertisers: ["Visit Rwanda", "RDB", "StarTimes"],
+    targetSectors: ["Sports & Entertainment", "Tourism & Events", "Media & Streaming"],
   },
   {
     id: "artery-5",
@@ -120,7 +120,7 @@ const TRANSIT_LINES: TransitLine[] = [
     path: "M 180 190 Q 160 300 210 390",
     image: "/hero-bus-center-aisle.jpg",
     caption: "Actual passenger perspective inside our active transit fleet. 100% captive attention with zero ad-skip ability.",
-    advertisers: ["MTN 4G/5G", "Bank of Kigali", "Canal+"],
+    targetSectors: ["App Launches", "National Campaigns", "Multi-Sector Exposure"],
   },
 ];
 
@@ -348,15 +348,15 @@ export default function KigaliRouteMap() {
 
             <div className="pt-3 border-t border-white/10 space-y-2">
               <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
-                Frequent Advertisers On This Corridor:
+                Ideal Industries For This Corridor:
               </div>
               <div className="flex flex-wrap gap-2">
-                {activeLine.advertisers.map((adv) => (
+                {activeLine.targetSectors.map((sec) => (
                   <span
-                    key={adv}
+                    key={sec}
                     className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-white uppercase tracking-wider"
                   >
-                    {adv}
+                    {sec}
                   </span>
                 ))}
               </div>

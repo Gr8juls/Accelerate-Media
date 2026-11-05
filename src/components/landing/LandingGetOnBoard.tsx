@@ -184,7 +184,7 @@ export default function LandingGetOnBoard() {
                     required
                     value={form.companyName}
                     onChange={handleChange}
-                    placeholder="e.g. Bank of Kigali / Inyange"
+                    placeholder="e.g. Your Company / Brand Name"
                     className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
                   />
                 </div>
