@@ -16,13 +16,20 @@ export default function LandingNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 100);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-8 pt-4 sm:pt-6 select-none pointer-events-none">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-8 pt-4 sm:pt-6 select-none transition-all duration-500 ease-out ${
+        scrolled && !mobileMenuOpen
+          ? "-translate-y-32 opacity-0 pointer-events-none"
+          : "translate-y-0 opacity-100 pointer-events-none"
+      }`}
+    >
       <div className="max-w-7xl mx-auto flex items-center justify-between pointer-events-auto">
 
         {/* ─── Top-Left Brand Logo (Global Media Style) ───────────────── */}
