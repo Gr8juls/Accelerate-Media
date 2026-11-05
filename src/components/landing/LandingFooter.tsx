@@ -8,7 +8,6 @@ const FOOTER_NAV = [
   { label: "Why In-Bus",        href: "#why-in-bus"          },
   { label: "Route Coverage",   href: "#route-coverage"      },
   { label: "Ad Visualizer",    href: "#creative-visualizer" },
-  { label: "Proof of Play",    href: "#proof-of-play"       },
   { label: "Media FAQ",        href: "#faq"                 },
   { label: "Get On Board",     href: "#get-on-board"        },
 ];

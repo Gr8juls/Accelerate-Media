@@ -5,7 +5,6 @@ import LandingNavbar             from "./LandingNavbar";
 import LandingWhyInBus           from "./LandingWhyInBus";
 import LandingRouteCoverage      from "./LandingRouteCoverage";
 import LandingCreativeVisualizer from "./LandingCreativeVisualizer";
-import LandingProofOfPlay        from "./LandingProofOfPlay";
 import LandingFAQ                from "./LandingFAQ";
 import LandingGetOnBoard         from "./LandingGetOnBoard";
 import LandingFooter             from "./LandingFooter";
@@ -32,9 +31,6 @@ export default function Phase1LandingPage({ onToggleFullSite: _onToggleFullSite 
 
         {/* ─── Creative Visualizer: Ad Mockups, Video Loops & Spec Sheets ─ */}
         <LandingCreativeVisualizer />
-
-        {/* ─── Proof of Play & Cloud Telemetry Verification ─────────── */}
-        <LandingProofOfPlay />
 
         {/* ─── Media Buyer & Campaign FAQ ───────────────────────────── */}
         <LandingFAQ />
