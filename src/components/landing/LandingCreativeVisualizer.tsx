@@ -15,7 +15,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-/* ─── Generic campaign style templates (no brand names) ─── */
+/* ─── Generic campaign style templates ─── */
 interface Style {
   id: string;
   label: string;
@@ -44,7 +44,7 @@ const STYLES: Style[] = [
     tag: "NEW IN KIGALI",
     headline: "LAUNCHING\nACROSS\nKIGALI",
     sub: "Be seen by 850,000+ monthly commuters across every major city corridor.",
-    cta: "Discover More →",
+    cta: "Discover More",
     bg: "from-[#1E3A8A] via-[#1E1B4B] to-[#0A0A1A]",
     accent: "#38BDF8",
   },
@@ -60,7 +60,7 @@ const STYLES: Style[] = [
   },
   {
     id: "promo",
-    label: "Retail & Promotion",
+    label: "Retail Promotion",
     tag: "COMMUTER EXCLUSIVE",
     headline: "20% OFF\nTHIS\nWEEK ONLY",
     sub: "Drive footfall across Nyabugogo, Kimironko and every major shopping hub.",
@@ -81,7 +81,7 @@ const STYLES: Style[] = [
 ];
 
 type Tab = "styles" | "type" | "upload";
-const ACCENT_OPTS = ["#FF004F","#38BDF8","#FBBF24","#34D399","#A78BFA","#FFFFFF"];
+const ACCENT_OPTS = ["#FF004F", "#38BDF8", "#FBBF24", "#34D399", "#A78BFA", "#FFFFFF"];
 
 export default function LandingCreativeVisualizer() {
   const [activeStyle, setActiveStyle] = useState<Style>(STYLES[0]);
@@ -122,12 +122,25 @@ export default function LandingCreativeVisualizer() {
   const dispAccent   = isType ? accentHex : activeStyle.accent;
   const dispBg       = isType ? "from-[#0F172A] via-[#1E293B] to-[#0A0E1A]" : activeStyle.bg;
 
-  const activeBrand =
-    (isType || isUpload) && brandName.trim() ? brandName.trim() : "YOUR BRAND HERE";
+  const activeBrand = (isType || isUpload) && brandName.trim() ? brandName.trim() : "YOUR BRAND HERE";
 
   const waLink = `https://wa.me/250796883398?text=${encodeURIComponent(
     `Hello Accelerate Media Rwanda, I just previewed my creative for "${activeBrand}" in your In-Bus Screen Visualizer and would like to inquire about reserving screen space on Kigali bus routes.`
   )}`;
+
+  /*
+    ─── OVERLAY COORDINATES (measured against 1024×903 source image) ───
+    The container uses `aspectRatio: "1024 / 903"` so the image maps 1:1
+    and these percentages are pixel-accurate.
+
+    Physical screen inner display (inside the bezel):
+      left ≈ 8%    top ≈ 14%    width ≈ 84%    height ≈ 73%
+
+    Divider line (vertical white bar) ≈ left 49.5% of image
+
+    Right brand panel ("YOUR BRAND HERE" area):
+      left ≈ 49.5%  top ≈ 14%    width ≈ 42.5%  height ≈ 73%
+  */
 
   return (
     <section id="creative-visualizer" className="py-24 md:py-32 bg-[#060913] relative overflow-hidden">
@@ -159,228 +172,171 @@ export default function LandingCreativeVisualizer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
           {/*
-            ════════════════════════════════════════════════════
-            LEFT — Atmospheric bus environment + CSS screen mock
-            ════════════════════════════════════════════════════
+            ════════════════════════════════════════════════════════
+            LEFT — Real Bus Screen Photo (full brightness) with
+                   pixel-accurate overlay on the brand panel
+            ════════════════════════════════════════════════════════
           */}
           <div className="lg:col-span-7">
+
             <div
-              className={`relative w-full aspect-[16/11] rounded-[2.5rem] overflow-hidden border-2 shadow-2xl cursor-pointer select-none transition-all duration-300 ${
+              className={`relative w-full overflow-hidden rounded-[2.5rem] border-2 shadow-2xl cursor-pointer select-none transition-all duration-300 ${
                 isDragging
-                  ? "border-[#FF004F] shadow-[0_0_60px_rgba(255,0,79,0.5)]"
-                  : "border-white/15"
+                  ? "border-[#FF004F] shadow-[0_0_60px_rgba(255,0,79,0.4)]"
+                  : "border-white/20"
               }`}
+              /*
+                CRITICAL: container aspect-ratio MATCHES the source image (1024×903)
+                so the image maps 1:1 and overlay % positions are pixel-accurate.
+              */
+              style={{ aspectRatio: "1024 / 903" }}
               onClick={() => fileRef.current?.click()}
               onDrop={onDrop}
               onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
               onDragLeave={() => setIsDragging(false)}
             >
 
-              {/* ── Atmospheric bus photo — deeply dimmed to serve as bg ── */}
+              {/* ── The Real Accelerate Media Bus Screen Photo ── */}
               <Image
                 src="/real-bus-screen.jpg"
-                alt="Accelerate Media bus environment"
+                alt="Accelerate Media — Real In-Bus Digital Screen, Kigali"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 className={`object-cover object-center pointer-events-none transition-all duration-700 ${
-                  night ? "brightness-[0.18] saturate-50" : "brightness-[0.22]"
+                  night ? "brightness-75 saturate-75" : "brightness-100"
                 }`}
               />
 
-              {/* Gradient atmosphere */}
-              <div className={`absolute inset-0 pointer-events-none transition-all duration-700 ${
-                night
-                  ? "bg-gradient-to-t from-blue-950/80 via-black/60 to-black/70"
-                  : "bg-gradient-to-t from-black/90 via-black/60 to-black/50"
-              }`} />
+              {/* Night warm-glow tint */}
+              {night && (
+                <div className="absolute inset-0 bg-blue-950/30 pointer-events-none" />
+              )}
 
               {/*
-                ══════════════════════════════════════════════════════
-                THE CSS-RENDERED BUS SCREEN
-                Built entirely in CSS — replicates the Accelerate Media
-                screen design exactly:
-                  · Left half  = Accelerate Media branding (always visible)
-                  · Divider    = thin white vertical line
-                  · Right half = interactive brand slot
-                Upload mode covers the full screen.
-                ══════════════════════════════════════════════════════
+                ── UPLOAD MODE: brand creative fills the FULL SCREEN inner area ──
+                Covers the entire display (both Accelerate Media side + brand side)
+                Coordinates: inner screen starts at ~8% from left, 14% from top
               */}
-              <div className="absolute inset-0 flex items-center justify-center p-8 sm:p-10 md:p-12">
-
-                {/* Outer bezel — the physical monitor frame */}
+              {isUpload && (
                 <div
-                  className="w-full max-w-[90%] relative"
+                  className="absolute z-20 overflow-hidden"
                   style={{
-                    /* Slight mounting angle — matches the hanging screen in the photo */
-                    transform: "perspective(1400px) rotateX(2deg)",
+                    left:   "8%",
+                    top:    "14%",
+                    width:  "84%",
+                    height: "73%",
+                    borderRadius: "4px",
                   }}
                 >
-                  {/* Ceiling mount bracket (decorative) */}
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-4 bg-gradient-to-b from-slate-600 to-slate-700 rounded-t-sm" />
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3 h-4 bg-slate-500 rounded-t-sm" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={uploadedImg!}
+                    alt="Your brand creative"
+                    className="w-full h-full object-cover"
+                  />
 
-                  {/* Monitor bezel */}
-                  <div
-                    className="w-full aspect-[16/9] rounded-[10px] bg-[#111] p-[6px] shadow-[0_30px_80px_rgba(0,0,0,0.9),0_0_60px_rgba(255,0,79,0.15)] border border-slate-700/80"
-                    style={{
-                      boxShadow: night
-                        ? "0 30px 80px rgba(0,0,0,0.95), 0 0 80px rgba(255,0,79,0.30), 0 0 20px rgba(255,0,79,0.15) inset"
-                        : "0 30px 80px rgba(0,0,0,0.90), 0 0 40px rgba(255,0,79,0.12)",
-                    }}
-                  >
-                    {/* Inner display area */}
-                    <div className="relative w-full h-full rounded-[6px] overflow-hidden bg-black">
-
-                      {/* ── UPLOAD MODE: user's creative fills full screen ── */}
-                      {isUpload ? (
-                        <div className="relative w-full h-full">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={uploadedImg!}
-                            alt="Your brand creative"
-                            className="w-full h-full object-cover"
-                          />
-                          {/* Accelerate Media watermark badge */}
-                          <div className="absolute bottom-6 right-4 flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/15 rounded-lg px-2.5 py-1.5 z-20">
-                            <Image src="/accelerate-symbol.png" alt="AM" width={14} height={14} className="object-contain" />
-                            <span className="text-[8px] font-black text-white uppercase tracking-widest">Accelerate Media</span>
-                          </div>
-                          {/* Remove button */}
-                          <button
-                            type="button"
-                            onClick={(e) => { e.stopPropagation(); setUploadedImg(null); setTab("styles"); }}
-                            className="absolute top-2 right-2 z-30 w-7 h-7 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
-                          >
-                            <X className="w-4 h-4 text-white" />
-                          </button>
-                        </div>
-                      ) : (
-                        /* ── STYLES / TYPE MODE: split-screen design ── */
-                        <div className="flex h-full">
-
-                          {/* LEFT HALF — Accelerate Media Branding (always fixed) */}
-                          <div className="relative w-1/2 h-full overflow-hidden bg-black flex flex-col items-center justify-center">
-
-                            {/* Red diagonal gradient background */}
-                            <div className="absolute inset-0 bg-gradient-to-br from-[#8B0000] via-[#CC0033] to-[#1a0008]" />
-
-                            {/* Animated red swirl accent (top-right) */}
-                            <div className="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-gradient-to-br from-[#FF004F]/60 to-transparent blur-2xl" />
-                            <div className="absolute top-4 right-2 w-16 h-24 rounded-full bg-[#FF004F]/30 blur-xl" />
-
-                            {/* Bottom-left accent */}
-                            <div className="absolute -bottom-4 -left-4 w-24 h-24 rounded-full bg-gradient-to-tr from-[#FF004F]/40 to-transparent blur-2xl" />
-
-                            {/* Logo + wordmark */}
-                            <div className="relative z-10 flex flex-col items-center gap-2 text-center px-4">
-                              <Image
-                                src="/accelerate-symbol.png"
-                                alt="Accelerate Media"
-                                width={42}
-                                height={42}
-                                className="object-contain drop-shadow-2xl"
-                              />
-                              <div className="text-white font-semibold tracking-wide" style={{ fontSize: "clamp(10px, 2.2vw, 18px)" }}>
-                                Accelerate
-                              </div>
-                              <div className="text-[#FF004F] font-black uppercase tracking-[0.3em]" style={{ fontSize: "clamp(7px, 1.4vw, 11px)" }}>
-                                MEDIA
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* VERTICAL DIVIDER */}
-                          <div className="w-px bg-white/60 shrink-0 self-stretch my-3" />
-
-                          {/* RIGHT HALF — Interactive Brand Slot */}
-                          <div
-                            className={`relative w-1/2 h-full overflow-hidden bg-gradient-to-br ${dispBg} flex flex-col justify-between`}
-                            style={{ padding: "10% 10% 9%" }}
-                          >
-                            {/* Accent glow */}
-                            <div
-                              className="absolute -top-8 -right-8 w-24 h-24 rounded-full blur-2xl opacity-50 pointer-events-none"
-                              style={{ backgroundColor: dispAccent }}
-                            />
-
-                            {/* Top tag */}
-                            <div
-                              className="font-black uppercase tracking-widest z-10"
-                              style={{ color: dispAccent, fontSize: "clamp(5px, 1.3vw, 10px)" }}
-                            >
-                              {dispTag}
-                            </div>
-
-                            {/* Headline */}
-                            <div
-                              className="text-white font-black uppercase whitespace-pre-line leading-tight z-10"
-                              style={{
-                                fontFamily: "Montserrat, sans-serif",
-                                fontSize: "clamp(10px, 3vw, 22px)",
-                                lineHeight: 1.1,
-                              }}
-                            >
-                              {dispHeadline}
-                            </div>
-
-                            {/* CTA row */}
-                            <div className="flex items-center justify-between gap-1 z-10">
-                              <span
-                                className="inline-flex items-center gap-1 rounded-full font-black uppercase"
-                                style={{
-                                  backgroundColor: dispAccent,
-                                  color: dispAccent === "#FFFFFF" ? "#000" : "#fff",
-                                  fontSize: "clamp(5px, 1.1vw, 9px)",
-                                  padding: "2px 8px",
-                                  letterSpacing: "0.08em",
-                                }}
-                              >
-                                {dispCta}
-                                <ArrowRight style={{ width: "7px", height: "7px" }} />
-                              </span>
-                              <QrCode style={{ width: "10px", height: "10px", color: "rgba(255,255,255,0.5)" }} />
-                            </div>
-
-                            {/* Red underline accent (matches the design in the photo) */}
-                            <div
-                              className="absolute bottom-0 left-0 right-0 h-[3px]"
-                              style={{ backgroundColor: dispAccent }}
-                            />
-                          </div>
-
-                        </div>
-                      )}
-
-                      {/* ── Smart Transit Info Bar ── */}
-                      <div className="absolute bottom-0 left-0 right-0 z-30 bg-black/90 backdrop-blur-md px-3 py-1 flex items-center justify-between border-t border-white/10">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
-                          <span className="flex items-center gap-1 font-mono text-white font-bold" style={{ fontSize: "clamp(5px, 0.9vw, 8px)" }}>
-                            <MapPin style={{ width: "7px", height: "7px", color: "#FF004F" }} />
-                            NEXT: NYABUGOGO TRANSIT HUB
-                          </span>
-                        </div>
-                        <span className="text-emerald-400 font-mono font-bold" style={{ fontSize: "clamp(5px, 0.9vw, 8px)" }}>
-                          LIVE · 1080p FHD
-                        </span>
-                      </div>
-
-                      {/* Glass sheen overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-transparent pointer-events-none z-10" />
-
-                    </div>
+                  {/* AM watermark badge */}
+                  <div className="absolute bottom-3 right-3 z-30 flex items-center gap-1.5 bg-black/80 backdrop-blur-md border border-white/20 rounded-lg px-2.5 py-1.5">
+                    <Image src="/accelerate-symbol.png" alt="AM" width={12} height={12} className="object-contain" />
+                    <span className="text-[8px] font-black text-white uppercase tracking-widest">Accelerate Media</span>
                   </div>
 
-                  {/* Bezel bottom bar / stand */}
-                  <div className="w-full h-2 bg-gradient-to-b from-slate-700 to-slate-800 rounded-b-[10px]" />
+                  {/* Remove uploaded image */}
+                  <button
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); setUploadedImg(null); setTab("styles"); }}
+                    className="absolute top-2 right-2 z-40 w-7 h-7 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
+                  >
+                    <X className="w-4 h-4 text-white" />
+                  </button>
                 </div>
+              )}
 
-              </div>
-              {/* END Screen Mock */}
+              {/*
+                ── STYLES / TYPE MODE: interactive overlay on RIGHT PANEL ONLY ──
+                Left half of image naturally shows the Accelerate Media logo.
+                This overlay sits precisely on the "YOUR BRAND HERE" panel.
 
-              {/* ── Upload hint at bottom ── */}
-              <div className="absolute bottom-5 inset-x-0 flex justify-center z-20 pointer-events-none">
+                Coordinates (against 1024×903 image):
+                  left:   49.5%  (the vertical divider line position)
+                  top:    14%    (top edge of inner screen display)
+                  width:  42.5%  (from divider to right bezel at ~92%)
+                  height: 73%    (from top to bottom of inner display)
+              */}
+              {!isUpload && (
+                <div
+                  className="absolute z-20 overflow-hidden"
+                  style={{
+                    left:   "49.5%",
+                    top:    "14%",
+                    width:  "42.5%",
+                    height: "73%",
+                  }}
+                >
+                  <div
+                    className={`relative w-full h-full bg-gradient-to-br ${dispBg} flex flex-col justify-between overflow-hidden`}
+                    style={{ padding: "10% 10% 12%" }}
+                  >
+                    {/* Accent glow */}
+                    <div
+                      className="absolute -top-8 -right-8 w-24 h-24 rounded-full blur-2xl opacity-50 pointer-events-none"
+                      style={{ backgroundColor: dispAccent }}
+                    />
+
+                    {/* Top tag */}
+                    <div
+                      className="font-black uppercase tracking-widest z-10"
+                      style={{
+                        color: dispAccent,
+                        fontSize: "clamp(6px, 1.4vw, 11px)",
+                        letterSpacing: "0.2em",
+                      }}
+                    >
+                      {dispTag}
+                    </div>
+
+                    {/* Main headline */}
+                    <div
+                      className="text-white font-black uppercase whitespace-pre-line leading-tight z-10"
+                      style={{
+                        fontFamily: "Montserrat, sans-serif",
+                        fontSize: "clamp(11px, 3.2vw, 26px)",
+                        lineHeight: 1.08,
+                      }}
+                    >
+                      {dispHeadline}
+                    </div>
+
+                    {/* CTA row */}
+                    <div className="flex items-center justify-between gap-1 z-10">
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full font-black uppercase"
+                        style={{
+                          backgroundColor: dispAccent,
+                          color: dispAccent === "#FFFFFF" ? "#000" : "#fff",
+                          fontSize: "clamp(5px, 1.1vw, 9px)",
+                          padding: "2px 9px",
+                          letterSpacing: "0.08em",
+                        }}
+                      >
+                        {dispCta}
+                        <ArrowRight style={{ width: "7px", height: "7px" }} />
+                      </span>
+                      <QrCode style={{ width: "10px", height: "10px", color: "rgba(255,255,255,0.4)" }} />
+                    </div>
+
+                    {/* Red accent underline at bottom (matches the original screen design) */}
+                    <div
+                      className="absolute bottom-0 left-0 right-0"
+                      style={{ height: "3px", backgroundColor: dispAccent }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* ── Drag-to-Upload Hint ── */}
+              <div className="absolute bottom-5 inset-x-0 flex justify-center z-30 pointer-events-none">
                 <div className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold backdrop-blur-md border transition-all duration-300 ${
                   isDragging
                     ? "bg-[#FF004F] text-white border-[#FF004F]"
@@ -395,13 +351,44 @@ export default function LandingCreativeVisualizer() {
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); setNight(!night); }}
-                className="absolute top-5 right-5 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 border border-white/20 text-[10px] font-bold text-white hover:bg-white hover:text-black transition-colors cursor-pointer backdrop-blur-md"
+                className="absolute top-5 right-5 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 border border-white/20 text-[10px] font-bold text-white hover:bg-white hover:text-black transition-colors cursor-pointer backdrop-blur-md"
               >
                 {night
                   ? <><Moon className="w-3.5 h-3.5 text-cyan-400" /><span>Night Commute</span></>
                   : <><Sun  className="w-3.5 h-3.5 text-amber-400"/><span>Day Commute</span></>
                 }
               </button>
+
+              {/* ── Live Transit Info Strip (shown at bottom of the actual screen in photo) ── */}
+              {!isUpload && (
+                <div
+                  className="absolute z-30 flex items-center justify-between bg-black/90 backdrop-blur-md px-3 border-t border-white/10"
+                  style={{
+                    left:   "8%",
+                    bottom: "13%",
+                    width:  "84%",
+                    height: "4%",
+                    borderRadius: "0 0 3px 3px",
+                  }}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
+                    <span
+                      className="flex items-center gap-1 font-mono text-white font-bold"
+                      style={{ fontSize: "clamp(5px, 0.8vw, 8px)" }}
+                    >
+                      <MapPin style={{ width: "7px", height: "7px", color: "#FF004F" }} />
+                      NEXT: NYABUGOGO TRANSIT HUB
+                    </span>
+                  </div>
+                  <span
+                    className="text-emerald-400 font-mono font-bold"
+                    style={{ fontSize: "clamp(5px, 0.8vw, 8px)" }}
+                  >
+                    LIVE · 1080p FHD
+                  </span>
+                </div>
+              )}
 
             </div>
 
@@ -411,9 +398,9 @@ export default function LandingCreativeVisualizer() {
           </div>
 
           {/*
-            ════════════════════════════════════════════════════
-            RIGHT — Controls Panel
-            ════════════════════════════════════════════════════
+            ════════════════════════════════════════════════════════
+            RIGHT — Interactive Controls Panel
+            ════════════════════════════════════════════════════════
           */}
           <div className="lg:col-span-5 rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 shadow-2xl p-7 sm:p-9 flex flex-col space-y-6">
 
@@ -429,16 +416,16 @@ export default function LandingCreativeVisualizer() {
               </h3>
               <p className="text-xs text-slate-400 mt-1.5">
                 Choose a campaign style, type your brand message live, or upload your artwork —
-                watch it appear inside the real bus screen in real time.
+                watch it replace the brand slot on the real bus screen in real time.
               </p>
             </div>
 
             {/* ── Mode Tabs ── */}
             <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-white/[0.05] border border-white/10">
-              {(["styles","type","upload"] as Tab[]).map((t) => {
-                const labels: Record<Tab,string> = { styles:"Styles", type:"Type Brand", upload:"Upload Ad" };
-                const icons: Record<Tab,React.ReactNode> = {
-                  styles: <Sparkles className="w-3.5 h-3.5" />,
+              {(["styles", "type", "upload"] as Tab[]).map((t) => {
+                const labels: Record<Tab, string> = { styles: "Styles", type: "Type Brand", upload: "Upload Ad" };
+                const icons: Record<Tab, React.ReactNode> = {
+                  styles: <Sparkles  className="w-3.5 h-3.5" />,
                   type:   <RefreshCw className="w-3.5 h-3.5" />,
                   upload: <Upload    className="w-3.5 h-3.5" />,
                 };
@@ -512,10 +499,10 @@ export default function LandingCreativeVisualizer() {
                   Live Brand Editor — updates screen instantly:
                 </div>
                 {[
-                  { ph: "Brand / Company Name",                      val: brandName, set: setBrandName },
+                  { ph: "Brand / Company Name",                         val: brandName, set: setBrandName },
                   { ph: "Main Headline (e.g. LAUNCHING ACROSS KIGALI)", val: headline,  set: setHeadline  },
-                  { ph: "Subtext or Offer",                          val: sub,       set: setSub       },
-                  { ph: "Call-to-Action (e.g. Download Now)",        val: cta,       set: setCta       },
+                  { ph: "Subtext or Offer",                             val: sub,       set: setSub       },
+                  { ph: "Call-to-Action (e.g. Download Now)",           val: cta,       set: setCta       },
                 ].map(({ ph, val, set }) => (
                   <input
                     key={ph}
@@ -527,7 +514,7 @@ export default function LandingCreativeVisualizer() {
                   />
                 ))}
                 <div className="flex items-center gap-3 pt-1">
-                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider shrink-0">Colour:</span>
+                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider shrink-0">Brand Colour:</span>
                   <div className="flex gap-2">
                     {ACCENT_OPTS.map((hex) => (
                       <button
