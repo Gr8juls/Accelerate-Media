@@ -1,14 +1,13 @@
 "use client";
 
 import React from "react";
-import LandingNavbar       from "./LandingNavbar";
-import LandingHero         from "./LandingHero";
-import LandingProofPoints  from "./LandingProofPoints";
-import LandingHowItWorks   from "./LandingHowItWorks";
-import LandingWaitlistForm from "./LandingWaitlistForm";
-import LandingFAQ          from "./LandingFAQ";
-import LandingFooter       from "./LandingFooter";
-import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
+import LandingNavbar             from "./LandingNavbar";
+import LandingWhyInBus           from "./LandingWhyInBus";
+import LandingRouteCoverage      from "./LandingRouteCoverage";
+import LandingCreativeVisualizer from "./LandingCreativeVisualizer";
+import LandingGetOnBoard         from "./LandingGetOnBoard";
+import LandingFooter             from "./LandingFooter";
+import FloatingContactBar        from "./FloatingContactBar";
 
 interface Phase1LandingPageProps {
   onToggleFullSite?: () => void;
@@ -16,36 +15,32 @@ interface Phase1LandingPageProps {
 
 export default function Phase1LandingPage({ onToggleFullSite: _onToggleFullSite }: Phase1LandingPageProps) {
   return (
-    <div className="min-h-screen bg-[#050810] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative overflow-x-hidden">
 
-      {/* Sticky Navbar */}
+      {/* Floating Capsule Top Navigation (Global Media Style) */}
       <LandingNavbar />
 
       <main className="flex-grow">
 
-        {/* 1. Hero — Full-screen with video background & single CTA */}
-        <LandingHero />
+        {/* ─── PAGE 1: Why In-Bus Digital Advertising ───────────────── */}
+        <LandingWhyInBus />
 
-        {/* 2. Proof Points — 4 honest pre-launch stats strip */}
-        <LandingProofPoints />
+        {/* ─── PAGE 2: Route Coverage (Aerial Photo + Branded Vector Route Map) ─ */}
+        <LandingRouteCoverage />
 
-        {/* 3. How It Works — 3 steps waitlist to broadcast */}
-        <LandingHowItWorks />
+        {/* ─── Creative Visualizer: "See Your Brand Inside The Bus" ─── */}
+        <LandingCreativeVisualizer />
 
-        {/* 4. Join Waitlist — Role-segmented form for Brands, Agencies & Fleet */}
-        <LandingWaitlistForm />
-
-        {/* 5. FAQ — Accordion with Kigali pre-launch Q&As */}
-        <LandingFAQ />
+        {/* ─── Contact Div: Get On Board ("Every great campaign starts with a conversation") ─ */}
+        <LandingGetOnBoard />
 
       </main>
 
-      {/* Footer */}
+      {/* Global Media Minimalist Footer */}
       <LandingFooter />
 
-      {/* Floating WhatsApp Button */}
-      <WhatsAppFloatingButton />
+      {/* ─── Sticky Floating Bottom Contact Bar (Global Media Image 2 Replica) ─── */}
+      <FloatingContactBar />
     </div>
   );
 }
-
