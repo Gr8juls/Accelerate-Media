@@ -5,7 +5,6 @@ import LandingNavbar             from "./LandingNavbar";
 import LandingWhyInBus           from "./LandingWhyInBus";
 import LandingRouteCoverage      from "./LandingRouteCoverage";
 import LandingCreativeVisualizer from "./LandingCreativeVisualizer";
-import LandingFleetCalculator    from "./LandingFleetCalculator";
 import LandingProofOfPlay        from "./LandingProofOfPlay";
 import LandingFAQ                from "./LandingFAQ";
 import LandingGetOnBoard         from "./LandingGetOnBoard";
@@ -33,9 +32,6 @@ export default function Phase1LandingPage({ onToggleFullSite: _onToggleFullSite 
 
         {/* ─── Creative Visualizer: Ad Mockups, Video Loops & Spec Sheets ─ */}
         <LandingCreativeVisualizer />
-
-        {/* ─── Fleet Scale & Reach Calculator (10, 25, 50+ Buses) ───── */}
-        <LandingFleetCalculator />
 
         {/* ─── Proof of Play & Cloud Telemetry Verification ─────────── */}
         <LandingProofOfPlay />
