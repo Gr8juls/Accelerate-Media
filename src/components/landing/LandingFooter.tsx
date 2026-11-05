@@ -5,11 +5,13 @@ import BrandLogo from "@/components/BrandLogo";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 
 const FOOTER_NAV = [
-  { label: "Why In-Bus",        href: "#why-in-bus"        },
-  { label: "Route Coverage",   href: "#route-coverage"    },
-  { label: "Our Audience",     href: "#our-audience"      },
-  { label: "Who We Work With", href: "#who-we-work-with"  },
-  { label: "Get On Board",     href: "#get-on-board"      },
+  { label: "Why In-Bus",        href: "#why-in-bus"          },
+  { label: "Route Coverage",   href: "#route-coverage"      },
+  { label: "Ad Visualizer",    href: "#creative-visualizer" },
+  { label: "Fleet Scale",      href: "#fleet-scale"         },
+  { label: "Proof of Play",    href: "#proof-of-play"       },
+  { label: "Media FAQ",        href: "#faq"                 },
+  { label: "Get On Board",     href: "#get-on-board"        },
 ];
 
 export default function LandingFooter() {

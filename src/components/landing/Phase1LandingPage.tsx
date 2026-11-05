@@ -5,6 +5,9 @@ import LandingNavbar             from "./LandingNavbar";
 import LandingWhyInBus           from "./LandingWhyInBus";
 import LandingRouteCoverage      from "./LandingRouteCoverage";
 import LandingCreativeVisualizer from "./LandingCreativeVisualizer";
+import LandingFleetCalculator    from "./LandingFleetCalculator";
+import LandingProofOfPlay        from "./LandingProofOfPlay";
+import LandingFAQ                from "./LandingFAQ";
 import LandingGetOnBoard         from "./LandingGetOnBoard";
 import LandingFooter             from "./LandingFooter";
 import FloatingContactBar        from "./FloatingContactBar";
@@ -28,8 +31,17 @@ export default function Phase1LandingPage({ onToggleFullSite: _onToggleFullSite 
         {/* ─── PAGE 2: Route Coverage (Aerial Photo + Branded Vector Route Map) ─ */}
         <LandingRouteCoverage />
 
-        {/* ─── Creative Visualizer: "See Your Brand Inside The Bus" ─── */}
+        {/* ─── Creative Visualizer: Ad Mockups, Video Loops & Spec Sheets ─ */}
         <LandingCreativeVisualizer />
+
+        {/* ─── Fleet Scale & Reach Calculator (10, 25, 50+ Buses) ───── */}
+        <LandingFleetCalculator />
+
+        {/* ─── Proof of Play & Cloud Telemetry Verification ─────────── */}
+        <LandingProofOfPlay />
+
+        {/* ─── Media Buyer & Campaign FAQ ───────────────────────────── */}
+        <LandingFAQ />
 
         {/* ─── Contact Div: Get On Board ("Every great campaign starts with a conversation") ─ */}
         <LandingGetOnBoard />

@@ -30,7 +30,7 @@ const FAQS: FAQItem[] = [
       "We are rolling out across Kigali's primary transit corridors in phased tranches. Like any major public infrastructure rollout, a date we miss is worse than no date at all. Joining our early advertiser waitlist is how you find out the exact week slots open, with first priority on prime route packages before public release.",
     highlight: "Waitlist members receive first notification and priority scheduling the week we go live.",
     actionText: "Join early waitlist",
-    actionHref: "#join",
+    actionHref: "#get-on-board",
   },
   {
     id: "early-booking",
@@ -40,7 +40,7 @@ const FAQS: FAQItem[] = [
       "Yes. We are onboarding a select cohort of Founding Brand Partners for our Phase 1 deployment. Early partners secure grandfathered introductory rates, guaranteed peak-hour loop share (up to 480 broadcast plays per day per screen), and dedicated pre-launch testing of your video creatives on our physical hardware.",
     highlight: "Founding Brand Partners receive locked introductory rates and guaranteed loop frequency.",
     actionText: "Request pilot rate card",
-    actionHref: "#join",
+    actionHref: "#get-on-board",
   },
   {
     id: "routes-coverage",
@@ -50,7 +50,7 @@ const FAQS: FAQItem[] = [
       "Phase 1 prioritizes Kigali's highest-density economic arteries: Nyabugogo Hub, Downtown CBD, Remera, Airport Road, Kicukiro, and Kimironko. These lines carry over 450,000+ daily commuter trips with an average captive dwell time of 45 to 75 minutes per passenger.",
     highlight: "Phase 1 routes capture over 450,000+ daily commuter trips with 45–75 min dwell times.",
     actionText: "View network coverage",
-    actionHref: "#network",
+    actionHref: "#route-coverage",
   },
   {
     id: "proof-of-play",
@@ -269,11 +269,11 @@ export default function LandingFAQ() {
 
             <a
               id="faq-enquiry-cta"
-              href="#join"
+              href="#get-on-board"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF004F] hover:bg-[#D10030] text-white text-xs font-black tracking-wide shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              <span>Join Waitlist</span>
+              <span>Enquire For Space</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>

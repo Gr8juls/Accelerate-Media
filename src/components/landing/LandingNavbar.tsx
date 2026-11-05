@@ -5,8 +5,11 @@ import BrandLogo from "@/components/BrandLogo";
 import { Menu, X, ArrowRight, MessageCircle } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Why In-Bus",      href: "#why-in-bus"      },
-  { label: "Route Coverage", href: "#route-coverage"  },
+  { label: "Why In-Bus",      href: "#why-in-bus"          },
+  { label: "Route Coverage", href: "#route-coverage"      },
+  { label: "Ad Visualizer",  href: "#creative-visualizer" },
+  { label: "Fleet Scale",    href: "#fleet-scale"         },
+  { label: "FAQ",            href: "#faq"                 },
 ];
 
 export default function LandingNavbar() {
