@@ -9,7 +9,6 @@ import {
   MessageCircle,
   Sun,
   Moon,
-  QrCode,
   RefreshCw,
   X,
 } from "lucide-react";
@@ -19,56 +18,50 @@ interface Style {
   id: string;
   label: string;
   tag: string;
-  headline: string;
-  cta: string;
-  bg: string;
+  headlineTop: string;
+  headlineBottom: string;
   accent: string;
 }
 
 const STYLES: Style[] = [
   {
     id: "default",
-    label: "Your Brand Here",
-    tag: "AVAILABLE NOW",
-    headline: "YOUR BRAND\nHERE",
-    cta: "Reserve This Space",
-    bg: "from-[#1a000a] via-[#8B0028] to-[#1a000a]",
+    label: "Original — Your Brand Here",
+    tag: "AUTHENTIC TERMINAL DISPLAY",
+    headlineTop: "YOUR BRAND",
+    headlineBottom: "HERE",
     accent: "#FF004F",
   },
   {
     id: "launch",
     label: "Product Launch",
     tag: "NEW IN KIGALI",
-    headline: "LAUNCHING\nACROSS KIGALI",
-    cta: "Discover More",
-    bg: "from-[#0A0A1A] via-[#1E1B4B] to-[#0A0A1A]",
+    headlineTop: "LAUNCHING ACROSS",
+    headlineBottom: "KIGALI",
     accent: "#38BDF8",
   },
   {
     id: "app",
-    label: "App & QR Code",
+    label: "App & QR Promotion",
     tag: "SCAN ON BOARD",
-    headline: "DOWNLOAD\nOUR APP TODAY",
-    cta: "Scan to Download",
-    bg: "from-[#022C22] via-[#064E3B] to-[#022C22]",
+    headlineTop: "DOWNLOAD OUR APP",
+    headlineBottom: "TODAY",
     accent: "#34D399",
   },
   {
     id: "promo",
     label: "Retail Promotion",
     tag: "COMMUTER EXCLUSIVE",
-    headline: "20% OFF\nTHIS WEEK ONLY",
-    cta: "Show Ad In-Store",
-    bg: "from-[#291505] via-[#78350F] to-[#291505]",
+    headlineTop: "SPECIAL OFFER",
+    headlineBottom: "THIS WEEK ONLY",
     accent: "#FBBF24",
   },
   {
     id: "trust",
     label: "Corporate Awareness",
     tag: "ENTERPRISE BRAND",
-    headline: "TRUSTED\nACROSS KIGALI",
-    cta: "Partner With Us",
-    bg: "from-[#0F172A] via-[#1E1B4B] to-[#0F172A]",
+    headlineTop: "KIGALI'S TRUSTED",
+    headlineBottom: "MARKET LEADER",
     accent: "#A78BFA",
   },
 ];
@@ -85,7 +78,6 @@ export default function LandingCreativeVisualizer() {
 
   const [brandName, setBrandName] = useState("");
   const [headline, setHeadline]   = useState("");
-  const [cta, setCta]             = useState("");
   const [accentHex, setAccentHex] = useState("#FF004F");
 
   const fileRef = useRef<HTMLInputElement>(null);
@@ -100,46 +92,51 @@ export default function LandingCreativeVisualizer() {
     if (e.target.files?.[0]) processFile(e.target.files[0]);
   };
   const onDrop = (e: React.DragEvent) => {
-    e.preventDefault(); setIsDragging(false);
+    e.preventDefault();
+    setIsDragging(false);
     if (e.dataTransfer.files?.[0]) processFile(e.dataTransfer.files[0]);
   };
 
   const isUpload = tab === "upload" && Boolean(uploadedImg);
   const isType   = tab === "type";
+  const hasCustomTyped = isType && (Boolean(brandName.trim()) || Boolean(headline.trim()));
+  const isStyleModified = tab === "styles" && activeStyle.id !== "default";
 
-  const dispHeadline = isType && headline.trim() ? headline.trim() : activeStyle.headline;
-  const dispCta      = isType && cta.trim()      ? cta.trim()      : activeStyle.cta;
-  const dispTag      = isType && brandName.trim() ? brandName.toUpperCase() : activeStyle.tag;
-  const dispAccent   = isType ? accentHex : activeStyle.accent;
-  const dispBg       = isType ? "from-[#0F172A] via-[#1E293B] to-[#0A0E1A]" : activeStyle.bg;
+  // If on default style and nothing typed or uploaded, show the 100% original photo screen!
+  const showCustomOverlay = isUpload || hasCustomTyped || isStyleModified;
 
-  const activeBrand = (isType || isUpload) && brandName.trim() ? brandName.trim() : "YOUR BRAND HERE";
+  const dispTop = isType && brandName.trim()
+    ? brandName.trim().toUpperCase()
+    : activeStyle.headlineTop;
+
+  const dispBottom = isType && headline.trim()
+    ? headline.trim().toUpperCase()
+    : activeStyle.headlineBottom;
+
+  const dispAccent = isType ? accentHex : activeStyle.accent;
+
+  const activeBrandName =
+    isUpload
+      ? "Uploaded Creative"
+      : isType && brandName.trim()
+      ? brandName.trim()
+      : isStyleModified
+      ? activeStyle.label
+      : "YOUR BRAND HERE";
 
   const waLink = `https://wa.me/250796883398?text=${encodeURIComponent(
-    `Hello Accelerate Media Rwanda, I just previewed my creative for "${activeBrand}" in your In-Bus Screen Visualizer and would like to inquire about reserving screen space on Kigali bus routes.`
+    `Hello Accelerate Media Rwanda, I just tested the In-Bus Screen Visualizer for "${activeBrandName}" and would like to inquire about reserving advertising space on Kigali bus routes.`
   )}`;
-
-  /*
-    ─── SCREEN OVERLAY COORDINATES ───────────────────────────────
-    Source image: 1024×878 px
-    Container aspect-ratio: 1024/878 (pixel-accurate mapping)
-
-    The overhead screen inner display area:
-      left edge  ≈ 295px → 28.8%
-      right edge ≈ 725px → 70.8%  → width:  42.0%
-      top edge   ≈  80px →  9.1%
-      bottom edge≈ 290px → 33.0%  → height: 23.9%
-    ────────────────────────────────────────────────────────────────
-  */
 
   return (
     <section id="creative-visualizer" className="py-24 md:py-32 bg-[#060913] relative overflow-hidden">
 
+      {/* Ambient background glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[#FF004F]/10 rounded-full blur-[200px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-14">
 
-        {/* ─── Header ─── */}
+        {/* ─── Section Header ─── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-[#FF004F]" />
@@ -152,24 +149,29 @@ export default function LandingCreativeVisualizer() {
             See Your Brand Inside The Bus
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-            Upload your ad creative or type your campaign message — watch it appear live on
-            Rwanda&apos;s first in-bus digital screen, exactly as your audience sees it.
+            Rwanda&apos;s first in-bus digital screen network. Upload your ad creative or type your campaign message to see it live on the overhead screen inside the bus.
           </p>
         </div>
 
-        {/* ─── Main Two-Column Layout ─── */}
+        {/* ─── Main Interactive Two-Column Grid ─── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
           {/*
             ════════════════════════════════════════════════════════
-            LEFT — Real Bus Interior Photo + Screen Overlay
+            LEFT: Real Bus Interior Photo + Pixel-Accurate Screen Overlay
+            Image resolution: 1024 × 878 px (aspect 1024 / 878)
+            Screen Inner Display Measured Pixels:
+              left: 350px  →  34.18%
+              top:   89px  →  10.14%
+              width: 318px →  31.05%
+              height: 173px→  19.70%
             ════════════════════════════════════════════════════════
           */}
           <div className="lg:col-span-7">
             <div
               className={`relative w-full overflow-hidden rounded-[2rem] border-2 shadow-2xl select-none transition-all duration-300 ${
                 isDragging
-                  ? "border-[#FF004F] shadow-[0_0_60px_rgba(255,0,79,0.4)]"
+                  ? "border-[#FF004F] shadow-[0_0_60px_rgba(255,0,79,0.5)] scale-[1.01]"
                   : "border-white/15"
               }`}
               style={{ aspectRatio: "1024 / 878" }}
@@ -178,104 +180,143 @@ export default function LandingCreativeVisualizer() {
               onDragLeave={() => setIsDragging(false)}
             >
 
-              {/* ── Full Brightness Bus Interior Photo ── */}
+              {/* ── Authentic Full-Resolution Bus Interior Photo ── */}
               <Image
                 src="/bus-interior-your-brand.jpg"
-                alt="Inside Kigali bus — passengers viewing overhead digital screen"
+                alt="Inside Kigali municipal bus — overhead digital screen view"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 className={`object-cover object-center pointer-events-none transition-all duration-700 ${
-                  night ? "brightness-[0.6] saturate-75" : "brightness-100"
+                  night ? "brightness-[0.65] saturate-75" : "brightness-100"
                 }`}
               />
 
+              {/* Night Commute Ambient Tint */}
               {night && (
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/40 via-transparent to-blue-950/20 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/40 via-transparent to-blue-950/30 pointer-events-none" />
               )}
 
               {/*
                 ══════════════════════════════════════════════════════
-                SCREEN OVERLAY — sits precisely on the overhead display
-                in the photograph. The container aspect-ratio matches
-                the image exactly so these percentages are pixel-accurate.
+                DYNAMIC SCREEN OVERLAY
+                Sits precisely inside the monitor bezel:
+                  left: 34.18%, top: 10.14%, width: 31.05%, height: 19.70%
+                When on default, this is hidden so the original photo shows 100% naturally!
                 ══════════════════════════════════════════════════════
               */}
-              <div
-                className="absolute z-20 overflow-hidden cursor-pointer"
-                style={{
-                  left:   "28.8%",
-                  top:    "9.1%",
-                  width:  "42.0%",
-                  height: "23.9%",
-                  borderRadius: "3px",
-                }}
-                onClick={() => fileRef.current?.click()}
-              >
-                {/* Subtle glass reflection sheen */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.06] to-transparent z-30 pointer-events-none" />
+              {showCustomOverlay && (
+                <div
+                  className="absolute z-20 overflow-hidden cursor-pointer rounded-[2px]"
+                  style={{
+                    left:   "34.18%",
+                    top:    "10.14%",
+                    width:  "31.05%",
+                    height: "19.70%",
+                    boxShadow: `0 0 25px ${dispAccent}40, inset 0 0 15px rgba(0,0,0,0.8)`,
+                  }}
+                  onClick={() => fileRef.current?.click()}
+                >
+                  {/* Glass sheen / reflection reflection */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.08] to-transparent z-30 pointer-events-none" />
 
-                {isUpload ? (
-                  /* ── UPLOAD MODE: user's creative fills the screen ── */
-                  <div className="relative w-full h-full bg-black">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={uploadedImg!}
-                      alt="Your brand creative"
-                      className="w-full h-full object-cover"
-                    />
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setUploadedImg(null);
-                        setTab("styles");
-                      }}
-                      className="absolute top-1 right-1 z-40 w-5 h-5 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
-                    >
-                      <X className="w-3 h-3 text-white" />
-                    </button>
-                  </div>
-                ) : (
-                  /* ── STYLES / TYPE MODE: dynamic brand canvas ── */
-                  <div
-                    className={`relative w-full h-full bg-gradient-to-r ${dispBg} flex items-center justify-center overflow-hidden`}
-                  >
-                    {/* Animated neon accent glow (like the red wave in the photo) */}
-                    <div
-                      className="absolute inset-0 opacity-30 pointer-events-none"
-                      style={{
-                        background: `radial-gradient(ellipse 80% 60% at 50% 50%, ${dispAccent}44, transparent)`,
-                      }}
-                    />
-                    {/* Flowing wave accent lines */}
-                    <div
-                      className="absolute w-[140%] h-[50%] top-[15%] -left-[20%] opacity-20 pointer-events-none"
-                      style={{
-                        background: `linear-gradient(135deg, transparent 30%, ${dispAccent}33 45%, transparent 55%, ${dispAccent}22 65%, transparent 80%)`,
-                        transform: "rotate(-5deg)",
-                      }}
-                    />
-
-                    {/* Text content */}
-                    <div className="relative z-10 text-center px-[8%]">
-                      <div
-                        className="text-white font-black uppercase whitespace-pre-line leading-none"
-                        style={{
-                          fontFamily: "Montserrat, sans-serif",
-                          fontSize: "clamp(10px, 3.5vw, 28px)",
-                          lineHeight: 1.15,
-                          textShadow: `0 0 30px ${dispAccent}66, 0 2px 10px rgba(0,0,0,0.8)`,
+                  {isUpload ? (
+                    /* ── UPLOAD MODE: Custom Image ── */
+                    <div className="relative w-full h-full bg-black">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={uploadedImg!}
+                        alt="Uploaded brand creative"
+                        className="w-full h-full object-cover"
+                      />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setUploadedImg(null);
+                          setTab("styles");
                         }}
+                        className="absolute top-1 right-1 z-40 w-5 h-5 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
+                        title="Remove image"
                       >
-                        {dispHeadline}
+                        <X className="w-3 h-3 text-white" />
+                      </button>
+                    </div>
+                  ) : (
+                    /* ── TYPED OR SELECTED STYLE: Matches the original visual aesthetic ── */
+                    <div className="relative w-full h-full bg-[#070709] flex flex-col items-center justify-center overflow-hidden">
+                      {/* Deep red/accent ambient vignette glow */}
+                      <div
+                        className="absolute inset-0 pointer-events-none"
+                        style={{
+                          background: `radial-gradient(ellipse 90% 70% at 50% 60%, ${dispAccent}55 0%, #1a0208 60%, #050507 100%)`,
+                        }}
+                      />
+
+                      {/* Glowing energy wave line (like the original visual) */}
+                      <div
+                        className="absolute w-[160%] h-[35%] bottom-[12%] -left-[30%] pointer-events-none blur-[0.5px]"
+                        style={{
+                          background: `radial-gradient(ellipse 100% 60% at 50% 50%, ${dispAccent}99 0%, transparent 70%)`,
+                          transform: "rotate(-4deg)",
+                        }}
+                      />
+                      <div
+                        className="absolute w-[140%] h-[1px] bottom-[28%] -left-[20%] pointer-events-none"
+                        style={{
+                          background: `linear-gradient(90deg, transparent 10%, ${dispAccent} 50%, transparent 90%)`,
+                          boxShadow: `0 0 10px ${dispAccent}`,
+                          transform: "rotate(-3deg)",
+                        }}
+                      />
+
+                      {/* Text content matching original typography */}
+                      <div className="relative z-10 text-center px-2 space-y-0.5">
+                        <div
+                          className="text-white font-black uppercase tracking-tight"
+                          style={{
+                            fontFamily: "Montserrat, sans-serif",
+                            fontSize: "clamp(9px, 1.9vw, 19px)",
+                            lineHeight: 1.05,
+                            textShadow: "0 2px 10px rgba(0,0,0,0.9)",
+                          }}
+                        >
+                          {dispTop}
+                        </div>
+                        <div
+                          className="font-black uppercase tracking-tight"
+                          style={{
+                            fontFamily: "Montserrat, sans-serif",
+                            fontSize: "clamp(9px, 2.1vw, 21px)",
+                            lineHeight: 1.05,
+                            color: dispAccent,
+                            textShadow: `0 0 16px ${dispAccent}, 0 2px 8px rgba(0,0,0,0.9)`,
+                          }}
+                        >
+                          {dispBottom}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )}
-              </div>
+                  )}
+                </div>
+              )}
 
-              {/* ── Day / Night Toggle ── */}
+              {/* ── Click Target on the screen (when in default mode) ── */}
+              {!showCustomOverlay && (
+                <div
+                  className="absolute z-20 cursor-pointer rounded-[2px] transition-all hover:ring-2 hover:ring-[#FF004F]/60"
+                  style={{
+                    left:   "34.18%",
+                    top:    "10.14%",
+                    width:  "31.05%",
+                    height: "19.70%",
+                  }}
+                  onClick={() => fileRef.current?.click()}
+                  title="Click to upload your ad poster on this screen"
+                />
+              )}
+
+              {/* ── Day / Night Commute Toggle Button ── */}
               <button
                 type="button"
                 onClick={() => setNight(!night)}
@@ -287,28 +328,28 @@ export default function LandingCreativeVisualizer() {
                 }
               </button>
 
-              {/* ── Upload Hint (bottom) ── */}
+              {/* ── Drag & Drop / Upload Hint ── */}
               <div className="absolute bottom-4 inset-x-0 flex justify-center z-30 pointer-events-none">
-                <div className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold backdrop-blur-md border transition-all ${
+                <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold backdrop-blur-md border transition-all ${
                   isDragging
                     ? "bg-[#FF004F] text-white border-[#FF004F]"
-                    : "bg-black/70 text-slate-300 border-white/25"
+                    : "bg-black/70 text-slate-300 border-white/20"
                 }`}>
-                  <Upload className="w-3.5 h-3.5" />
-                  <span>{isDragging ? "Drop to load on screen" : "Click screen or drag your ad poster here"}</span>
+                  <Upload className="w-3.5 h-3.5 text-[#FF004F]" />
+                  <span>{isDragging ? "Drop to load on screen" : "Click screen or drag ad poster here"}</span>
                 </div>
               </div>
 
             </div>
 
             <p className="text-xs text-slate-500 text-center mt-3">
-              Actual passenger perspective · 21.5&rdquo; FHD transit display · Accelerate Media Network · Kigali 2026
+              Actual passenger perspective · 21.5&rdquo; commercial transit display · Accelerate Media Network
             </p>
           </div>
 
           {/*
             ════════════════════════════════════════════════════════
-            RIGHT — Interactive Controls Panel
+            RIGHT: Advertiser Interactive Sandbox
             ════════════════════════════════════════════════════════
           */}
           <div className="lg:col-span-5 rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 shadow-2xl p-7 sm:p-9 flex flex-col space-y-6">
@@ -324,12 +365,11 @@ export default function LandingCreativeVisualizer() {
                 Preview Your Campaign
               </h3>
               <p className="text-xs text-slate-400 mt-1.5">
-                Choose a campaign style, type your brand live, or upload your artwork —
-                watch it appear on the overhead screen inside the bus.
+                Upload your ad poster or type your brand name — see how your creative captures captive commuter attention across Kigali.
               </p>
             </div>
 
-            {/* ── Mode Tabs ── */}
+            {/* ── Mode Switcher Tabs ── */}
             <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-white/[0.05] border border-white/10">
               {(["styles", "type", "upload"] as Tab[]).map((t) => {
                 const labels: Record<Tab, string> = { styles: "Styles", type: "Type Brand", upload: "Upload Ad" };
@@ -345,10 +385,9 @@ export default function LandingCreativeVisualizer() {
                     onClick={() => {
                       if (t === "upload") { fileRef.current?.click(); return; }
                       setTab(t);
-                      if (t === "type" && !headline) {
-                        setBrandName("Your Company");
-                        setHeadline("YOUR BRAND\nMESSAGE HERE");
-                        setCta("Learn More");
+                      if (t === "type" && !brandName) {
+                        setBrandName("YOUR BRAND");
+                        setHeadline("ACROSS KIGALI");
                       }
                     }}
                     className={`py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer text-xs font-bold ${
@@ -364,56 +403,80 @@ export default function LandingCreativeVisualizer() {
 
             <input type="file" ref={fileRef} onChange={onFileChange} accept="image/*" className="hidden" />
 
-            {/* ── Campaign Styles ── */}
+            {/* ── TAB 1: Campaign Styles ── */}
             {tab === "styles" && (
-              <div className="space-y-2.5 flex-1">
+              <div className="space-y-2 flex-1">
                 <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
-                  Select a campaign format:
+                  Select a template:
                 </div>
-                {STYLES.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setActiveStyle(s)}
-                    className={`w-full text-left px-4 py-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
-                      activeStyle.id === s.id
-                        ? "bg-white/10 border-white"
-                        : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
-                    }`}
-                  >
-                    <span className="w-5 h-5 rounded-full border border-white/30 shrink-0" style={{ backgroundColor: s.accent }} />
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs font-black uppercase text-white truncate" style={{ fontFamily: "Montserrat, sans-serif" }}>{s.label}</div>
-                      <div className="text-[10px] text-slate-400">{s.tag}</div>
-                    </div>
-                    <span className="w-3 h-3 rounded-full border border-white/40 shrink-0" style={{ backgroundColor: activeStyle.id === s.id ? "#FF004F" : "transparent" }} />
-                  </button>
-                ))}
+                {STYLES.map((s) => {
+                  const isSelected = activeStyle.id === s.id && !uploadedImg;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveStyle(s);
+                        setUploadedImg(null);
+                      }}
+                      className={`w-full text-left px-4 py-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
+                        isSelected
+                          ? "bg-white/10 border-white"
+                          : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
+                      }`}
+                    >
+                      <span
+                        className="w-4 h-4 rounded-full border border-white/30 shrink-0"
+                        style={{ backgroundColor: s.accent }}
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div
+                          className="text-xs font-black uppercase text-white truncate"
+                          style={{ fontFamily: "Montserrat, sans-serif" }}
+                        >
+                          {s.label}
+                        </div>
+                        <div className="text-[10px] text-slate-400">{s.tag}</div>
+                      </div>
+                      <span
+                        className="w-3 h-3 rounded-full border border-white/40 shrink-0"
+                        style={{ backgroundColor: isSelected ? "#FF004F" : "transparent" }}
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
 
-            {/* ── Type Brand ── */}
+            {/* ── TAB 2: Type Brand ── */}
             {tab === "type" && (
               <div className="space-y-3 flex-1">
                 <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
                   Live Brand Editor — updates screen instantly:
                 </div>
-                {[
-                  { ph: "Brand / Company Name",                         val: brandName, set: setBrandName },
-                  { ph: "Main Headline (e.g. YOUR BRAND LAUNCHES NOW)", val: headline,  set: setHeadline  },
-                  { ph: "Call-to-Action (e.g. Download App)",           val: cta,       set: setCta       },
-                ].map(({ ph, val, set }) => (
+
+                <div className="space-y-2">
                   <input
-                    key={ph}
                     type="text"
-                    placeholder={ph}
-                    value={val}
-                    onChange={(e) => set(e.target.value)}
+                    placeholder="Brand Name (e.g. YOUR BRAND / ACME)"
+                    value={brandName}
+                    onChange={(e) => setBrandName(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-[#FF004F]"
                   />
-                ))}
+
+                  <input
+                    type="text"
+                    placeholder="Tagline or Headline (e.g. HERE / LAUNCHING NOW)"
+                    value={headline}
+                    onChange={(e) => setHeadline(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-[#FF004F]"
+                  />
+                </div>
+
                 <div className="flex items-center gap-3 pt-1">
-                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider shrink-0">Brand Colour:</span>
+                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider shrink-0">
+                    Accent Glow:
+                  </span>
                   <div className="flex gap-2">
                     {ACCENT_OPTS.map((hex) => (
                       <button
@@ -421,69 +484,99 @@ export default function LandingCreativeVisualizer() {
                         type="button"
                         onClick={() => setAccentHex(hex)}
                         className="w-5 h-5 rounded-full border-2 cursor-pointer transition-transform hover:scale-125"
-                        style={{ backgroundColor: hex, borderColor: accentHex === hex ? "#FF004F" : "rgba(255,255,255,0.2)" }}
+                        style={{
+                          backgroundColor: hex,
+                          borderColor: accentHex === hex ? "#FF004F" : "rgba(255,255,255,0.2)",
+                        }}
                       />
                     ))}
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBrandName("");
+                    setHeadline("");
+                    setTab("styles");
+                    setActiveStyle(STYLES[0]);
+                  }}
+                  className="text-[11px] text-slate-400 hover:text-white underline pt-1 cursor-pointer"
+                >
+                  Reset to Original Visual
+                </button>
               </div>
             )}
 
-            {/* ── Upload ── */}
+            {/* ── TAB 3: Upload ── */}
             {tab === "upload" && (
               <div className="flex-1 space-y-3">
-                <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">Your Uploaded Creative:</div>
+                <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
+                  Your Uploaded Ad Artwork:
+                </div>
                 <div className="p-5 rounded-2xl bg-white/[0.04] border-2 border-dashed border-white/20 text-center space-y-3">
                   {uploadedImg ? (
                     <>
-                      <p className="text-xs text-emerald-400 font-bold">✓ Your creative is live on the bus screen!</p>
+                      <p className="text-xs text-emerald-400 font-bold">
+                        ✓ Your ad is live on the bus screen!
+                      </p>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={uploadedImg} alt="Uploaded" className="w-full h-20 object-cover rounded-xl opacity-80" />
-                      <button type="button" onClick={() => fileRef.current?.click()}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold uppercase hover:bg-white hover:text-black transition-all cursor-pointer">
-                        <RefreshCw className="w-3.5 h-3.5" /> Replace Image
+                      <img
+                        src={uploadedImg}
+                        alt="Uploaded"
+                        className="w-full h-20 object-cover rounded-xl opacity-85"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => fileRef.current?.click()}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold uppercase hover:bg-white hover:text-black transition-all cursor-pointer"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        Replace Image
                       </button>
                     </>
                   ) : (
                     <>
                       <Upload className="w-8 h-8 text-slate-500 mx-auto" />
-                      <p className="text-xs text-slate-400">Upload your 16:9 ad poster or creative</p>
-                      <button type="button" onClick={() => fileRef.current?.click()}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF004F] text-white text-xs font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all cursor-pointer">
-                        <Upload className="w-3.5 h-3.5" /> Choose File
+                      <p className="text-xs text-slate-400">
+                        Upload your 16:9 poster or flyer artwork
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => fileRef.current?.click()}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF004F] text-white text-xs font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all cursor-pointer"
+                      >
+                        <Upload className="w-3.5 h-3.5" />
+                        Choose File
                       </button>
-                      <p className="text-[10px] text-slate-600">JPEG, PNG or GIF · Recommended 1920×1080</p>
+                      <p className="text-[10px] text-slate-600">
+                        JPEG or PNG · Fits right inside the bus screen
+                      </p>
                     </>
                   )}
                 </div>
-                <input
-                  type="text"
-                  placeholder="Your Brand Name (optional)"
-                  value={brandName}
-                  onChange={(e) => setBrandName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-[#FF004F]"
-                />
               </div>
             )}
 
-            {/* ── Action Buttons ── */}
+            {/* ── Direct Action Buttons ── */}
             <div className="space-y-3 pt-2 border-t border-white/10">
               <a
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <MessageCircle className="w-4 h-4" />
-                Enquire About This Screen Space
+                <span>Enquire On WhatsApp About This Space</span>
               </a>
+
               <a
                 href="#get-on-board"
-                className="w-full py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                Book Kigali Fleet Space Now
+                <span>Book Kigali Fleet Space Now</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
