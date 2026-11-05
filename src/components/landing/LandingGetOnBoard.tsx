@@ -28,6 +28,8 @@ export default function LandingGetOnBoard() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [agreeTerms, setAgreeTerms] = useState(false);
+  const [optInNews, setOptInNews] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -38,6 +40,10 @@ export default function LandingGetOnBoard() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!agreeTerms) {
+      setError("Please check the box to agree to the Privacy Policy and Terms of Use.");
+      return;
+    }
     setLoading(true);
     setError("");
 
@@ -255,6 +261,41 @@ export default function LandingGetOnBoard() {
                 />
               </div>
 
+              {/* ─── Global Media Agreement Checkboxes ─── */}
+              <div className="space-y-3 pt-2 pb-1">
+                <label className="flex items-start gap-3 cursor-pointer group select-none">
+                  <input
+                    type="checkbox"
+                    checked={agreeTerms}
+                    onChange={(e) => setAgreeTerms(e.target.checked)}
+                    required
+                    className="mt-0.5 w-4 h-4 rounded border-white/20 bg-[#060A14] text-[#FF004F] focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#FF004F]"
+                  />
+                  <span className="text-xs text-slate-300 leading-relaxed font-normal">
+                    I have read and agree to the{" "}
+                    <span className="underline underline-offset-2 hover:text-white transition-colors cursor-pointer">
+                      Privacy Policy
+                    </span>{" "}
+                    and the{" "}
+                    <span className="underline underline-offset-2 hover:text-white transition-colors cursor-pointer">
+                      Terms of Use
+                    </span>
+                  </span>
+                </label>
+
+                <label className="flex items-start gap-3 cursor-pointer group select-none">
+                  <input
+                    type="checkbox"
+                    checked={optInNews}
+                    onChange={(e) => setOptInNews(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 rounded border-white/20 bg-[#060A14] text-[#FF004F] focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#FF004F]"
+                  />
+                  <span className="text-xs text-slate-300 leading-relaxed font-normal">
+                    Please tick if you want to be first to hear about news, special promotions and offers by email from us.
+                  </span>
+                </label>
+              </div>
+
               {/* Submit Button (Global Media Style Solid Pill) */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button
@@ -270,7 +311,7 @@ export default function LandingGetOnBoard() {
                     </>
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>Send your message</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
