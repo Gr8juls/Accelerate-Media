@@ -770,21 +770,58 @@ export default function LandingCreativeVisualizer() {
                 <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
                   Your Uploaded Artwork or Video:
                 </div>
-                <div className="p-5 rounded-2xl bg-white/[0.04] border-2 border-dashed border-white/20 text-center space-y-3">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border-2 border-dashed border-white/20 text-center space-y-3">
                   {uploadedMedia ? (
-                    <>
+                    <div className="space-y-3">
+                      <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/20 bg-black shadow-lg group">
+                        {uploadedMedia.isVideo ? (
+                          <video
+                            src={uploadedMedia.url}
+                            className="w-full h-full object-cover"
+                            muted
+                            playsInline
+                            autoPlay
+                            loop
+                          />
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={uploadedMedia.url}
+                            alt="Uploaded preview"
+                            className="w-full h-full object-cover"
+                          />
+                        )}
+                        <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[9px] font-mono text-emerald-400 border border-emerald-400/30">
+                          {uploadedMedia.isVideo ? "MP4 VIDEO" : "16:9 STILL"}
+                        </div>
+                      </div>
+
                       <p className="text-xs text-emerald-400 font-bold">
-                        ✓ Your {uploadedMedia.isVideo ? "video commercial" : "ad creative"} is playing on the bus screen!
+                        ✓ Playing on the in-bus screen
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => fileRef.current?.click()}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold uppercase hover:bg-white hover:text-black transition-all cursor-pointer"
-                      >
-                        <RefreshCw className="w-3.5 h-3.5" />
-                        Replace File
-                      </button>
-                    </>
+
+                      <div className="flex items-center justify-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => fileRef.current?.click()}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-[11px] font-bold uppercase hover:bg-white hover:text-black transition-all cursor-pointer"
+                        >
+                          <RefreshCw className="w-3 h-3" />
+                          <span>Replace</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUploadedMedia(null);
+                            setTab("styles");
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-slate-300 text-[11px] font-bold uppercase hover:bg-rose-500 hover:text-white transition-all cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                          <span>Remove</span>
+                        </button>
+                      </div>
+                    </div>
                   ) : (
                     <>
                       <Upload className="w-8 h-8 text-slate-500 mx-auto" />

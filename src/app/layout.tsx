@@ -124,7 +124,7 @@ export default function RootLayout({
         },
         "contactPoint": {
           "@type": "ContactPoint",
-          "telephone": "+250-788-310-900",
+          "telephone": "+250-796-883-398",
           "contactType": "corporate sales",
           "areaServed": "RW",
           "availableLanguage": ["English", "French", "Kinyarwanda"]
@@ -138,7 +138,7 @@ export default function RootLayout({
         "@type": "LocalBusiness",
         "@id": "https://acceleratemedia.rw/#localbusiness",
         "name": "Accelerate Media Rwanda",
-        "image": "https://acceleratemedia.rw/og-image.jpg",
+        "image": "https://acceleratemedia.rw/og-image.png",
         "priceRange": "$$",
         "telephone": "+250 796 883 398",
         "email": "hello@acceleratemedia.rw",
