@@ -18,9 +18,16 @@ export default function LandingNavbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 100);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   return (
@@ -90,10 +97,10 @@ export default function LandingNavbar() {
         </div>
 
         {/* ─── Mobile Menu Trigger ────────────────────────────────────── */}
-        <div className="flex sm:hidden items-center gap-2">
+        <div className="flex sm:hidden items-center gap-2 shrink-0">
           <a
             href="#get-on-board"
-            className="px-4 py-2 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white uppercase tracking-wider transition-colors"
+            className="hidden min-[360px]:inline-flex px-3.5 py-2 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white uppercase tracking-wider transition-colors min-h-[40px] items-center"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Get On Board
@@ -101,8 +108,9 @@ export default function LandingNavbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 text-white rounded-full bg-white/10 border border-white/15 backdrop-blur-md"
+            className="min-h-[44px] min-w-[44px] p-2.5 text-white rounded-full bg-white/10 border border-white/15 backdrop-blur-md flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
             aria-label="Toggle mobile navigation"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

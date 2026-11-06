@@ -11,7 +11,6 @@ import {
   TrendingUp,
   QrCode,
   ArrowRight,
-  ShieldCheck,
 } from "lucide-react";
 
 const WHY_IN_BUS_BENEFITS = [
@@ -77,18 +76,11 @@ export default function LandingWhyInBus() {
           loop
           muted
           playsInline
+          preload="metadata"
           poster="/media/hub-panorama.jpg"
           className="w-full h-full object-cover lg:object-contain object-center filter brightness-[0.45] contrast-110"
         >
           <source src="/media/hero-reel.mp4" type="video/mp4" />
-          {/* Fallback image */}
-          <Image
-            src="/media/hub-panorama.jpg"
-            alt="Accelerate Media — Rwanda's In-Bus Digital Network"
-            fill
-            priority
-            className="object-cover object-center"
-          />
         </video>
         <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/60 to-[#060913]/80" />
       </div>
@@ -109,10 +101,10 @@ export default function LandingWhyInBus() {
         <div className="max-w-5xl mx-auto text-center space-y-8 pt-4">
           
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/[0.08] border border-white/20 backdrop-blur-xl shadow-xl">
-            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping" />
+          <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white/[0.08] border border-white/20 backdrop-blur-xl shadow-xl max-w-full">
+            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping shrink-0" />
             <span
-              className="text-xs font-black text-white uppercase tracking-[0.2em]"
+              className="text-[10px] min-[380px]:text-xs font-black text-white uppercase tracking-[0.12em] sm:tracking-[0.2em] text-center"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               Rwanda&apos;s First In-Bus Digital Advertising Network
@@ -121,7 +113,7 @@ export default function LandingWhyInBus() {
 
           {/* Headline inspired directly by "The UK's No.1 Billboard Network" */}
           <h1
-            className="text-5xl sm:text-7xl lg:text-8xl font-black text-white leading-[0.95] tracking-tighter"
+            className="text-3xl min-[380px]:text-4xl sm:text-7xl lg:text-8xl font-black text-white leading-[1.0] sm:leading-[0.95] tracking-tight sm:tracking-tighter break-words"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Advertising That Moves With{" "}
@@ -144,10 +136,10 @@ export default function LandingWhyInBus() {
           </div>
 
           {/* Pill Action Buttons (Global Media Style) */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-4">
             <a
               href="#get-on-board"
-              className="group w-full sm:w-auto px-9 py-4 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider shadow-2xl hover:shadow-[#FF004F]/40 transition-all duration-300 flex items-center justify-center gap-3"
+              className="group w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider shadow-2xl hover:shadow-[#FF004F]/40 transition-all duration-300 flex items-center justify-center gap-3 min-h-[44px]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Get On Board</span>
@@ -155,7 +147,7 @@ export default function LandingWhyInBus() {
             </a>
             <a
               href="#route-coverage"
-              className="w-full sm:w-auto px-9 py-4 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-bold text-xs uppercase tracking-wider backdrop-blur-xl transition-all duration-300 text-center"
+              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-bold text-xs uppercase tracking-wider backdrop-blur-xl transition-all duration-300 text-center min-h-[44px] flex items-center justify-center"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               Explore Route Coverage
@@ -163,33 +155,33 @@ export default function LandingWhyInBus() {
           </div>
 
           {/* Stats Bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12 border-t border-white/10">
-            <div className="p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
-              <div className="text-3xl sm:text-4xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-10 sm:pt-12 border-t border-white/10">
+            <div className="p-4 sm:p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
+              <div className="text-2xl sm:text-4xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 850K+
               </div>
               <div className="text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1">
                 Monthly Impressions
               </div>
             </div>
-            <div className="p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
-              <div className="text-3xl sm:text-4xl font-black text-[#FF004F] tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
+            <div className="p-4 sm:p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
+              <div className="text-2xl sm:text-4xl font-black text-[#FF004F] tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 45–90m
               </div>
               <div className="text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1">
                 Captive Journey Time
               </div>
             </div>
-            <div className="p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
-              <div className="text-3xl sm:text-4xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
+            <div className="p-4 sm:p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
+              <div className="text-2xl sm:text-4xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 100%
               </div>
               <div className="text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1">
                 Sound &amp; Vision Captive
               </div>
             </div>
-            <div className="p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
-              <div className="text-3xl sm:text-4xl font-black text-emerald-400 tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
+            <div className="p-4 sm:p-5 rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md">
+              <div className="text-2xl sm:text-4xl font-black text-emerald-400 tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 0%
               </div>
               <div className="text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1">

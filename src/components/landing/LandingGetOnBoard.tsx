@@ -2,12 +2,10 @@
 
 import React, { useState } from "react";
 import {
-  Send,
   CheckCircle2,
   Loader2,
   Phone,
   Mail,
-  MapPin,
   MessageCircle,
   ShieldCheck,
   ArrowRight,
@@ -148,32 +146,34 @@ export default function LandingGetOnBoard() {
               {/* Row 1: First Name & Surname (Matching Image 2 exact form fields) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-200 uppercase tracking-wider">
+                  <label htmlFor="firstName" className="text-xs font-black text-slate-200 uppercase tracking-wider block cursor-pointer">
                     First Name <span className="text-[#FF004F]">*</span>
                   </label>
                   <input
                     type="text"
+                    id="firstName"
                     name="firstName"
                     required
                     value={form.firstName}
                     onChange={handleChange}
                     placeholder="e.g. Eric"
-                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-200 uppercase tracking-wider">
+                  <label htmlFor="surname" className="text-xs font-black text-slate-200 uppercase tracking-wider block cursor-pointer">
                     Surname <span className="text-[#FF004F]">*</span>
                   </label>
                   <input
                     type="text"
+                    id="surname"
                     name="surname"
                     required
                     value={form.surname}
                     onChange={handleChange}
                     placeholder="e.g. Mugisha"
-                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
                   />
                 </div>
               </div>
@@ -181,32 +181,34 @@ export default function LandingGetOnBoard() {
               {/* Row 2: Company & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-200 uppercase tracking-wider">
+                  <label htmlFor="companyName" className="text-xs font-black text-slate-200 uppercase tracking-wider block cursor-pointer">
                     Company / Organization <span className="text-[#FF004F]">*</span>
                   </label>
                   <input
                     type="text"
+                    id="companyName"
                     name="companyName"
                     required
                     value={form.companyName}
                     onChange={handleChange}
                     placeholder="e.g. Your Company / Brand Name"
-                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-200 uppercase tracking-wider">
+                  <label htmlFor="email" className="text-xs font-black text-slate-200 uppercase tracking-wider block cursor-pointer">
                     Business Email <span className="text-[#FF004F]">*</span>
                   </label>
                   <input
                     type="email"
+                    id="email"
                     name="email"
                     required
                     value={form.email}
                     onChange={handleChange}
                     placeholder="name@company.rw"
-                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
                   />
                 </div>
               </div>
@@ -214,25 +216,27 @@ export default function LandingGetOnBoard() {
               {/* Row 3: Phone & Fleet Scale */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-200 uppercase tracking-wider">
+                  <label htmlFor="phone" className="text-xs font-black text-slate-200 uppercase tracking-wider block cursor-pointer">
                     Phone / WhatsApp <span className="text-[#FF004F]">*</span>
                   </label>
                   <input
                     type="tel"
+                    id="phone"
                     name="phone"
                     required
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+250 796 883 398"
-                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
+                    className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-white focus:ring-1 focus:ring-white/30 transition-all"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-200 uppercase tracking-wider">
+                  <label htmlFor="fleetSize" className="text-xs font-black text-slate-200 uppercase tracking-wider block cursor-pointer">
                     Target Fleet Scale
                   </label>
                   <select
+                    id="fleetSize"
                     name="fleetSize"
                     value={form.fleetSize}
                     onChange={handleChange}
@@ -248,24 +252,26 @@ export default function LandingGetOnBoard() {
 
               {/* Row 4: Message */}
               <div className="space-y-2">
-                <label className="text-xs font-black text-slate-200 uppercase tracking-wider">
+                <label htmlFor="message" className="text-xs font-black text-slate-200 uppercase tracking-wider block cursor-pointer">
                   How can we help? (Optional)
                 </label>
                 <textarea
+                  id="message"
                   name="message"
                   rows={4}
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell us about your campaign goals, target flight dates, or preferred transit routes..."
-                  className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-white transition-all resize-none"
+                  className="w-full px-5 py-4 rounded-2xl bg-[#060A14] border border-white/10 text-white text-sm placeholder:text-slate-400 focus:outline-none focus:border-white transition-all resize-none"
                 />
               </div>
 
               {/* ─── Global Media Agreement Checkboxes ─── */}
               <div className="space-y-3 pt-2 pb-1">
-                <label className="flex items-start gap-3 cursor-pointer group select-none">
+                <label htmlFor="agreeTerms" className="flex items-start gap-3 cursor-pointer group select-none">
                   <input
                     type="checkbox"
+                    id="agreeTerms"
                     checked={agreeTerms}
                     onChange={(e) => setAgreeTerms(e.target.checked)}
                     required
@@ -283,9 +289,10 @@ export default function LandingGetOnBoard() {
                   </span>
                 </label>
 
-                <label className="flex items-start gap-3 cursor-pointer group select-none">
+                <label htmlFor="optInNews" className="flex items-start gap-3 cursor-pointer group select-none">
                   <input
                     type="checkbox"
+                    id="optInNews"
                     checked={optInNews}
                     onChange={(e) => setOptInNews(e.target.checked)}
                     className="mt-0.5 w-4 h-4 rounded border-white/20 bg-[#060A14] text-[#FF004F] focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#FF004F]"

@@ -580,6 +580,7 @@ export default function KigaliRouteMap() {
                 src={activeRoute.image}
                 alt={activeRoute.hubName}
                 fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30" />
@@ -643,14 +644,20 @@ export default function KigaliRouteMap() {
             <span className="text-[#FF004F] font-bold">9 Certified Corridors</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="tablist"
+            aria-label="Kigali transit route corridors"
+            className="flex flex-wrap items-center gap-2"
+          >
             {KIGALI_KEY_ROUTES.map((route) => {
               const isActive = route.id === activeRoute.id;
               return (
                 <button
                   key={route.id}
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveRoute(route)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+                  className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-2 cursor-pointer ${
                     isActive
                       ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/40 scale-105"
                       : "bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 border border-white/10"
