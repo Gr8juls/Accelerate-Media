@@ -78,7 +78,7 @@ export default function LandingWhyInBus() {
           muted
           playsInline
           poster="/media/hub-panorama.jpg"
-          className="w-full h-full object-cover object-center filter brightness-[0.45] contrast-110"
+          className="w-full h-full object-cover lg:object-contain object-center filter brightness-[0.45] contrast-110"
         >
           <source src="/media/hero-reel.mp4" type="video/mp4" />
           {/* Fallback image */}

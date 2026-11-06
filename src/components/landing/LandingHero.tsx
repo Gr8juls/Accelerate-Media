@@ -38,7 +38,7 @@ export default function LandingHero() {
           loop
           playsInline
           poster="/media/hub-panorama.jpg"
-          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${videoLoaded ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 w-full h-full object-cover lg:object-contain object-center transition-opacity duration-1000 ${videoLoaded ? "opacity-100" : "opacity-0"}`}
           onCanPlay={() => setVideoLoaded(true)}
         >
           <source src="/media/hero-reel.mp4" type="video/mp4" />
