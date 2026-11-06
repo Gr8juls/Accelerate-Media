@@ -328,7 +328,7 @@ export default function LeadModal({
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Bank of Kigali / MTN Rwanda"
+                    placeholder="e.g. Commercial Brand / Enterprise"
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                     className="w-full p-2.5 text-xs bg-[#141C2E] border border-[#28364F] rounded-lg text-white focus:border-[#FF004F] transition-colors"

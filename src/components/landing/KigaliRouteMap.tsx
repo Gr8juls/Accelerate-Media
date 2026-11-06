@@ -79,7 +79,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "45 mins",
     fleet: "50+ Active Buses",
     screens: "100+ Digital Displays",
-    image: "/media/scene5-skyline-pullback.jpg",
+    image: "/media/hub-panorama.jpg",
     caption:
       "Direct access to corporate headquarters, banking towers, government ministries, and central retail markets in downtown Kigali. High concentration of working professionals and commercial traders.",
     targetSectors: [
@@ -104,7 +104,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "40 mins",
     fleet: "45+ Active Buses",
     screens: "90+ Digital Displays",
-    image: "/media/scene1-aerial-kigali.jpg",
+    image: "/media/hub-kigali-scene.jpg",
     caption:
       "Home to Kigali's premier commercial open-air market and shopping complexes. High-frequency consumer traffic connecting residential neighborhoods to vital retail hubs.",
     targetSectors: [
@@ -129,7 +129,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "35 mins",
     fleet: "35+ Active Buses",
     screens: "70+ Digital Displays",
-    image: "/media/v2-scene2-bus-street.jpg",
+    image: "/media/hub-rainy-corridor.jpg",
     caption:
       "Servicing ministerial staff, diplomats, international NGOs, and Rwanda Revenue Authority. Captures upper-middle-class civil servants and policy influencers traveling on major boulevards.",
     targetSectors: [
@@ -180,7 +180,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "50 mins",
     fleet: "30+ Active Buses",
     screens: "60+ Digital Displays",
-    image: "/media/v2-scene1-aerial-kigali.jpg",
+    image: "/media/hub-electric-stop.jpg",
     caption:
       "Direct corridor linking international passengers, airport personnel, Rwanda Military Hospital, and affluent residential Kanombe. High-dwell exposure along the eastern transit corridor.",
     targetSectors: [
@@ -230,7 +230,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "40 mins",
     fleet: "28+ Active Buses",
     screens: "55+ Digital Displays",
-    image: "/media/scene2-bus-urban-street.jpg",
+    image: "/media/hub-daylight-terminal.jpg",
     caption:
       "Commercial link connecting northern Kigali, ULK (Kigali Independent University), and the capital's largest furniture and construction material trade centers.",
     targetSectors: [

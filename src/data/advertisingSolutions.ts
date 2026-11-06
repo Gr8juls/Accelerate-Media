@@ -236,7 +236,7 @@ export const ADVERTISING_SOLUTIONS: AdvertisingSolution[] = [
       "Agile 7-day or 14-day rapid deployment cycles"
     ],
     audienceReach: "350,000 to 1,000,000 targeted exposures during the event lead-up",
-    recommendedFor: ["International Summits & Expos (KICC / BK Arena)", "Sports Leagues", "Music Festivals", "Trade Fairs"],
+    recommendedFor: ["International Summits & Expos (KICC / Kigali Arena)", "Sports Leagues", "Music Festivals", "Trade Fairs"],
     specs: {
       resolution: "1920x1080 Dynamic Artwork",
       loopFrequency: "Every 6 Minutes",

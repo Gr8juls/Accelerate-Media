@@ -109,19 +109,19 @@ const PARTNER_CATEGORIES = [
     logos: ["Ritco Express", "Volcano Express", "Horizon Express", "Capital Express"],
   },
   {
-    category: "Corporate & Enterprise Advertisers",
+    category: "Corporate & Enterprise Sectors",
     logos: [
-      "Bank of Kigali",
-      "MTN Rwanda",
-      "Bralirwa / Heineken",
-      "Equity Bank Rwanda",
-      "Airtel Rwanda",
-      "I&M Bank",
+      "Commercial Banking Groups",
+      "Telecommunications Networks",
+      "Fast-Moving Consumer Goods",
+      "FinTech & Mobile Payments",
+      "Insurance & Investment",
+      "Retail & Hospitality",
     ],
   },
   {
-    category: "Industry & Trade Associations",
-    logos: ["Private Sector Federation (PSF)", "Rwanda ICT Chamber"],
+    category: "Civic & Development Sectors",
+    logos: ["Private Sector Associations", "National ICT Initiatives"],
   },
 ];
 

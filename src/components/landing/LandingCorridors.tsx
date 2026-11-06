@@ -29,8 +29,8 @@ const CORRIDORS: Corridor[] = [
     tag: "High-Income / Corporate",
     dailyPassengers: "95,000+",
     avgDwell: "45 minutes",
-    profile: "Corporate professionals, financial services personnel, NGO staff, and international travelers traversing the Kigali International Airport and BK Arena corridors.",
-    highlights: ["Kigali Heights / KBC", "Airport Road", "Remera Bus Park", "BK Arena & Stadium"],
+    profile: "Corporate professionals, financial services personnel, NGO staff, and international travelers traversing the Kigali International Airport and Kigali Arena corridors.",
+    highlights: ["Kigali Heights / KBC", "Airport Road", "Remera Bus Park", "Kigali Arena & Stadium"],
   },
   {
     id: "kicukiro-centre",

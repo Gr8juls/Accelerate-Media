@@ -65,7 +65,7 @@ export const DEMOGRAPHICS_DATA = {
   ],
   deviceUsageAndFintech: [
     { metric: "Smartphone Penetration", rate: "93%" },
-    { metric: "Active Mobile Money (MoMo / Airtel)", rate: "97%" },
+    { metric: "Active Mobile Money Users", rate: "97%" },
     { metric: "Online Bank Account Ownership", rate: "76%" },
     { metric: "Direct QR Scanning Propensity", rate: "64%" }
   ]

@@ -81,8 +81,8 @@ const FAQS: FAQItem[] = [
     category: "pricing",
     question: "How do payments work, and do you accept local mobile money?",
     answer:
-      "We accept corporate bank transfers, MTN MoMo for Business, and Airtel Money for Business. Invoices are completely transparent with zero hidden equipment or distribution fees—the package price named on your approved booking schedule is the exact price you are billed.",
-    highlight: "Pay with MTN MoMo, Airtel Money, or direct corporate bank wire. No hidden tech fees.",
+      "We accept corporate electronic bank transfers and corporate mobile money settlement. Invoices are completely transparent with zero hidden equipment or distribution fees—the package price named on your approved booking schedule is the exact price you are billed.",
+    highlight: "Pay with Corporate Mobile Money, Electronic Bank Wire, or direct transfer. No hidden fees.",
   },
   {
     id: "hardware-demo",

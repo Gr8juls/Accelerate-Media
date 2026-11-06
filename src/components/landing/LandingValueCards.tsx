@@ -95,7 +95,7 @@ export default function LandingValueCards() {
                 GPS proof-of-play, not hopeful guesses.
               </h3>
               <p className="text-white/90 text-sm sm:text-base leading-relaxed">
-                Every screen reports automated cloud playback counts, vehicle route timestamps, and verified commuter exposure. Pay with MTN MoMo, Airtel Money, or bank wire.
+                Every screen reports automated cloud playback counts, vehicle route timestamps, and verified commuter exposure. Pay with Corporate Mobile Money, Electronic Wire, or direct bank settlement.
               </p>
             </div>
 

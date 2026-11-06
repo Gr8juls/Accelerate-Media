@@ -77,13 +77,13 @@ export default function LandingWhyInBus() {
           loop
           muted
           playsInline
-          poster="/media/v2-scene1-aerial-kigali.jpg"
+          poster="/media/hub-panorama.jpg"
           className="w-full h-full object-cover filter brightness-[0.40] contrast-125 scale-105"
         >
           <source src="/media/hero-reel.mp4" type="video/mp4" />
           {/* Fallback image */}
           <Image
-            src="/media/v2-scene1-aerial-kigali.jpg"
+            src="/media/hub-panorama.jpg"
             alt="Accelerate Media — Rwanda's In-Bus Digital Network"
             fill
             priority

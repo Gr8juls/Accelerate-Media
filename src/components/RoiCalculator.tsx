@@ -659,7 +659,7 @@ export default function RoiCalculator() {
                   required
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder="e.g. Bank of Kigali, MTN Rwanda, Bralirwa"
+                  placeholder="e.g. Enterprise Brand or Agency Name"
                   className="w-full px-4 py-3 rounded-xl bg-[#090D18] border border-[#232F46] text-white text-sm focus:outline-none focus:border-[#FF004F] transition-colors"
                 />
               </div>
