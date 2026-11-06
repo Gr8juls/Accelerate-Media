@@ -5,10 +5,11 @@ import BrandLogo from "@/components/BrandLogo";
 import { Menu, X, ArrowRight, MessageCircle } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Why In-Bus",      href: "#why-in-bus"          },
-  { label: "Route Coverage", href: "#route-coverage"      },
-  { label: "Ad Visualizer",  href: "#creative-visualizer" },
-  { label: "FAQ",            href: "#faq"                 },
+  { label: "Why In-Bus",        href: "#why-in-bus"        },
+  { label: "Route Coverage",    href: "#route-coverage"    },
+  { label: "Audience",          href: "#our-audience"      },
+  { label: "How It Works",      href: "#how-it-works"      },
+  { label: "Who We Work With",  href: "#who-we-work-with"  },
 ];
 
 export default function LandingNavbar() {
@@ -37,20 +38,20 @@ export default function LandingNavbar() {
           <BrandLogo size="md" variant="horizontal" href="#why-in-bus" />
         </div>
 
-        {/* ─── Floating Frosted Capsule (Exact Global Media Layout) ────── */}
+        {/* ─── Floating Frosted Capsule (Global Media Layout) ────── */}
         <nav
-          className={`hidden sm:flex items-center gap-2 px-3 py-2 rounded-full border transition-all duration-300 shadow-2xl ${
+          className={`hidden lg:flex items-center gap-1 px-2 py-2 rounded-full border transition-all duration-300 shadow-2xl ${
             scrolled
               ? "bg-[#0A0F1C]/90 backdrop-blur-2xl border-white/20 shadow-black/80"
               : "bg-white/[0.08] backdrop-blur-xl border-white/15 hover:border-white/25"
           }`}
         >
-          <div className="flex items-center gap-1 px-3">
+          <div className="flex items-center gap-0.5 px-2">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="px-5 py-2 rounded-full text-xs font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-200"
+                className="px-3.5 py-2 rounded-full text-[11px] font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-200 whitespace-nowrap"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 {link.label}
@@ -61,13 +62,32 @@ export default function LandingNavbar() {
           {/* Solid Pill CTA inside the capsule (Global Media Style) */}
           <a
             href="#get-on-board"
-            className="group px-6 py-2.5 rounded-full text-xs font-black text-black bg-white hover:bg-[#FF004F] hover:text-white shadow-lg hover:shadow-[#FF004F]/40 transition-all duration-300 uppercase tracking-wider flex items-center gap-2"
+            className="group px-5 py-2.5 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white shadow-lg hover:shadow-[#FF004F]/40 transition-all duration-300 uppercase tracking-wider flex items-center gap-2 whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span>Get On Board</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
           </a>
         </nav>
+
+        {/* sm/md compact nav (shows just CTA + hamburger) */}
+        <div className="hidden sm:flex lg:hidden items-center gap-2">
+          <a
+            href="#get-on-board"
+            className="px-5 py-2 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white uppercase tracking-wider transition-colors whitespace-nowrap"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            Get On Board
+          </a>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2.5 text-white rounded-full bg-white/10 border border-white/15 backdrop-blur-md"
+            aria-label="Toggle navigation"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
 
         {/* ─── Mobile Menu Trigger ────────────────────────────────────── */}
         <div className="flex sm:hidden items-center gap-2">

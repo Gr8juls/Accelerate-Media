@@ -1,14 +1,16 @@
 "use client";
 
 import React from "react";
-import LandingNavbar             from "./LandingNavbar";
-import LandingWhyInBus           from "./LandingWhyInBus";
-import LandingRouteCoverage      from "./LandingRouteCoverage";
-import LandingCreativeVisualizer from "./LandingCreativeVisualizer";
-import LandingFAQ                from "./LandingFAQ";
-import LandingGetOnBoard         from "./LandingGetOnBoard";
-import LandingFooter             from "./LandingFooter";
-import FloatingContactBar        from "./FloatingContactBar";
+import LandingNavbar         from "./LandingNavbar";
+import LandingWhyInBus       from "./LandingWhyInBus";
+import LandingRouteCoverage  from "./LandingRouteCoverage";
+import LandingAudience       from "./LandingAudience";
+import LandingHowItWorks     from "./LandingHowItWorks";
+import LandingWhoWeWorkWith  from "./LandingWhoWeWorkWith";
+import LandingFAQ            from "./LandingFAQ";
+import LandingGetOnBoard     from "./LandingGetOnBoard";
+import LandingFooter         from "./LandingFooter";
+import FloatingContactBar    from "./FloatingContactBar";
 
 interface Phase1LandingPageProps {
   onToggleFullSite?: () => void;
@@ -18,32 +20,38 @@ export default function Phase1LandingPage({ onToggleFullSite: _onToggleFullSite 
   return (
     <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative overflow-x-hidden">
 
-      {/* Floating Capsule Top Navigation (Global Media Style) */}
+      {/* Top Navigation */}
       <LandingNavbar />
 
       <main className="flex-grow">
 
-        {/* ─── PAGE 1: Why In-Bus Digital Advertising ───────────────── */}
+        {/* ─── 1. Why In-Bus Digital Advertising ───────────────────── */}
         <LandingWhyInBus />
 
-        {/* ─── PAGE 2: Route Coverage (Aerial Photo + Branded Vector Route Map) ─ */}
+        {/* ─── 2. Route Coverage ───────────────────────────────────── */}
         <LandingRouteCoverage />
 
-        {/* ─── Creative Visualizer: Ad Mockups, Video Loops & Spec Sheets ─ */}
-        <LandingCreativeVisualizer />
+        {/* ─── 3. Audience ─────────────────────────────────────────── */}
+        <LandingAudience />
 
-        {/* ─── Media Buyer & Campaign FAQ ───────────────────────────── */}
+        {/* ─── 4. How It Works ─────────────────────────────────────── */}
+        <LandingHowItWorks />
+
+        {/* ─── 5. Who We Work With ─────────────────────────────────── */}
+        <LandingWhoWeWorkWith />
+
+        {/* ─── FAQ (Pre-conversion support before Get On Board) ─────── */}
         <LandingFAQ />
 
-        {/* ─── Contact Div: Get On Board ("Every great campaign starts with a conversation") ─ */}
+        {/* ─── 6. Get On Board ─────────────────────────────────────── */}
         <LandingGetOnBoard />
 
       </main>
 
-      {/* Global Media Minimalist Footer */}
+      {/* Footer */}
       <LandingFooter />
 
-      {/* ─── Sticky Floating Bottom Contact Bar (Global Media Image 2 Replica) ─── */}
+      {/* Sticky Floating Bottom Contact Bar */}
       <FloatingContactBar />
     </div>
   );
