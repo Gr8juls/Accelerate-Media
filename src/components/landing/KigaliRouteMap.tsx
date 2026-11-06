@@ -7,14 +7,10 @@ import {
   Bus,
   Clock,
   Users,
-  Layers,
   ArrowRight,
-  Plane,
-  Eye,
   Radio,
-  Sparkles,
-  Maximize2,
-  CheckCircle2,
+  Map,
+  Zap,
 } from "lucide-react";
 
 export interface TransitRoute {
@@ -54,7 +50,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "55 mins",
     fleet: "60+ Active Buses",
     screens: "120+ Digital Displays",
-    image: "/kigali-bus-fleet.jpg",
+    image: "/media/hub-nyabugogo-aerial.jpg",
     caption:
       "Rwanda's highest-density transit interchange. Connects intercity express routes with metropolitan Kigali city lines. Unmatched audience density and mass consumer footprint across all demographics.",
     targetSectors: [
@@ -79,7 +75,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "45 mins",
     fleet: "50+ Active Buses",
     screens: "100+ Digital Displays",
-    image: "/media/hub-panorama.jpg",
+    image: "/media/hub-nyarugenge-sign.jpg",
     caption:
       "Direct access to corporate headquarters, banking towers, government ministries, and central retail markets in downtown Kigali. High concentration of working professionals and commercial traders.",
     targetSectors: [
@@ -104,7 +100,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "40 mins",
     fleet: "45+ Active Buses",
     screens: "90+ Digital Displays",
-    image: "/media/hub-kigali-scene.jpg",
+    image: "/media/hub-kimironko-buses.jpg",
     caption:
       "Home to Kigali's premier commercial open-air market and shopping complexes. High-frequency consumer traffic connecting residential neighborhoods to vital retail hubs.",
     targetSectors: [
@@ -129,7 +125,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "35 mins",
     fleet: "35+ Active Buses",
     screens: "70+ Digital Displays",
-    image: "/media/hub-rainy-corridor.jpg",
+    image: "/media/hub-kacyiru-cbd-night.jpg",
     caption:
       "Servicing ministerial staff, diplomats, international NGOs, and Rwanda Revenue Authority. Captures upper-middle-class civil servants and policy influencers traveling on major boulevards.",
     targetSectors: [
@@ -154,7 +150,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "35 mins",
     fleet: "32+ Active Buses",
     screens: "65+ Digital Displays",
-    image: "/hero-bus-kigali-dome.jpg",
+    image: "/media/hub-kimihurura-arena.jpg",
     caption:
       "Direct transit corridor past Kigali Convention Centre (KCC), Kigali Heights, and upscale dining nodes. Premium exposure for tech brands, conferences, and high-purchasing-power audiences.",
     targetSectors: [
@@ -180,7 +176,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "50 mins",
     fleet: "30+ Active Buses",
     screens: "60+ Digital Displays",
-    image: "/media/hub-electric-stop.jpg",
+    image: "/media/hub-kanombe-yutong.jpg",
     caption:
       "Direct corridor linking international passengers, airport personnel, Rwanda Military Hospital, and affluent residential Kanombe. High-dwell exposure along the eastern transit corridor.",
     targetSectors: [
@@ -205,7 +201,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "45 mins",
     fleet: "40+ Active Buses",
     screens: "80+ Digital Displays",
-    image: "/hero-bus-screen-dusk.jpg",
+    image: "/media/hub-kicukiro-depot.jpg",
     caption:
       "A dynamic urban corridor connecting IPRC Kigali, major academic campuses, tech incubators, and high-density family residential communities.",
     targetSectors: [
@@ -230,7 +226,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "40 mins",
     fleet: "28+ Active Buses",
     screens: "55+ Digital Displays",
-    image: "/media/hub-daylight-terminal.jpg",
+    image: "/media/hub-gisozi-fleet.jpg",
     caption:
       "Commercial link connecting northern Kigali, ULK (Kigali Independent University), and the capital's largest furniture and construction material trade centers.",
     targetSectors: [
@@ -255,7 +251,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "35 mins",
     fleet: "25+ Active Buses",
     screens: "50+ Digital Displays",
-    image: "/hero-bus-screen-night.jpg",
+    image: "/media/hub-gacuriro-night-road.jpg",
     caption:
       "Exclusive upper-income residential corridor serving Vision City, Nyarutarama golf club vicinity, and high-net-worth households with strong purchasing power.",
     targetSectors: [
@@ -270,6 +266,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
 export default function KigaliRouteMap() {
   const [activeRoute, setActiveRoute] = useState<TransitRoute>(KIGALI_KEY_ROUTES[0]);
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"telemetry" | "poster">("telemetry");
 
   return (
     <div className="rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 overflow-hidden shadow-2xl backdrop-blur-2xl space-y-0">
@@ -295,20 +292,115 @@ export default function KigaliRouteMap() {
           </p>
         </div>
 
-        {/* Selected route live indicator */}
-        <div className="flex items-center gap-3 bg-[#060913] px-4 py-2.5 rounded-2xl border border-white/10 self-start md:self-auto shrink-0">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] animate-pulse" />
-          <div>
-            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Active Corridor</div>
-            <div className="text-xs font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              {activeRoute.destination} • {activeRoute.passengers}
+        {/* Controls right strip */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 self-stretch md:self-auto shrink-0">
+          {/* View mode toggle */}
+          <div className="flex items-center gap-1 p-1 bg-[#060913] rounded-2xl border border-white/10 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => setViewMode("telemetry")}
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                viewMode === "telemetry"
+                  ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/30"
+                  : "text-slate-400 hover:text-white"
+              }`}
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              <Zap className="w-3.5 h-3.5 shrink-0" />
+              <span><span className="hidden min-[420px]:inline">Interactive </span>Telemetry</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("poster")}
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+                viewMode === "poster"
+                  ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/30"
+                  : "text-slate-400 hover:text-white"
+              }`}
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              <Map className="w-3.5 h-3.5 shrink-0" />
+              <span><span className="hidden min-[420px]:inline">Official </span>Poster</span>
+            </button>
+          </div>
+
+          {/* Selected route live indicator */}
+          <div className="flex items-center gap-3 bg-[#060913] px-4 py-2 rounded-2xl border border-white/10 shrink-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] animate-pulse" />
+            <div>
+              <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Active Corridor</div>
+              <div className="text-xs font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                {activeRoute.destination} • {activeRoute.passengers}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ─── Split Screen: Interactive Vector Map + Real Terminal Photography ─── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
+      {/* ─── Main Content: Interactive Vector Map OR Official Network Poster ─── */}
+      {viewMode === "poster" ? (
+        <div className="p-6 sm:p-10 bg-[#070B16] border-b border-white/10 relative overflow-hidden">
+          {/* Subtle grid background */}
+          <div
+            className="absolute inset-0 opacity-[0.04] pointer-events-none"
+            style={{
+              backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
+              backgroundSize: `24px 24px`,
+            }}
+          />
+
+          <div className="relative max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-black/60 group">
+            <div className="relative aspect-[4/3] sm:aspect-[1.42/1] w-full">
+              <Image
+                src="/kigali-key-routes-reach.jpg"
+                alt="Accelerate Media Kigali Key Routes Greater Reach Official Map"
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                className="object-contain sm:object-cover object-center group-hover:scale-102 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 pointer-events-none" />
+
+              {/* Verified Network Badge Overlay */}
+              <div className="absolute top-3 left-3 sm:top-6 sm:left-6 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#FF004F]/40 text-[9px] sm:text-[10px] font-black text-white uppercase tracking-wider">
+                  <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping" />
+                  Official Network Poster
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-bold text-slate-200 uppercase tracking-wider">
+                  100% Arterial Road Coverage
+                </span>
+              </div>
+
+              {/* Bottom Caption Overlay */}
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-2 sm:gap-3 text-white">
+                <div>
+                  <div className="text-[9px] sm:text-[10px] font-black text-[#FF004F] uppercase tracking-widest">
+                    Metropolitan Fleet Radius
+                  </div>
+                  <h4
+                    className="text-xs sm:text-xl font-black uppercase tracking-tight"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Connecting Brands Across Every Major Kigali Corridor
+                  </h4>
+                  <p className="text-xs text-slate-300 max-w-xl mt-1 hidden md:block">
+                    High-density radiating corridors connecting Nyabugogo, Nyarugenge CBD, Kimironko, Kacyiru, Kimihurura, Kanombe Airport, Kicukiro, Gisozi, and Gacuriro.
+                  </p>
+                </div>
+                <div className="shrink-0 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-left sm:text-right hidden sm:block">
+                  <div className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Audience Footprint</div>
+                  <div className="text-sm sm:text-base font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                    1.2M+ Monthly Reach
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        /* Split Screen: Interactive Vector Map + Real Terminal Photography */
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
           
           {/* Left (7 cols): The Vector Route Network Map (Matching Client Graphic) */}
           <div className="lg:col-span-7 p-6 sm:p-8 bg-[#070B16] relative flex flex-col justify-between overflow-hidden">
@@ -633,6 +725,7 @@ export default function KigaliRouteMap() {
           </div>
 
         </div>
+      )}
 
       {/* ─── 9 Route Selector Pills & Live Metrics ───────────────────── */}
       <div className="p-6 sm:p-8 bg-[#0D1426] space-y-6">
