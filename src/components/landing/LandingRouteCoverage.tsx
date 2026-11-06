@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import KigaliRouteMap from "./KigaliRouteMap";
 import {
   Globe,
@@ -9,9 +8,6 @@ import {
   Layers,
   Bus,
   CalendarDays,
-  MapPin,
-  ArrowRight,
-  ShieldCheck,
 } from "lucide-react";
 
 const STRATEGIC_COVERAGE_POINTS = [
@@ -57,11 +53,9 @@ export default function LandingRouteCoverage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
 
-        {/* ─── Part A: Connecting Brands Across Kigali + Key Routes Official Visual ─── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          
-          {/* Left: Client Narrative Copy */}
-          <div className="lg:col-span-6 space-y-6">
+        {/* ─── Route Coverage Header & Tangible Transit Network Map ─── */}
+        <div className="space-y-10">
+          <div className="text-center space-y-4 max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse" />
               <span>Transit Route Network</span>
@@ -77,8 +71,7 @@ export default function LandingRouteCoverage() {
                   Greater Reach.
                 </span>
               </h2>
-              {/* Red underline accent bar (Matching Client Graphic) */}
-              <div className="w-20 h-1.5 bg-[#FF004F] rounded-full mt-2" />
+              <div className="w-20 h-1.5 bg-[#FF004F] rounded-full mx-auto mt-2" />
             </div>
 
             <div
@@ -88,105 +81,9 @@ export default function LandingRouteCoverage() {
               &ldquo;Connecting Brands Across Every Major Kigali Corridor.&rdquo;
             </div>
 
-            <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
-              <p>
-                Accelerate Media connects your brand with commuters across Kigali&apos;s
-                primary public transport network, radiating from central Kigali directly
-                into 9 key transit hubs: Nyabugogo, Nyarugenge CBD, Kimironko, Kacyiru,
-                Kimihurura, Kanombe Airport, Kicukiro, Gisozi, and Gacuriro.
-              </p>
-              <p>
-                From dense retail hubs and corporate districts to international flight
-                corridors and affluent residential estates, our network positions your message
-                where high-value consumers travel every single day.
-              </p>
-              <p className="text-slate-400">
-                Tailor your campaign flights by specific transit artery or blanket the
-                entire capital for maximum market dominance and daily repetition.
-              </p>
-            </div>
-
-            <div className="pt-2 flex items-center gap-4">
-              <a
-                href="#get-on-board"
-                className="px-8 py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider shadow-xl transition-all duration-300 flex items-center gap-2"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                <span>Plan Your Route Campaign</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Key Routes & Greater Reach Official Artwork (Client Provided) */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative rounded-[2.5rem] overflow-hidden border border-white/20 shadow-[0_25px_60px_rgba(255,0,79,0.18)] group bg-[#060913]">
-              <Image
-                src="/kigali-key-routes-reach.jpg"
-                alt="Accelerate Media Key Routes Greater Reach — Kigali Transit Corridors Network"
-                width={700}
-                height={500}
-                className="w-full object-cover group-hover:scale-105 transition-transform duration-700"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-transparent to-transparent opacity-80 pointer-events-none" />
-              
-              {/* Overlay Glass Badge */}
-              <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-[#FF004F] text-xs font-black uppercase tracking-widest">
-                    <MapPin className="w-4 h-4" />
-                    <span>9 Major Transit Hubs</span>
-                  </div>
-                  <div
-                    className="text-lg sm:text-2xl font-black text-white uppercase"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    100% Capital Transit Reach
-                  </div>
-                </div>
-
-                <div className="hidden sm:block px-4 py-2 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 text-right">
-                  <div className="text-lg font-black text-[#FF004F]" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                    850K+
-                  </div>
-                  <div className="text-[10px] text-slate-300 uppercase font-bold tracking-wider">
-                    Daily Reach
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Ambient Badge */}
-            <div className="absolute -bottom-5 -left-5 p-5 rounded-2xl bg-[#0F172A]/90 border border-white/15 backdrop-blur-md shadow-2xl hidden sm:block">
-              <div className="text-2xl font-black text-[#FF004F]" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                9 Hubs
-              </div>
-              <div className="text-[10px] text-slate-300 uppercase font-bold tracking-wider mt-0.5">
-                Radiating from Kigali Center
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        {/* ─── Part B: Clean, Branded Kigali Route Map & Live Terminal Telemetry ─── */}
-        <div className="space-y-6">
-          <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <span
-              className="text-[#FF004F] text-xs font-black uppercase tracking-[0.25em]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Interactive Geography
-            </span>
-            <h3
-              className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Tangible Transit Network Map
-            </h3>
-            <p className="text-sm text-slate-400">
-              Explore real-time route corridors connecting Kigali&apos;s 9 major economic, government, retail, and airport hubs.
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto">
+              Explore real-time route corridors connecting Kigali&apos;s 9 key transit hubs radiating from central Kigali:
+              Nyabugogo, Nyarugenge CBD, Kimironko, Kacyiru, Kimihurura, Kanombe Airport, Kicukiro, Gisozi, and Gacuriro.
             </p>
           </div>
 
