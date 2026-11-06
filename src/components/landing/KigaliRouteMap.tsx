@@ -270,12 +270,11 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
 export default function KigaliRouteMap() {
   const [activeRoute, setActiveRoute] = useState<TransitRoute>(KIGALI_KEY_ROUTES[0]);
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<"interactive" | "poster">("interactive");
 
   return (
     <div className="rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 overflow-hidden shadow-2xl backdrop-blur-2xl space-y-0">
       
-      {/* ─── Map Header Strip with Brand Tag & View Toggle ──────────── */}
+      {/* ─── Map Header Strip ────────────────────────────────────────── */}
       <div className="p-6 sm:p-8 bg-[#0D1426] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-[10px] font-black text-[#FF004F] uppercase tracking-[0.2em]">
@@ -296,74 +295,20 @@ export default function KigaliRouteMap() {
           </p>
         </div>
 
-        {/* View mode toggle button */}
-        <div className="flex items-center gap-2 bg-[#060913] p-1.5 rounded-2xl border border-white/10 self-start md:self-auto shrink-0">
-          <button
-            onClick={() => setViewMode("interactive")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              viewMode === "interactive"
-                ? "bg-[#FF004F] text-white shadow-md"
-                : "text-slate-400 hover:text-white"
-            }`}
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Interactive Telemetry
-          </button>
-          <button
-            onClick={() => setViewMode("poster")}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-              viewMode === "poster"
-                ? "bg-[#FF004F] text-white shadow-md"
-                : "text-slate-400 hover:text-white"
-            }`}
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            <span>Official Network Poster</span>
-            <Sparkles className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* ─── Official Poster View Toggle ─────────────────────────────── */}
-      {viewMode === "poster" ? (
-        <div className="p-6 sm:p-10 bg-[#060913] border-b border-white/10 space-y-6">
-          <div className="max-w-4xl mx-auto space-y-4">
-            <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-[0_20px_50px_rgba(255,0,79,0.15)] group">
-              <Image
-                src="/kigali-key-routes-reach.jpg"
-                alt="Accelerate Media — Key Routes Greater Reach Kigali Map"
-                width={1200}
-                height={840}
-                className="w-full object-contain bg-black"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none opacity-60" />
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white">
-                <div>
-                  <div className="text-[10px] font-black uppercase text-[#FF004F] tracking-[0.2em]">
-                    Certified DOOH Transit Network
-                  </div>
-                  <div
-                    className="text-lg sm:text-2xl font-black uppercase"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    Key Routes • Greater Reach
-                  </div>
-                </div>
-                <button
-                  onClick={() => setViewMode("interactive")}
-                  className="px-4 py-2 rounded-xl bg-white hover:bg-[#FF004F] text-black hover:text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-xl flex items-center gap-2"
-                >
-                  <span>Explore 9 Terminals</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
+        {/* Selected route live indicator */}
+        <div className="flex items-center gap-3 bg-[#060913] px-4 py-2.5 rounded-2xl border border-white/10 self-start md:self-auto shrink-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] animate-pulse" />
+          <div>
+            <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Active Corridor</div>
+            <div className="text-xs font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+              {activeRoute.destination} • {activeRoute.passengers}
             </div>
           </div>
         </div>
-      ) : (
-        /* ─── Split Screen: Interactive Vector Map + Real Terminal Photography ─── */
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
+      </div>
+
+      {/* ─── Split Screen: Interactive Vector Map + Real Terminal Photography ─── */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
           
           {/* Left (7 cols): The Vector Route Network Map (Matching Client Graphic) */}
           <div className="lg:col-span-7 p-6 sm:p-8 bg-[#070B16] relative flex flex-col justify-between overflow-hidden">
@@ -687,7 +632,6 @@ export default function KigaliRouteMap() {
           </div>
 
         </div>
-      )}
 
       {/* ─── 9 Route Selector Pills & Live Metrics ───────────────────── */}
       <div className="p-6 sm:p-8 bg-[#0D1426] space-y-6">
@@ -705,10 +649,7 @@ export default function KigaliRouteMap() {
               return (
                 <button
                   key={route.id}
-                  onClick={() => {
-                    setActiveRoute(route);
-                    if (viewMode === "poster") setViewMode("interactive");
-                  }}
+                  onClick={() => setActiveRoute(route)}
                   className={`px-3.5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-2 cursor-pointer ${
                     isActive
                       ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/40 scale-105"
