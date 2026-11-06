@@ -57,47 +57,52 @@ export default function LandingRouteCoverage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
 
-        {/* ─── Part A: Connecting Brands Across Kigali + Aerial Image Showcase ─── */}
+        {/* ─── Part A: Connecting Brands Across Kigali + Key Routes Official Visual ─── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left: Client Narrative Copy */}
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
-              Route Coverage
+              <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse" />
+              <span>Transit Route Network</span>
             </div>
 
-            <h2
-              className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight leading-[0.98]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Connecting Brands<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-[#FF80A5]">
-                Across Kigali
-              </span>
-            </h2>
+            <div className="space-y-2">
+              <h2
+                className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight leading-[0.98]"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                Key Routes.<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-[#FF80A5]">
+                  Greater Reach.
+                </span>
+              </h2>
+              {/* Red underline accent bar (Matching Client Graphic) */}
+              <div className="w-20 h-1.5 bg-[#FF004F] rounded-full mt-2" />
+            </div>
 
             <div
               className="text-lg sm:text-xl font-bold text-slate-200 italic"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              &ldquo;Your Brand. Across the City.&rdquo;
+              &ldquo;Connecting Brands Across Every Major Kigali Corridor.&rdquo;
             </div>
 
             <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
               <p>
                 Accelerate Media connects your brand with commuters across Kigali&apos;s
-                public transport network, creating valuable opportunities to reach
-                audiences throughout their daily journeys.
+                primary public transport network, radiating from central Kigali directly
+                into 9 key transit hubs: Nyabugogo, Nyarugenge CBD, Kimironko, Kacyiru,
+                Kimihurura, Kanombe Airport, Kicukiro, Gisozi, and Gacuriro.
               </p>
               <p>
-                From bustling commercial centres and residential neighbourhoods to
-                major transport hubs, our network helps position your message where
-                people live, work, shop and travel.
+                From dense retail hubs and corporate districts to international flight
+                corridors and affluent residential estates, our network positions your message
+                where high-value consumers travel every single day.
               </p>
               <p className="text-slate-400">
-                We work closely with advertisers to develop tailored route coverage
-                aligned with their target audiences, campaign objectives and marketing
-                priorities.
+                Tailor your campaign flights by specific transit artery or blanket the
+                entire capital for maximum market dominance and daily repetition.
               </p>
             </div>
 
@@ -107,45 +112,46 @@ export default function LandingRouteCoverage() {
                 className="px-8 py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider shadow-xl transition-all duration-300 flex items-center gap-2"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
-                <span>Plan Your Campaign</span>
+                <span>Plan Your Route Campaign</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Right: High-Quality Aerial Image of Kigali (Client explicitly requested) */}
+          {/* Right: Key Routes & Greater Reach Official Artwork (Client Provided) */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-[2.5rem] overflow-hidden border border-white/15 shadow-2xl group">
+            <div className="relative rounded-[2.5rem] overflow-hidden border border-white/20 shadow-[0_25px_60px_rgba(255,0,79,0.18)] group bg-[#060913]">
               <Image
-                src="/kigali-skyline-aerial.jpg"
-                alt="Aerial view of Kigali, Rwanda — Accelerate Media Transit Network"
+                src="/kigali-key-routes-reach.jpg"
+                alt="Accelerate Media Key Routes Greater Reach — Kigali Transit Corridors Network"
                 width={700}
                 height={500}
                 className="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-transparent to-transparent opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-transparent to-transparent opacity-80 pointer-events-none" />
               
               {/* Overlay Glass Badge */}
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-[#FF004F] text-xs font-black uppercase tracking-widest">
                     <MapPin className="w-4 h-4" />
-                    <span>Kigali Metropolitan Area</span>
+                    <span>9 Major Transit Hubs</span>
                   </div>
                   <div
-                    className="text-xl sm:text-2xl font-black text-white uppercase"
+                    className="text-lg sm:text-2xl font-black text-white uppercase"
                     style={{ fontFamily: "Montserrat, sans-serif" }}
                   >
-                    High-Density Urban Corridors
+                    100% Capital Transit Reach
                   </div>
                 </div>
 
-                <div className="hidden sm:block px-4 py-2 rounded-2xl bg-black/60 backdrop-blur-md border border-white/15 text-right">
-                  <div className="text-lg font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                    100%
+                <div className="hidden sm:block px-4 py-2 rounded-2xl bg-black/75 backdrop-blur-md border border-white/15 text-right">
+                  <div className="text-lg font-black text-[#FF004F]" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                    850K+
                   </div>
-                  <div className="text-[10px] text-slate-400 uppercase font-bold tracking-wider">
-                    Capital Coverage
+                  <div className="text-[10px] text-slate-300 uppercase font-bold tracking-wider">
+                    Daily Reach
                   </div>
                 </div>
               </div>
@@ -154,17 +160,17 @@ export default function LandingRouteCoverage() {
             {/* Floating Ambient Badge */}
             <div className="absolute -bottom-5 -left-5 p-5 rounded-2xl bg-[#0F172A]/90 border border-white/15 backdrop-blur-md shadow-2xl hidden sm:block">
               <div className="text-2xl font-black text-[#FF004F]" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                850,000+
+                9 Hubs
               </div>
               <div className="text-[10px] text-slate-300 uppercase font-bold tracking-wider mt-0.5">
-                Daily Commuter Footprint
+                Radiating from Kigali Center
               </div>
             </div>
           </div>
 
         </div>
 
-        {/* ─── Part B: Clean, Branded Kigali Route Map (Client explicitly requested) ─── */}
+        {/* ─── Part B: Clean, Branded Kigali Route Map & Live Terminal Telemetry ─── */}
         <div className="space-y-6">
           <div className="text-center space-y-2 max-w-2xl mx-auto">
             <span
@@ -180,7 +186,7 @@ export default function LandingRouteCoverage() {
               Tangible Transit Network Map
             </h3>
             <p className="text-sm text-slate-400">
-              Explore real-time route corridors connecting Kigali&apos;s major economic, government, and retail hubs.
+              Explore real-time route corridors connecting Kigali&apos;s 9 major economic, government, retail, and airport hubs.
             </p>
           </div>
 

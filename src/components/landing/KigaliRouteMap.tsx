@@ -2,438 +2,772 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { MapPin, Bus, Clock, Users, Layers, Sparkles, ArrowRight, Eye, ShieldCheck, CheckCircle2 } from "lucide-react";
+import {
+  MapPin,
+  Bus,
+  Clock,
+  Users,
+  Layers,
+  ArrowRight,
+  Plane,
+  Eye,
+  Radio,
+  Sparkles,
+  Maximize2,
+  CheckCircle2,
+} from "lucide-react";
 
-interface CorridorNode {
-  id: string;
-  name: string;
-  x: number;
-  y: number;
-  tag: string;
-  isHub?: boolean;
-}
-
-interface TransitLine {
+export interface TransitRoute {
   id: string;
   name: string;
   hubName: string;
-  from: string;
-  to: string;
-  color: string;
+  terminalCode: string;
+  hubTag: string;
+  destination: string;
+  hasAirport?: boolean;
+  x: number;
+  y: number;
+  path: string;
+  arrowTip: { x: number; y: number };
   passengers: string;
   avgDwell: string;
   fleet: string;
   screens: string;
-  path: string; // SVG path d
   image: string;
   caption: string;
   targetSectors: string[];
 }
 
-const KIGALI_HUBS: CorridorNode[] = [
-  { id: "nyabugogo",  name: "Nyabugogo Hub",        x: 180, y: 190, tag: "Central Transit Gateway", isHub: true },
-  { id: "cbd",        name: "Downtown CBD",          x: 290, y: 260, tag: "Financial District",      isHub: true },
-  { id: "kacyiru",    name: "Kacyiru Ministries",    x: 420, y: 170, tag: "Government & Embassies" },
-  { id: "remera",     name: "Remera / BK Arena",     x: 580, y: 230, tag: "Commercial & Sports",     isHub: true },
-  { id: "airport",    name: "Kigali Int. Airport",   x: 740, y: 270, tag: "International Gateway" },
-  { id: "kimironko",  name: "Kimironko Market",      x: 620, y: 130, tag: "Dense Retail Hub" },
-  { id: "kicukiro",   name: "Kicukiro Centre",       x: 480, y: 380, tag: "Residential & Tech Spine" },
-  { id: "nyamirambo", name: "Nyamirambo Core",       x: 210, y: 390, tag: "Vibrant Consumer Heart" },
-];
-
-const TRANSIT_LINES: TransitLine[] = [
+export const KIGALI_KEY_ROUTES: TransitRoute[] = [
   {
-    id: "artery-1",
-    name: "Nyabugogo ⇄ CBD ⇄ Remera Express",
+    id: "nyabugogo",
+    name: "Kigali ⇄ Nyabugogo Gateway",
     hubName: "Nyabugogo Central Bus Terminal",
-    from: "Nyabugogo Hub",
-    to: "Remera / BK Arena",
-    color: "#FF004F",
-    passengers: "145,000+ daily",
+    terminalCode: "TERMINAL 01",
+    hubTag: "National Transit & Intercity Gateway",
+    destination: "NYABUGOGO",
+    x: 180,
+    y: 285,
+    path: "M 450 220 Q 310 260 180 285",
+    arrowTip: { x: 135, y: 300 },
+    passengers: "165,000+ daily",
     avgDwell: "55 mins",
+    fleet: "60+ Active Buses",
+    screens: "120+ Digital Displays",
+    image: "/kigali-bus-fleet.jpg",
+    caption:
+      "Rwanda's highest-density transit interchange. Connects intercity express routes with metropolitan Kigali city lines. Unmatched audience density and mass consumer footprint across all demographics.",
+    targetSectors: [
+      "Mobile Money & FinTech",
+      "Telecommunications",
+      "Fast-Moving Consumer Goods (FMCG)",
+      "Beverages & Food",
+    ],
+  },
+  {
+    id: "nyarugenge",
+    name: "Kigali ⇄ Nyarugenge CBD Spine",
+    hubName: "Downtown Nyarugenge Bus Terminal",
+    terminalCode: "TERMINAL 02",
+    hubTag: "Financial & Corporate Center",
+    destination: "NYARUGENGE",
+    x: 550,
+    y: 320,
+    path: "M 450 220 Q 500 280 550 320",
+    arrowTip: { x: 595, y: 360 },
+    passengers: "140,000+ daily",
+    avgDwell: "45 mins",
     fleet: "50+ Active Buses",
     screens: "100+ Digital Displays",
-    path: "M 180 190 Q 240 240 290 260 T 420 170 T 580 230",
-    image: "/kigali-bus-fleet.jpg",
-    caption: "Rwanda's highest-density terminal. Mass commuter boarding for inter-city and metropolitan routes.",
-    targetSectors: ["FinTech & Mobile Money", "Telecommunications", "FMCG Brands"],
+    image: "/media/scene5-skyline-pullback.jpg",
+    caption:
+      "Direct access to corporate headquarters, banking towers, government ministries, and central retail markets in downtown Kigali. High concentration of working professionals and commercial traders.",
+    targetSectors: [
+      "Corporate Banking",
+      "Insurance & Investment",
+      "B2B Technology",
+      "Professional Services",
+    ],
   },
   {
-    id: "artery-2",
-    name: "Downtown CBD ⇄ Airport Corridor",
-    hubName: "Downtown / Nyarugenge Bus Terminal",
-    from: "Downtown CBD",
-    to: "Kigali Int. Airport",
-    color: "#38BDF8",
-    passengers: "85,000+ daily",
-    avgDwell: "45 mins",
+    id: "kimironko",
+    name: "Kigali ⇄ Kimironko Commercial Express",
+    hubName: "Kimironko Commercial Terminal",
+    terminalCode: "TERMINAL 03",
+    hubTag: "Retail & Consumer Epicenter",
+    destination: "KIMIRONKO",
+    x: 175,
+    y: 170,
+    path: "M 450 220 Q 300 190 175 170",
+    arrowTip: { x: 130, y: 155 },
+    passengers: "125,000+ daily",
+    avgDwell: "40 mins",
+    fleet: "45+ Active Buses",
+    screens: "90+ Digital Displays",
+    image: "/media/scene1-aerial-kigali.jpg",
+    caption:
+      "Home to Kigali's premier commercial open-air market and shopping complexes. High-frequency consumer traffic connecting residential neighborhoods to vital retail hubs.",
+    targetSectors: [
+      "Retail & Supermarkets",
+      "Dairy & Food Products",
+      "Smartphones & Devices",
+      "Microfinance",
+    ],
+  },
+  {
+    id: "kacyiru",
+    name: "Kigali ⇄ Kacyiru Ministries Belt",
+    hubName: "Kacyiru Government & Diplomatic Terminal",
+    terminalCode: "TERMINAL 04",
+    hubTag: "Ministries, Embassies & Media",
+    destination: "KACYIRU",
+    x: 675,
+    y: 120,
+    path: "M 450 220 Q 570 160 675 120",
+    arrowTip: { x: 720, y: 95 },
+    passengers: "95,000+ daily",
+    avgDwell: "35 mins",
     fleet: "35+ Active Buses",
     screens: "70+ Digital Displays",
-    path: "M 290 260 Q 440 280 580 230 T 740 270",
-    image: "/media/scene5-skyline-pullback.jpg",
-    caption: "Connecting Kigali's central financial towers directly with the international airport corridor.",
-    targetSectors: ["Corporate Banking", "Airlines & Travel", "Premium Services"],
+    image: "/media/v2-scene2-bus-street.jpg",
+    caption:
+      "Servicing ministerial staff, diplomats, international NGOs, and Rwanda Revenue Authority. Captures upper-middle-class civil servants and policy influencers traveling on major boulevards.",
+    targetSectors: [
+      "Public Awareness & GovTech",
+      "Higher Education",
+      "Health & Wellness",
+      "Corporate Mobility",
+    ],
   },
   {
-    id: "artery-3",
-    name: "Kacyiru ⇄ Kimironko Market Artery",
-    hubName: "Kimironko Commercial Terminal",
-    from: "Kacyiru Ministries",
-    to: "Kimironko Market",
-    color: "#F59E0B",
-    passengers: "95,000+ daily",
-    avgDwell: "40 mins",
+    id: "kimihurura",
+    name: "Kigali ⇄ Kimihurura / KCC Corridor",
+    hubName: "Kimihurura / Convention Hub",
+    terminalCode: "TERMINAL 05",
+    hubTag: "Conventions, Dining & Kigali Heights",
+    destination: "KIMIHURURA",
+    x: 715,
+    y: 215,
+    path: "M 450 220 Q 590 220 715 215",
+    arrowTip: { x: 765, y: 215 },
+    passengers: "90,000+ daily",
+    avgDwell: "35 mins",
+    fleet: "32+ Active Buses",
+    screens: "65+ Digital Displays",
+    image: "/hero-bus-kigali-dome.jpg",
+    caption:
+      "Direct transit corridor past Kigali Convention Centre (KCC), Kigali Heights, and upscale dining nodes. Premium exposure for tech brands, conferences, and high-purchasing-power audiences.",
+    targetSectors: [
+      "Hospitality & Tourism",
+      "Premium Consumer Brands",
+      "FinTech & Mobile Banking",
+      "Automotive",
+    ],
+  },
+  {
+    id: "kanombe",
+    name: "Kigali ⇄ Kanombe Airport Corridor",
+    hubName: "Kanombe Terminal & International Airport",
+    terminalCode: "TERMINAL 06",
+    hubTag: "Airport Gateway & East Metropolis",
+    destination: "KANOMBE",
+    hasAirport: true,
+    x: 755,
+    y: 335,
+    path: "M 450 220 Q 620 285 755 335",
+    arrowTip: { x: 800, y: 370 },
+    passengers: "80,000+ daily",
+    avgDwell: "50 mins",
     fleet: "30+ Active Buses",
     screens: "60+ Digital Displays",
-    path: "M 420 170 Q 520 120 620 130",
-    image: "/media/scene1-aerial-kigali.jpg",
-    caption: "The retail heart of Kigali. High shopping frequency connecting suburban families to major food & goods markets.",
-    targetSectors: ["Retail & Supermarkets", "Beverages & Dairy", "Consumer Tech"],
+    image: "/media/v2-scene1-aerial-kigali.jpg",
+    caption:
+      "Direct corridor linking international passengers, airport personnel, Rwanda Military Hospital, and affluent residential Kanombe. High-dwell exposure along the eastern transit corridor.",
+    targetSectors: [
+      "Airlines & Travel",
+      "Cross-Border Remittances",
+      "Hospitality & Hotels",
+      "Duty-Free & Luxury",
+    ],
   },
   {
-    id: "artery-4",
-    name: "Remera ⇄ BK Arena & Airport Hub",
-    hubName: "Remera / Giporoso Bus Park",
-    from: "Remera / BK Arena",
-    to: "Kigali Int. Airport",
-    color: "#10B981",
+    id: "kicukiro",
+    name: "Kigali ⇄ Kicukiro Centre & Tech Belt",
+    hubName: "Kicukiro Centre Bus Park",
+    terminalCode: "TERMINAL 07",
+    hubTag: "Residential Density & Universities",
+    destination: "KICUKIRO",
+    x: 360,
+    y: 350,
+    path: "M 450 220 Q 400 295 360 350",
+    arrowTip: { x: 320, y: 395 },
     passengers: "110,000+ daily",
     avgDwell: "45 mins",
     fleet: "40+ Active Buses",
     screens: "80+ Digital Displays",
-    path: "M 580 230 Q 660 250 740 270",
-    image: "/media/v2-scene2-bus-street.jpg",
-    caption: "High-income sports and entertainment hub. Servicing BK Arena events, national stadium fixtures & airport travelers.",
-    targetSectors: ["Sports & Entertainment", "Tourism & Events", "Media & Streaming"],
+    image: "/hero-bus-screen-dusk.jpg",
+    caption:
+      "A dynamic urban corridor connecting IPRC Kigali, major academic campuses, tech incubators, and high-density family residential communities.",
+    targetSectors: [
+      "Youth Mobile Packages",
+      "E-Commerce & Delivery",
+      "Higher Education",
+      "Consumer Electronics",
+    ],
   },
   {
-    id: "artery-5",
-    name: "In-Bus Passenger Environment",
-    hubName: "Captive Interior Screen Network",
-    from: "In-Bus Fleet",
-    to: "All Corridors",
-    color: "#A855F7",
-    passengers: "850,000+ monthly",
-    avgDwell: "45–90 mins",
-    fleet: "Full Kigali Fleet",
-    screens: "Synchronized HD Audio/Video",
-    path: "M 180 190 Q 160 300 210 390",
-    image: "/hero-bus-center-aisle.jpg",
-    caption: "Actual passenger perspective inside our active transit fleet. 100% captive attention with zero ad-skip ability.",
-    targetSectors: ["App Launches", "National Campaigns", "Multi-Sector Exposure"],
+    id: "gisozi",
+    name: "Kigali ⇄ Gisozi Commercial Link",
+    hubName: "Gisozi Transit Hub",
+    terminalCode: "TERMINAL 08",
+    hubTag: "Trade, Timber & Academic Centers",
+    destination: "GISOZI",
+    x: 490,
+    y: 95,
+    path: "M 450 220 Q 470 155 490 95",
+    arrowTip: { x: 510, y: 50 },
+    passengers: "85,000+ daily",
+    avgDwell: "40 mins",
+    fleet: "28+ Active Buses",
+    screens: "55+ Digital Displays",
+    image: "/media/scene2-bus-urban-street.jpg",
+    caption:
+      "Commercial link connecting northern Kigali, ULK (Kigali Independent University), and the capital's largest furniture and construction material trade centers.",
+    targetSectors: [
+      "Construction & Hardware",
+      "Consumer Services",
+      "Banking & Microloans",
+      "Higher Education",
+    ],
+  },
+  {
+    id: "gacuriro",
+    name: "Kigali ⇄ Gacuriro & Vision City Route",
+    hubName: "Gacuriro / Estate Boulevard",
+    terminalCode: "TERMINAL 09",
+    hubTag: "Affluent Residential & Vision City",
+    destination: "GACURIRO",
+    x: 275,
+    y: 110,
+    path: "M 450 220 Q 345 155 275 110",
+    arrowTip: { x: 235, y: 80 },
+    passengers: "70,000+ daily",
+    avgDwell: "35 mins",
+    fleet: "25+ Active Buses",
+    screens: "50+ Digital Displays",
+    image: "/hero-bus-screen-night.jpg",
+    caption:
+      "Exclusive upper-income residential corridor serving Vision City, Nyarutarama golf club vicinity, and high-net-worth households with strong purchasing power.",
+    targetSectors: [
+      "Real Estate & Luxury Housing",
+      "Private Wealth Banking",
+      "Automotive & Insurance",
+      "Premium Lifestyle",
+    ],
   },
 ];
 
 export default function KigaliRouteMap() {
-  const [activeLine, setActiveLine] = useState<TransitLine>(TRANSIT_LINES[0]);
-  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+  const [activeRoute, setActiveRoute] = useState<TransitRoute>(KIGALI_KEY_ROUTES[0]);
+  const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"interactive" | "poster">("interactive");
 
   return (
     <div className="rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 overflow-hidden shadow-2xl backdrop-blur-2xl space-y-0">
       
-      {/* ─── Map Header Strip ────────────────────────────────────────── */}
-      <div className="p-6 sm:p-8 bg-[#0D1426] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div className="space-y-1">
+      {/* ─── Map Header Strip with Brand Tag & View Toggle ──────────── */}
+      <div className="p-6 sm:p-8 bg-[#0D1426] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-[10px] font-black text-[#FF004F] uppercase tracking-[0.2em]">
             <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping" />
-            <span>Kigali Metropolitan Fleet Telemetry &amp; Terminal Imagery</span>
+            <span>Kigali Metropolitan Fleet Telemetry &amp; Terminal Corridors</span>
           </div>
           <h3
-            className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight"
+            className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight flex items-center gap-3 flex-wrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Live Terminal &amp; Transit Route Visualizer
+            <span>Live Terminal &amp; Transit Route Visualizer</span>
+            <span className="text-xs px-3 py-1 rounded-full bg-[#FF004F]/20 text-[#FF004F] border border-[#FF004F]/30 font-bold uppercase tracking-wider">
+              9 Key Routes
+            </span>
           </h3>
-          <p className="text-xs text-slate-400">
-            Click any terminal or transit line below to view real terminal photos, passenger footfall, and screen inventory.
+          <p className="text-xs text-slate-400 max-w-2xl">
+            Select any of Kigali&apos;s 9 key transit hubs radiating from central Kigali to inspect verified passenger reach, average dwell times, and live terminal views.
           </p>
         </div>
 
-        {/* Selected route metrics badge */}
-        <div className="flex items-center gap-3 bg-[#060913] px-4 py-2.5 rounded-2xl border border-white/10 self-start md:self-auto">
-          <div className="w-3 h-3 rounded-full animate-pulse" style={{ backgroundColor: activeLine.color }} />
-          <div>
-            <div className="text-[10px] text-slate-400 font-bold uppercase">Audience Reach</div>
-            <div className="text-xs font-black text-white">{activeLine.passengers}</div>
-          </div>
+        {/* View mode toggle button */}
+        <div className="flex items-center gap-2 bg-[#060913] p-1.5 rounded-2xl border border-white/10 self-start md:self-auto shrink-0">
+          <button
+            onClick={() => setViewMode("interactive")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              viewMode === "interactive"
+                ? "bg-[#FF004F] text-white shadow-md"
+                : "text-slate-400 hover:text-white"
+            }`}
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            Interactive Telemetry
+          </button>
+          <button
+            onClick={() => setViewMode("poster")}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+              viewMode === "poster"
+                ? "bg-[#FF004F] text-white shadow-md"
+                : "text-slate-400 hover:text-white"
+            }`}
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            <span>Official Network Poster</span>
+            <Sparkles className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
 
-      {/* ─── Split Screen: Real Bus Park Photography + Interactive Vector Map ─── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
-        
-        {/* Left (7 cols): The Vector Route Network Map */}
-        <div className="lg:col-span-7 p-6 sm:p-8 bg-[#070B16] relative flex flex-col justify-between overflow-hidden">
-          
-          {/* Subtle grid background */}
-          <div 
-            className="absolute inset-0 opacity-[0.04] pointer-events-none"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-              backgroundSize: `24px 24px`,
-            }}
-          />
-
-          {/* Map Telemetry Legend */}
-          <div className="absolute top-4 left-4 z-10 hidden sm:block bg-[#0A0F1E]/90 border border-white/10 backdrop-blur-md rounded-2xl p-3 text-[10px] text-slate-300 space-y-1.5 shadow-xl">
-            <div className="font-black text-white uppercase tracking-wider text-[9px] flex items-center gap-1.5">
-              <Layers className="w-3 h-3 text-[#FF004F]" />
-              <span>Corridor Telemetry</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#FF004F] shadow-sm shadow-[#FF004F]" />
-              <span>Kigali Central Transit Hub</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-1 rounded-full bg-[#38BDF8]" />
-              <span>Active Screen Corridor</span>
+      {/* ─── Official Poster View Toggle ─────────────────────────────── */}
+      {viewMode === "poster" ? (
+        <div className="p-6 sm:p-10 bg-[#060913] border-b border-white/10 space-y-6">
+          <div className="max-w-4xl mx-auto space-y-4">
+            <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-[0_20px_50px_rgba(255,0,79,0.15)] group">
+              <Image
+                src="/kigali-key-routes-reach.jpg"
+                alt="Accelerate Media — Key Routes Greater Reach Kigali Map"
+                width={1200}
+                height={840}
+                className="w-full object-contain bg-black"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none opacity-60" />
+              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-white">
+                <div>
+                  <div className="text-[10px] font-black uppercase text-[#FF004F] tracking-[0.2em]">
+                    Certified DOOH Transit Network
+                  </div>
+                  <div
+                    className="text-lg sm:text-2xl font-black uppercase"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Key Routes • Greater Reach
+                  </div>
+                </div>
+                <button
+                  onClick={() => setViewMode("interactive")}
+                  className="px-4 py-2 rounded-xl bg-white hover:bg-[#FF004F] text-black hover:text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-xl flex items-center gap-2"
+                >
+                  <span>Explore 9 Terminals</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
           </div>
+        </div>
+      ) : (
+        /* ─── Split Screen: Interactive Vector Map + Real Terminal Photography ─── */
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
+          
+          {/* Left (7 cols): The Vector Route Network Map (Matching Client Graphic) */}
+          <div className="lg:col-span-7 p-6 sm:p-8 bg-[#070B16] relative flex flex-col justify-between overflow-hidden">
+            
+            {/* Subtle grid background */}
+            <div 
+              className="absolute inset-0 opacity-[0.04] pointer-events-none"
+              style={{
+                backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
+                backgroundSize: `24px 24px`,
+              }}
+            />
 
-          {/* Vector SVG Kigali Map */}
-          <div className="w-full aspect-[16/10] max-h-[380px] relative my-auto">
-            <svg
-              viewBox="100 80 720 360"
-              className="w-full h-full drop-shadow-2xl"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <filter id="routeGlow" x="-30%" y="-30%" width="160%" height="160%">
-                  <feGaussianBlur stdDeviation="5" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-              </defs>
+            {/* Map Telemetry Legend */}
+            <div className="absolute top-4 left-4 z-10 hidden sm:block bg-[#0A0F1E]/90 border border-white/10 backdrop-blur-md rounded-2xl p-3 text-[10px] text-slate-300 space-y-1.5 shadow-xl">
+              <div className="font-black text-white uppercase tracking-wider text-[9px] flex items-center gap-1.5">
+                <Radio className="w-3 h-3 text-[#FF004F]" />
+                <span>Transit Arterial Telemetry</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] shadow-sm shadow-[#FF004F]" />
+                <span>Central Kigali Origin</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-1 rounded-full bg-[#FF004F]" />
+                <span>9 Radiating Destination Corridors</span>
+              </div>
+            </div>
 
-              {/* Stylized Kigali City Boundary Contour */}
-              <path
-                d="M 140 180 
-                   Q 260 90 420 100 
-                   Q 600 90 730 160 
-                   Q 800 240 760 340 
-                   Q 650 420 480 410 
-                   Q 300 420 180 370 
-                   Q 110 280 140 180 Z"
-                fill="#0D1322"
-                stroke="#1C273E"
-                strokeWidth="2"
-                strokeDasharray="6 6"
-              />
+            {/* Vector SVG Kigali Map (Exact Replica of Client Graphic Geometry) */}
+            <div className="w-full aspect-[16/11] max-h-[420px] relative my-auto">
+              <svg
+                viewBox="80 30 760 380"
+                className="w-full h-full drop-shadow-2xl select-none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  {/* Glowing filter for active transit artery */}
+                  <filter id="corridorGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="6" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
 
-              {/* Transit Route Lines */}
-              {TRANSIT_LINES.map((line) => {
-                const isActive = line.id === activeLine.id;
-                return (
-                  <g key={line.id} className="cursor-pointer" onClick={() => setActiveLine(line)}>
-                    {isActive && (
-                      <path
-                        d={line.path}
-                        fill="none"
-                        stroke={line.color}
-                        strokeWidth="8"
-                        strokeOpacity="0.4"
-                        strokeLinecap="round"
-                        filter="url(#routeGlow)"
-                      />
-                    )}
-                    <path
-                      d={line.path}
-                      fill="none"
-                      stroke={isActive ? line.color : "#22314D"}
-                      strokeWidth={isActive ? "4" : "2"}
-                      strokeLinecap="round"
-                      strokeDasharray={isActive ? "none" : "4 4"}
-                      className="transition-all duration-300"
-                    />
-                  </g>
-                );
-              })}
-
-              {/* Corridor Nodes / Transit Hubs */}
-              {KIGALI_HUBS.map((node) => {
-                const isSelected = activeLine.from === node.name || activeLine.to === node.name;
-                const isHovered = hoveredNode === node.id;
-                
-                return (
-                  <g
-                    key={node.id}
-                    className="cursor-pointer"
-                    onMouseEnter={() => setHoveredNode(node.id)}
-                    onMouseLeave={() => setHoveredNode(null)}
+                  {/* Arrow marker for line ends */}
+                  <marker
+                    id="arrowhead"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="6"
+                    refY="4"
+                    orient="auto"
                   >
-                    {(isSelected || node.isHub) && (
-                      <circle
-                        cx={node.x}
-                        cy={node.y}
-                        r={node.isHub ? "16" : "12"}
+                    <polygon points="0 0, 8 4, 0 8" fill="#FF004F" />
+                  </marker>
+                </defs>
+
+                {/* Stylized Kigali City Boundary Contour (Night Silhouette) */}
+                <path
+                  d="M 120 180 
+                     Q 240 70 450 80 
+                     Q 660 70 780 150 
+                     Q 830 250 790 350 
+                     Q 650 420 460 410 
+                     Q 280 420 160 360 
+                     Q 90 270 120 180 Z"
+                  fill="#0B1120"
+                  stroke="#1E293B"
+                  strokeWidth="2"
+                  strokeDasharray="6 6"
+                />
+
+                {/* Concentric Sonar Waves radiating from Central Kigali Hub */}
+                <circle cx="450" cy="220" r="35" fill="none" stroke="#FF004F" strokeWidth="1.5" className="animate-ping opacity-30" />
+                <circle cx="450" cy="220" r="65" fill="none" stroke="#FF004F" strokeWidth="1" strokeDasharray="4 4" opacity="0.25" />
+                <circle cx="450" cy="220" r="105" fill="none" stroke="#FF004F" strokeWidth="0.75" strokeDasharray="6 6" opacity="0.15" />
+                <circle cx="450" cy="220" r="150" fill="none" stroke="#FF004F" strokeWidth="0.5" strokeDasharray="8 8" opacity="0.1" />
+
+                {/* ─── Transit Arterial Lines (Radiating Outward to 9 Hubs) ─── */}
+                {KIGALI_KEY_ROUTES.map((route) => {
+                  const isActive = route.id === activeRoute.id;
+                  const isHovered = route.id === hoveredRouteId;
+
+                  return (
+                    <g
+                      key={route.id}
+                      className="cursor-pointer"
+                      onClick={() => setActiveRoute(route)}
+                      onMouseEnter={() => setHoveredRouteId(route.id)}
+                      onMouseLeave={() => setHoveredRouteId(null)}
+                    >
+                      {/* Active glowing backdrop line */}
+                      {(isActive || isHovered) && (
+                        <path
+                          d={route.path}
+                          fill="none"
+                          stroke="#FF004F"
+                          strokeWidth="8"
+                          strokeOpacity={isActive ? "0.6" : "0.3"}
+                          strokeLinecap="round"
+                          filter="url(#corridorGlow)"
+                        />
+                      )}
+
+                      {/* Main Arterial Stroke */}
+                      <path
+                        d={route.path}
                         fill="none"
-                        stroke={isSelected ? activeLine.color : "#FF004F"}
-                        strokeWidth="1.5"
-                        className="animate-ping opacity-60"
+                        stroke={isActive ? "#FF004F" : isHovered ? "#FF3370" : "#E11D48"}
+                        strokeWidth={isActive ? "3.5" : "2"}
+                        strokeOpacity={isActive ? "1" : "0.55"}
+                        strokeLinecap="round"
+                        className="transition-all duration-300"
                       />
-                    )}
 
-                    <circle
-                      cx={node.x}
-                      cy={node.y}
-                      r={isSelected ? "9" : node.isHub ? "7" : "5"}
-                      fill={isSelected ? "#FFFFFF" : node.isHub ? "#FF004F" : "#1A263D"}
-                      stroke={isSelected ? activeLine.color : "#38BDF8"}
-                      strokeWidth="2.5"
-                      className="transition-all duration-200"
+                      {/* Directional Terminal Arrow pointing outward */}
+                      <line
+                        x1={route.x}
+                        y1={route.y}
+                        x2={route.arrowTip.x}
+                        y2={route.arrowTip.y}
+                        stroke="#FF004F"
+                        strokeWidth={isActive ? "3" : "1.8"}
+                        strokeOpacity={isActive ? "1" : "0.65"}
+                        markerEnd="url(#arrowhead)"
+                      />
+                    </g>
+                  );
+                })}
+
+                {/* ─── Central Origin Node: KIGALI ─────────────────── */}
+                <g className="cursor-default">
+                  {/* Central Hub Pin Glow */}
+                  <circle cx="450" cy="220" r="14" fill="#FF004F" opacity="0.9" />
+                  <circle cx="450" cy="220" r="6" fill="#FFFFFF" />
+
+                  {/* KIGALI Badge */}
+                  <g transform="translate(450, 240)">
+                    <rect
+                      x="-36"
+                      y="0"
+                      width="72"
+                      height="20"
+                      rx="10"
+                      fill="#060913"
+                      stroke="#FF004F"
+                      strokeWidth="1.5"
                     />
-
                     <text
-                      x={node.x}
-                      y={node.y - 14}
-                      fill={isSelected ? "#FFFFFF" : isHovered ? "#38BDF8" : "#94A3B8"}
-                      fontSize={isSelected ? "13" : "11"}
-                      fontWeight={isSelected ? "900" : "700"}
+                      x="0"
+                      y="14"
+                      fill="#FFFFFF"
+                      fontSize="10"
+                      fontWeight="900"
                       textAnchor="middle"
-                      className="select-none transition-all duration-200"
                       style={{ fontFamily: "Montserrat, sans-serif" }}
                     >
-                      {node.name}
+                      KIGALI
                     </text>
                   </g>
-                );
-              })}
-            </svg>
+                </g>
+
+                {/* ─── 9 Destination Terminal Nodes (Pill Badges from Graphic) ─── */}
+                {KIGALI_KEY_ROUTES.map((route) => {
+                  const isActive = route.id === activeRoute.id;
+                  const isHovered = route.id === hoveredRouteId;
+
+                  // Text width estimation for pill sizing
+                  const textLength = route.destination.length;
+                  const pillWidth = route.hasAirport ? textLength * 7.5 + 44 : textLength * 7.5 + 24;
+                  const pillHeight = 22;
+
+                  return (
+                    <g
+                      key={route.id}
+                      className="cursor-pointer transition-transform duration-200"
+                      onClick={() => setActiveRoute(route)}
+                      onMouseEnter={() => setHoveredRouteId(route.id)}
+                      onMouseLeave={() => setHoveredRouteId(null)}
+                    >
+                      {/* Active pulse ring */}
+                      {isActive && (
+                        <circle
+                          cx={route.x}
+                          cy={route.y}
+                          r="18"
+                          fill="none"
+                          stroke="#FF004F"
+                          strokeWidth="1.5"
+                          className="animate-ping opacity-70"
+                        />
+                      )}
+
+                      {/* Node Pin Marker */}
+                      <circle
+                        cx={route.x}
+                        cy={route.y}
+                        r={isActive ? "7" : "5"}
+                        fill={isActive ? "#FFFFFF" : "#FF004F"}
+                        stroke="#FF004F"
+                        strokeWidth="2"
+                        className="transition-all duration-200"
+                      />
+
+                      {/* Pill Badge Container */}
+                      <g transform={`translate(${route.x - pillWidth / 2}, ${route.y - 30})`}>
+                        <rect
+                          x="0"
+                          y="0"
+                          width={pillWidth}
+                          height={pillHeight}
+                          rx={pillHeight / 2}
+                          fill={isActive ? "#FF004F" : "#060913"}
+                          stroke={isActive ? "#FFFFFF" : isHovered ? "#FF004F" : "rgba(255,255,255,0.25)"}
+                          strokeWidth={isActive ? "2" : "1"}
+                          className="transition-all duration-200 shadow-xl"
+                        />
+
+                        {/* Airport Icon if Kanombe */}
+                        {route.hasAirport && (
+                          <text
+                            x="12"
+                            y="15"
+                            fill="#FFFFFF"
+                            fontSize="11"
+                            fontWeight="bold"
+                          >
+                            ✈
+                          </text>
+                        )}
+
+                        {/* Label Text */}
+                        <text
+                          x={route.hasAirport ? pillWidth / 2 + 7 : pillWidth / 2}
+                          y="15"
+                          fill="#FFFFFF"
+                          fontSize="9.5"
+                          fontWeight={isActive ? "900" : "800"}
+                          textAnchor="middle"
+                          style={{ fontFamily: "Montserrat, sans-serif" }}
+                          className="select-none tracking-wide"
+                        >
+                          {route.destination}
+                        </text>
+                      </g>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+
+            {/* Bottom Map Telemetry Bar */}
+            <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#FF004F]" />
+                <span>Kigali Central Origin: 1°57&apos;S 30°04&apos;E</span>
+              </span>
+              <span className="text-[#FF004F] font-bold">● Active Fleet Telemetry</span>
+            </div>
+
           </div>
 
-          <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-            <span>🗺️ Coordinates: 1°57'S 30°04'E</span>
-            <span>⚡ Certified DOOH Broadcast</span>
-          </div>
-
-        </div>
-
-        {/* Right (5 cols): Real Terminal / Bus Park Photo View (Changes Dynamically!) */}
-        <div className="lg:col-span-5 relative bg-[#090D1A] border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between overflow-hidden group">
-          
-          {/* Dynamic Image Container */}
-          <div className="relative rounded-2xl overflow-hidden aspect-[4/3] border border-white/15 shadow-2xl mb-6">
-            <Image
-              key={activeLine.image}
-              src={activeLine.image}
-              alt={activeLine.hubName}
-              fill
-              className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
+          {/* Right (5 cols): Real Terminal / Bus Park Photo View */}
+          <div className="lg:col-span-5 relative bg-[#090D1A] border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between overflow-hidden group">
             
-            {/* Live Terminal Badge */}
-            <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-black text-white uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Real Terminal View</span>
+            {/* Dynamic Image Container */}
+            <div className="relative rounded-2xl overflow-hidden aspect-[4/3] border border-white/15 shadow-2xl mb-6">
+              <Image
+                key={activeRoute.image}
+                src={activeRoute.image}
+                alt={activeRoute.hubName}
+                fill
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30" />
+              
+              {/* Terminal Code Badge */}
+              <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>{activeRoute.terminalCode}</span>
+              </div>
+
+              {/* Active Hub Details at bottom of photo */}
+              <div className="absolute bottom-4 left-4 right-4 space-y-0.5">
+                <div className="text-[10px] font-bold text-[#FF004F] uppercase tracking-wider flex items-center gap-1.5">
+                  <MapPin className="w-3 h-3" />
+                  <span>{activeRoute.hubTag}</span>
+                </div>
+                <div
+                  className="text-lg sm:text-xl font-black text-white uppercase leading-snug"
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  {activeRoute.hubName}
+                </div>
+              </div>
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4">
-              <div className="text-[10px] font-bold text-[#FF004F] uppercase tracking-wider">
-                Active Location
-              </div>
-              <div
-                className="text-lg font-black text-white uppercase leading-snug"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                {activeLine.hubName}
+            {/* Description & Target Industries */}
+            <div className="space-y-4">
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                {activeRoute.caption}
+              </p>
+
+              <div className="pt-3 border-t border-white/10 space-y-2">
+                <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                  <span>Priority Advertiser Sectors:</span>
+                  <span className="text-emerald-400 font-bold">High Commercial Fit</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {activeRoute.targetSectors.map((sec) => (
+                    <span
+                      key={sec}
+                      className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-white uppercase tracking-wider"
+                    >
+                      {sec}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Description & Advertisers */}
-          <div className="space-y-4">
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-              {activeLine.caption}
-            </p>
-
-            <div className="pt-3 border-t border-white/10 space-y-2">
-              <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
-                Ideal Industries For This Corridor:
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {activeLine.targetSectors.map((sec) => (
-                  <span
-                    key={sec}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-white uppercase tracking-wider"
-                  >
-                    {sec}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
         </div>
+      )}
 
-      </div>
-
-      {/* ─── Corridor Switcher Tabs & Live Metrics ───────────────────── */}
+      {/* ─── 9 Route Selector Pills & Live Metrics ───────────────────── */}
       <div className="p-6 sm:p-8 bg-[#0D1426] space-y-6">
         
-        {/* Corridor Pill Selector */}
-        <div className="flex flex-wrap items-center gap-2">
-          {TRANSIT_LINES.map((line) => {
-            const isActive = line.id === activeLine.id;
-            return (
-              <button
-                key={line.id}
-                onClick={() => setActiveLine(line)}
-                className={`px-4 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer ${
-                  isActive
-                    ? "bg-white text-black shadow-xl scale-105"
-                    : "bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/10"
-                }`}
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                <span className="w-2 h-2 rounded-full" style={{ backgroundColor: line.color }} />
-                <span>{line.name}</span>
-              </button>
-            );
-          })}
+        {/* Route Tabs (All 9 Destined Corridors) */}
+        <div>
+          <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-2.5 flex items-center justify-between">
+            <span>Select Corridor To Inspect Telemetry:</span>
+            <span className="text-[#FF004F] font-bold">9 Certified Corridors</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {KIGALI_KEY_ROUTES.map((route) => {
+              const isActive = route.id === activeRoute.id;
+              return (
+                <button
+                  key={route.id}
+                  onClick={() => {
+                    setActiveRoute(route);
+                    if (viewMode === "poster") setViewMode("interactive");
+                  }}
+                  className={`px-3.5 py-2 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+                    isActive
+                      ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/40 scale-105"
+                      : "bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 border border-white/10"
+                  }`}
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  {route.hasAirport && <span>✈</span>}
+                  <span>{route.destination}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Active Line Telemetry Metrics Card */}
+        {/* Selected Route Telemetry Metrics Bar */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+          
           <div className="p-4 rounded-2xl bg-[#060913] border border-white/10">
             <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-bold">
               <Users className="w-3.5 h-3.5 text-[#FF004F]" />
-              <span>Daily Commuters</span>
+              <span>Daily Commuter Footprint</span>
             </div>
             <div className="text-xl font-black text-white mt-1" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              {activeLine.passengers}
+              {activeRoute.passengers}
             </div>
           </div>
 
           <div className="p-4 rounded-2xl bg-[#060913] border border-white/10">
             <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-bold">
               <Clock className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Average Dwell</span>
+              <span>Average In-Bus Dwell</span>
             </div>
             <div className="text-xl font-black text-white mt-1" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              {activeLine.avgDwell}
+              {activeRoute.avgDwell}
             </div>
           </div>
 
           <div className="p-4 rounded-2xl bg-[#060913] border border-white/10">
             <div className="flex items-center gap-1.5 text-[10px] text-slate-400 uppercase font-bold">
               <Bus className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Screen Inventory</span>
+              <span>Digital Screen Inventory</span>
             </div>
             <div className="text-xl font-black text-white mt-1" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              {activeLine.screens}
+              {activeRoute.screens}
             </div>
           </div>
 
           <div className="p-4 rounded-2xl bg-[#060913] border border-white/10 flex flex-col justify-center">
             <a
               href="#get-on-board"
-              className="w-full py-2.5 rounded-xl bg-[#FF004F] hover:bg-[#D10030] text-white text-[11px] font-black uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-[#FF004F]/30"
+              className="w-full py-2.5 rounded-xl bg-white hover:bg-[#FF004F] text-black hover:text-white text-[11px] font-black uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition-all shadow-xl cursor-pointer"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              <span>Lock In Route</span>
+              <span>Book {activeRoute.destination} Flight</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
+
         </div>
 
       </div>

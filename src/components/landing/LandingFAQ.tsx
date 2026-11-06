@@ -47,8 +47,8 @@ const FAQS: FAQItem[] = [
     category: "routes",
     question: "Which bus routes and transit hubs in Kigali will be active first?",
     answer:
-      "Phase 1 prioritizes Kigali's highest-density economic arteries: Nyabugogo Hub, Downtown CBD, Remera, Airport Road, Kicukiro, and Kimironko. These lines carry over 450,000+ daily commuter trips with an average captive dwell time of 45 to 75 minutes per passenger.",
-    highlight: "Phase 1 routes capture over 450,000+ daily commuter trips with 45–75 min dwell times.",
+      "Phase 1 prioritizes Kigali's 9 core economic transit arteries radiating from Central Kigali: Nyabugogo, Nyarugenge CBD, Kimironko, Kacyiru, Kimihurura, Kanombe Airport, Kicukiro, Gisozi, and Gacuriro. These lines carry over 850,000+ daily commuter trips with an average captive dwell time of 35 to 55 minutes per passenger.",
+    highlight: "Phase 1 covers 9 key transit routes capturing over 850,000+ daily commuter trips with 35–55 min dwell times.",
     actionText: "View network coverage",
     actionHref: "#route-coverage",
   },
