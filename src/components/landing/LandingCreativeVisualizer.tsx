@@ -389,6 +389,7 @@ export default function LandingCreativeVisualizer() {
                       <video
                         ref={videoRef}
                         src={uploadedMedia?.isVideo ? uploadedMedia.url : "/media/hero-reel.mp4"}
+                        poster="/media/video-thumbnail.png"
                         autoPlay
                         loop
                         muted={isAudioMuted}

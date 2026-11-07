@@ -27,7 +27,7 @@ export default function LandingHero() {
       <div className="absolute inset-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/media/hub-panorama.jpg"
+          src="/media/video-thumbnail.png"
           alt="Rwanda In-Bus Digital Advertising Network"
           className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${videoLoaded ? "opacity-0" : "opacity-100"}`}
         />
@@ -37,8 +37,8 @@ export default function LandingHero() {
           muted
           loop
           playsInline
-          poster="/media/hub-panorama.jpg"
-          className={`absolute inset-0 w-full h-full object-cover lg:object-contain object-center transition-opacity duration-1000 ${videoLoaded ? "opacity-100" : "opacity-0"}`}
+          poster="/media/video-thumbnail.png"
+          className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${videoLoaded ? "opacity-100" : "opacity-0"}`}
           onCanPlay={() => setVideoLoaded(true)}
         >
           <source src="/media/hero-reel.mp4" type="video/mp4" />
