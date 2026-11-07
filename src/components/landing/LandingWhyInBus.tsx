@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import {
   Clock,
@@ -11,10 +11,6 @@ import {
   TrendingUp,
   QrCode,
   ArrowRight,
-  Volume2,
-  VolumeX,
-  Play,
-  Pause,
 } from "lucide-react";
 
 const WHY_IN_BUS_BENEFITS = [
@@ -70,35 +66,6 @@ const WHY_IN_BUS_BENEFITS = [
 ];
 
 export default function LandingWhyInBus() {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const showcaseVideoRef = useRef<HTMLVideoElement>(null);
-
-  const togglePlay = () => {
-    if (showcaseVideoRef.current) {
-      if (showcaseVideoRef.current.paused) {
-        showcaseVideoRef.current.play();
-        setIsPlaying(true);
-      } else {
-        showcaseVideoRef.current.pause();
-        setIsPlaying(false);
-      }
-    }
-  };
-
-  const toggleAudio = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (showcaseVideoRef.current) {
-      const nextMuted = !isMuted;
-      showcaseVideoRef.current.muted = nextMuted;
-      setIsMuted(nextMuted);
-      if (!nextMuted && showcaseVideoRef.current.paused) {
-        showcaseVideoRef.current.play();
-        setIsPlaying(true);
-      }
-    }
-  };
-
   return (
     <section id="why-in-bus" className="relative pt-24 sm:pt-28 pb-24 md:pb-36 bg-[#060913] overflow-hidden">
       
@@ -234,96 +201,6 @@ export default function LandingWhyInBus() {
             </div>
           </div>
 
-        </div>
-
-        {/* Dedicated 16:9 Showcase Video Card (Global "Video Card" below text) */}
-        <div className="relative group">
-          {/* Ambient Glow behind player card */}
-          <div className="absolute -inset-2 bg-gradient-to-r from-[#FF004F]/30 via-purple-600/25 to-cyan-400/25 rounded-[3rem] blur-2xl opacity-70 group-hover:opacity-100 transition duration-700 pointer-events-none" />
-
-          <div className="relative rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden border border-white/20 bg-[#0A0F1D]/90 shadow-2xl backdrop-blur-xl">
-            
-            {/* Player Header Bar */}
-            <div className="flex items-center justify-between px-5 py-3.5 bg-[#080C17]/95 border-b border-white/10 z-20 relative">
-              <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] animate-pulse" />
-                <span
-                  className="text-xs font-black text-white tracking-widest uppercase"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Kigali Fleet In-Transit Reel
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <span className="text-[10px] font-semibold text-slate-400 bg-white/[0.06] border border-white/10 px-2.5 py-0.5 rounded-full">
-                  1080p FHD
-                </span>
-                <button
-                  type="button"
-                  onClick={toggleAudio}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors min-h-[32px] min-w-[32px]"
-                  aria-label={isMuted ? "Unmute video" : "Mute video"}
-                  title={isMuted ? "Click to unmute" : "Click to mute"}
-                >
-                  {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#FF004F]" />}
-                </button>
-              </div>
-            </div>
-
-            {/* 16:9 Video Canvas */}
-            <div
-              className="relative aspect-video w-full overflow-hidden bg-black group/video cursor-pointer"
-              onClick={togglePlay}
-            >
-              <video
-                ref={showcaseVideoRef}
-                autoPlay
-                loop
-                muted={isMuted}
-                playsInline
-                preload="metadata"
-                poster="/media/video-thumbnail.png"
-                className="w-full h-full object-cover object-center"
-              >
-                <source src="/media/hero-reel.mp4" type="video/mp4" />
-              </video>
-
-              {/* Center Play/Pause Indicator (fades on hover or shows when paused) */}
-              <div
-                className={`absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-300 ${
-                  isPlaying ? "opacity-0 group-hover/video:opacity-100" : "opacity-100 bg-black/40 backdrop-blur-[2px]"
-                }`}
-              >
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#FF004F] text-white flex items-center justify-center shadow-2xl transform group-hover/video:scale-110 transition-transform">
-                  {isPlaying ? (
-                    <Pause className="w-7 h-7 sm:w-8 sm:h-8 fill-current" />
-                  ) : (
-                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" />
-                  )}
-                </div>
-              </div>
-
-              {/* Live telemetry overlay tags */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none text-[11px] font-mono text-white/95">
-                <span className="bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  ACTIVE PASSENGER CABIN
-                </span>
-                <span className="bg-black/75 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/15 text-[#FF004F] font-bold">
-                  100% IN-VIEW
-                </span>
-              </div>
-            </div>
-
-            {/* Bottom Telemetry Caption */}
-            <div className="px-5 py-3.5 bg-[#080C17]/95 border-t border-white/10 flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2">
-                <span className="text-slate-300 font-medium">Digital Fleet Broadcast In Progress</span>
-              </div>
-              <span className="text-slate-400 font-semibold text-[11px]">Nyabugogo &bull; CBD &bull; Kimironko &bull; Kanombe Airport</span>
-            </div>
-
-          </div>
         </div>
 
         {/* Stats Bar */}
