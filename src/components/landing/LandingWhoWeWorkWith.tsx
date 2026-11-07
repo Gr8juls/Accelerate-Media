@@ -82,7 +82,7 @@ export default function LandingWhoWeWorkWith() {
               <button
                 key={sec.id}
                 onClick={() => setActiveSector(sec.id)}
-                className={`px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-2.5 transition-all duration-300 cursor-pointer ${
+                className={`px-6 py-3 min-h-[44px] rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-2.5 transition-all duration-300 cursor-pointer ${
                   isActive
                     ? "bg-white text-black shadow-2xl scale-105"
                     : "bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 border border-white/15"

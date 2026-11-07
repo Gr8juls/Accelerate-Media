@@ -314,7 +314,7 @@ export default function LandingCreativeVisualizer() {
             <button
               type="button"
               onClick={() => setShowSpecsModal(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-300 hover:text-white text-xs font-bold transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-300 hover:text-white text-xs font-bold transition-all cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#FF004F]" />
               <span>View Technical Ad Specs (1080p FHD)</span>
@@ -529,7 +529,7 @@ export default function LandingCreativeVisualizer() {
               <button
                 type="button"
                 onClick={() => setNight(!night)}
-                className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 border border-white/20 text-[10px] font-bold text-white hover:bg-white hover:text-black transition-colors cursor-pointer backdrop-blur-md"
+                className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-full bg-black/70 border border-white/20 text-xs font-bold text-white hover:bg-white hover:text-black transition-colors cursor-pointer backdrop-blur-md"
               >
                 {night
                   ? <><Moon className="w-3.5 h-3.5 text-cyan-400" /><span>Night Commute</span></>
@@ -563,7 +563,7 @@ export default function LandingCreativeVisualizer() {
                 type="button"
                 onClick={downloadMockup}
                 disabled={isGeneratingMockup}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-[#FF004F] text-white font-bold transition-all cursor-pointer border border-white/15 hover:border-[#FF004F] shadow-lg disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-white/[0.08] hover:bg-[#FF004F] text-white font-bold transition-all cursor-pointer border border-white/15 hover:border-[#FF004F] shadow-lg disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5 text-white" />
                 <span>{isGeneratingMockup ? "Generating Mockup..." : "Download Pitch Mockup (PNG)"}</span>
@@ -615,7 +615,7 @@ export default function LandingCreativeVisualizer() {
                       setHeadline("ACROSS KIGALI");
                     }
                   }}
-                  className={`py-2 rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer text-xs font-bold ${
+                  className={`py-2.5 min-h-[44px] rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer text-xs font-bold ${
                     tab === t.id ? "bg-white text-black font-black shadow-md" : "text-slate-400 hover:text-white"
                   }`}
                 >
@@ -649,7 +649,7 @@ export default function LandingCreativeVisualizer() {
                         setActiveStyle(s);
                         setUploadedMedia(null);
                       }}
-                      className={`w-full text-left px-4 py-2.5 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
+                      className={`w-full text-left px-4 py-2.5 min-h-[44px] rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
                         isSelected
                           ? "bg-white/10 border-white"
                           : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
@@ -754,7 +754,7 @@ export default function LandingCreativeVisualizer() {
                     <button
                       type="button"
                       onClick={() => setIsAudioMuted(!isAudioMuted)}
-                      className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
+                      className="px-3.5 py-2 min-h-[44px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-bold flex items-center gap-2 cursor-pointer"
                     >
                       {isAudioMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-400" />}
                       <span>{isAudioMuted ? "Unmute Commercial Audio" : "Audio Playing"}</span>
@@ -804,7 +804,7 @@ export default function LandingCreativeVisualizer() {
                         <button
                           type="button"
                           onClick={() => fileRef.current?.click()}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-[11px] font-bold uppercase hover:bg-white hover:text-black transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white/10 border border-white/20 text-white text-[11px] font-bold uppercase hover:bg-white hover:text-black transition-all cursor-pointer"
                         >
                           <RefreshCw className="w-3 h-3" />
                           <span>Replace</span>
@@ -815,7 +815,7 @@ export default function LandingCreativeVisualizer() {
                             setUploadedMedia(null);
                             setTab("styles");
                           }}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-slate-300 text-[11px] font-bold uppercase hover:bg-rose-500 hover:text-white transition-all cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white/[0.06] border border-white/10 text-slate-300 text-[11px] font-bold uppercase hover:bg-rose-500 hover:text-white transition-all cursor-pointer"
                         >
                           <X className="w-3 h-3" />
                           <span>Remove</span>
@@ -831,7 +831,7 @@ export default function LandingCreativeVisualizer() {
                       <button
                         type="button"
                         onClick={() => fileRef.current?.click()}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF004F] text-white text-xs font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all cursor-pointer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#FF004F] text-white text-xs font-black uppercase tracking-wider hover:bg-white hover:text-black transition-all cursor-pointer"
                       >
                         <Upload className="w-3.5 h-3.5" />
                         Choose Poster or Video
@@ -851,7 +851,7 @@ export default function LandingCreativeVisualizer() {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg"
+                className="w-full py-3.5 min-h-[44px] rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <MessageCircle className="w-4 h-4" />
@@ -860,7 +860,7 @@ export default function LandingCreativeVisualizer() {
 
               <a
                 href="#get-on-board"
-                className="w-full py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 min-h-[44px] rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <span>Book Kigali Fleet Space Now</span>
@@ -888,7 +888,7 @@ export default function LandingCreativeVisualizer() {
               <button
                 type="button"
                 onClick={() => setShowSpecsModal(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#FF004F] flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-white/10 hover:bg-[#FF004F] flex items-center justify-center text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -935,7 +935,7 @@ export default function LandingCreativeVisualizer() {
               <button
                 type="button"
                 onClick={copySpecsToClipboard}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white text-white hover:text-black font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-white/10 hover:bg-white text-white hover:text-black font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
               >
                 {copiedSpecs ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedSpecs ? "Copied to Clipboard!" : "Copy Spec Sheet"}</span>
@@ -944,7 +944,7 @@ export default function LandingCreativeVisualizer() {
               <button
                 type="button"
                 onClick={() => setShowSpecsModal(false)}
-                className="px-6 py-2.5 rounded-full bg-[#FF004F] hover:bg-[#d00040] text-white font-black text-xs uppercase tracking-wider cursor-pointer"
+                className="px-6 py-2.5 min-h-[44px] rounded-full bg-[#FF004F] hover:bg-[#d00040] text-white font-black text-xs uppercase tracking-wider cursor-pointer"
               >
                 Done
               </button>
