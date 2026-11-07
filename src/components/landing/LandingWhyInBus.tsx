@@ -187,277 +187,329 @@ export default function LandingWhyInBus() {
           </div>
         </div>
 
-        {/* ─── Why In-Bus Digital? Modern Bento Grid ─── */}
-        <div className="space-y-12 pt-8">
-          <div className="text-center space-y-3">
-            <span
-              className="text-[#FF004F] text-xs font-black uppercase tracking-[0.25em]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Strategic Media Advantage
-            </span>
-            <h2
-              className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Why In-Bus Digital?
-            </h2>
-            <p className="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
-              Transform passive transit minutes into high-recall brand engagement across Kigali.
-            </p>
-          </div>
-
-          {/* ══════════════════════════════════════════════════════════════
-              Bento Grid Layout: 7 Strategic Advantages (7+5 | 4+4+4 | 6+6)
-              ══════════════════════════════════════════════════════════════ */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6">
+        {/* ─── Why In-Bus Digital? Option 3: Two-Column Editorial Layout (Global Media Style) ─── */}
+        <div className="pt-8 sm:pt-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start">
             
-            {/* ── Card 1 (7 cols): Extended Dwell Time (Hero Bento Card) ── */}
-            <div className="lg:col-span-7 p-7 sm:p-9 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.16)] flex flex-col justify-between backdrop-blur-md relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF004F]/5 rounded-full blur-3xl pointer-events-none group-hover:bg-[#FF004F]/15 transition-all duration-500" />
+            {/* ══════════════════════════════════════════════════════════
+                Left Column (5 cols): Sticky Headline, Narrative & CTAs
+                ══════════════════════════════════════════════════════════ */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 sm:space-y-8">
               
-              <div className="space-y-4 relative z-10">
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
-                    <Clock className="w-6 h-6" />
+              <div className="space-y-4">
+                {/* Eyebrow Badge */}
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/20 backdrop-blur-xl">
+                  <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping shrink-0" />
+                  <span
+                    className="text-[10px] min-[380px]:text-xs font-black text-white uppercase tracking-[0.2em]"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Strategic Advantage
+                  </span>
+                </div>
+
+                {/* Editorial Headline */}
+                <h2
+                  className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.02]"
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  Why Brands
+                  <br />
+                  Choose
+                  <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-[#FF80A5]">
+                    In-Bus Digital.
+                  </span>
+                </h2>
+
+                <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal pt-2">
+                  Transform passive transit minutes into high-recall brand engagement across Kigali&apos;s public transport network.
+                </p>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  In-bus digital out-of-home combines the unskippable physical presence of public transit with the high-definition motion and trackable attribution of modern digital media.
+                </p>
+              </div>
+
+              {/* Quick Strategic Takeaways */}
+              <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-md space-y-3">
+                <div className="flex items-center gap-2.5 text-xs font-bold text-white">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                  <span>100% Captive Seated Environment</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs font-bold text-white">
+                  <span className="w-2 h-2 rounded-full bg-[#FF004F] shrink-0" />
+                  <span>0% Ad-Blocker or Phone Scroll Risk</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs font-bold text-white">
+                  <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
+                  <span>Direct QR Mobile Attribution</span>
+                </div>
+              </div>
+
+              {/* Pill Action Buttons */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <a
+                  href="#get-on-board"
+                  className="group px-7 py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider shadow-xl hover:shadow-[#FF004F]/40 transition-all duration-300 flex items-center justify-center gap-2.5 min-h-[44px]"
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  <span>Book A Campaign</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+                <a
+                  href="#route-coverage"
+                  className="px-6 py-3.5 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-bold text-xs uppercase tracking-wider backdrop-blur-xl transition-all duration-300 text-center min-h-[44px] flex items-center justify-center"
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  Explore Corridors
+                </a>
+              </div>
+
+            </div>
+
+            {/* ══════════════════════════════════════════════════════════
+                Right Column (7 cols): Vertical Stack of Numbered Cards
+                ══════════════════════════════════════════════════════════ */}
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+              
+              {/* Card 01: Captive Dwell Time */}
+              <div className="group relative p-6 sm:p-7 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,0,79,0.16)] backdrop-blur-md overflow-hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl sm:text-3xl font-black text-[#FF004F] font-mono tracking-tight">
+                      01
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
+                      <Clock className="w-5 h-5" />
+                    </div>
                   </div>
                   <span className="text-[10px] font-bold text-slate-300 bg-white/[0.06] px-3 py-1 rounded-full border border-white/15 uppercase tracking-wider font-mono">
                     45–90 MIN COMMUTE
                   </span>
                 </div>
 
-                <h3
-                  className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Captive Dwell Time
-                </h3>
-
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-xl">
-                  Kigali commuters spend 45 to 90 minutes seated on board per trip. Unlike roadside billboards glanced at for only 3 seconds through a moving window, your brand story commands sustained, uninterrupted attention throughout the journey.
-                </p>
-              </div>
-
-              {/* Visual Commute Timeline Bar */}
-              <div className="mt-8 pt-5 border-t border-white/10 space-y-2 relative z-10">
-                <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span className="font-bold text-slate-300">NYABUGOGO HUB</span>
-                  <span className="text-[#FF004F] font-bold flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping" />
-                    CAPTIVE JOURNEY
-                  </span>
-                  <span className="font-bold text-slate-300">KANOMBE AIRPORT</span>
+                <div className="mt-4 space-y-2">
+                  <h3
+                    className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Captive Dwell Time
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                    Kigali commuters spend 45 to 90 minutes seated on board per trip. Unlike roadside billboards glanced at for only 3 seconds through a moving car window, your brand message commands sustained, uninterrupted attention throughout the entire journey.
+                  </p>
                 </div>
-                <div className="relative h-2 w-full bg-white/10 rounded-full overflow-hidden">
-                  <div className="absolute top-0 left-0 h-full w-3/4 bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-cyan-400 rounded-full animate-pulse" />
-                </div>
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                  <span>100% Non-skippable in-cabin flight</span>
-                  <span className="text-emerald-400 font-bold font-mono">15× Roadside Retention</span>
+
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs">
+                  <span className="text-slate-400 font-medium text-[11px] sm:text-xs">Uninterrupted passenger journey</span>
+                  <span className="text-emerald-400 font-bold font-mono text-[11px] sm:text-xs">15× Roadside Retention</span>
                 </div>
               </div>
-            </div>
 
-            {/* ── Card 2 (5 cols): High Visibility (Hero Accent Card) ── */}
-            <div className="lg:col-span-5 p-7 sm:p-9 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.16)] flex flex-col justify-between backdrop-blur-md relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-500/15 transition-all duration-500" />
-              
-              <div className="space-y-4 relative z-10">
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
-                    <Eye className="w-6 h-6" />
+              {/* Card 02: Seated Eye-Level View */}
+              <div className="group relative p-6 sm:p-7 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,0,79,0.16)] backdrop-blur-md overflow-hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl sm:text-3xl font-black text-[#FF004F] font-mono tracking-tight">
+                      02
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
+                      <Eye className="w-5 h-5" />
+                    </div>
                   </div>
                   <span className="text-[10px] font-bold text-slate-300 bg-white/[0.06] px-3 py-1 rounded-full border border-white/15 uppercase tracking-wider font-mono">
                     0% OBSTRUCTION
                   </span>
                 </div>
 
-                <h3
-                  className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Seated Eye-Level View
-                </h3>
-
-                <p className="text-sm text-slate-300 leading-relaxed font-normal">
-                  Screens are mounted directly at seated eye level inside the passenger cabin. Zero physical obstacles, zero background noise, and 100% immune to digital ad blockers or phone swipes.
-                </p>
-              </div>
-
-              {/* Visual Sightline Badge */}
-              <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between relative z-10">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="text-xs font-mono text-slate-300">Natural Passenger Sightline</span>
+                <div className="mt-4 space-y-2">
+                  <h3
+                    className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Seated Eye-Level View
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                    Screens are mounted directly at seated eye level inside the passenger cabin. Zero physical obstacles, zero background noise, and 100% immune to digital ad blockers or phone swipes.
+                  </p>
                 </div>
-                <span className="text-[11px] font-black text-[#FF004F] bg-[#FF004F]/10 px-3 py-1 rounded-full border border-[#FF004F]/25 font-mono">
-                  100% IN-CABIN
-                </span>
-              </div>
-            </div>
 
-            {/* ── Card 3 (4 cols): Repeated Exposure ── */}
-            <div className="lg:col-span-4 p-7 sm:p-8 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.16)] flex flex-col justify-between backdrop-blur-md relative overflow-hidden group">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
-                    <Repeat className="w-5 h-5" />
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs">
+                  <span className="text-slate-400 font-medium text-[11px] sm:text-xs">Natural passenger sightline</span>
+                  <span className="text-[#FF004F] font-bold font-mono text-[11px] sm:text-xs">100% In-Cabin View</span>
+                </div>
+              </div>
+
+              {/* Card 03: Repeated Daily Exposure */}
+              <div className="group relative p-6 sm:p-7 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,0,79,0.16)] backdrop-blur-md overflow-hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl sm:text-3xl font-black text-[#FF004F] font-mono tracking-tight">
+                      03
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
+                      <Repeat className="w-5 h-5" />
+                    </div>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-400 bg-white/[0.05] px-2.5 py-1 rounded-full border border-white/10 uppercase tracking-wider font-mono">
+                  <span className="text-[10px] font-bold text-slate-400 bg-white/[0.05] px-3 py-1 rounded-full border border-white/10 uppercase tracking-wider font-mono">
                     HIGH RECALL
                   </span>
                 </div>
 
-                <h3
-                  className="text-lg sm:text-xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Repeated Daily Exposure
-                </h3>
+                <div className="mt-4 space-y-2">
+                  <h3
+                    className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Repeated Daily Exposure
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                    Reinforce brand messaging across daily commuter journeys morning and evening, building compound brand recall among upwardly mobile consumers.
+                  </p>
+                </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed font-normal">
-                  Reinforce brand messaging across daily commuter journeys morning and evening, turning passive passengers into active consumers.
-                </p>
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400 text-[11px] sm:text-xs">Morning commute + evening return</span>
+                  <span className="text-white font-bold text-[11px] sm:text-xs">2× Daily Frequency</span>
+                </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">AM Peak + PM Peak</span>
-                <span className="text-white font-bold">2× Daily Frequency</span>
-              </div>
-            </div>
-
-            {/* ── Card 4 (4 cols): Dynamic Content ── */}
-            <div className="lg:col-span-4 p-7 sm:p-8 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.16)] flex flex-col justify-between backdrop-blur-md relative overflow-hidden group">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
-                    <Sparkles className="w-5 h-5" />
+              {/* Card 04: Dynamic Full HD Motion */}
+              <div className="group relative p-6 sm:p-7 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,0,79,0.16)] backdrop-blur-md overflow-hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl sm:text-3xl font-black text-[#FF004F] font-mono tracking-tight">
+                      04
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-400 bg-white/[0.05] px-2.5 py-1 rounded-full border border-white/10 uppercase tracking-wider font-mono">
+                  <span className="text-[10px] font-bold text-slate-400 bg-white/[0.05] px-3 py-1 rounded-full border border-white/10 uppercase tracking-wider font-mono">
                     FULL HD 1080P
                   </span>
                 </div>
 
-                <h3
-                  className="text-lg sm:text-xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Dynamic Full HD Motion
-                </h3>
+                <div className="mt-4 space-y-2">
+                  <h3
+                    className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Dynamic Full HD Motion
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                    Capture attention through rich video, motion graphics, and synchronized digital creatives that bring brand stories to life beyond static print billboards.
+                  </p>
+                </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed font-normal">
-                  Capture attention through rich video, motion graphics, and digital creatives that bring brand stories to life inside modern fleet cabins.
-                </p>
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400 text-[11px] sm:text-xs">Sound &amp; motion synchronized</span>
+                  <span className="text-cyan-400 font-bold text-[11px] sm:text-xs">Full HD Motion</span>
+                </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">Visual &amp; Audio</span>
-                <span className="text-cyan-400 font-bold">Sound &amp; Motion</span>
-              </div>
-            </div>
-
-            {/* ── Card 5 (4 cols): Targeted Coverage ── */}
-            <div className="lg:col-span-4 p-7 sm:p-8 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.16)] flex flex-col justify-between backdrop-blur-md relative overflow-hidden group">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
-                    <MapPin className="w-5 h-5" />
+              {/* Card 05: Targeted Corridor Coverage */}
+              <div className="group relative p-6 sm:p-7 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,0,79,0.16)] backdrop-blur-md overflow-hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl sm:text-3xl font-black text-[#FF004F] font-mono tracking-tight">
+                      05
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
+                      <MapPin className="w-5 h-5" />
+                    </div>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-400 bg-white/[0.05] px-2.5 py-1 rounded-full border border-white/10 uppercase tracking-wider font-mono">
+                  <span className="text-[10px] font-bold text-slate-400 bg-white/[0.05] px-3 py-1 rounded-full border border-white/10 uppercase tracking-wider font-mono">
                     9 KEY CORRIDORS
                   </span>
                 </div>
 
-                <h3
-                  className="text-lg sm:text-xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Targeted Corridor Coverage
-                </h3>
+                <div className="mt-4 space-y-2">
+                  <h3
+                    className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Targeted Corridor Coverage
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                    Target selected transit lines and commercial sectors across Kigali—from Nyabugogo's commercial trading hub to Kacyiru's offices and Kanombe Airport.
+                  </p>
+                </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed font-normal">
-                  Target selected commuter lines and commercial sectors across Kigali—connecting Nyabugogo, CBD, Kimironko, and the Airport.
-                </p>
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400 text-[11px] sm:text-xs">Demographic fleet segmentation</span>
+                  <span className="text-white font-bold text-[11px] sm:text-xs">Citywide Precision</span>
+                </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono">
-                <span className="text-slate-400">Arterial Network</span>
-                <span className="text-white font-bold">Citywide Precision</span>
-              </div>
-            </div>
-
-            {/* ── Card 6 (6 cols): Cost-Effective Reach ── */}
-            <div className="lg:col-span-6 p-7 sm:p-9 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.16)] flex flex-col justify-between backdrop-blur-md relative overflow-hidden group">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
-                    <TrendingUp className="w-6 h-6" />
+              {/* Card 06: Cost-Effective Reach */}
+              <div className="group relative p-6 sm:p-7 rounded-[2rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,0,79,0.16)] backdrop-blur-md overflow-hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl sm:text-3xl font-black text-[#FF004F] font-mono tracking-tight">
+                      06
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#FF004F] group-hover:text-white transition-all duration-300">
+                      <TrendingUp className="w-5 h-5" />
+                    </div>
                   </div>
                   <span className="text-[10px] font-bold text-slate-300 bg-white/[0.06] px-3 py-1 rounded-full border border-white/15 uppercase tracking-wider font-mono">
                     SCALABLE PLANS
                   </span>
                 </div>
 
-                <h3
-                  className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Cost-Effective Reach
-                </h3>
+                <div className="mt-4 space-y-2">
+                  <h3
+                    className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Cost-Effective Reach
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                    Flexible digital advertising packages designed around your campaign objectives and budget. Zero printing lead times, zero poster damage, and instant creative flighting.
+                  </p>
+                </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed font-normal">
-                  Flexible digital advertising packages designed around your campaign objectives and budget. Zero printing lead times, zero poster damage, and instant campaign updates.
-                </p>
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400 text-[11px] sm:text-xs">Zero print waste &amp; fast setup</span>
+                  <span className="text-emerald-400 font-bold text-[11px] sm:text-xs">High CPM Efficiency</span>
+                </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[11px] font-medium">
-                  Zero Print Costs
-                </span>
-                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[11px] font-medium">
-                  Instant Flighting
-                </span>
-                <span className="px-3 py-1 rounded-full bg-[#FF004F]/15 text-[#FF004F] border border-[#FF004F]/30 font-bold text-[11px] font-mono">
-                  High CPM Efficiency
-                </span>
-              </div>
-            </div>
-
-            {/* ── Card 7 (6 cols): Measurable Engagement & QR Action ── */}
-            <div className="lg:col-span-6 p-7 sm:p-9 rounded-[2rem] bg-gradient-to-br from-[#0A0F1D]/90 via-[#121A2F]/90 to-[#0A0F1D]/90 border border-[#FF004F]/40 hover:border-[#FF004F] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.22)] flex flex-col justify-between backdrop-blur-md relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF004F]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#FF004F]/20 transition-all duration-500" />
-              
-              <div className="space-y-4 relative z-10">
-                <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FF004F] text-white flex items-center justify-center group-hover:scale-110 shadow-lg shadow-[#FF004F]/30 transition-all duration-300">
-                    <QrCode className="w-6 h-6" />
+              {/* Card 07: Measurable Digital Attribution */}
+              <div className="group relative p-6 sm:p-7 rounded-[2rem] bg-gradient-to-br from-[#0A0F1D]/90 via-[#121A2F]/90 to-[#0A0F1D]/90 border border-[#FF004F]/40 hover:border-[#FF004F] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.22)] backdrop-blur-md overflow-hidden">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <span className="text-2xl sm:text-3xl font-black text-[#FF004F] font-mono tracking-tight">
+                      07
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F] text-white flex items-center justify-center group-hover:scale-110 shadow-lg shadow-[#FF004F]/30 transition-all duration-300">
+                      <QrCode className="w-5 h-5" />
+                    </div>
                   </div>
                   <span className="text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/25 uppercase tracking-wider font-mono">
                     DIRECT ACTION &amp; ROI
                   </span>
                 </div>
 
-                <h3
-                  className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  Measurable Engagement
-                </h3>
-
-                <p className="text-sm text-slate-300 leading-relaxed font-normal">
-                  Turn seated transit attention into direct digital action. Feature dynamic QR codes, promotional coupons, app download prompts, and trackable links with clear attribution.
-                </p>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between relative z-10 text-xs">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                  <span className="text-slate-300 font-medium text-[11px] sm:text-xs">Seamless Mobile Handoff</span>
+                <div className="mt-4 space-y-2">
+                  <h3
+                    className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    Measurable Digital Attribution
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                    Turn seated transit attention into direct digital action. Feature dynamic QR codes, promotional coupons, app download prompts, and trackable links with real-time analytics.
+                  </p>
                 </div>
-                <span className="text-[11px] font-mono text-emerald-400 font-bold bg-emerald-400/10 px-3 py-1 rounded-full border border-emerald-400/20">
-                  Trackable Scan Rates
-                </span>
+
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs">
+                  <span className="text-slate-300 font-medium text-[11px] sm:text-xs">Seamless mobile handoff</span>
+                  <span className="text-emerald-400 font-bold font-mono text-[11px] sm:text-xs">Trackable Scan Rates</span>
+                </div>
               </div>
+
             </div>
 
           </div>
