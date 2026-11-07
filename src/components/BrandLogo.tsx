@@ -129,7 +129,7 @@ export default function BrandLogo({
 
   if (href) {
     return (
-      <Link href={href} className="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF004F] rounded-lg">
+      <Link href={href} className="inline-flex items-center min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF004F] rounded-lg">
         {content}
       </Link>
     );

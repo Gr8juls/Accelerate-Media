@@ -58,7 +58,7 @@ export default function LandingNavbar() {
               <a
                 key={link.label}
                 href={link.href}
-                className="px-3.5 py-2 rounded-full text-[11px] font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-200 whitespace-nowrap"
+                className="px-3.5 py-2 min-h-[44px] inline-flex items-center rounded-full text-[11px] font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-200 whitespace-nowrap"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 {link.label}
@@ -69,7 +69,7 @@ export default function LandingNavbar() {
           {/* Solid Pill CTA inside the capsule (Global Media Style) */}
           <a
             href="#get-on-board"
-            className="group px-5 py-2.5 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white shadow-lg hover:shadow-[#FF004F]/40 transition-all duration-300 uppercase tracking-wider flex items-center gap-2 whitespace-nowrap"
+            className="group px-5 py-2.5 min-h-[44px] rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white shadow-lg hover:shadow-[#FF004F]/40 transition-all duration-300 uppercase tracking-wider flex items-center gap-2 whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span>Get On Board</span>
@@ -81,7 +81,7 @@ export default function LandingNavbar() {
         <div className="hidden sm:flex lg:hidden items-center gap-2">
           <a
             href="#get-on-board"
-            className="px-5 py-2 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white uppercase tracking-wider transition-colors whitespace-nowrap"
+            className="px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white uppercase tracking-wider transition-colors whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Get On Board
@@ -89,7 +89,7 @@ export default function LandingNavbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 text-white rounded-full bg-white/10 border border-white/15 backdrop-blur-md"
+            className="min-h-[44px] min-w-[44px] p-2.5 text-white rounded-full bg-white/10 border border-white/15 backdrop-blur-md flex items-center justify-center cursor-pointer"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -100,7 +100,7 @@ export default function LandingNavbar() {
         <div className="flex sm:hidden items-center gap-2 shrink-0">
           <a
             href="#get-on-board"
-            className="hidden min-[360px]:inline-flex px-3.5 py-2 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white uppercase tracking-wider transition-colors min-h-[40px] items-center"
+            className="hidden min-[360px]:inline-flex px-3.5 py-2 rounded-full text-[11px] font-black text-black bg-white hover:bg-[#FF004F] hover:text-white uppercase tracking-wider transition-colors min-h-[44px] items-center"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Get On Board
@@ -127,7 +127,7 @@ export default function LandingNavbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-bold text-slate-200 hover:text-[#FF004F] px-4 py-3 rounded-2xl hover:bg-white/5 transition-all"
+                className="text-sm font-bold text-slate-200 hover:text-[#FF004F] px-4 py-3 min-h-[44px] flex items-center rounded-2xl hover:bg-white/5 transition-all"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 {link.label}
@@ -139,7 +139,7 @@ export default function LandingNavbar() {
               href="https://wa.me/250796883398"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 py-3.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-xs uppercase"
+              className="flex items-center justify-center gap-2 py-3.5 min-h-[44px] rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-xs uppercase"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Chat on WhatsApp</span>
@@ -147,7 +147,7 @@ export default function LandingNavbar() {
             <a
               href="#get-on-board"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-3.5 rounded-full bg-white text-black hover:bg-[#FF004F] hover:text-white font-black text-xs uppercase tracking-wider transition-all"
+              className="flex items-center justify-center gap-2 py-3.5 min-h-[44px] rounded-full bg-white text-black hover:bg-[#FF004F] hover:text-white font-black text-xs uppercase tracking-wider transition-all"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Get On Board</span>

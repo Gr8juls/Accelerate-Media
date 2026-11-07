@@ -299,7 +299,7 @@ export default function KigaliRouteMap() {
             <button
               type="button"
               onClick={() => setViewMode("telemetry")}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                 viewMode === "telemetry"
                   ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/30"
                   : "text-slate-400 hover:text-white"
@@ -312,7 +312,7 @@ export default function KigaliRouteMap() {
             <button
               type="button"
               onClick={() => setViewMode("poster")}
-              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2.5 min-h-[44px] rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                 viewMode === "poster"
                   ? "bg-[#FF004F] text-white shadow-lg shadow-[#FF004F]/30"
                   : "text-slate-400 hover:text-white"
@@ -677,10 +677,30 @@ export default function KigaliRouteMap() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30" />
               
-              {/* Terminal Code Badge */}
-              <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-wider">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>{activeRoute.terminalCode}</span>
+              {/* Top Status Bar: Terminal Badge + Official Brand Logo Pill */}
+              <div className="absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 flex items-center justify-between gap-2 pointer-events-none z-10">
+                {/* Terminal Code Badge */}
+                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[9px] sm:text-[10px] font-black text-white uppercase tracking-wider shrink-0">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{activeRoute.terminalCode}</span>
+                </div>
+
+                {/* Brand Logo Watermark */}
+                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-white shadow-lg shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/accelerate-symbol.png"
+                    alt="Accelerate Media"
+                    className="w-3.5 h-3.5 object-contain"
+                  />
+                  <span
+                    className="text-[9px] sm:text-[9.5px] font-black tracking-wider uppercase text-white"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    <span className="hidden min-[380px]:inline">Accelerate </span>
+                    <span className="text-[#FF004F]">Network</span>
+                  </span>
+                </div>
               </div>
 
               {/* Active Hub Details at bottom of photo */}
@@ -801,7 +821,7 @@ export default function KigaliRouteMap() {
           <div className="p-4 rounded-2xl bg-[#060913] border border-white/10 flex flex-col justify-center">
             <a
               href="#get-on-board"
-              className="w-full py-2.5 rounded-xl bg-white hover:bg-[#FF004F] text-black hover:text-white text-[11px] font-black uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition-all shadow-xl cursor-pointer"
+              className="w-full py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-[#FF004F] text-black hover:text-white text-[11px] font-black uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition-all shadow-xl cursor-pointer"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Book {activeRoute.destination} Flight</span>

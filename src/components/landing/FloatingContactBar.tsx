@@ -68,7 +68,7 @@ export default function FloatingContactBar() {
             onClick={handleEnquireClick}
             aria-label="Enquire about advertising"
             title="Enquire"
-            className="group h-10 w-10 sm:w-auto px-0 sm:px-4 rounded-full bg-black hover:bg-[#FF004F] text-white text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center sm:justify-start gap-2 border border-white/20 hover:border-[#FF004F] shadow-md shrink-0 active:scale-95 whitespace-nowrap"
+            className="group min-h-[44px] min-w-[44px] h-11 w-11 sm:w-auto px-0 sm:px-4 rounded-full bg-black hover:bg-[#FF004F] text-white text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center sm:justify-start gap-2 border border-white/20 hover:border-[#FF004F] shadow-md shrink-0 active:scale-95 whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <Mail className="w-4 h-4 text-white shrink-0" />
@@ -80,7 +80,7 @@ export default function FloatingContactBar() {
             href="tel:+250796883398"
             aria-label="Call Accelerate Media at +250 796 883 398"
             title="Call us"
-            className="group h-10 w-10 sm:w-auto px-0 sm:px-4 rounded-full bg-black hover:bg-white text-white hover:text-black text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center sm:justify-start gap-2 border border-white/20 hover:border-white shadow-md shrink-0 active:scale-95 whitespace-nowrap"
+            className="group min-h-[44px] min-w-[44px] h-11 w-11 sm:w-auto px-0 sm:px-4 rounded-full bg-black hover:bg-white text-white hover:text-black text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center sm:justify-start gap-2 border border-white/20 hover:border-white shadow-md shrink-0 active:scale-95 whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <Phone className="w-4 h-4 text-white group-hover:text-black transition-colors shrink-0" />
@@ -94,7 +94,7 @@ export default function FloatingContactBar() {
             rel="noopener noreferrer"
             aria-label="Customer support via WhatsApp"
             title="Customer support"
-            className="group h-10 px-3.5 sm:px-4 rounded-full bg-black hover:bg-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border border-white/20 hover:border-[#25D366] shadow-md shrink-0 active:scale-95 whitespace-nowrap"
+            className="group min-h-[44px] h-11 px-3.5 sm:px-4 rounded-full bg-black hover:bg-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border border-white/20 hover:border-[#25D366] shadow-md shrink-0 active:scale-95 whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <MessageSquare className="w-4 h-4 text-white shrink-0" />
