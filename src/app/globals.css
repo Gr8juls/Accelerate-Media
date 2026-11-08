@@ -22,7 +22,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   color-scheme: dark;
 }
 
@@ -59,11 +59,9 @@ h1, h2, h3, h4, h5, h6 {
   background: #FF004F;
 }
 
-/* ─── Performance: promote static decorative blur orbs off main thread ─── */
-.perf-blur-orb {
-  will-change: transform;
-  contain: layout style;
-  transform: translateZ(0);
+/* ─── Performance: smooth native momentum scrolling ─── */
+body {
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ─── Performance: skip rendering below-fold sections until approached ─── */

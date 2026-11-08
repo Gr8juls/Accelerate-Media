@@ -60,9 +60,9 @@ export default function LandingWhyInBus() {
   return (
     <section id="why-in-bus" className="relative pt-24 sm:pt-28 pb-24 md:pb-36 bg-[#060913] overflow-hidden">
       
-      {/* ─── Ambient Glow Accents Across Canvas ─── */}
-      <div className="perf-blur-orb absolute top-12 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="perf-blur-orb absolute top-1/3 -left-20 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none" />
+      {/* ─── Ambient Glow Accents Across Canvas (Hardware-accelerated radial gradients, 0 Gaussian blur cost) ─── */}
+      <div className="absolute top-12 right-0 w-[500px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.12)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute top-1/3 -left-20 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.12)_0%,transparent_70%)] pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40" />
 
       {/* ════════════════════════════════════════════════════════════════════════
@@ -109,7 +109,7 @@ export default function LandingWhyInBus() {
           <div className="relative z-20 max-w-4xl space-y-4 sm:space-y-6">
             
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-black/50 border border-white/20 backdrop-blur-xl shadow-xl max-w-full">
+            <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-black/70 border border-white/20 shadow-xl max-w-full">
               <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse shrink-0" />
               <span
                 className="text-[10px] min-[380px]:text-xs font-black text-white uppercase tracking-[0.15em] sm:tracking-[0.2em]"
@@ -132,7 +132,7 @@ export default function LandingWhyInBus() {
           </div>
 
           {/* Stage 1 Bottom-Right Live Fleet Marker */}
-          <div className="absolute bottom-6 right-6 sm:bottom-10 sm:right-12 z-20 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-[11px] font-mono text-white/90">
+          <div className="absolute bottom-6 right-6 sm:bottom-10 sm:right-12 z-20 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/80 border border-white/15 text-[11px] font-mono text-white/90">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             <span>LIVE KIGALI FLEET REEL</span>
           </div>
@@ -154,13 +154,13 @@ export default function LandingWhyInBus() {
         <div className="text-center max-w-3xl mx-auto space-y-4 sm:space-y-6">
           
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/[0.08] border border-white/20 backdrop-blur-xl">
+          <div className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#0A0F1D] border border-white/20">
             <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse shrink-0" />
             <span
               className="text-[10px] min-[380px]:text-xs font-black text-white uppercase tracking-[0.15em] sm:tracking-[0.2em]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              Why This Medium.
+              Strategic Media Advantage
             </span>
           </div>
 
@@ -169,15 +169,16 @@ export default function LandingWhyInBus() {
             className="text-2xl min-[380px]:text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.08] break-words"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Why In-Bus?<br />
+            Why Brands Choose{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-[#FF80A5]">
-              Here&apos;s the case.
+              In-Bus Digital.
             </span>
           </h2>
 
           {/* Subtitle / Lead Paragraph */}
           <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal px-2">
-            Kigali&apos;s commuters spend 45 to 90 minutes on these buses every day. They&apos;re seated, the screen is in front of them, and there&apos;s no skip button. That&apos;s the opportunity — full-HD video, eye-level, non-skippable, across nine key routes.
+            Transform passive transit minutes into high-recall brand engagement across Kigali&apos;s public transport network.
+            With commuters spending 45 to 90 minutes seated on board daily, our high-definition in-bus screens command 100% captive, seated eye-level attention that no ad blocker or phone scroll can skip.
           </p>
 
           {/* Primary Action Buttons (Exactly Once in this Section) */}
@@ -192,7 +193,7 @@ export default function LandingWhyInBus() {
             </a>
             <a
               href="#route-coverage"
-              className="px-7 sm:px-10 py-3.5 sm:py-4 rounded-full bg-white/[0.08] hover:bg-white/15 border border-white/20 text-white font-bold text-xs uppercase tracking-wider backdrop-blur-xl transition-all duration-300 text-center min-h-[44px] flex items-center justify-center"
+              className="px-7 sm:px-10 py-3.5 sm:py-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 text-center min-h-[44px] flex items-center justify-center"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               Explore Route Network
@@ -203,7 +204,7 @@ export default function LandingWhyInBus() {
 
         {/* ─── 4-Metric DOOH Proof Ribbon ─── */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 pt-2 border-t border-white/10">
-          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md text-center hover:border-white/20 transition-colors">
+          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-[#0C1222] border border-white/10 text-center hover:border-white/20 transition-colors">
             <div className="text-2xl sm:text-4xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
               850K+
             </div>
@@ -211,15 +212,15 @@ export default function LandingWhyInBus() {
               Monthly Impressions
             </div>
           </div>
-          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md text-center hover:border-[#FF004F]/40 transition-colors">
+          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-[#0C1222] border border-white/10 text-center hover:border-[#FF004F]/40 transition-colors">
             <div className="text-2xl sm:text-4xl font-black text-[#FF004F] tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
               45–90m
             </div>
             <div className="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1 leading-tight">
-              Avg. Time Per Journey
+              Captive Dwell Time
             </div>
           </div>
-          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md text-center hover:border-white/20 transition-colors">
+          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-[#0C1222] border border-white/10 text-center hover:border-white/20 transition-colors">
             <div className="text-2xl sm:text-4xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
               100%
             </div>
@@ -227,12 +228,12 @@ export default function LandingWhyInBus() {
               Seated Eye-Level View
             </div>
           </div>
-          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md text-center hover:border-emerald-400/40 transition-colors">
+          <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-[#0C1222] border border-white/10 text-center hover:border-emerald-400/40 transition-colors">
             <div className="text-2xl sm:text-4xl font-black text-emerald-400 tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
               0%
             </div>
             <div className="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1 leading-tight">
-              Can&apos;t Skip, Can&apos;t Block
+              Ad-Blocker or Skip Risk
             </div>
           </div>
         </div>
@@ -241,7 +242,7 @@ export default function LandingWhyInBus() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
           
           {/* Pillar 01: 100% Captive Dwell Time */}
-          <div className="group relative p-5 sm:p-7 lg:p-8 rounded-[1.75rem] sm:rounded-[2.25rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.18)] backdrop-blur-md flex flex-col justify-between overflow-hidden">
+          <div className="group relative p-5 sm:p-7 lg:p-8 rounded-[1.75rem] sm:rounded-[2.25rem] bg-[#0A0F1D] border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.18)] flex flex-col justify-between overflow-hidden">
             <div className="space-y-5 sm:space-y-6">
               
               {/* Header: Number, Icon, Category Badge */}
@@ -263,10 +264,10 @@ export default function LandingWhyInBus() {
                   className="text-xl sm:text-2xl lg:text-3xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
                   style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
-                  Avg. Time Per Journey
+                  Captive Dwell Time
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  Kigali commuters spend 45 to 90 minutes sitting directly in front of our screens. A billboard on the roadside gets a glance — maybe 3 seconds at 60km/h. Inside the bus, there&apos;s no scrolling away.
+                  Kigali commuters spend 45 to 90 minutes seated directly facing our screens. Unlike roadside billboards glanced at for only 3 seconds through a moving car window, transit digital commands sustained, uninterrupted attention throughout the entire journey.
                 </p>
               </div>
 
@@ -309,7 +310,7 @@ export default function LandingWhyInBus() {
           </div>
 
           {/* Pillar 02: High-Frequency Kigali Reach */}
-          <div className="group relative p-5 sm:p-7 lg:p-8 rounded-[1.75rem] sm:rounded-[2.25rem] bg-[#0A0F1D]/85 border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.18)] backdrop-blur-md flex flex-col justify-between overflow-hidden">
+          <div className="group relative p-5 sm:p-7 lg:p-8 rounded-[1.75rem] sm:rounded-[2.25rem] bg-[#0A0F1D] border border-white/10 hover:border-[#FF004F]/60 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.18)] flex flex-col justify-between overflow-hidden">
             <div className="space-y-5 sm:space-y-6">
               
               {/* Header: Number, Icon, Category Badge */}
@@ -334,7 +335,7 @@ export default function LandingWhyInBus() {
                   High-Frequency Reach
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  Reinforce your message twice a day, every working day. Nine routes out of Nyabugogo, through the CBD, Kacyiru, and Kanombe — your brand showing up where the same people travel every morning and evening.
+                  Reinforce your message across daily commuter journeys morning and evening. With 9 arterial corridors radiating from Nyabugogo through the CBD, Kacyiru, and Kanombe, build compound top-of-mind recall among upwardly mobile consumers.
                 </p>
               </div>
 
@@ -367,7 +368,7 @@ export default function LandingWhyInBus() {
           </div>
 
           {/* Pillar 03: Dynamic Full HD & Attribution */}
-          <div className="group relative p-5 sm:p-7 lg:p-8 rounded-[1.75rem] sm:rounded-[2.25rem] bg-gradient-to-br from-[#0A0F1D]/90 via-[#121A2F]/90 to-[#0A0F1D]/90 border border-[#FF004F]/40 hover:border-[#FF004F] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.22)] backdrop-blur-md flex flex-col justify-between overflow-hidden">
+          <div className="group relative p-5 sm:p-7 lg:p-8 rounded-[1.75rem] sm:rounded-[2.25rem] bg-gradient-to-br from-[#0A0F1D] via-[#121A2F] to-[#0A0F1D] border border-[#FF004F]/40 hover:border-[#FF004F] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(255,0,79,0.22)] flex flex-col justify-between overflow-hidden">
             <div className="space-y-5 sm:space-y-6">
               
               {/* Header: Number, Icon, Category Badge */}
@@ -392,7 +393,7 @@ export default function LandingWhyInBus() {
                   Full HD &amp; Attribution
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  Passengers can scan your QR code right there in the seat. Download your app, visit your offer, register — without waiting to get home and remember. 1080p video, scannable codes, same-day campaign updates.
+                  Turn seated transit attention into direct digital action. Feature dynamic QR codes, app download prompts, and promotional links with synchronized 1080p video—backed by instant flighting and zero print lead times.
                 </p>
               </div>
 
@@ -431,7 +432,7 @@ export default function LandingWhyInBus() {
         </div>
 
         {/* ─── Closer / Creed Banner (Smooth Transition to Route Coverage) ─── */}
-        <div className="p-8 sm:p-12 rounded-[2.5rem] bg-gradient-to-r from-[#FF004F]/20 via-[#FF004F]/10 to-transparent border border-[#FF004F]/40 flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-xl">
+        <div className="p-8 sm:p-12 rounded-[2.5rem] bg-gradient-to-r from-[#FF004F]/20 via-[#FF004F]/10 to-[#0A0F1D] border border-[#FF004F]/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="space-y-2 text-center md:text-left">
             <span className="text-[10px] font-black text-[#FF004F] uppercase tracking-[0.25em]">
               THE ACCELERATE MEDIA CREED
@@ -440,10 +441,10 @@ export default function LandingWhyInBus() {
               className="text-2xl sm:text-4xl font-black text-white italic tracking-tight"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              &ldquo;Rwanda moves. Your brand should too.&rdquo;
+              &ldquo;Every Journey Is An Opportunity.&rdquo;
             </div>
             <p className="text-xs sm:text-sm text-slate-300 font-normal">
-              850,000+ daily commuters across nine Kigali routes — waiting for a brand worth noticing.
+              Connecting Rwanda&apos;s leading brands with over 850,000 monthly transit passengers.
             </p>
           </div>
 

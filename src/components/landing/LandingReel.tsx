@@ -30,7 +30,7 @@ export default function LandingReel() {
           aria-label="Kigali transit fleet reel"
           className="absolute inset-0 h-full w-full object-cover object-center brightness-[0.70] contrast-105"
         >
-          <source src="/media/hero-reel.mp4" type="video/mp4" />
+          <source src="/media/hero-reel-web.mp4" type="video/mp4" />
         </video>
       )}
 

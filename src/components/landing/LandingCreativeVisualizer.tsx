@@ -288,14 +288,14 @@ export default function LandingCreativeVisualizer() {
   return (
     <section id="creative-visualizer" className="py-24 md:py-32 bg-[#060913] relative overflow-hidden">
 
-      {/* Ambient background glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[#FF004F]/10 rounded-full blur-[200px] pointer-events-none" />
+      {/* Ambient background glow — hardware accelerated radial gradient, 0 blur */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.10)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
 
         {/* ─── Section Header ─── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em]">
             <Sparkles className="w-3.5 h-3.5 text-[#FF004F]" />
             In-Bus Screen Visualizer
           </div>
@@ -388,7 +388,7 @@ export default function LandingCreativeVisualizer() {
                     <div className="relative w-full h-full bg-black">
                       <video
                         ref={videoRef}
-                        src={uploadedMedia?.isVideo ? uploadedMedia.url : "/media/hero-reel.mp4"}
+                        src={uploadedMedia?.isVideo ? uploadedMedia.url : "/media/hero-reel-web.mp4"}
                         poster="/media/video-thumbnail.png"
                         autoPlay
                         loop
@@ -530,7 +530,7 @@ export default function LandingCreativeVisualizer() {
               <button
                 type="button"
                 onClick={() => setNight(!night)}
-                className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-full bg-black/70 border border-white/20 text-xs font-bold text-white hover:bg-white hover:text-black transition-colors cursor-pointer backdrop-blur-md"
+                className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-full bg-black/85 border border-white/20 text-xs font-bold text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
               >
                 {night
                   ? <><Moon className="w-3.5 h-3.5 text-cyan-400" /><span>Night Commute</span></>
@@ -540,10 +540,10 @@ export default function LandingCreativeVisualizer() {
 
               {/* ── Drag & Drop / Upload Hint ── */}
               <div className="absolute bottom-4 inset-x-0 flex justify-center z-30 pointer-events-none">
-                <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold backdrop-blur-md border transition-all ${
+                <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${
                   isDragging
                     ? "bg-[#FF004F] text-white border-[#FF004F]"
-                    : "bg-black/70 text-slate-300 border-white/20"
+                    : "bg-black/85 text-slate-300 border-white/20"
                 }`}>
                   <Upload className="w-3.5 h-3.5 text-[#FF004F]" />
                   <span>{isDragging ? "Drop poster or video here" : "Click screen or drag creative here"}</span>
@@ -792,7 +792,7 @@ export default function LandingCreativeVisualizer() {
                             className="w-full h-full object-cover"
                           />
                         )}
-                        <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-[9px] font-mono text-emerald-400 border border-emerald-400/30">
+                        <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/85 text-[9px] font-mono text-emerald-400 border border-emerald-400/30">
                           {uploadedMedia.isVideo ? "MP4 VIDEO" : "16:9 STILL"}
                         </div>
                       </div>

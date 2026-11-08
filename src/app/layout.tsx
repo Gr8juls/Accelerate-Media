@@ -157,7 +157,7 @@ export default function RootLayout({
   return (
     <html 
       lang="en" 
-      className={`${montserrat.variable} ${inter.variable} h-full antialiased scroll-smooth`}
+      className={`${montserrat.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
         <script

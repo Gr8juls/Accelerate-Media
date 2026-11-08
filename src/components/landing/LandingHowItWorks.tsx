@@ -4,20 +4,20 @@ const STEPS = [
   {
     num: "01",
     icon: Target,
-    title: "Pick Your Routes",
-    desc: "Tell us which corridors matter to your brand. We'll walk you through what's available and what's already taken.",
+    title: "Reserve Your Corridor",
+    desc: "Select your priority routes across Kigali and lock in introductory founding partner rates before public slots release.",
   },
   {
     num: "02",
     icon: Palette,
-    title: "See It Before It Runs",
-    desc: "Bring your creative to our Kigali office. We'll play it on the actual hardware so there are no surprises on launch day.",
+    title: "Hardware Simulation",
+    desc: "Preview and optimize your 1080p video commercial on physical screen hardware in our Kigali demonstration room.",
   },
   {
     num: "03",
     icon: Send,
-    title: "Go Live",
-    desc: "Your ad starts running the day Phase 1 launches. You get a GPS-verified log of every single play.",
+    title: "Broadcast On Day One",
+    desc: "Your campaign airs across the bus fleet the moment Phase 1 launches, with audit-ready GPS proof-of-play.",
   },
 ];
 
@@ -25,7 +25,7 @@ export default function LandingHowItWorks() {
   return (
     <section id="how-it-works" className="py-24 md:py-32 bg-[#080C16] relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <div className="perf-blur-orb absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#FF004F]/[0.04] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.06)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-16">
 
@@ -41,11 +41,11 @@ export default function LandingHowItWorks() {
             className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[0.92]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Simple process.<br />
-            <span className="text-[#FF004F]">No runaround.</span>
+            Three steps from<br />
+            <span className="text-[#FF004F]">waitlist to broadcast.</span>
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
-            We know your time is tight. Here&apos;s exactly how brands get from first conversation to live broadcast.
+            How founding brand partners secure launch loop frequency before day one.
           </p>
         </div>
 

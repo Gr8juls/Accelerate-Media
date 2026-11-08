@@ -74,7 +74,7 @@ export default function FloatingContactBar() {
           : "translate-y-24 opacity-0 scale-95 pointer-events-none"
       }`}
     >
-      <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-4 px-2.5 sm:px-5 py-2 rounded-full bg-[#0c101c]/90 backdrop-blur-2xl border border-white/20 shadow-[0_16px_50px_rgba(0,0,0,0.85)] text-white flex-nowrap">
+      <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-4 px-2.5 sm:px-5 py-2 rounded-full bg-[#0c101c] border border-white/20 shadow-[0_16px_50px_rgba(0,0,0,0.85)] text-white flex-nowrap">
         {/* Left: "Get in touch" Label */}
         <div className="hidden min-[430px]:flex items-center gap-2 pl-2 pr-3 sm:pr-4 border-r border-white/10 shrink-0">
           <span

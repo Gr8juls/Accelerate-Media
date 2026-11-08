@@ -17,28 +17,28 @@ const SECTORS = [
     label: "Telecom & Tech",
     icon: Radio,
     brands: ["Mobile Network Operators", "Fiber & Broadband Providers", "FinTech & Digital Payments", "Consumer Tech & Devices"],
-    desc: "If your subscribers ride buses — and most of them do — you're not reaching them on a billboard they drive past at 60km/h. You reach them sitting down, phone in hand, inside the bus.",
+    desc: "Drive subscriber acquisition, 4G/5G data package adoption, smartphone sales, and mobile money transactions across all commuter brackets.",
   },
   {
     id: "banking",
     label: "Banking & FinTech",
     icon: Landmark,
     brands: ["Commercial Banking Groups", "Digital Banking & Wallets", "Microfinance & SME Lending", "Insurance & Asset Management"],
-    desc: "The morning commute is when people think about money. Rent. Savings. That loan they've been putting off. You have 45 minutes of that headspace — use it.",
+    desc: "Reach salaried employees and growing SME owners during their daily journey — right when financial planning and spending decisions occur.",
   },
   {
     id: "fmcg",
     label: "FMCG & Consumer Goods",
     icon: ShoppingBag,
     brands: ["Beverages & Breweries", "Dairy & Packaged Foods", "Personal Care & Hygiene", "Retail & Supermarket Chains"],
-    desc: "Commuters heading toward Kimironko or Nyabugogo market pass your competitors every day. Make sure your brand is the one they're thinking about when they arrive.",
+    desc: "Spark immediate retail demand as commuters travel toward supermarkets, neighborhood trading centers, and weekend social hubs.",
   },
   {
     id: "public",
     label: "Public Sector & Civic",
     icon: Building2,
     brands: ["Government & Civic Agencies", "Tourism & Cultural Initiatives", "Public Health & Safety", "Trade & Economic Development"],
-    desc: "Public health messages, road safety campaigns, national events — there's no faster way to reach ordinary Kigali residents than the bus they take every single morning.",
+    desc: "Broadcast nationwide public health advisories, civic updates, road safety campaigns, and major cultural festivals with zero waste reach.",
   },
 ];
 
@@ -48,14 +48,14 @@ export default function LandingWhoWeWorkWith() {
 
   return (
     <section id="who-we-work-with" className="py-24 md:py-36 bg-[#080D1D] relative overflow-hidden">
-      {/* Glows */}
-      <div className="perf-blur-orb absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF004F]/10 rounded-full blur-[160px] pointer-events-none" />
+      {/* Glows (Radial gradient, 0 blur) */}
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.10)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
 
         {/* ─── Header ─────────────────────────────────────────────────── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em]">
             Advertisers &amp; Sectors
           </div>
 
@@ -63,12 +63,13 @@ export default function LandingWhoWeWorkWith() {
             className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Built for brands<br />that move Kigali.
+            Who We Work With
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Telecom, banking, FMCG, government — the organizations that shape everyday life in Rwanda 
-            are exactly who this network was designed for. If your customers take the bus, you belong here.
+            From national telecommunications giants and premier commercial banks to fast-moving
+            consumer brands and civic institutions, Rwanda&apos;s leading organizations choose 
+            Accelerate Media to move their message across Kigali.
           </p>
         </div>
 
@@ -96,12 +97,12 @@ export default function LandingWhoWeWorkWith() {
         </div>
 
         {/* ─── Active Sector Spotlight Card ───────────────────────────── */}
-        <div className="p-8 sm:p-14 rounded-[2.5rem] bg-[#0C1224] border border-white/10 space-y-8 backdrop-blur-xl shadow-2xl">
+        <div className="p-8 sm:p-14 rounded-[2.5rem] bg-[#0C1224] border border-white/10 space-y-8 shadow-2xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             
             <div className="lg:col-span-7 space-y-5">
               <span className="text-[10px] font-black text-[#FF004F] uppercase tracking-[0.25em]">
-                What This Means For Your Sector
+                SECTOR FLIGHTING BLUEPRINT
               </span>
               <h3
                 className="text-3xl sm:text-4xl font-black text-white uppercase"
@@ -115,11 +116,11 @@ export default function LandingWhoWeWorkWith() {
               <div className="pt-3 flex flex-wrap items-center gap-5 text-xs text-slate-400">
                 <span className="flex items-center gap-2 text-white font-bold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  GPS-logged plays, every route
+                  Verified GPS Broadcast Logs
                 </span>
                 <span className="flex items-center gap-2 text-white font-bold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Peak hour slots available
+                  Morning &amp; Evening Rush Hour Weighting
                 </span>
               </div>
             </div>
@@ -150,10 +151,10 @@ export default function LandingWhoWeWorkWith() {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              Every Play Logged
+              100% Verified Playback
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              GPS timestamps, vehicle ID, route number. You&apos;ll know exactly when and where your ad ran.
+              Every broadcast is logged electronically with exact timestamps and vehicle route verification.
             </p>
           </div>
 
@@ -162,10 +163,10 @@ export default function LandingWhoWeWorkWith() {
               <Radio className="w-6 h-6" />
             </div>
             <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              Fast Turnaround
+              Rapid 24-48h Deployment
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Upload approved assets today, go live within 24–48 hours. No printing, no installation crew.
+              Launch time-sensitive campaigns, weekend product promotions, and emergency notices rapidly.
             </p>
           </div>
 
@@ -174,10 +175,10 @@ export default function LandingWhoWeWorkWith() {
               <Building2 className="w-6 h-6" />
             </div>
             <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              Your Routes, Your Call
+              Tailored Route Allocation
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              You choose which corridors to run. We&apos;ll tell you honestly which ones reach who you&apos;re after.
+              Target exact demographic zones and corporate corridors aligned with your brand objectives.
             </p>
           </div>
         </div>

@@ -320,7 +320,7 @@ export default function KigaliRouteMap() {
             />
 
             {/* Map Telemetry Legend */}
-            <div className="absolute top-4 left-4 z-10 hidden sm:block bg-[#0A0F1E]/90 border border-white/10 backdrop-blur-md rounded-2xl p-3 text-[10px] text-slate-300 space-y-1.5 shadow-xl">
+            <div className="absolute top-4 left-4 z-10 hidden sm:block bg-[#0A0F1E] border border-white/10 rounded-2xl p-3 text-[10px] text-slate-300 space-y-1.5 shadow-xl">
               <div className="font-black text-white uppercase tracking-wider text-[9px] flex items-center gap-1.5">
                 <Radio className="w-3 h-3 text-[#FF004F]" />
                 <span>Transit Arterial Telemetry</span>
@@ -580,13 +580,13 @@ export default function KigaliRouteMap() {
               {/* Top Status Bar: Terminal Badge + Official Brand Logo Pill */}
               <div className="absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 flex items-center justify-between gap-2 pointer-events-none z-10">
                 {/* Terminal Code Badge */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[9px] sm:text-[10px] font-black text-white uppercase tracking-wider shrink-0">
+                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/90 border border-white/20 text-[9px] sm:text-[10px] font-black text-white uppercase tracking-wider shrink-0">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>{activeRoute.terminalCode}</span>
                 </div>
 
                 {/* Brand Logo Watermark */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-white shadow-lg shrink-0">
+                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/90 border border-white/20 text-white shadow-lg shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/accelerate-symbol.png"

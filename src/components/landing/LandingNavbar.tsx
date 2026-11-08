@@ -65,8 +65,8 @@ export default function LandingNavbar() {
         <nav
           className={`hidden lg:flex items-center gap-1 px-2 py-2 rounded-full border transition-all duration-300 shadow-2xl ${
             scrolled
-              ? "bg-[#0A0F1C]/90 backdrop-blur-2xl border-white/20 shadow-black/80"
-              : "bg-white/[0.08] backdrop-blur-xl border-white/15 hover:border-white/25"
+              ? "bg-[#0A0F1C]/95 border-white/20 shadow-black/80"
+              : "bg-[#0A0F1C]/80 border-white/15 hover:border-white/25"
           }`}
         >
           <div className="flex items-center gap-0.5 px-2">
@@ -105,7 +105,7 @@ export default function LandingNavbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="min-h-[44px] min-w-[44px] p-2.5 text-white rounded-full bg-white/10 border border-white/15 backdrop-blur-md flex items-center justify-center cursor-pointer"
+            className="min-h-[44px] min-w-[44px] p-2.5 text-white rounded-full bg-white/10 border border-white/15 flex items-center justify-center cursor-pointer"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -124,7 +124,7 @@ export default function LandingNavbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="min-h-[44px] min-w-[44px] p-2.5 text-white rounded-full bg-white/10 border border-white/15 backdrop-blur-md flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+            className="min-h-[44px] min-w-[44px] p-2.5 text-white rounded-full bg-white/10 border border-white/15 flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
             aria-label="Toggle mobile navigation"
             aria-expanded={mobileMenuOpen}
           >
@@ -136,7 +136,7 @@ export default function LandingNavbar() {
 
       {/* ─── Mobile Dropdown Drawer ─────────────────────────────────── */}
       {mobileMenuOpen && (
-        <div className="sm:hidden mt-3 max-w-sm mx-auto bg-[#0A0F1C]/95 backdrop-blur-2xl border border-white/15 rounded-3xl p-6 space-y-4 shadow-2xl pointer-events-auto">
+        <div className="sm:hidden mt-3 max-w-sm mx-auto bg-[#0A0F1C]/98 border border-white/15 rounded-3xl p-6 space-y-4 shadow-2xl pointer-events-auto">
           <nav className="flex flex-col gap-2">
             {NAV_LINKS.map((link) => (
               <a

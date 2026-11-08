@@ -41,7 +41,7 @@ export default function LandingHero() {
           className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${videoLoaded ? "opacity-100" : "opacity-0"}`}
           onCanPlay={() => setVideoLoaded(true)}
         >
-          <source src="/media/hero-reel.mp4" type="video/mp4" />
+          <source src="/media/hero-reel-web.mp4" type="video/mp4" />
         </video>
         {/* Overlays */}
         <div className="absolute inset-0 bg-[#050810]/70" />

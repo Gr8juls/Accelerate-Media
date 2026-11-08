@@ -11,34 +11,34 @@ const AUDIENCE_SEGMENTS = [
   {
     title: "Young Professionals",
     share: "38%",
-    desc: "Office workers commuting daily between home and Kigali's business districts. Salaried, brand-conscious, and spending.",
+    desc: "Salaried workforce commuting daily between residential zones and Kigali's financial and business centers.",
     icon: Briefcase,
     color: "text-[#FF004F]",
     bg: "bg-[#FF004F]/10",
     border: "border-[#FF004F]/30",
   },
   {
-    title: "University Students",
+    title: "University & College Students",
     share: "26%",
-    desc: "Campus-bound youth heading to Remera, Kicukiro, and Gikondo. Tech-first, socially connected, and highly impressionable.",
+    desc: "Tech-savvy youth commuting to campus hubs in Remera, Kicukiro, and Gikondo — prime for digital services.",
     icon: GraduationCap,
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/30",
   },
   {
-    title: "Everyday Shoppers",
+    title: "Everyday Consumers & Shoppers",
     share: "24%",
-    desc: "Households heading to Kimironko, Nyarugenge, and retail centers — already in purchase mode before they arrive.",
+    desc: "Active households heading to Kimironko, Nyarugenge, and commercial retail malls ready for purchase decisions.",
     icon: ShoppingBag,
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/30",
   },
   {
-    title: "SME Owners & Entrepreneurs",
+    title: "Entrepreneurs & Business Owners",
     share: "12%",
-    desc: "Business owners moving between city markets, suppliers, and clients. Decision-makers with real buying power.",
+    desc: "SME operators and business travelers moving between commercial corridors and regional transport terminals.",
     icon: Building,
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
@@ -49,14 +49,14 @@ const AUDIENCE_SEGMENTS = [
 export default function LandingAudience() {
   return (
     <section id="our-audience" className="py-24 md:py-36 bg-[#060913] relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="perf-blur-orb absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none" />
+      {/* Background Ambient Glows (Radial gradient, 0 blur) */}
+      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.10)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
 
         {/* ─── Header ─────────────────────────────────────────────────── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em]">
             Audience Demographics
           </div>
 
@@ -64,12 +64,13 @@ export default function LandingAudience() {
             className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Who&apos;s on<br />the bus?
+            Our Audience
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Kigali&apos;s daily commuters — professionals, students, shoppers, business owners. 
-            Seated for 35 to 55 minutes, screen in front of them, nowhere to scroll away.
+            A captive, mobile-first audience commuting across Kigali every day. 
+            Unlike fleeting billboards or skippable social ads, passengers are relaxed, 
+            seated, and engaged throughout their journey.
           </p>
         </div>
 
@@ -80,7 +81,7 @@ export default function LandingAudience() {
             return (
               <div
                 key={seg.title}
-                className="p-8 rounded-[2rem] bg-[#0A0F1D]/80 border border-white/10 hover:border-white/30 transition-all duration-500 space-y-6 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-2xl backdrop-blur-md"
+                className="p-8 rounded-[2rem] bg-[#0A0F1D] border border-white/10 hover:border-white/30 transition-all duration-500 space-y-6 flex flex-col justify-between hover:-translate-y-1.5 hover:shadow-2xl"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -114,7 +115,7 @@ export default function LandingAudience() {
         </div>
 
         {/* ─── The Captive Advantage: Comparison Grid ─────────────────── */}
-        <div className="p-8 sm:p-14 rounded-[2.5rem] bg-[#0A0F1D]/90 border border-white/10 space-y-10 backdrop-blur-xl shadow-2xl">
+        <div className="p-8 sm:p-14 rounded-[2.5rem] bg-[#0A0F1D] border border-white/10 space-y-10 shadow-2xl">
           <div className="text-center space-y-2">
             <span className="text-[#FF004F] text-xs font-black uppercase tracking-widest">
               Performance Benchmark

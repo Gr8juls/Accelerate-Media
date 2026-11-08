@@ -81,17 +81,17 @@ export default function LandingGetOnBoard() {
   return (
     <section id="get-on-board" className="py-24 md:py-36 bg-[#060913] relative overflow-hidden">
       
-      {/* ─── Global Media Signature: Ambient Cyan & Magenta Gradient Mesh (Image 2) ─── */}
+      {/* ─── Global Media Signature: Ambient Cyan & Magenta Gradient Mesh (Hardware accelerated, 0 blur) ─── */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] pointer-events-none z-0">
-        <div className="perf-blur-orb absolute top-0 left-0 w-96 h-96 bg-cyan-400/15 rounded-full blur-[140px]" />
-        <div className="perf-blur-orb absolute bottom-0 right-0 w-[500px] h-[400px] bg-[#FF007A]/15 rounded-full blur-[160px]" />
+        <div className="absolute top-0 left-0 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.15)_0%,transparent_70%)]" />
+        <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,122,0.15)_0%,transparent_70%)]" />
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
 
         {/* ─── Global Media Header: "Every great campaign starts with a conversation" ─── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em]">
             Get On Board
           </div>
 
@@ -99,16 +99,16 @@ export default function LandingGetOnBoard() {
             className="text-4xl sm:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight leading-[1.02]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Talk to us. We&apos;ll take it from there.
+            Every Great Campaign Starts With A Conversation
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Tell us what you&apos;re trying to achieve and we&apos;ll get back to you within 24 hours with something concrete.
+            Send us a message and find out more about advertising with Accelerate Media across Kigali.
           </p>
         </div>
 
         {/* ─── Global Media Contact Div: Clean, Curving Luxury Form Card (Image 2) ─── */}
-        <div className="rounded-[2.5rem] bg-[#0A0F1D]/90 border border-white/15 backdrop-blur-2xl p-8 sm:p-14 shadow-2xl space-y-10">
+        <div className="rounded-[2.5rem] bg-[#0A0F1D] border border-white/15 p-8 sm:p-14 shadow-2xl space-y-10">
           
           {success ? (
             <div className="text-center py-16 space-y-6">
@@ -122,7 +122,7 @@ export default function LandingGetOnBoard() {
                 Thank You for Getting in Touch
               </h3>
               <p className="text-slate-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
-                Your message is with us. Someone from our team will be in touch within 24 hours — not an auto-reply, an actual person who knows the routes.
+                Your message has been delivered to our commercial media planning team. We will review your target corridor objectives and respond with a customized proposal within 24 hours.
               </p>
               <div className="pt-4">
                 <button
@@ -245,7 +245,7 @@ export default function LandingGetOnBoard() {
                     <option value="10 Buses (Corridor Starter)">10 Buses (Corridor Starter)</option>
                     <option value="25 Buses (Core Corridors)">25 Buses (Core Corridors)</option>
                     <option value="50+ Buses (Kigali Dominance)">50+ Buses (Kigali Dominance)</option>
-                    <option value="Custom Enterprise Allocation">Custom / Let&apos;s Talk</option>
+                    <option value="Custom Enterprise Allocation">Custom Enterprise Allocation</option>
                   </select>
                 </div>
               </div>
@@ -326,7 +326,7 @@ export default function LandingGetOnBoard() {
 
                 <div className="flex items-center gap-2 text-xs text-slate-400">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>We respond within 24 hours — a real person, not a bot.</span>
+                  <span>24-Hour Executive Response Guaranteed</span>
                 </div>
               </div>
 

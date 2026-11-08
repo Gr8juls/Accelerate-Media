@@ -44,16 +44,16 @@ export default function LandingRouteCoverage() {
   return (
     <section id="route-coverage" className="py-24 md:py-36 bg-[#080D1D] relative overflow-hidden">
       
-      {/* Background Ambient Glows */}
-      <div className="perf-blur-orb absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[200px] pointer-events-none will-change-[opacity]" />
-      <div className="perf-blur-orb absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[200px] pointer-events-none will-change-[opacity]" />
+      {/* Background Ambient Glows (Radial gradient, 0 blur) */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.10)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.10)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
 
         {/* ─── Route Coverage Header & Tangible Transit Network Map ─── */}
         <div className="space-y-10">
           <div className="text-center space-y-4 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em]">
               <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse" />
               <span>Transit Route Network</span>
             </div>
