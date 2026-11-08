@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useCallback } from "react";
+import React, { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import Image from "next/image";
 import {
   Upload,
@@ -96,27 +96,44 @@ export default function LandingCreativeVisualizer() {
   const [headline, setHeadline]   = useState("");
   const [accentHex, setAccentHex] = useState("#FF004F");
 
-  const fileRef = useRef<HTMLInputElement>(null);
+  const fileRef  = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Track object URLs for cleanup to prevent memory leaks
+  const prevObjectUrl = useRef<string | null>(null);
+
+  // Revoke old object URLs when uploading new files
+  useEffect(() => {
+    return () => {
+      if (prevObjectUrl.current) {
+        URL.revokeObjectURL(prevObjectUrl.current);
+      }
+    };
+  }, []);
 
   const processFile = useCallback((file: File) => {
     const isVideo = file.type.startsWith("video/");
     const isImage = file.type.startsWith("image/");
     if (!isImage && !isVideo) return;
 
+    // Revoke previous URL to free memory
+    if (prevObjectUrl.current) {
+      URL.revokeObjectURL(prevObjectUrl.current);
+    }
     const url = URL.createObjectURL(file);
+    prevObjectUrl.current = url;
     setUploadedMedia({ url, isVideo });
     setTab("upload");
   }, []);
 
-  const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const onFileChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files?.[0]) processFile(e.target.files[0]);
-  };
-  const onDrop = (e: React.DragEvent) => {
+  }, [processFile]);
+
+  const onDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files?.[0]) processFile(e.dataTransfer.files[0]);
-  };
+  }, [processFile]);
 
   const isUpload = tab === "upload" && Boolean(uploadedMedia);
   const isVideoMode = tab === "video";
@@ -124,33 +141,39 @@ export default function LandingCreativeVisualizer() {
   const hasCustomTyped = isType && (Boolean(brandName.trim()) || Boolean(headline.trim()));
   const isStyleModified = tab === "styles" && activeStyle.id !== "default";
 
-  // When on default and nothing custom is chosen, show the original photo naturally!
-  const showCustomOverlay = isUpload || isVideoMode || hasCustomTyped || isStyleModified;
+  // Memoised derived values to avoid re-computation on every render
+  const showCustomOverlay = useMemo(
+    () => isUpload || isVideoMode || hasCustomTyped || isStyleModified,
+    [isUpload, isVideoMode, hasCustomTyped, isStyleModified]
+  );
 
-  const dispTop = isType && brandName.trim()
-    ? brandName.trim().toUpperCase()
-    : activeStyle.headlineTop;
+  const dispTop = useMemo(
+    () => (isType && brandName.trim() ? brandName.trim().toUpperCase() : activeStyle.headlineTop),
+    [isType, brandName, activeStyle.headlineTop]
+  );
 
-  const dispBottom = isType && headline.trim()
-    ? headline.trim().toUpperCase()
-    : activeStyle.headlineBottom;
+  const dispBottom = useMemo(
+    () => (isType && headline.trim() ? headline.trim().toUpperCase() : activeStyle.headlineBottom),
+    [isType, headline, activeStyle.headlineBottom]
+  );
 
   const dispAccent = isType ? accentHex : activeStyle.accent;
 
-  const activeBrandName =
-    isUpload
-      ? "Uploaded Creative"
-      : isVideoMode
-      ? "Motion Video Campaign"
-      : isType && brandName.trim()
-      ? brandName.trim()
-      : isStyleModified
-      ? activeStyle.label
-      : "YOUR BRAND HERE";
+  const activeBrandName = useMemo(() => {
+    if (isUpload) return "Uploaded Creative";
+    if (isVideoMode) return "Motion Video Campaign";
+    if (isType && brandName.trim()) return brandName.trim();
+    if (isStyleModified) return activeStyle.label;
+    return "YOUR BRAND HERE";
+  }, [isUpload, isVideoMode, isType, brandName, isStyleModified, activeStyle.label]);
 
-  const waLink = `https://wa.me/250796883398?text=${encodeURIComponent(
-    `Hello Accelerate Media Rwanda, I just tested the In-Bus Screen Visualizer for "${activeBrandName}" and would like to inquire about reserving advertising space on Kigali bus routes.`
-  )}`;
+  const waLink = useMemo(
+    () =>
+      `https://wa.me/250796883398?text=${encodeURIComponent(
+        `Hello Accelerate Media Rwanda, I just tested the In-Bus Screen Visualizer for "${activeBrandName}" and would like to inquire about reserving advertising space on Kigali bus routes.`
+      )}`,
+    [activeBrandName]
+  );
 
   /* ─── Client-side Canvas Mockup Export (PNG) ─── */
   const downloadMockup = async () => {

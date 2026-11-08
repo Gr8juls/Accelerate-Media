@@ -577,6 +577,7 @@ export default function KigaliRouteMap() {
                 src={activeRoute.image}
                 alt={activeRoute.hubName}
                 fill
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
               />
@@ -592,11 +593,13 @@ export default function KigaliRouteMap() {
 
                 {/* Brand Logo Watermark */}
                 <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-white shadow-lg shrink-0">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src="/accelerate-symbol.png"
                     alt="Accelerate Media"
-                    className="w-3.5 h-3.5 object-contain"
+                    width={14}
+                    height={14}
+                    loading="lazy"
+                    className="object-contain"
                   />
                   <span
                     className="text-[9px] sm:text-[9.5px] font-black tracking-wider uppercase text-white"

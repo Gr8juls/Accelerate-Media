@@ -1,53 +1,46 @@
-"use client";
+import LandingNavbar from "./LandingNavbar";
+import LandingWhyInBus from "./LandingWhyInBus";
+import LandingRouteCoverage from "./LandingRouteCoverage";
+import DeferredCreativeVisualizer from "./DeferredCreativeVisualizer";
+import LandingAudience from "./LandingAudience";
+import LandingHowItWorks from "./LandingHowItWorks";
+import LandingWhoWeWorkWith from "./LandingWhoWeWorkWith";
+import LandingFAQ from "./LandingFAQ";
+import LandingGetOnBoard from "./LandingGetOnBoard";
+import LandingFooter from "./LandingFooter";
+import FloatingContactBar from "./FloatingContactBar";
 
-import React from "react";
-import LandingNavbar             from "./LandingNavbar";
-import LandingWhyInBus           from "./LandingWhyInBus";
-import LandingRouteCoverage      from "./LandingRouteCoverage";
-import LandingCreativeVisualizer from "./LandingCreativeVisualizer";
-import LandingAudience           from "./LandingAudience";
-import LandingHowItWorks         from "./LandingHowItWorks";
-import LandingWhoWeWorkWith      from "./LandingWhoWeWorkWith";
-import LandingFAQ                from "./LandingFAQ";
-import LandingGetOnBoard         from "./LandingGetOnBoard";
-import LandingFooter             from "./LandingFooter";
-import FloatingContactBar        from "./FloatingContactBar";
-
-interface Phase1LandingPageProps {
-  onToggleFullSite?: () => void;
-}
-
-export default function Phase1LandingPage({ onToggleFullSite: _onToggleFullSite }: Phase1LandingPageProps) {
+export default function Phase1LandingPage() {
   return (
     <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative overflow-x-hidden">
 
-      {/* Top Navigation */}
+      {/* Top Navigation — always eager */}
       <LandingNavbar />
 
       <main className="flex-grow">
 
-        {/* ─── 1. Why In-Bus Digital Advertising ───────────────────── */}
+        {/* ─── 1. Why In-Bus — EAGER (above the fold, drives LCP) ────────── */}
         <LandingWhyInBus />
 
-        {/* ─── 2. Route Coverage (Tangible Transit Network Map) ─────── */}
+        {/* ─── 2. Route Coverage ───────────────────────────────────────────── */}
         <LandingRouteCoverage />
 
-        {/* ─── In-Bus Screen Creative Visualizer (Follows Transit Network Map) ─ */}
-        <LandingCreativeVisualizer />
+        {/* ─── 3. Creative Visualizer (load when approaching viewport) ───── */}
+        <DeferredCreativeVisualizer />
 
-        {/* ─── 3. Audience ─────────────────────────────────────────── */}
+        {/* ─── 4. Audience ─────────────────────────────────────────────────── */}
         <LandingAudience />
 
-        {/* ─── 4. How It Works ─────────────────────────────────────── */}
+        {/* ─── 5. How It Works ─────────────────────────────────────────────── */}
         <LandingHowItWorks />
 
-        {/* ─── 5. Who We Work With ─────────────────────────────────── */}
+        {/* ─── 6. Who We Work With ─────────────────────────────────────────── */}
         <LandingWhoWeWorkWith />
 
-        {/* ─── FAQ (Pre-conversion support before Get On Board) ─────── */}
+        {/* ─── 7. FAQ ──────────────────────────────────────────────────────── */}
         <LandingFAQ />
 
-        {/* ─── 6. Get On Board ─────────────────────────────────────── */}
+        {/* ─── 8. Get On Board (contact form) ──────────────────────────────── */}
         <LandingGetOnBoard />
 
       </main>

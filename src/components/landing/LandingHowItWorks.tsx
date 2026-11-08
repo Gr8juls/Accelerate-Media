@@ -1,7 +1,4 @@
-"use client";
-
-import React from "react";
-import { MessageSquare, Target, Palette, Send, FileCheck } from "lucide-react";
+import { Target, Palette, Send } from "lucide-react";
 
 const STEPS = [
   {

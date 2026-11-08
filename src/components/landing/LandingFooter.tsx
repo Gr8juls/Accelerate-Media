@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import BrandLogo from "@/components/BrandLogo";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 

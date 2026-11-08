@@ -1,26 +1,22 @@
-"use client";
-
 import React from "react";
 import {
   Clock,
-  Eye,
-  Repeat,
-  Sparkles,
   MapPin,
   QrCode,
   ArrowRight,
   CheckCircle2,
-  TrendingUp,
 } from "lucide-react";
+import LandingReel from "./LandingReel";
 
 export default function LandingWhyInBus() {
   return (
     <section id="why-in-bus" className="relative pt-24 sm:pt-28 pb-24 md:pb-36 bg-[#060913] overflow-hidden">
       
       {/* ─── Ambient Glow Accents Across Canvas ─── */}
-      <div className="absolute top-12 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute top-1/3 -left-20 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40" />
+      <div className="absolute top-12 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none will-change-[opacity]" />
+      <div className="absolute top-1/3 -left-20 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none will-change-[opacity]" />
+      {/* Dot-grid: use CSS background-image instead of a div for lower paint cost */}
+      <div className="absolute inset-0 [background-image:radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40" />
 
       {/* ════════════════════════════════════════════════════════════════════════
           STAGE 1: Global Media Style Rounded Ambient Video Card
@@ -29,23 +25,7 @@ export default function LandingWhyInBus() {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 mb-16 sm:mb-24">
         <div className="relative rounded-[2rem] sm:rounded-[2.5rem] lg:rounded-[3rem] overflow-hidden border border-white/15 shadow-2xl bg-[#090D1A] min-h-[440px] sm:min-h-[520px] lg:min-h-[600px] flex flex-col justify-end p-6 sm:p-12 lg:p-16 group">
           
-          {/* Looping Kigali Transit Video Reel Background */}
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              poster="/media/video-thumbnail.png"
-              className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-105"
-            >
-              <source src="/media/hero-reel.mp4" type="video/mp4" />
-            </video>
-            {/* Cinematic Vignette Overlays: ensures text readability while preserving video luminosity */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/30 to-black/40" />
-            <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_40%,rgba(6,9,19,0.6)_100%]" />
-          </div>
+          <LandingReel />
 
           {/* Global Media Signature: Long-Exposure Neon Transit Light Trails */}
           <div className="absolute -bottom-16 left-0 right-0 h-72 pointer-events-none z-10 overflow-hidden">
@@ -78,12 +58,6 @@ export default function LandingWhyInBus() {
                 Your Audience
               </span>
             </h1>
-          </div>
-
-          {/* Stage 1 Bottom-Right Live Fleet Marker */}
-          <div className="absolute bottom-6 right-6 sm:bottom-10 sm:right-12 z-20 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 backdrop-blur-md text-[11px] font-mono text-white/90">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span>LIVE KIGALI FLEET REEL</span>
           </div>
 
         </div>

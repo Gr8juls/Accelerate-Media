@@ -1,6 +1,3 @@
-"use client";
-
-import React from "react";
 import KigaliRouteMap from "./KigaliRouteMap";
 import {
   Globe,
@@ -48,8 +45,8 @@ export default function LandingRouteCoverage() {
     <section id="route-coverage" className="py-24 md:py-36 bg-[#080D1D] relative overflow-hidden">
       
       {/* Background Ambient Glows */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[200px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[200px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[200px] pointer-events-none will-change-[opacity]" />
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[200px] pointer-events-none will-change-[opacity]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
 

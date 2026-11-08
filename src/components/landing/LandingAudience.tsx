@@ -1,11 +1,4 @@
-"use client";
-
-import React from "react";
 import {
-  Users,
-  Clock,
-  Smartphone,
-  Eye,
   CheckCircle2,
   XCircle,
   Briefcase,
