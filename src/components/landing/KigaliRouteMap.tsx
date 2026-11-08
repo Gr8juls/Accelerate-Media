@@ -593,13 +593,14 @@ export default function KigaliRouteMap() {
 
                 {/* Brand Logo Watermark */}
                 <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-white shadow-lg shrink-0">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src="/accelerate-symbol.png"
                     alt="Accelerate Media"
                     width={14}
                     height={14}
                     loading="lazy"
-                    className="object-contain"
+                    className="w-3.5 h-3.5 object-contain"
                   />
                   <span
                     className="text-[9px] sm:text-[9.5px] font-black tracking-wider uppercase text-white"

@@ -5,19 +5,17 @@ import "./globals.css";
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
-  weight: ["600", "700", "800", "900"],
+  weight: ["700", "900"],
   display: "swap",
   preload: true,
-  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["400", "500", "600"],   // removed 700 — Montserrat handles bold headings
+  weight: ["400", "600"],
   display: "swap",
   preload: true,
-  fallback: ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
 });
 
 export const viewport: Viewport = {

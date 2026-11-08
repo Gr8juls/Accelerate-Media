@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // ─── Image optimisation ───────────────────────────────────────────────────
+  // ─── Image Optimization (Modern Next-Gen Formats) ─────────────────────────
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: false,
   },
 
-  // ─── HTTP headers: aggressive caching + security ──────────────────────────
+  // ─── HTTP Headers: Aggressive Caching & Modern Performance ────────────────
   async headers() {
     return [
       {
@@ -21,7 +21,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Video: 30-day cache with partial-content support
+        // Media video: 30-day cache with partial-content range support
         source: "/media/:path(.*\\.mp4$)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=2592000" },
@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // All pages: security headers
+        // All pages: Security & browser hygiene headers
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
@@ -41,12 +41,12 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // ─── Compiler: drop console.logs in production ────────────────────────────
+  // ─── Compiler: Drop console.logs in production ────────────────────────────
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
 
-  // ─── Experimental: optimise package imports (tree-shaking lucide) ─────────
+  // ─── Tree-shaking: Lucide icon package import optimization ────────────────
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },

@@ -14,33 +14,33 @@ export default function Phase1LandingPage() {
   return (
     <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative overflow-x-hidden">
 
-      {/* Top Navigation — always eager */}
+      {/* Top Navigation */}
       <LandingNavbar />
 
       <main className="flex-grow">
 
-        {/* ─── 1. Why In-Bus — EAGER (above the fold, drives LCP) ────────── */}
+        {/* ─── 1. Why In-Bus Digital Advertising (Critical LCP Path) ─── */}
         <LandingWhyInBus />
 
-        {/* ─── 2. Route Coverage ───────────────────────────────────────────── */}
+        {/* ─── 2. Route Coverage (Tangible Transit Network Map) ─────── */}
         <LandingRouteCoverage />
 
-        {/* ─── 3. Creative Visualizer (load when approaching viewport) ───── */}
+        {/* ─── 3. Creative Visualizer (Deferred Viewport Load) ──────── */}
         <DeferredCreativeVisualizer />
 
-        {/* ─── 4. Audience ─────────────────────────────────────────────────── */}
+        {/* ─── 4. Audience Demographics ────────────────────────────── */}
         <LandingAudience />
 
-        {/* ─── 5. How It Works ─────────────────────────────────────────────── */}
+        {/* ─── 5. How It Works ─────────────────────────────────────── */}
         <LandingHowItWorks />
 
-        {/* ─── 6. Who We Work With ─────────────────────────────────────────── */}
+        {/* ─── 6. Who We Work With ─────────────────────────────────── */}
         <LandingWhoWeWorkWith />
 
-        {/* ─── 7. FAQ ──────────────────────────────────────────────────────── */}
+        {/* ─── 7. FAQ ──────────────────────────────────────────────── */}
         <LandingFAQ />
 
-        {/* ─── 8. Get On Board (contact form) ──────────────────────────────── */}
+        {/* ─── 8. Get On Board (Contact Form) ──────────────────────── */}
         <LandingGetOnBoard />
 
       </main>
@@ -48,7 +48,7 @@ export default function Phase1LandingPage() {
       {/* Footer */}
       <LandingFooter />
 
-      {/* Sticky Floating Bottom Contact Bar */}
+      {/* Sticky Floating Bottom Contact Bar (Zero Layout Thrashing) */}
       <FloatingContactBar />
     </div>
   );
