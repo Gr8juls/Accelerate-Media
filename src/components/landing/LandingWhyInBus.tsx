@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import {
   Clock,
   Eye,
@@ -15,6 +15,25 @@ import {
 
 export default function LandingWhyInBus() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+
+  // High-Performance Ambient Video Engine:
+  // 1. Never download video if user is on Save-Data or prefers reduced motion
+  // 2. Defer video connection until after critical CSS, fonts, and DOM are painted
+  // 3. Load highly-optimized web loop (1.9MB on mobile, 3.7MB on desktop) instead of 49MB monster file
+  useEffect(() => {
+    const isSaveData = (navigator as unknown as { connection?: { saveData?: boolean } })?.connection?.saveData;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isSaveData || prefersReducedMotion) return;
+
+    const chosenSrc = window.innerWidth < 768 ? "/media/hero-reel-mobile.mp4" : "/media/hero-reel-web.mp4";
+
+    const timer = setTimeout(() => {
+      setVideoSrc(chosenSrc);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   // Power & Performance: Pause heavy video decode when out of viewport to free GPU/CPU
   useEffect(() => {
@@ -36,7 +55,7 @@ export default function LandingWhyInBus() {
 
     observer.observe(vid);
     return () => observer.disconnect();
-  }, []);
+  }, [videoSrc]);
 
   return (
     <section id="why-in-bus" className="relative pt-24 sm:pt-28 pb-24 md:pb-36 bg-[#060913] overflow-hidden">
@@ -55,18 +74,29 @@ export default function LandingWhyInBus() {
           
           {/* Looping Kigali Transit Video Reel Background */}
           <div className="absolute inset-0 z-0 overflow-hidden">
-            <video
-              ref={videoRef}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              poster="/media/video-thumbnail.png"
-              className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-105"
-            >
-              <source src="/media/hero-reel.mp4" type="video/mp4" />
-            </video>
+            {/* Instant Paint Poster Image (Zero network blocking) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/video-thumbnail.png"
+              alt=""
+              fetchPriority="high"
+              className="w-full h-full object-cover object-center filter brightness-[0.70] contrast-105 pointer-events-none"
+            />
+
+            {/* Optimized Web Loop (Defers until after initial hydration) */}
+            {videoSrc && (
+              <video
+                ref={videoRef}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.70] contrast-105 transition-opacity duration-1000"
+              >
+                <source src={videoSrc} type="video/mp4" />
+              </video>
+            )}
             {/* Cinematic Vignette Overlays: ensures text readability while preserving video luminosity */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/30 to-black/40" />
             <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_40%,rgba(6,9,19,0.6)_100%]" />
