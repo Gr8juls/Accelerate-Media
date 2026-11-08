@@ -59,6 +59,37 @@ h1, h2, h3, h4, h5, h6 {
   background: #FF004F;
 }
 
+/* ─── Performance: promote static decorative blur orbs off main thread ─── */
+.perf-blur-orb {
+  will-change: transform;
+  contain: layout style;
+  transform: translateZ(0);
+}
+
+/* ─── Performance: skip rendering below-fold sections until approached ─── */
+#our-audience,
+#how-it-works,
+#who-we-work-with,
+#faq,
+#get-on-board {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px;
+}
+
+/* ─── Performance: reduce motion for users who prefer it ─── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-pulse,
+  .animate-spin,
+  .animate-bounce {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 /* Subtle focus indicators for accessibility (WCAG 2.1) */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid #FF004F;

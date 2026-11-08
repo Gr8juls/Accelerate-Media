@@ -50,7 +50,7 @@ export default function LandingAudience() {
   return (
     <section id="our-audience" className="py-24 md:py-36 bg-[#060913] relative overflow-hidden">
       {/* Background Ambient Glows */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none" />
+      <div className="perf-blur-orb absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
 

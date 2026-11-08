@@ -120,8 +120,8 @@ export default function LandingFAQ() {
       className="py-24 md:py-32 bg-[#050810] relative overflow-hidden select-none border-t border-white/[0.08]"
     >
       {/* Background Ambience */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#FF004F]/[0.03] rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute -bottom-20 right-10 w-[350px] h-[350px] bg-white/[0.02] rounded-full blur-[120px] pointer-events-none" />
+      <div className="perf-blur-orb absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#FF004F]/[0.03] rounded-full blur-[140px] pointer-events-none" />
+      <div className="perf-blur-orb absolute -bottom-20 right-10 w-[350px] h-[350px] bg-white/[0.02] rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-6 sm:px-8 relative z-10 space-y-12">
         {/* Header — Rushcart-inspired Eyebrow + Statement Headline */}

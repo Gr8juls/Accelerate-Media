@@ -266,13 +266,13 @@ export default function KigaliRouteMap() {
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
 
   return (
-    <div className="rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 overflow-hidden shadow-2xl backdrop-blur-2xl space-y-0">
+    <div className="rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 overflow-hidden shadow-2xl space-y-0">
       
       {/* ─── Map Header Strip ────────────────────────────────────────── */}
       <div className="p-6 sm:p-8 bg-[#0D1426] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-[10px] font-black text-[#FF004F] uppercase tracking-[0.2em]">
-            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping" />
+            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse" />
             <span>Kigali Metropolitan Fleet Telemetry &amp; Terminal Corridors</span>
           </div>
           <h3
@@ -343,12 +343,6 @@ export default function KigaliRouteMap() {
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <defs>
-                  {/* Glowing filter for active transit artery */}
-                  <filter id="corridorGlow" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="6" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-
                   {/* Arrow marker for line ends */}
                   <marker
                     id="arrowhead"
@@ -378,7 +372,7 @@ export default function KigaliRouteMap() {
                 />
 
                 {/* Concentric Sonar Waves radiating from Central Kigali Hub */}
-                <circle cx="450" cy="220" r="35" fill="none" stroke="#FF004F" strokeWidth="1.5" className="animate-ping opacity-30" />
+                <circle cx="450" cy="220" r="35" fill="none" stroke="#FF004F" strokeWidth="1.5" className="animate-pulse opacity-30" />
                 <circle cx="450" cy="220" r="65" fill="none" stroke="#FF004F" strokeWidth="1" strokeDasharray="4 4" opacity="0.25" />
                 <circle cx="450" cy="220" r="105" fill="none" stroke="#FF004F" strokeWidth="0.75" strokeDasharray="6 6" opacity="0.15" />
                 <circle cx="450" cy="220" r="150" fill="none" stroke="#FF004F" strokeWidth="0.5" strokeDasharray="8 8" opacity="0.1" />
@@ -396,7 +390,7 @@ export default function KigaliRouteMap() {
                       onMouseEnter={() => setHoveredRouteId(route.id)}
                       onMouseLeave={() => setHoveredRouteId(null)}
                     >
-                      {/* Active glowing backdrop line */}
+                      {/* Active glowing backdrop line — CSS drop-shadow (GPU-composited, no SVG filter) */}
                       {(isActive || isHovered) && (
                         <path
                           d={route.path}
@@ -405,7 +399,7 @@ export default function KigaliRouteMap() {
                           strokeWidth="8"
                           strokeOpacity={isActive ? "0.6" : "0.3"}
                           strokeLinecap="round"
-                          filter="url(#corridorGlow)"
+                          style={{ filter: "drop-shadow(0 0 6px #FF004F)" }}
                         />
                       )}
 
@@ -494,7 +488,7 @@ export default function KigaliRouteMap() {
                           fill="none"
                           stroke="#FF004F"
                           strokeWidth="1.5"
-                          className="animate-ping opacity-70"
+                          className="animate-pulse opacity-70"
                         />
                       )}
 

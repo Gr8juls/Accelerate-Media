@@ -25,7 +25,7 @@ export default function LandingHowItWorks() {
   return (
     <section id="how-it-works" className="py-24 md:py-32 bg-[#080C16] relative overflow-hidden">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#FF004F]/[0.04] rounded-full blur-[140px] pointer-events-none" />
+      <div className="perf-blur-orb absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[#FF004F]/[0.04] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-16">
 

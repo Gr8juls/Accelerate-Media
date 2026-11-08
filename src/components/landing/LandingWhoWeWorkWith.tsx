@@ -49,7 +49,7 @@ export default function LandingWhoWeWorkWith() {
   return (
     <section id="who-we-work-with" className="py-24 md:py-36 bg-[#080D1D] relative overflow-hidden">
       {/* Glows */}
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF004F]/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="perf-blur-orb absolute bottom-0 right-1/4 w-96 h-96 bg-[#FF004F]/10 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
 

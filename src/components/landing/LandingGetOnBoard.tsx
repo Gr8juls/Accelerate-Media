@@ -83,8 +83,8 @@ export default function LandingGetOnBoard() {
       
       {/* ─── Global Media Signature: Ambient Cyan & Magenta Gradient Mesh (Image 2) ─── */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] pointer-events-none z-0">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-cyan-400/15 rounded-full blur-[140px]" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-[#FF007A]/15 rounded-full blur-[160px]" />
+        <div className="perf-blur-orb absolute top-0 left-0 w-96 h-96 bg-cyan-400/15 rounded-full blur-[140px]" />
+        <div className="perf-blur-orb absolute bottom-0 right-0 w-[500px] h-[400px] bg-[#FF007A]/15 rounded-full blur-[160px]" />
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">

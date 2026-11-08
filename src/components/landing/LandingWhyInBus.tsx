@@ -61,8 +61,8 @@ export default function LandingWhyInBus() {
     <section id="why-in-bus" className="relative pt-24 sm:pt-28 pb-24 md:pb-36 bg-[#060913] overflow-hidden">
       
       {/* ─── Ambient Glow Accents Across Canvas ─── */}
-      <div className="absolute top-12 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute top-1/3 -left-20 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none" />
+      <div className="perf-blur-orb absolute top-12 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none" />
+      <div className="perf-blur-orb absolute top-1/3 -left-20 w-[600px] h-[600px] bg-[#FF004F]/10 rounded-full blur-[180px] pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40" />
 
       {/* ════════════════════════════════════════════════════════════════════════
@@ -102,19 +102,15 @@ export default function LandingWhyInBus() {
             <div className="absolute inset-0 bg-radial-[circle_at_center,transparent_40%,rgba(6,9,19,0.6)_100%]" />
           </div>
 
-          {/* Global Media Signature: Long-Exposure Neon Transit Light Trails */}
-          <div className="absolute -bottom-16 left-0 right-0 h-72 pointer-events-none z-10 overflow-hidden">
-            <div className="absolute bottom-6 -left-20 w-[900px] h-32 bg-gradient-to-r from-transparent via-[#7928CA]/50 to-transparent blur-3xl transform -rotate-3" />
-            <div className="absolute bottom-2 left-1/4 w-[800px] h-24 bg-gradient-to-r from-[#FF007A]/50 via-[#FF004F]/70 to-transparent blur-2xl transform rotate-1" />
-            <div className="absolute bottom-10 right-0 w-[600px] h-20 bg-gradient-to-l from-cyan-400/40 via-blue-500/30 to-transparent blur-2xl" />
-          </div>
+          {/* Cinematic gradient overlay — no blur, GPU-free */}
+          <div className="absolute -bottom-16 left-0 right-0 h-72 pointer-events-none z-10 overflow-hidden bg-gradient-to-t from-[#060913]/80 via-transparent to-transparent" />
 
           {/* Stage 1 Content: Minimalist, Bold & Iconic */}
           <div className="relative z-20 max-w-4xl space-y-4 sm:space-y-6">
             
             {/* Eyebrow Badge */}
             <div className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-black/50 border border-white/20 backdrop-blur-xl shadow-xl max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse shrink-0" />
               <span
                 className="text-[10px] min-[380px]:text-xs font-black text-white uppercase tracking-[0.15em] sm:tracking-[0.2em]"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
@@ -159,7 +155,7 @@ export default function LandingWhyInBus() {
           
           {/* Eyebrow Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/[0.08] border border-white/20 backdrop-blur-xl">
-            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-ping shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse shrink-0" />
             <span
               className="text-[10px] min-[380px]:text-xs font-black text-white uppercase tracking-[0.15em] sm:tracking-[0.2em]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
