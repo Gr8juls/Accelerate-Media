@@ -17,28 +17,28 @@ const SECTORS = [
     label: "Telecom & Tech",
     icon: Radio,
     brands: ["Mobile Network Operators", "Fiber & Broadband Providers", "FinTech & Digital Payments", "Consumer Tech & Devices"],
-    desc: "Drive subscriber acquisition, 4G/5G data package adoption, smartphone sales, and mobile money transactions across all commuter brackets.",
+    desc: "If your subscribers ride buses — and most of them do — you're not reaching them on a billboard they drive past at 60km/h. You reach them sitting down, phone in hand, inside the bus.",
   },
   {
     id: "banking",
     label: "Banking & FinTech",
     icon: Landmark,
     brands: ["Commercial Banking Groups", "Digital Banking & Wallets", "Microfinance & SME Lending", "Insurance & Asset Management"],
-    desc: "Reach salaried employees and growing SME owners during their daily journey — right when financial planning and spending decisions occur.",
+    desc: "The morning commute is when people think about money. Rent. Savings. That loan they've been putting off. You have 45 minutes of that headspace — use it.",
   },
   {
     id: "fmcg",
     label: "FMCG & Consumer Goods",
     icon: ShoppingBag,
     brands: ["Beverages & Breweries", "Dairy & Packaged Foods", "Personal Care & Hygiene", "Retail & Supermarket Chains"],
-    desc: "Spark immediate retail demand as commuters travel toward supermarkets, neighborhood trading centers, and weekend social hubs.",
+    desc: "Commuters heading toward Kimironko or Nyabugogo market pass your competitors every day. Make sure your brand is the one they're thinking about when they arrive.",
   },
   {
     id: "public",
     label: "Public Sector & Civic",
     icon: Building2,
     brands: ["Government & Civic Agencies", "Tourism & Cultural Initiatives", "Public Health & Safety", "Trade & Economic Development"],
-    desc: "Broadcast nationwide public health advisories, civic updates, road safety campaigns, and major cultural festivals with zero waste reach.",
+    desc: "Public health messages, road safety campaigns, national events — there's no faster way to reach ordinary Kigali residents than the bus they take every single morning.",
   },
 ];
 
@@ -63,13 +63,12 @@ export default function LandingWhoWeWorkWith() {
             className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Who We Work With
+            Built for brands<br />that move Kigali.
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            From national telecommunications giants and premier commercial banks to fast-moving
-            consumer brands and civic institutions, Rwanda&apos;s leading organizations choose 
-            Accelerate Media to move their message across Kigali.
+            Telecom, banking, FMCG, government — the organizations that shape everyday life in Rwanda 
+            are exactly who this network was designed for. If your customers take the bus, you belong here.
           </p>
         </div>
 
@@ -102,7 +101,7 @@ export default function LandingWhoWeWorkWith() {
             
             <div className="lg:col-span-7 space-y-5">
               <span className="text-[10px] font-black text-[#FF004F] uppercase tracking-[0.25em]">
-                SECTOR FLIGHTING BLUEPRINT
+                What This Means For Your Sector
               </span>
               <h3
                 className="text-3xl sm:text-4xl font-black text-white uppercase"
@@ -116,11 +115,11 @@ export default function LandingWhoWeWorkWith() {
               <div className="pt-3 flex flex-wrap items-center gap-5 text-xs text-slate-400">
                 <span className="flex items-center gap-2 text-white font-bold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Verified GPS Broadcast Logs
+                  GPS-logged plays, every route
                 </span>
                 <span className="flex items-center gap-2 text-white font-bold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Morning &amp; Evening Rush Hour Weighting
+                  Peak hour slots available
                 </span>
               </div>
             </div>
@@ -151,10 +150,10 @@ export default function LandingWhoWeWorkWith() {
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              100% Verified Playback
+              Every Play Logged
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Every broadcast is logged electronically with exact timestamps and vehicle route verification.
+              GPS timestamps, vehicle ID, route number. You&apos;ll know exactly when and where your ad ran.
             </p>
           </div>
 
@@ -163,10 +162,10 @@ export default function LandingWhoWeWorkWith() {
               <Radio className="w-6 h-6" />
             </div>
             <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              Rapid 24-48h Deployment
+              Fast Turnaround
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Launch time-sensitive campaigns, weekend product promotions, and emergency notices rapidly.
+              Upload approved assets today, go live within 24–48 hours. No printing, no installation crew.
             </p>
           </div>
 
@@ -175,10 +174,10 @@ export default function LandingWhoWeWorkWith() {
               <Building2 className="w-6 h-6" />
             </div>
             <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              Tailored Route Allocation
+              Your Routes, Your Call
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Target exact demographic zones and corporate corridors aligned with your brand objectives.
+              You choose which corridors to run. We&apos;ll tell you honestly which ones reach who you&apos;re after.
             </p>
           </div>
         </div>

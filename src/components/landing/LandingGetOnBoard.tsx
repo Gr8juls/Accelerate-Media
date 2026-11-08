@@ -99,11 +99,11 @@ export default function LandingGetOnBoard() {
             className="text-4xl sm:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight leading-[1.02]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Every Great Campaign Starts With A Conversation
+            Talk to us. We&apos;ll take it from there.
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            Send us a message and find out more about advertising with Accelerate Media across Kigali.
+            Tell us what you&apos;re trying to achieve and we&apos;ll get back to you within 24 hours with something concrete.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export default function LandingGetOnBoard() {
                 Thank You for Getting in Touch
               </h3>
               <p className="text-slate-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
-                Your message has been delivered to our commercial media planning team. We will review your target corridor objectives and respond with a customized proposal within 24 hours.
+                Your message is with us. Someone from our team will be in touch within 24 hours — not an auto-reply, an actual person who knows the routes.
               </p>
               <div className="pt-4">
                 <button
@@ -245,7 +245,7 @@ export default function LandingGetOnBoard() {
                     <option value="10 Buses (Corridor Starter)">10 Buses (Corridor Starter)</option>
                     <option value="25 Buses (Core Corridors)">25 Buses (Core Corridors)</option>
                     <option value="50+ Buses (Kigali Dominance)">50+ Buses (Kigali Dominance)</option>
-                    <option value="Custom Enterprise Allocation">Custom Enterprise Allocation</option>
+                    <option value="Custom Enterprise Allocation">Custom / Let&apos;s Talk</option>
                   </select>
                 </div>
               </div>
@@ -326,7 +326,7 @@ export default function LandingGetOnBoard() {
 
                 <div className="flex items-center gap-2 text-xs text-slate-400">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>24-Hour Executive Response Guaranteed</span>
+                  <span>We respond within 24 hours — a real person, not a bot.</span>
                 </div>
               </div>
 

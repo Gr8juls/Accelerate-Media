@@ -27,8 +27,8 @@ const FAQS: FAQItem[] = [
     category: "launch",
     question: "When does the Accelerate Media screen network officially launch?",
     answer:
-      "We are rolling out across Kigali's primary transit corridors in phased tranches. Like any major public infrastructure rollout, a date we miss is worse than no date at all. Joining our early advertiser waitlist is how you find out the exact week slots open, with first priority on prime route packages before public release.",
-    highlight: "Waitlist members receive first notification and priority scheduling the week we go live.",
+      "We're rolling out across Kigali's primary transit corridors in stages. We'd rather give you a date we can hit than one that slips. Getting on our early advertiser list is how you find out the exact week slots open — with first access to prime routes before anyone else.",
+    highlight: "Waitlist members get first notification and priority scheduling the week we go live.",
     actionText: "Join early waitlist",
     actionHref: "#get-on-board",
   },
@@ -37,8 +37,8 @@ const FAQS: FAQItem[] = [
     category: "pricing",
     question: "Can our brand reserve advertising slots or pilot discounts today?",
     answer:
-      "Yes. We are onboarding a select cohort of Founding Brand Partners for our Phase 1 deployment. Early partners secure grandfathered introductory rates, guaranteed peak-hour loop share (up to 480 broadcast plays per day per screen), and dedicated pre-launch testing of your video creatives on our physical hardware.",
-    highlight: "Founding Brand Partners receive locked introductory rates and guaranteed loop frequency.",
+      "Yes. We're onboarding a small group of early brands for Phase 1. These partners lock in introductory rates that won't be available after public launch, guaranteed peak-hour play frequency (up to 480 plays per day per screen), and they get to test their creative on the actual hardware before we go live.",
+    highlight: "Early partners lock in introductory rates and guaranteed loop frequency — before public release.",
     actionText: "Request pilot rate card",
     actionHref: "#get-on-board",
   },
@@ -47,8 +47,8 @@ const FAQS: FAQItem[] = [
     category: "routes",
     question: "Which bus routes and transit hubs in Kigali will be active first?",
     answer:
-      "Phase 1 prioritizes Kigali's 9 core economic transit arteries radiating from Central Kigali: Nyabugogo, Nyarugenge CBD, Kimironko, Kacyiru, Kimihurura, Kanombe Airport, Kicukiro, Gisozi, and Gacuriro. These lines carry over 850,000+ daily commuter trips with an average captive dwell time of 35 to 55 minutes per passenger.",
-    highlight: "Phase 1 covers 9 key transit routes capturing over 850,000+ daily commuter trips with 35–55 min dwell times.",
+      "Phase 1 covers Kigali's 9 main transit corridors: Nyabugogo, Nyarugenge CBD, Kimironko, Kacyiru, Kimihurura, Kanombe Airport, Kicukiro, Gisozi, and Gacuriro. These routes handle over 850,000 commuter trips a day, with passengers typically seated for 35 to 55 minutes.",
+    highlight: "9 key routes — 850,000+ daily trips — 35 to 55 minutes average dwell time per passenger.",
     actionText: "View network coverage",
     actionHref: "#route-coverage",
   },
@@ -57,41 +57,41 @@ const FAQS: FAQItem[] = [
     category: "specs",
     question: "How will we verify proof of play and audience exposure?",
     answer:
-      "Every screen is connected to our cloud broadcast network with automated GPS timestamping and real-time telemetry logs. Advertisers receive audit-ready proof-of-play reports showing exact broadcast times, vehicle routes, and estimated commuter impression counts—leaving zero room for guesswork.",
-    highlight: "Audit-ready telemetry reports with exact play counts, route timestamps, and verified reach.",
+      "Every screen logs to our cloud network with GPS timestamps and play records in real time. You get a report showing exact broadcast times, vehicle routes, and commuter impression counts. No estimates, no grey areas.",
+    highlight: "GPS-verified play logs with exact timestamps, routes, and impression counts.",
   },
   {
     id: "ad-formats",
     category: "specs",
     question: "What ad formats, resolutions, and video lengths do you support?",
     answer:
-      "Our 1080p full-HD transit screens support 10-second, 15-second, and 30-second video spots (MP4 / H.264), dynamic motion graphics, and split-screen ticker takeovers with high-contrast scannable QR codes. If you only have raw assets or TV spots, our creative production studio in Kigali can adapt them to our exact transit display specifications.",
-    highlight: "1080p Full-HD video (10s, 15s, 30s) + scannable QR codes. Full creative adaptation support in Kigali.",
+      "Our 1080p screens run 10-second, 15-second, and 30-second video spots (MP4 / H.264), motion graphics, and split-screen formats with scannable QR codes. If you only have a TV spot or raw assets, our Kigali production team can adapt them to fit.",
+    highlight: "1080p video (10s, 15s, 30s) + QR codes. Creative adaptation available in Kigali.",
   },
   {
     id: "why-in-bus",
     category: "routes",
-    question: "How does in-bus transit advertising compare to outdoor billboards and social media in Rwanda?",
+    question: "How does in-bus advertising compare to billboards and social media in Rwanda?",
     answer:
-      "A roadside billboard in Kigali gets only 2 to 3 seconds of fleeting glance time, and over 80% of social media feeds are swiped past in under 2 seconds. In-bus digital displays command 45 to 120 minutes of seated, captive commuter attention with zero ad-blockers, zero skip buttons, and verified daily brand recall.",
-    highlight: "Captive audience seated for 45–120 minutes with 0% skip rate and non-fragmented attention.",
+      "A roadside billboard in Kigali gets 2 to 3 seconds of attention — if the driver isn't looking at the road. Social media ads are swiped past in under 2 seconds by over 80% of people. Inside the bus, your ad is in front of a seated passenger for 45 to 120 minutes with no skip button and nowhere else to look.",
+    highlight: "45–120 minutes of seated, undivided attention. No skips. No ad-blockers.",
   },
   {
     id: "payment-methods",
     category: "pricing",
     question: "How do payments work, and do you accept local mobile money?",
     answer:
-      "We accept corporate electronic bank transfers and corporate mobile money settlement. Invoices are completely transparent with zero hidden equipment or distribution fees—the package price named on your approved booking schedule is the exact price you are billed.",
-    highlight: "Pay with Corporate Mobile Money, Electronic Bank Wire, or direct transfer. No hidden fees.",
+      "We accept corporate bank transfers and mobile money settlement. The price on your confirmed booking is what you pay — no equipment fees, no hidden distribution charges bolted on afterwards.",
+    highlight: "Corporate mobile money, bank wire, or direct transfer. What you're quoted is what you pay.",
   },
   {
     id: "hardware-demo",
     category: "launch",
     question: "Can we schedule a physical demonstration of the screens before committing?",
     answer:
-      "Absolutely. We invite brand managers, media directors, and agency planners to our Kigali office for a live hardware demonstration. We can also simulate how your video creative will look and sound inside a commuter cabin.",
-    highlight: "Book a live hardware simulation with your own brand creative at our Kigali office.",
-    actionText: "Book hardware demo",
+      "Yes. Bring your team to our Kigali office and we'll show you exactly how your creative looks and sounds inside a commuter cabin on the actual hardware. No obligation, no sales pitch — just the screens.",
+    highlight: "Live hardware demo with your own creative at our Kigali office. No commitment required.",
+    actionText: "Book a demo",
     actionHref: "https://wa.me/250796883398?text=Hello%20Accelerate%20Media%2C%20I%20would%20like%20to%20schedule%20a%20hardware%20screen%20demonstration.",
   },
 ];
@@ -128,7 +128,7 @@ export default function LandingFAQ() {
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/25 text-[#FF004F] text-xs font-black uppercase tracking-[0.2em]">
             <HelpCircle className="w-3.5 h-3.5" />
-            <span>Questions & Answers</span>
+            <span>Real Questions, Straight Answers</span>
           </div>
 
           <h2

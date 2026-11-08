@@ -11,34 +11,34 @@ const AUDIENCE_SEGMENTS = [
   {
     title: "Young Professionals",
     share: "38%",
-    desc: "Salaried workforce commuting daily between residential zones and Kigali's financial and business centers.",
+    desc: "Office workers commuting daily between home and Kigali's business districts. Salaried, brand-conscious, and spending.",
     icon: Briefcase,
     color: "text-[#FF004F]",
     bg: "bg-[#FF004F]/10",
     border: "border-[#FF004F]/30",
   },
   {
-    title: "University & College Students",
+    title: "University Students",
     share: "26%",
-    desc: "Tech-savvy youth commuting to campus hubs in Remera, Kicukiro, and Gikondo — prime for digital services.",
+    desc: "Campus-bound youth heading to Remera, Kicukiro, and Gikondo. Tech-first, socially connected, and highly impressionable.",
     icon: GraduationCap,
     color: "text-cyan-400",
     bg: "bg-cyan-500/10",
     border: "border-cyan-500/30",
   },
   {
-    title: "Everyday Consumers & Shoppers",
+    title: "Everyday Shoppers",
     share: "24%",
-    desc: "Active households heading to Kimironko, Nyarugenge, and commercial retail malls ready for purchase decisions.",
+    desc: "Households heading to Kimironko, Nyarugenge, and retail centers — already in purchase mode before they arrive.",
     icon: ShoppingBag,
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/30",
   },
   {
-    title: "Entrepreneurs & Business Owners",
+    title: "SME Owners & Entrepreneurs",
     share: "12%",
-    desc: "SME operators and business travelers moving between commercial corridors and regional transport terminals.",
+    desc: "Business owners moving between city markets, suppliers, and clients. Decision-makers with real buying power.",
     icon: Building,
     color: "text-emerald-400",
     bg: "bg-emerald-500/10",
@@ -64,13 +64,12 @@ export default function LandingAudience() {
             className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Our Audience
+            Who&apos;s on<br />the bus?
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            A captive, mobile-first audience commuting across Kigali every day. 
-            Unlike fleeting billboards or skippable social ads, passengers are relaxed, 
-            seated, and engaged throughout their journey.
+            Kigali&apos;s daily commuters — professionals, students, shoppers, business owners. 
+            Seated for 35 to 55 minutes, screen in front of them, nowhere to scroll away.
           </p>
         </div>
 

@@ -160,7 +160,7 @@ export default function LandingWhyInBus() {
               className="text-[10px] min-[380px]:text-xs font-black text-white uppercase tracking-[0.15em] sm:tracking-[0.2em]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              Strategic Media Advantage
+              Why This Medium.
             </span>
           </div>
 
@@ -169,16 +169,15 @@ export default function LandingWhyInBus() {
             className="text-2xl min-[380px]:text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.08] break-words"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Why Brands Choose{" "}
+            Why In-Bus?<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-[#FF80A5]">
-              In-Bus Digital.
+              Here&apos;s the case.
             </span>
           </h2>
 
           {/* Subtitle / Lead Paragraph */}
           <p className="text-sm sm:text-base lg:text-lg text-slate-300 leading-relaxed font-normal px-2">
-            Transform passive transit minutes into high-recall brand engagement across Kigali&apos;s public transport network.
-            With commuters spending 45 to 90 minutes seated on board daily, our high-definition in-bus screens command 100% captive, seated eye-level attention that no ad blocker or phone scroll can skip.
+            Kigali&apos;s commuters spend 45 to 90 minutes on these buses every day. They&apos;re seated, the screen is in front of them, and there&apos;s no skip button. That&apos;s the opportunity — full-HD video, eye-level, non-skippable, across nine key routes.
           </p>
 
           {/* Primary Action Buttons (Exactly Once in this Section) */}
@@ -217,7 +216,7 @@ export default function LandingWhyInBus() {
               45–90m
             </div>
             <div className="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1 leading-tight">
-              Captive Dwell Time
+              Avg. Time Per Journey
             </div>
           </div>
           <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-[1.75rem] bg-white/[0.03] border border-white/10 backdrop-blur-md text-center hover:border-white/20 transition-colors">
@@ -233,7 +232,7 @@ export default function LandingWhyInBus() {
               0%
             </div>
             <div className="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-wider font-bold mt-1 leading-tight">
-              Ad-Blocker or Skip Risk
+              Can&apos;t Skip, Can&apos;t Block
             </div>
           </div>
         </div>
@@ -264,10 +263,10 @@ export default function LandingWhyInBus() {
                   className="text-xl sm:text-2xl lg:text-3xl font-black text-white uppercase tracking-tight group-hover:text-[#FF004F] transition-colors"
                   style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
-                  Captive Dwell Time
+                  Avg. Time Per Journey
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  Kigali commuters spend 45 to 90 minutes seated directly facing our screens. Unlike roadside billboards glanced at for only 3 seconds through a moving car window, transit digital commands sustained, uninterrupted attention throughout the entire journey.
+                  Kigali commuters spend 45 to 90 minutes sitting directly in front of our screens. A billboard on the roadside gets a glance — maybe 3 seconds at 60km/h. Inside the bus, there&apos;s no scrolling away.
                 </p>
               </div>
 
@@ -335,7 +334,7 @@ export default function LandingWhyInBus() {
                   High-Frequency Reach
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  Reinforce your message across daily commuter journeys morning and evening. With 9 arterial corridors radiating from Nyabugogo through the CBD, Kacyiru, and Kanombe, build compound top-of-mind recall among upwardly mobile consumers.
+                  Reinforce your message twice a day, every working day. Nine routes out of Nyabugogo, through the CBD, Kacyiru, and Kanombe — your brand showing up where the same people travel every morning and evening.
                 </p>
               </div>
 
@@ -393,7 +392,7 @@ export default function LandingWhyInBus() {
                   Full HD &amp; Attribution
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  Turn seated transit attention into direct digital action. Feature dynamic QR codes, app download prompts, and promotional links with synchronized 1080p video—backed by instant flighting and zero print lead times.
+                  Passengers can scan your QR code right there in the seat. Download your app, visit your offer, register — without waiting to get home and remember. 1080p video, scannable codes, same-day campaign updates.
                 </p>
               </div>
 
@@ -441,10 +440,10 @@ export default function LandingWhyInBus() {
               className="text-2xl sm:text-4xl font-black text-white italic tracking-tight"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              &ldquo;Every Journey Is An Opportunity.&rdquo;
+              &ldquo;Rwanda moves. Your brand should too.&rdquo;
             </div>
             <p className="text-xs sm:text-sm text-slate-300 font-normal">
-              Connecting Rwanda&apos;s leading brands with over 850,000 monthly transit passengers.
+              850,000+ daily commuters across nine Kigali routes — waiting for a brand worth noticing.
             </p>
           </div>
 
