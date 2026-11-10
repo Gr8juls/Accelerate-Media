@@ -1,3 +1,4 @@
+import React from "react";
 import Image from "next/image";
 import KigaliRouteMap from "./KigaliRouteMap";
 import { Bus, Users, MapPin, Clock, ArrowRight, Building2, Home, ShoppingBag } from "lucide-react";
@@ -12,27 +13,23 @@ const STATS = [
 const KEY_AREAS = [
   {
     icon: Building2,
-    label: "Commercial Hubs",
-    image: "/media/hub-kacyiru-cbd-night.jpg",
-    fallback: "bg-gradient-to-br from-slate-800 to-slate-900",
+    label: "Commercial Districts",
+    image: "/media/area-commercial-districts.jpg",
   },
   {
     icon: Home,
-    label: "Residential Areas",
-    image: "/media/hub-gacuriro-night-road.jpg",
-    fallback: "bg-gradient-to-br from-slate-800 to-slate-900",
+    label: "Residential Neighbourhoods",
+    image: "/media/area-residential-neighbourhoods.jpg",
   },
   {
     icon: ShoppingBag,
-    label: "Retail & Lifestyle",
-    image: "/media/hub-kimironko-buses.jpg",
-    fallback: "bg-gradient-to-br from-slate-800 to-slate-900",
+    label: "Shopping Destinations",
+    image: "/media/area-shopping-destinations.jpg",
   },
   {
     icon: Bus,
-    label: "Transport Connections",
-    image: "/media/hub-nyabugogo-aerial.jpg",
-    fallback: "bg-gradient-to-br from-slate-800 to-slate-900",
+    label: "Public Transport",
+    image: "/media/area-public-transport.jpg",
   },
 ];
 
@@ -166,21 +163,21 @@ export default function LandingRouteCoverage() {
       </div>
 
       {/* ═══════════════════════════════════════════
-          INTERACTIVE MAP (Existing KigaliRouteMap)
+          INTERACTIVE MAP (KigaliRouteMap)
           ═══════════════════════════════════════════ */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <KigaliRouteMap />
       </div>
       
       {/* ═══════════════════════════════════════════
-          KEY AREAS WE COVER
+          KEY AREAS WE COVER (CLIENT SPEC IMAGE 1 - 2x2 LUXURY GRID)
           ═══════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-8 h-1 bg-[#FF004F] rounded-full" />
+            <div className="w-8 h-1 bg-[#FF0055] rounded-full shadow-[0_0_10px_#FF0055]" />
             <span
-              className="text-[#FF004F] text-xs font-black uppercase tracking-[0.3em]"
+              className="text-white text-xs sm:text-sm font-black uppercase tracking-[0.25em]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               Key Areas We Cover
@@ -188,50 +185,133 @@ export default function LandingRouteCoverage() {
           </div>
         </div>
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+        {/* 2x2 Distinct Card Grid from Mockup */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
           {KEY_AREAS.map(({ icon: Icon, label, image }) => (
-            <div
+            <a
               key={label}
-              className="group relative rounded-2xl overflow-hidden aspect-[4/3] cursor-pointer border border-white/10 hover:border-[#FF004F]/50 transition-all duration-500 shadow-xl"
+              href="#route-coverage"
+              className="group relative rounded-3xl overflow-hidden aspect-[16/10] sm:aspect-[16/9] cursor-pointer border border-white/10 hover:border-[#FF0055]/60 transition-all duration-500 shadow-2xl block hover:-translate-y-1"
             >
               <Image
                 src={image}
                 alt={label}
                 fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover object-center group-hover:scale-110 transition-transform duration-700"
+                sizes="(max-width: 640px) 100vw, 50vw"
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-700 select-none"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#FF004F] flex items-center justify-center shrink-0 shadow-md">
-                  <Icon className="w-4 h-4 text-white" />
+              {/* Subtle bottom vignette to ensure pill legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+              
+              {/* Floating Bottom Card Strip (Directly Matching Mockup Badges) */}
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 pointer-events-none">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#FF0055] flex items-center justify-center shrink-0 shadow-lg shadow-[#FF0055]/40 text-white">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span
+                    className="text-white text-base sm:text-lg font-black leading-tight tracking-tight drop-shadow-md"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    {label}
+                  </span>
                 </div>
-                <span
-                  className="text-white text-xs sm:text-sm font-bold leading-tight truncate"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {label}
-                </span>
+
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/30 bg-black/40 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-[#FF0055] group-hover:border-[#FF0055] group-hover:scale-110 transition-all shrink-0">
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </div>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
       
       {/* ═══════════════════════════════════════════
-          STRATEGIC COVERAGE CREED
+          SHOWSTOPPER FOOTER BANNER: "Your Brand Moves With It."
+          (Kigali Night Skyline + Convention Centre Dome + CTA Button)
           ═══════════════════════════════════════════ */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-4 text-center">
+      <div className="relative pt-16 pb-28 sm:pb-36 overflow-hidden">
+        
+        {/* Sweeping Ambient Magenta Glowing Ribbon Curves */}
         <div
-          className="text-2xl sm:text-4xl font-black text-white italic tracking-tight"
-          style={{ fontFamily: "Montserrat, sans-serif" }}
-        >
-          &ldquo;Where Kigali Moves, Your Brand Moves With It.&rdquo;
+          className="absolute -bottom-24 -left-24 pointer-events-none"
+          style={{
+            width: "500px",
+            height: "500px",
+            background:
+              "radial-gradient(ellipse at 20% 85%, rgba(255,0,85,0.45) 0%, rgba(180,0,55,0.2) 40%, transparent 70%)",
+            borderRadius: "58% 80% 48% 72% / 62% 48% 78% 68%",
+            filter: "blur(20px)",
+          }}
+        />
+        <div
+          className="absolute -top-12 -right-24 pointer-events-none"
+          style={{
+            width: "480px",
+            height: "480px",
+            background:
+              "radial-gradient(circle, rgba(255,0,85,0.30) 0%, transparent 65%)",
+            filter: "blur(30px)",
+          }}
+        />
+
+        {/* Ambient Panoramic Kigali Night Skyline Backdrop with Illuminated KCC Dome */}
+        <div className="absolute inset-x-0 bottom-0 h-80 sm:h-96 pointer-events-none select-none opacity-90">
+          <Image
+            src="/media/kigali-dome-night-skyline.jpg"
+            alt="Kigali illuminated night skyline with iconic glowing Convention Centre dome"
+            fill
+            sizes="100vw"
+            className="object-cover object-bottom"
+          />
+          {/* Top fade gradient to blend seamlessly into the dark section */}
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#070B18]/70 to-[#070B18]" />
         </div>
-        <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto italic">
-          Campaign routes and bus allocations are tailored to advertiser objectives
-          and confirmed subject to network availability.
-        </p>
+
+        {/* Content Container */}
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          
+          <div className="inline-block">
+            <h3
+              className="text-4xl sm:text-6xl lg:text-7xl font-black italic tracking-tight text-white leading-tight"
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              Your Brand{" "}
+              <span className="text-[#FF0055]">Moves With It.</span>
+            </h3>
+
+            {/* Glowing Magenta Brush Swoosh Underline */}
+            <div className="flex justify-end -mt-1 sm:-mt-2">
+              <svg
+                className="w-48 sm:w-72 h-3.5 sm:h-5 text-[#FF0055]"
+                viewBox="0 0 280 18"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 14 C90 3, 190 3, 276 9"
+                  stroke="#FF0055"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  className="drop-shadow-[0_0_10px_#FF0055]"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div className="pt-4 flex justify-center">
+            <a
+              href="#get-on-board"
+              className="inline-flex items-center gap-3 px-10 py-4.5 rounded-full bg-[#FF0055] hover:bg-[#D10030] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-2xl shadow-[#FF0055]/50 hover:shadow-[#FF0055]/70 transition-all hover:scale-105 active:scale-95"
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              <span>Plan Your Campaign</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+
+        </div>
+
       </div>
 
     </section>
