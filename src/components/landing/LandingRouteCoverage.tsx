@@ -256,7 +256,7 @@ export default function LandingRouteCoverage() {
         />
 
         {/* Ambient Panoramic Kigali Night Skyline Backdrop with Illuminated KCC Dome */}
-        <div className="absolute inset-x-0 bottom-0 h-80 sm:h-96 pointer-events-none select-none opacity-90">
+        <div className="absolute inset-x-0 bottom-0 h-44 sm:h-56 pointer-events-none select-none opacity-85">
           <Image
             src="/media/kigali-dome-night-skyline.jpg"
             alt="Kigali illuminated night skyline with iconic glowing Convention Centre dome"
@@ -265,7 +265,7 @@ export default function LandingRouteCoverage() {
             className="object-cover object-bottom"
           />
           {/* Top fade gradient to blend seamlessly into the dark section */}
-          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#070B18]/70 to-[#070B18]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-transparent via-[#070B18]/60 to-[#070B18]" />
         </div>
 
         {/* Content Container */}
