@@ -297,15 +297,15 @@ export default function KigaliRouteMap() {
       {/* ─── Map Header Strip (Client Spec 3) ────────────────────── */}
       <div className="p-6 sm:p-8 bg-[#0D1426] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-[10px] font-black text-[#FF004F] uppercase tracking-[0.25em]">
-            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse" />
+          <div className="inline-flex items-center gap-2 text-[10px] font-black text-[#FF0055] uppercase tracking-[0.25em]">
+            <span className="w-2 h-2 rounded-full bg-[#FF0055] animate-pulse" />
             <span>Route Coverage</span>
           </div>
           <h3
             className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Key Routes. <span className="text-[#FF004F]">Greater Reach.</span>
+            Key Routes. <span className="text-[#FF0055]">Greater Reach.</span>
           </h3>
           <p className="text-sm text-slate-300 max-w-2xl">
             Connecting brands across key transport corridors.

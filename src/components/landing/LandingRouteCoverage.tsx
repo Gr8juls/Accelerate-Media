@@ -81,9 +81,9 @@ export default function LandingRouteCoverage() {
           <div className="max-w-xl">
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-8 h-1 bg-[#FF004F] rounded-full" />
+              <div className="w-8 h-1 bg-[#FF0055] rounded-full shadow-[0_0_10px_#FF0055]" />
               <span
-                className="text-[#FF004F] text-xs font-black uppercase tracking-[0.3em]"
+                className="text-[#FF0055] text-xs font-black uppercase tracking-[0.3em]"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 Route Coverage
@@ -96,7 +96,7 @@ export default function LandingRouteCoverage() {
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               City-Wide Reach<br />
-              Across <span className="text-[#FF004F]">Kigali.</span>
+              Across <span className="text-[#FF0055]">Kigali.</span>
             </h2>
             
             {/* Description */}
@@ -107,7 +107,7 @@ export default function LandingRouteCoverage() {
             {/* CTA */}
             <a
               href="#route-visualiser"
-              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border-2 border-[#FF004F] text-white hover:bg-[#FF004F] font-bold text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FF004F]/20 hover:shadow-[#FF004F]/40"
+              className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border-2 border-[#FF0055] text-white hover:bg-[#FF0055] font-bold text-sm uppercase tracking-wider transition-all shadow-lg shadow-[#FF0055]/20 hover:shadow-[#FF0055]/40"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>View Route Areas</span>

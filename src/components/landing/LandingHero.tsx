@@ -110,16 +110,24 @@ export default function LandingHero() {
             </div>
 
             {/* 2. Main Heading */}
-            <h1
-              className="text-3xl xs:text-4xl font-black leading-[1.04] tracking-tight text-white"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              <span className="text-[#FF004F]">In-Bus</span> Digital
-              <br />
-              Advertising Network
-            </h1>
+            <div className="space-y-1.5">
+              <h1
+                className="text-3xl xs:text-4xl font-black leading-[1.04] tracking-tight text-white"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                <span className="text-[#FF0055]">In-Bus</span> Digital
+                <br />
+                Advertising Network
+              </h1>
+              <p
+                className="text-sm font-extrabold text-[#FF0055] uppercase tracking-wider"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                Your Audience Is Already On Board.
+              </p>
+            </div>
 
-            <div className="w-16 h-1 bg-[#FF004F] rounded-full shadow-[0_0_12px_#FF004F]" />
+            <div className="w-16 h-1 bg-[#FF0055] rounded-full shadow-[0_0_12px_#FF0055]" />
 
             {/* 3. Media / Visualizer: Seamlessly Integrated Inside This Single Card */}
             <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-white/20 shadow-xl group">
@@ -216,19 +224,27 @@ export default function LandingHero() {
           </div>
 
           {/* Main Heading */}
-          <h1
-            className="text-5xl lg:text-6xl xl:text-[4.25rem] font-black leading-[1.02] tracking-tight text-white"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            <span className="text-[#FF004F]">In-Bus</span> Digital
-            <br />
-            Advertising
-            <br />
-            Network
-          </h1>
+          <div className="space-y-2">
+            <h1
+              className="text-5xl lg:text-6xl xl:text-[4.25rem] font-black leading-[1.02] tracking-tight text-white"
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              <span className="text-[#FF0055]">In-Bus</span> Digital
+              <br />
+              Advertising
+              <br />
+              Network
+            </h1>
+            <p
+              className="text-lg sm:text-xl font-extrabold text-[#FF0055] uppercase tracking-wider"
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              Your Audience Is Already On Board.
+            </p>
+          </div>
 
           {/* Pink Accent Divider */}
-          <div className="w-20 h-1.5 bg-[#FF004F] rounded-full shadow-[0_0_12px_#FF004F]" />
+          <div className="w-20 h-1.5 bg-[#FF0055] rounded-full shadow-[0_0_12px_#FF0055]" />
 
           {/* Story Paragraph */}
           <p className="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">

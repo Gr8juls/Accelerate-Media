@@ -1,6 +1,7 @@
 import LandingNavbar from "./LandingNavbar";
 import LandingHero from "./LandingHero";
 import LandingWhyInBus from "./LandingWhyInBus";
+import LandingQRCodeSection from "./LandingQRCodeSection";
 import LandingRouteCoverage from "./LandingRouteCoverage";
 import DeferredCreativeVisualizer from "./DeferredCreativeVisualizer";
 import LandingAudience from "./LandingAudience";
@@ -13,7 +14,7 @@ import FloatingContactBar from "./FloatingContactBar";
 
 export default function Phase1LandingPage() {
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col selection:bg-[#FF004F] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col selection:bg-[#FF0055] selection:text-white relative overflow-x-hidden">
 
       {/* Top Navigation */}
       <LandingNavbar />
@@ -25,6 +26,9 @@ export default function Phase1LandingPage() {
 
         {/* ─── 1. Why In-Bus Digital Advertising (Critical LCP Path) ─── */}
         <LandingWhyInBus />
+
+        {/* ─── 1.5. Interactive QR Code Engagement Module ─────────── */}
+        <LandingQRCodeSection />
 
         {/* ─── 2. Route Coverage (Tangible Transit Network Map) ─────── */}
         <LandingRouteCoverage />
