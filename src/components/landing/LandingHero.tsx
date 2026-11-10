@@ -13,25 +13,36 @@ export default function LandingHero() {
       id="hero"
       className="relative min-h-[92vh] flex items-center overflow-hidden bg-[#060913]"
     >
-      {/* ── Single Card: Full-Bleed In-Bus Story Visualizer Background ── */}
+      {/* ── Responsive Background Images ── */}
       <div className="absolute inset-0">
+        {/* Mobile portrait image: overhead screen is centered and immediately visible */}
         <Image
-          src="/media/hero-bus-story-visualizer.jpg"
-          alt="In-Bus Digital Advertising Network Visualizer - Your Brand On The Move in Kigali"
+          src="/media/hero-bus-mobile-visualizer.jpg"
+          alt="In-Bus Digital Advertising Network – Your Brand On The Move in Kigali"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[72%_center] sm:object-[68%_center] lg:object-center select-none"
+          className="object-cover object-top sm:hidden select-none"
+        />
+        {/* Desktop landscape image: full bus interior + Kigali skyline through windshield */}
+        <Image
+          src="/media/hero-bus-story-visualizer.jpg"
+          alt="In-Bus Digital Advertising Network Visualizer – Your Brand On The Move in Kigali"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[68%_center] lg:object-center hidden sm:block select-none"
         />
 
-        {/* Base dark contrast tint */}
-        <div className="absolute inset-0 bg-[#060913]/55" />
+        {/* ── Mobile overlays: softer tint so the branded screen shines through ── */}
+        {/* Semi-transparent base */}
+        <div className="absolute inset-0 bg-[#060913]/40 sm:hidden" />
+        {/* Top dark band → text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#060913]/85 via-transparent to-[#060913]/80 sm:hidden" />
 
-        {/* Directional gradient: heavy dark on left for razor-sharp text readability, revealing in-bus display + Kigali skyline on right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060913] via-[#060913]/95 sm:via-[#060913]/80 md:via-[#060913]/70 to-transparent" />
-
-        {/* Mobile vertical gradient: ensures text readability across small portrait screens */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#060913]/90 via-[#060913]/50 to-[#060913]/90 lg:hidden" />
+        {/* ── Desktop overlays: left-heavy gradient for crisp text, open right for image ── */}
+        <div className="absolute inset-0 bg-[#060913]/45 hidden sm:block" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#060913] via-[#060913]/90 md:via-[#060913]/70 to-transparent hidden sm:block" />
 
         {/* Bottom vignette blending cleanly into next section */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060913] to-transparent pointer-events-none" />
@@ -167,10 +178,18 @@ export default function LandingHero() {
         </div>
       </div>
 
-      {/* ── Mobile In-Bus Indicator (Bottom) ── */}
-      <div className="absolute bottom-4 right-4 z-20 sm:hidden">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-wider">
+      {/* ── Mobile: Live badge + In-Bus indicator ── */}
+      <div className="absolute top-24 right-3 z-20 sm:hidden flex flex-col items-end gap-2">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-wider">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Live Fleet</span>
+          <span className="text-white/40">•</span>
+          <span className="text-[#FF004F]">Captive View</span>
+        </div>
+      </div>
+      <div className="absolute bottom-4 right-4 z-20 sm:hidden">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#FF004F]/30 text-[10px] font-black text-white uppercase tracking-wider">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FF004F] animate-pulse" />
           <span>In-Bus Screen Network</span>
         </div>
       </div>
