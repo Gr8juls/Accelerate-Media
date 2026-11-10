@@ -14,22 +14,22 @@ const KEY_AREAS = [
   {
     icon: Building2,
     label: "Commercial Districts",
-    image: "/media/area-commercial-districts.jpg",
+    image: "/media/hub-kacyiru-cbd-night.jpg",
   },
   {
     icon: Home,
     label: "Residential Neighbourhoods",
-    image: "/media/area-residential-neighbourhoods.jpg",
+    image: "/media/hub-gacuriro-night-road.jpg",
   },
   {
     icon: ShoppingBag,
     label: "Shopping Destinations",
-    image: "/media/area-shopping-destinations.jpg",
+    image: "/media/hub-kimihurura-arena.jpg",
   },
   {
     icon: Bus,
     label: "Public Transport",
-    image: "/media/area-public-transport.jpg",
+    image: "/media/hub-kanombe-yutong.jpg",
   },
 ];
 
