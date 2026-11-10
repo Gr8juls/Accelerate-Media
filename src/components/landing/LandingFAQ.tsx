@@ -13,14 +13,6 @@ interface FAQItem {
   actionHref?: string;
 }
 
-const FAQ_CATEGORIES = [
-  { id: "all", label: "All Questions" },
-  { id: "launch", label: "Launch & Timing" },
-  { id: "routes", label: "Kigali Routes & Reach" },
-  { id: "specs", label: "Formats & Tech Specs" },
-  { id: "pricing", label: "Pilot Rates & Booking" },
-];
-
 const FAQS: FAQItem[] = [
   {
     id: "when-launch",
@@ -97,9 +89,8 @@ const FAQS: FAQItem[] = [
 ];
 
 export default function LandingFAQ() {
-  const [activeCategory, setActiveCategory] = useState<string>("all");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    "when-launch": true, // First question open by default for immediate engagement
+    "when-launch": true,
   });
 
   const toggleFAQ = (id: string) => {
@@ -109,56 +100,81 @@ export default function LandingFAQ() {
     }));
   };
 
-  const filteredFaqs =
-    activeCategory === "all"
-      ? FAQS
-      : FAQS.filter((faq) => faq.category === activeCategory);
-
   return (
     <section
       id="faq"
-      className="py-24 md:py-32 bg-[#050810] relative overflow-hidden select-none border-t border-white/[0.08]"
+      className="relative bg-white text-slate-900 overflow-hidden select-none"
     >
-      {/* Background Ambience (Radial gradient, 0 blur) */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.04)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute -bottom-20 right-10 w-[350px] h-[350px] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02)_0%,transparent_70%)] pointer-events-none" />
+      {/* ── Top Wave Entrance: Dark to Crisp White ── */}
+      <div className="relative w-full overflow-hidden leading-none pointer-events-none -mt-px bg-[#080D1D]">
+        <svg
+          viewBox="0 0 1440 70"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-10 sm:h-16"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,20 C360,65 720,70 1080,30 C1260,10 1380,25 1440,35 L1440,70 L0,70 Z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M0,20 C360,65 720,70 1080,30 C1260,10 1380,25 1440,35"
+            stroke="#FF0055"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            className="drop-shadow-[0_0_10px_#FF0055]"
+          />
+        </svg>
+      </div>
 
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 relative z-10 space-y-12">
-        {/* Header — Rushcart-inspired Eyebrow + Statement Headline */}
+      {/* Subtle Ambient Radial Glow on White */}
+      <div
+        className="absolute top-1/3 left-1/2 -translate-x-1/2 pointer-events-none"
+        style={{
+          width: "600px",
+          height: "600px",
+          background: "radial-gradient(circle, rgba(255,0,85,0.04) 0%, transparent 70%)",
+          filter: "blur(60px)",
+        }}
+      />
+
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 relative z-10 pt-10 pb-20 sm:pb-28 space-y-12">
+        
+        {/* Header */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/25 text-[#FF004F] text-xs font-black uppercase tracking-[0.2em]">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Questions & Answers</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-[11px] font-black uppercase tracking-[0.2em]">
+            <HelpCircle className="w-3.5 h-3.5 text-[#FF0055]" />
+            <span>Questions &amp; Answers</span>
           </div>
 
           <h2
-            className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.02]"
+            className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-950 tracking-tight leading-[1.02]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            The things advertisers ask.
+            The Things Advertisers <span className="text-[#FF0055]">Ask.</span>
           </h2>
 
-          <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Honest answers about our Kigali rollout, founding advertiser slots, and hardware deployment before we switch the network on.
+          <p className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-medium">
+            Clear, honest answers about our Kigali rollout, founding advertiser slots, and hardware deployment before we switch the network on.
           </p>
         </div>
 
-
-        {/* Accordion List — Rushcart Accordion Pattern */}
-        <div className="space-y-3 pt-4">
-          {filteredFaqs.map((faq) => {
+        {/* Accordion List */}
+        <div className="space-y-3 pt-2">
+          {FAQS.map((faq) => {
             const isOpen = !!openIds[faq.id];
             return (
               <div
                 key={faq.id}
                 id={`faq-card-${faq.id}`}
-                className={`rounded-[18px] transition-all duration-300 border ${
+                className={`rounded-[20px] transition-all duration-300 border ${
                   isOpen
-                    ? "bg-[#0A0F1C] border-[#FF004F]/40 shadow-xl shadow-black/60"
-                    : "bg-[#080C16] border-white/[0.08] hover:border-white/20 hover:bg-[#0A0F1C]/70"
+                    ? "bg-white border-2 border-[#FF0055] shadow-[0_12px_36px_rgba(255,0,85,0.10)]"
+                    : "bg-white border border-slate-200/90 hover:border-[#FF0055]/40 hover:shadow-md shadow-sm"
                 }`}
               >
-                {/* Question / Summary Trigger */}
+                {/* Question Trigger */}
                 <button
                   type="button"
                   id={`faq-btn-${faq.id}`}
@@ -168,24 +184,23 @@ export default function LandingFAQ() {
                   className="w-full flex items-center justify-between text-left p-6 sm:p-7 gap-4 cursor-pointer group"
                 >
                   <span
-                    className={`text-base sm:text-lg font-bold tracking-tight transition-colors duration-200 leading-snug ${
-                      isOpen ? "text-white" : "text-slate-200 group-hover:text-white"
+                    className={`text-base sm:text-lg font-black tracking-tight transition-colors duration-200 leading-snug ${
+                      isOpen ? "text-slate-950" : "text-slate-800 group-hover:text-slate-950"
                     }`}
                     style={{ fontFamily: "Montserrat, sans-serif" }}
                   >
                     {faq.question}
                   </span>
 
-                  {/* Rushcart + / x Toggle Icon drawn with pure geometry */}
+                  {/* Toggle Icon */}
                   <div
                     className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center transition-all duration-300 ${
                       isOpen
-                        ? "bg-[#FF004F] text-white rotate-45 shadow-md shadow-[#FF004F]/40"
-                        : "bg-white/[0.06] text-slate-400 group-hover:text-white group-hover:bg-white/[0.12] rotate-0"
+                        ? "bg-[#FF0055] text-white rotate-45 shadow-md shadow-[#FF0055]/30"
+                        : "bg-slate-100 text-slate-600 group-hover:text-slate-950 group-hover:bg-slate-200 rotate-0"
                     }`}
                     aria-hidden="true"
                   >
-                    {/* Centered cross icon */}
                     <svg
                       className="w-4 h-4 fill-none stroke-current"
                       strokeWidth="2.4"
@@ -207,15 +222,15 @@ export default function LandingFAQ() {
                   }`}
                 >
                   <div className="px-6 pb-7 sm:px-7 sm:pb-8 pt-0 space-y-4">
-                    <div className="h-px w-full bg-white/[0.06] mb-4" />
+                    <div className="h-px w-full bg-slate-100 mb-4" />
 
-                    <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-[72ch]">
+                    <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-[72ch] font-normal">
                       {faq.answer}
                     </p>
 
                     {faq.highlight && (
-                      <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#FF004F]/[0.06] border border-[#FF004F]/15 text-slate-300 text-xs sm:text-sm font-medium">
-                        <CheckCircle2 className="w-4 h-4 text-[#FF004F] shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-2.5 p-4 rounded-xl bg-[#FF0055]/[0.05] border border-[#FF0055]/20 text-slate-800 text-xs sm:text-sm font-medium">
+                        <CheckCircle2 className="w-4 h-4 text-[#FF0055] shrink-0 mt-0.5" />
                         <span>{faq.highlight}</span>
                       </div>
                     )}
@@ -224,7 +239,7 @@ export default function LandingFAQ() {
                       <div className="pt-2">
                         <a
                           href={faq.actionHref}
-                          className="inline-flex items-center gap-2 text-xs font-bold text-[#FF004F] hover:text-white transition-colors group/link"
+                          className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#FF0055] hover:text-[#D10030] transition-colors group/link"
                           style={{ fontFamily: "Montserrat, sans-serif" }}
                         >
                           <span>{faq.actionText}</span>
@@ -239,18 +254,18 @@ export default function LandingFAQ() {
           })}
         </div>
 
-        {/* Closing Ask / Quick Contact Strip (Rushcart Footer Teaser Style) */}
-        <div className="p-7 sm:p-8 rounded-[22px] bg-gradient-to-r from-[#0e1424] via-[#0A0F1C] to-[#080C16] border border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
+        {/* Closing Quick Contact Strip */}
+        <div className="p-7 sm:p-9 rounded-[24px] bg-slate-950 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="space-y-1 text-center sm:text-left">
             <h3
-              className="text-lg font-bold text-white flex items-center justify-center sm:justify-start gap-2"
+              className="text-lg font-black text-white flex items-center justify-center sm:justify-start gap-2"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              <Sparkles className="w-4 h-4 text-[#FF004F]" />
+              <Sparkles className="w-4 h-4 text-[#FF0055]" />
               Have a question about a specific route or fleet?
             </h3>
-            <p className="text-slate-400 text-xs sm:text-sm">
-              Our commercial planning team is based in Kigali and ready to assist your media desk.
+            <p className="text-slate-400 text-xs sm:text-sm font-normal">
+              Our commercial planning team is based in Kigali Heights and ready to assist your media desk.
             </p>
           </div>
 
@@ -260,7 +275,7 @@ export default function LandingFAQ() {
               href="https://wa.me/250796883398?text=Hello%20Accelerate%20Media%2C%20I%20have%20a%20question%20about%20your%20upcoming%20network."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 text-white text-xs font-bold transition-all"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.10] hover:bg-white/[0.18] border border-white/15 text-white text-xs font-bold transition-all"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
@@ -270,7 +285,7 @@ export default function LandingFAQ() {
             <a
               id="faq-enquiry-cta"
               href="#get-on-board"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FF004F] hover:bg-[#D10030] text-white text-xs font-black tracking-wide shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF0055] hover:bg-[#D10030] text-white text-xs font-black tracking-wider uppercase shadow-lg shadow-[#FF0055]/30 hover:shadow-[#FF0055]/50 transition-all"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Enquire For Space</span>
@@ -279,6 +294,30 @@ export default function LandingFAQ() {
           </div>
         </div>
       </div>
+
+      {/* ── Bottom Wave Exit: Crisp White back to Dark Section ── */}
+      <div className="relative w-full overflow-hidden leading-none pointer-events-none -mb-px">
+        <svg
+          viewBox="0 0 1440 70"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-10 sm:h-16"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,0 C360,45 720,50 1080,15 C1260,-5 1380,10 1440,20 L1440,70 L0,70 Z"
+            fill="#060913"
+          />
+          <path
+            d="M0,0 C360,45 720,50 1080,15 C1260,-5 1380,10 1440,20"
+            stroke="#FF0055"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            className="drop-shadow-[0_0_10px_#FF0055]"
+          />
+        </svg>
+      </div>
+
     </section>
   );
 }
