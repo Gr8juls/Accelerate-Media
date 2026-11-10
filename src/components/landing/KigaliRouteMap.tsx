@@ -276,15 +276,15 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
 ];
 
 const PIN_BOUNDS: Record<string, { left: string; top: string; width: string; height: string }> = {
-  gacuriro:   { left: "37.5%", top: "15.0%", width: "17%", height: "9%" },
-  gisozi:     { left: "70.0%", top: "16.0%", width: "15%", height: "9%" },
-  kacyiru:    { left: "90.0%", top: "27.0%", width: "16%", height: "9%" },
-  kimihurura: { left: "86.5%", top: "46.0%", width: "21%", height: "9%" },
-  nyarugenge: { left: "73.5%", top: "62.0%", width: "21%", height: "9%" },
-  kanombe:    { left: "85.0%", top: "77.0%", width: "18%", height: "9%" },
-  kicukiro:   { left: "38.5%", top: "74.0%", width: "17%", height: "9%" },
-  nyabugogo:  { left: "25.0%", top: "52.8%", width: "21.5%", height: "9.6%" },
-  kimironko:  { left: "29.0%", top: "31.0%", width: "18%", height: "9%" },
+  gacuriro:   { left: "37.0%", top: "20.4%", width: "15.0%", height: "8.0%" },
+  gisozi:     { left: "69.0%", top: "16.1%", width: "13.0%", height: "7.5%" },
+  kacyiru:    { left: "89.3%", top: "27.3%", width: "14.5%", height: "7.5%" },
+  kimihurura: { left: "85.3%", top: "46.8%", width: "22.0%", height: "8.5%" },
+  nyarugenge: { left: "72.9%", top: "62.8%", width: "19.5%", height: "8.0%" },
+  kanombe:    { left: "82.5%", top: "78.7%", width: "19.5%", height: "8.5%" },
+  kicukiro:   { left: "37.6%", top: "74.1%", width: "16.0%", height: "8.0%" },
+  nyabugogo:  { left: "25.6%", top: "51.9%", width: "21.0%", height: "8.5%" },
+  kimironko:  { left: "29.7%", top: "31.6%", width: "16.0%", height: "7.5%" },
 };
 
 export default function KigaliRouteMap() {
@@ -381,12 +381,12 @@ export default function KigaliRouteMap() {
                     onMouseEnter={() => setHoveredRouteId(route.id)}
                     onMouseLeave={() => setHoveredRouteId(null)}
                     aria-label={`Inspect ${route.title} corridor`}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer z-20 rounded-full transition-all duration-300 focus:outline-none ${
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer z-20 rounded-full transition-all duration-200 focus:outline-none ${
                       isActive
-                        ? "border-2 border-white ring-4 ring-[#FF004F] shadow-[0_0_25px_#FF004F] bg-[#FF004F]/25 scale-105"
+                        ? "border-2 border-[#FF0055] shadow-[0_0_16px_rgba(255,0,85,0.9),inset_0_0_8px_rgba(255,0,85,0.2)] bg-[#FF0055]/10"
                         : isHovered
-                        ? "border-2 border-[#FF004F] shadow-[0_0_15px_#FF004F] bg-[#FF004F]/15 scale-102"
-                        : "border border-transparent hover:border-[#FF004F]/40"
+                        ? "border border-[#FF0055]/70 shadow-[0_0_10px_rgba(255,0,85,0.45)] bg-[#FF0055]/5"
+                        : "border border-transparent hover:border-[#FF0055]/30"
                     }`}
                     style={{
                       left: bounds.left,
@@ -395,17 +395,9 @@ export default function KigaliRouteMap() {
                       height: bounds.height,
                     }}
                   >
-                    {/* Active Pulsing Radar Beacon */}
+                    {/* Active Pulsing Indicator on Pin */}
                     {isActive && (
-                      <span className="absolute -inset-1 rounded-full bg-[#FF004F] animate-ping opacity-40 pointer-events-none" />
-                    )}
-
-                    {/* Active Telemetry Tooltip Badge below the pill */}
-                    {isActive && (
-                      <div className="absolute left-1/2 -translate-x-1/2 -bottom-6 bg-[#0A0F1E] border border-[#FF004F] px-2.5 py-0.5 rounded-full text-[9px] font-mono text-white whitespace-nowrap shadow-xl pointer-events-none flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        <span>{route.passengers}</span>
-                      </div>
+                      <span className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF0055] shadow-[0_0_8px_#FF0055] animate-pulse pointer-events-none" />
                     )}
                   </button>
                 );
