@@ -514,9 +514,9 @@ export default function FullSitePreview({
                   alt="Captive commuter audience watching in-bus digital advertising"
                   width={600}
                   height={450}
-                  className="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080C16] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080C16] via-[#080C16]/75 to-transparent pointer-events-none" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 space-y-1">
                   <div className="text-[10px] font-black text-[#FF004F] uppercase tracking-widest font-mono">REAL IN-FLIGHT EXECUTION</div>
                   <div className="text-2xl font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
@@ -899,9 +899,9 @@ export default function FullSitePreview({
                   alt="Kigali Rwanda — Accelerate Media Network"
                   width={600}
                   height={450}
-                  className="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080C16] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080C16] via-[#080C16]/75 to-transparent pointer-events-none" />
                 <div className="absolute bottom-6 left-6">
                   <div className="text-[10px] font-black text-[#FF004F] uppercase tracking-widest font-mono">KIGALI, RWANDA</div>
                   <div className="text-xl font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>Our Home Market</div>

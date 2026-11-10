@@ -42,9 +42,9 @@ export default function LandingWhyUs() {
               <img
                 src="/hero-bus-screen-v2.jpg"
                 alt="In-bus digital advertising screen — Kigali commuters"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/90 via-[#050810]/10 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050810] via-[#050810]/70 to-transparent pointer-events-none" />
 
               {/* Overlay stat */}
               <div className="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/10 space-y-1">

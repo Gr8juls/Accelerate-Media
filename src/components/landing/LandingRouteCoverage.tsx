@@ -302,7 +302,7 @@ export default function LandingRouteCoverage() {
           <div className="pt-4 flex justify-center">
             <a
               href="#get-on-board"
-              className="inline-flex items-center gap-3 px-10 py-4.5 rounded-full bg-[#FF0055] hover:bg-[#D10030] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-2xl shadow-[#FF0055]/50 hover:shadow-[#FF0055]/70 transition-all hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-3 px-10 py-4.5 rounded-full bg-[#FF0055] hover:bg-[#D10030] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_14px_rgba(255,0,85,0.35)] hover:shadow-[0_4px_20px_rgba(255,0,85,0.55)] transition-all hover:scale-105 active:scale-95"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Plan Your Campaign</span>

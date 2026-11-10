@@ -165,11 +165,11 @@ export default function LandingQRCodeSection() {
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 select-none"
+                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700 select-none"
                   />
 
                   {/* Ambient vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E1A] via-transparent to-black/30 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E1A] via-[#0A0E1A]/40 to-black/30 pointer-events-none" />
 
                   {/* Floating Badges */}
                   <div className="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none z-10">

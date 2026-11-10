@@ -119,10 +119,10 @@ export default function LandingBrands() {
               <img
                 src={active.primaryImage}
                 alt={active.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
               <div className={`absolute inset-0 bg-gradient-to-t ${active.accentColor} via-transparent to-transparent`} />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent pointer-events-none" />
             </div>
 
             {/* Secondary image — top right */}
@@ -131,9 +131,9 @@ export default function LandingBrands() {
               <img
                 src={active.secondaryImage}
                 alt={`${active.title} — in-bus context`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-br from-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-br from-black/40 via-transparent to-transparent pointer-events-none" />
             </div>
 
             {/* Stat tile — bottom right */}

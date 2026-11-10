@@ -26,7 +26,7 @@ export default function LandingSeeBrand() {
               <img
                 src="/bus-interior-screen.jpg"
                 alt="Your brand on our in-bus digital screen"
-                className="w-full aspect-video object-cover"
+                className="w-full aspect-video object-cover object-top"
               />
 
               {/* Overlay: Your Brand Here */}

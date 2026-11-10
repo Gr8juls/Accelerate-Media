@@ -28,9 +28,9 @@ export default function LandingNetwork() {
               <img
                 src="/kigali-bus-fleet.jpg"
                 alt="Accelerate Media Bus Fleet — Kigali, Rwanda"
-                className="w-full h-full object-cover opacity-80"
+                className="w-full h-full object-cover object-top opacity-80"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050810]/80 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050810] via-[#050810]/70 to-transparent pointer-events-none" />
 
               {/* Route count badge */}
               <div className="absolute bottom-6 left-6 px-5 py-3 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15">

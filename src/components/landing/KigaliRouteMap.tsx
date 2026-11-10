@@ -451,9 +451,9 @@ export default function KigaliRouteMap() {
                   fill
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/30 pointer-events-none" />
                 
                 {/* Badges */}
                 <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none z-10">

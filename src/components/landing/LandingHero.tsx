@@ -137,8 +137,10 @@ export default function LandingHero() {
                 fill
                 priority
                 sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover object-center select-none"
+                className="object-cover object-top select-none"
               />
+              {/* Clean gradient mask ensuring badges and visual hierarchy are crisp */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none" />
 
               {/* Floating badges on media */}
               <div className="absolute top-2.5 left-2.5 z-10">
