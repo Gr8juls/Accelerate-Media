@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import BrandLogo from "@/components/BrandLogo";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, MapPin } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "Home",                 href: "#"               },
@@ -211,6 +211,12 @@ export default function LandingNavbar() {
                 <span>Get On Board</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
+
+              {/* Office Location */}
+              <div className="pt-2 px-2 flex items-start gap-2 text-xs text-slate-400">
+                <MapPin className="w-4 h-4 text-[#FF004F] shrink-0 mt-0.5" />
+                <span>Kigali Heights, 4th Floor, West Wing, Kimihurura</span>
+              </div>
             </div>
           </div>
         )}

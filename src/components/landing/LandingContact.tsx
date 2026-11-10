@@ -47,13 +47,13 @@ export default function LandingContact() {
 
           {/* Location */}
           <div className="flex items-center gap-4 p-6 rounded-2xl bg-[#0A0F1C] border border-white/[0.07]">
-            <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-400 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#FF004F] flex items-center justify-center shrink-0">
               <MapPin className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Headquarters</div>
-              <div className="text-base font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                Kigali, Rwanda
+              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Commercial Headquarters</div>
+              <div className="text-sm font-black text-white leading-snug" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                Kigali Heights, 4th Floor, West Wing, Kimihurura
               </div>
             </div>
           </div>

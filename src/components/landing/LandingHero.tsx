@@ -2,62 +2,31 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { ArrowRight, Radio, Eye } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 
 export default function LandingHero() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
 
   return (
-    /*
-     * Mobile layout: flex-col, content anchored to BOTTOM, image shows in upper half.
-     * Desktop layout: items-center (vertically centered), content on left, image right.
-     */
     <section
       id="hero"
-      className="relative min-h-screen sm:min-h-[92vh] flex flex-col sm:flex-row sm:items-center overflow-hidden bg-[#060913]"
+      className="relative min-h-[92vh] flex items-center overflow-hidden bg-[#060913]"
     >
-      {/* ── Responsive Background Images ── */}
-      <div className="absolute inset-0">
-        {/* Mobile portrait: frame from top so branded overhead screen fills upper viewport */}
-        <Image
-          src="/media/hero-bus-mobile-visualizer.jpg"
-          alt="In-Bus Digital Advertising Network – Your Brand On The Move in Kigali"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_8%] sm:hidden select-none"
-        />
-        {/* Desktop landscape: panoramic bus interior + Kigali skyline through windshield */}
+      {/* ── Background Image: Desktop Full-Bleed Panoramic View ── */}
+      <div className="absolute inset-0 hidden sm:block">
         <Image
           src="/media/hero-bus-story-visualizer.jpg"
           alt="In-Bus Digital Advertising Network Visualizer – Your Brand On The Move in Kigali"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[68%_center] lg:object-center hidden sm:block select-none"
+          className="object-cover object-[68%_center] lg:object-center select-none"
         />
 
-        {/*
-         * Mobile overlays strategy:
-         * - Very light base tint so the bus image is vibrant
-         * - Bottom-up gradient: dark from ~50% down (where text lives), transparent above
-         * - Thin top bar gradient for navbar readability
-         */}
-        <div className="absolute inset-0 bg-[#060913]/15 sm:hidden" />
-        <div
-          className="absolute inset-0 sm:hidden"
-          style={{
-            background:
-              "linear-gradient(to top, #060913 0%, #060913 48%, rgba(6,9,19,0.75) 60%, rgba(6,9,19,0.1) 78%, transparent 100%)",
-          }}
-        />
-        {/* Top bar: subtle dark band so navbar text is legible over bright image */}
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#060913]/80 to-transparent sm:hidden" />
-
-        {/* ── Desktop overlays: left-heavy gradient for crisp text, open right for image ── */}
-        <div className="absolute inset-0 bg-[#060913]/45 hidden sm:block" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060913] via-[#060913]/90 md:via-[#060913]/70 to-transparent hidden sm:block" />
+        {/* Desktop overlays: left-heavy gradient for crisp text, open right for bus visualizer */}
+        <div className="absolute inset-0 bg-[#060913]/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#060913] via-[#060913]/90 md:via-[#060913]/70 to-transparent" />
 
         {/* Bottom vignette blending cleanly into next section */}
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#060913] to-transparent pointer-events-none" />
@@ -77,7 +46,7 @@ export default function LandingHero() {
         }}
       />
 
-      {/* Subtle ambient glow highlighting the digital display */}
+      {/* Subtle ambient glow highlighting the digital display (desktop) */}
       <div
         className="absolute top-1/4 right-1/4 pointer-events-none hidden lg:block"
         style={{
@@ -89,7 +58,7 @@ export default function LandingHero() {
         }}
       />
 
-      {/* ── Live Fleet Broadcast Badge (Top-Right on tablet/desktop only) ── */}
+      {/* ── Desktop Live Fleet Broadcast Badge (Top-Right) ── */}
       <div className="absolute top-28 right-6 lg:right-12 z-20 hidden sm:flex items-center gap-2">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[11px] font-bold text-white shadow-xl">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -99,26 +68,130 @@ export default function LandingHero() {
         </div>
       </div>
 
-      {/*
-       * ── Content Container ──
-       * Mobile: mt-auto pushes content to bottom half, below the visible bus image.
-       * Desktop: normal centered layout.
-       */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-auto sm:mt-0 pb-10 pt-0 sm:py-32">
+      {/* ══════════════════════════════════════════════════════════════
+          MOBILE SINGLE-CARD HERO (< sm)
+          Dedicated visual showcase: whole bus image visible (screen + Kigali + seats)
+          ══════════════════════════════════════════════════════════════ */}
+      <div className="sm:hidden relative z-10 w-full px-4 pt-20 pb-8 flex flex-col space-y-4">
+        {/* Top Badges Row */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-white text-[11px] font-black uppercase tracking-[0.2em]">
+            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse flex-shrink-0" />
+            <span>Rwanda&apos;s First</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-bold text-white">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Live Broadcast</span>
+          </div>
+        </div>
+
+        {/* Heading */}
+        <h1
+          className="text-[2.35rem] font-black leading-[1.05] tracking-tight text-white"
+          style={{ fontFamily: "Montserrat, sans-serif" }}
+        >
+          <span className="text-[#FF004F]">In-Bus</span> Digital
+          <br />
+          Advertising Network
+        </h1>
+
+        <div className="w-16 h-1 bg-[#FF004F] rounded-full shadow-[0_0_12px_#FF004F]" />
+
+        {/* ── THE IN-BUS STORY VISUALIZER CARD (Full Bus Interior 100% Visible!) ── */}
+        <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-white/20 shadow-[0_12px_40px_rgba(0,0,0,0.85)] shadow-[#FF004F]/15">
+          <Image
+            src="/media/hero-bus-mobile-card.jpg"
+            alt="Inside Kigali Bus: Digital advertising screen displaying Your Brand On The Move with view of Kigali Convention Centre dome"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center select-none"
+          />
+
+          {/* Floating badge inside image: Top-Left */}
+          <div className="absolute top-3 left-3 z-10">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/85 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-wider shadow-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>100% Captive View</span>
+            </span>
+          </div>
+
+          {/* Floating badge inside image: Bottom-Right */}
+          <div className="absolute bottom-3 right-3 z-10">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/85 backdrop-blur-md border border-[#FF004F]/40 text-[10px] font-black text-white uppercase tracking-wider shadow-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF004F] animate-pulse" />
+              <span>Kigali Fleet</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Narrative */}
+        <p className="text-slate-200 text-sm leading-relaxed">
+          Get your brand in front of thousands of commuters across Kigali&apos;s
+          public transport network. Turn everyday journeys into high-dwell,
+          unskippable visual experiences.
+        </p>
+
+        {/* Mobile CTAs */}
+        <div className="flex flex-col gap-2.5 pt-1">
+          <a
+            href="#get-on-board"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#FF004F]/30 active:scale-[0.98] transition-all"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            <span>Advertise With Us</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+          <a
+            href="#why-in-bus"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-white/20 bg-white/[0.04] text-white font-bold text-sm uppercase tracking-wider active:scale-[0.98] transition-all"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            <span>Our Services</span>
+          </a>
+        </div>
+
+        {/* Proof Metrics Strip */}
+        <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 grid grid-cols-3 gap-2 text-center">
+          <div>
+            <div className="text-xl font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>200+</div>
+            <div className="text-[10px] text-slate-400 font-medium">Screen Buses</div>
+          </div>
+          <div>
+            <div className="text-xl font-black text-[#FF004F]" style={{ fontFamily: "Montserrat, sans-serif" }}>500K+</div>
+            <div className="text-[10px] text-slate-400 font-medium">Daily Reach</div>
+          </div>
+          <div>
+            <div className="text-xl font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>35–55m</div>
+            <div className="text-[10px] text-slate-400 font-medium">Avg Dwell</div>
+          </div>
+        </div>
+
+        {/* Office Location Badge (Mobile) */}
+        <div className="pt-1 flex items-center justify-center gap-2 text-[11px] text-slate-400 text-center">
+          <MapPin className="w-3.5 h-3.5 text-[#FF004F] shrink-0" />
+          <span>Kigali Heights, 4th Floor, West Wing, Kimihurura</span>
+        </div>
+      </div>
+
+      {/* ══════════════════════════════════════════════════════════════
+          DESKTOP CONTENT CONTAINER (sm+)
+          ══════════════════════════════════════════════════════════════ */}
+      <div className="hidden sm:block relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 py-24 sm:py-32">
         <div
-          className={`max-w-2xl space-y-5 transition-all duration-700 ${
+          className={`max-w-2xl space-y-6 transition-all duration-700 ${
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          {/* Eyebrow — single compact badge, no clipping */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-white text-[11px] sm:text-xs font-black uppercase tracking-[0.2em]">
-            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse flex-shrink-0" />
-            <span>Rwanda&apos;s First In-Bus Ad Network</span>
+          {/* Eyebrow */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-white text-xs font-black uppercase tracking-[0.25em]">
+            <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse" />
+            <span>Rwanda&apos;s First</span>
           </div>
 
           {/* Main Heading */}
           <h1
-            className="text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-black leading-[1.02] tracking-tight text-white"
+            className="text-5xl lg:text-6xl xl:text-[4.25rem] font-black leading-[1.02] tracking-tight text-white"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span className="text-[#FF004F]">In-Bus</span> Digital
@@ -131,18 +204,18 @@ export default function LandingHero() {
           {/* Pink Accent Divider */}
           <div className="w-20 h-1.5 bg-[#FF004F] rounded-full shadow-[0_0_12px_#FF004F]" />
 
-          {/* Story Paragraph — hidden on smallest screens to keep layout tight */}
-          <p className="text-slate-200 text-sm sm:text-lg leading-relaxed max-w-xl hidden xs:block sm:block">
+          {/* Story Paragraph */}
+          <p className="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">
             Get your brand in front of thousands of commuters across
             Kigali&apos;s public transport network. Turn everyday urban journeys
             into high-dwell, unskippable visual experiences.
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          <div className="flex items-center gap-3.5 pt-2">
             <a
               href="#get-on-board"
-              className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-full bg-[#FF004F] hover:bg-[#D10030] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all hover:scale-[1.02]"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#FF004F] hover:bg-[#D10030] text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all hover:scale-[1.02]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Advertise With Us</span>
@@ -150,7 +223,7 @@ export default function LandingHero() {
             </a>
             <a
               href="#why-in-bus"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 rounded-full border-2 border-white/20 hover:border-[#FF004F]/60 bg-white/[0.04] hover:bg-white/[0.08] text-white font-bold text-sm uppercase tracking-wider transition-all"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-white/20 hover:border-[#FF004F]/60 bg-white/[0.04] hover:bg-white/[0.08] text-white font-bold text-sm uppercase tracking-wider transition-all"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Our Services</span>
@@ -158,49 +231,48 @@ export default function LandingHero() {
           </div>
 
           {/* Bottom Proof Metrics Strip */}
-          <div className="pt-4 sm:pt-6 border-t border-white/10 grid grid-cols-3 gap-3 max-w-lg">
+          <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-3 max-w-lg">
             <div>
               <div
-                className="text-xl sm:text-2xl font-black text-white"
+                className="text-2xl font-black text-white"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 200+
               </div>
-              <div className="text-[10px] sm:text-[11px] text-slate-400 font-medium leading-tight">
+              <div className="text-[11px] text-slate-400 font-medium">
                 Screen-Equipped Buses
               </div>
             </div>
             <div>
               <div
-                className="text-xl sm:text-2xl font-black text-[#FF004F]"
+                className="text-2xl font-black text-[#FF004F]"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 500K+
               </div>
-              <div className="text-[10px] sm:text-[11px] text-slate-400 font-medium leading-tight">
+              <div className="text-[11px] text-slate-400 font-medium">
                 Daily Captive Reach
               </div>
             </div>
             <div>
               <div
-                className="text-xl sm:text-2xl font-black text-white"
+                className="text-2xl font-black text-white"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 35–55m
               </div>
-              <div className="text-[10px] sm:text-[11px] text-slate-400 font-medium leading-tight">
+              <div className="text-[11px] text-slate-400 font-medium">
                 Average Dwell Time
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* ── Mobile only: In-Bus Screen indicator at bottom-right ── */}
-      <div className="absolute bottom-4 right-4 z-20 sm:hidden">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-[#FF004F]/40 text-[10px] font-black text-white uppercase tracking-wider">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF004F] animate-pulse" />
-          <span>In-Bus Screen Network</span>
+          {/* Office Location Badge (Desktop) */}
+          <div className="pt-2 flex items-center gap-2 text-xs text-slate-400">
+            <MapPin className="w-4 h-4 text-[#FF004F] shrink-0" />
+            <span>Commercial Headquarters: Kigali Heights, 4th Floor, West Wing, Kimihurura</span>
+          </div>
+
         </div>
       </div>
     </section>

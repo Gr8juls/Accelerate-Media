@@ -9,6 +9,7 @@ import {
   MessageCircle,
   ShieldCheck,
   ArrowRight,
+  MapPin,
 } from "lucide-react";
 
 export default function LandingGetOnBoard() {
@@ -334,7 +335,18 @@ export default function LandingGetOnBoard() {
           )}
 
           {/* Direct channels footer inside the card */}
-          <div className="pt-8 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-300">
+          <div className="pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-xs text-slate-300">
+            {/* Commercial Headquarters */}
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#FF004F] shrink-0 mt-0.5">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-[10px] text-slate-500 uppercase font-bold">Commercial Headquarters</div>
+                <div className="font-bold text-white leading-snug">Kigali Heights, 4th Floor, West Wing, Kimihurura</div>
+              </div>
+            </div>
+
             <a
               href="tel:+250796883398"
               className="flex items-center gap-3 hover:text-white transition-colors"
