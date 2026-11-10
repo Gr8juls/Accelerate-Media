@@ -21,7 +21,7 @@ function SymbolImage({ heightClass }: { heightClass: string }) {
     <img
       src="/accelerate-symbol.png"
       alt="Accelerate Media Symbol"
-      className={`${heightClass} w-auto object-contain select-none shrink-0 filter drop-shadow-[0_2px_12px_rgba(255,0,79,0.45)] transition-transform duration-300 group-hover:scale-105`}
+      className={`${heightClass} w-auto object-contain select-none shrink-0 filter drop-shadow-[0_2px_12px_rgba(255,0,79,0.45)] transition-transform duration-300 group-hover:scale-105 -translate-y-[1px]`}
       draggable={false}
     />
   );
@@ -80,10 +80,10 @@ export default function BrandLogo({
     <div className={`inline-flex flex-col items-center text-center group ${className}`}>
       <SymbolImage heightClass={stackedSizeMap[size].imgH} />
       <span
-        className={`font-black text-white tracking-tight uppercase ${stackedSizeMap[size].title}`}
+        className={`font-black text-white tracking-tight lowercase ${stackedSizeMap[size].title}`}
         style={{ fontFamily: "Montserrat, var(--font-heading), sans-serif" }}
       >
-        Accelerate
+        accelerate
       </span>
       <span
         className={`font-black text-[#FF004F] uppercase ${stackedSizeMap[size].media}`}
@@ -97,13 +97,13 @@ export default function BrandLogo({
       {/* Authentic Symbol */}
       <SymbolImage heightClass={horizontalSizeMap[size].imgH} />
 
-      {/* Typography: Accelerate (White) + MEDIA (Red Spaced) */}
+      {/* Typography: accelerate (White lowercase) + MEDIA (Pink uppercase spaced) */}
       <div className="flex flex-col justify-center leading-none select-none">
         <span
-          className={`font-black text-white tracking-tight ${horizontalSizeMap[size].title}`}
+          className={`font-black text-white tracking-tight lowercase ${horizontalSizeMap[size].title}`}
           style={{ fontFamily: "Montserrat, var(--font-heading), sans-serif" }}
         >
-          Accelerate
+          accelerate
         </span>
         <span
           className={`font-black text-[#FF004F] uppercase ${horizontalSizeMap[size].media}`}

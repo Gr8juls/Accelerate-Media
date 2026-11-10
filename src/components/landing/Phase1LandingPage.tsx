@@ -1,4 +1,5 @@
 import LandingNavbar from "./LandingNavbar";
+import LandingHero from "./LandingHero";
 import LandingWhyInBus from "./LandingWhyInBus";
 import LandingRouteCoverage from "./LandingRouteCoverage";
 import DeferredCreativeVisualizer from "./DeferredCreativeVisualizer";
@@ -18,6 +19,9 @@ export default function Phase1LandingPage() {
       <LandingNavbar />
 
       <main className="flex-grow">
+
+        {/* ─── 0. Hero Section ──────────────────────────────────────── */}
+        <LandingHero />
 
         {/* ─── 1. Why In-Bus Digital Advertising (Critical LCP Path) ─── */}
         <LandingWhyInBus />

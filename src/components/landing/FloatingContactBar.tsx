@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Mail, Phone, MessageSquare } from "lucide-react";
+import { Headphones, Mail, Phone, MessageSquare, ArrowRight } from "lucide-react";
 
 export default function FloatingContactBar() {
   const [visible, setVisible] = useState(false);
   const isPastThresholdRef = useRef(false);
-  const isAtContactRef = useRef(false);
+  const isAtContactRef    = useRef(false);
 
   useEffect(() => {
     const updateVisibility = () => {
@@ -57,7 +57,7 @@ export default function FloatingContactBar() {
     };
   }, []);
 
-  const handleEnquireClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const el = document.getElementById("get-on-board");
     if (el) {
@@ -68,64 +68,73 @@ export default function FloatingContactBar() {
   return (
     <aside
       aria-label="Quick contact floating bar"
-      className={`fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out select-none max-w-[calc(100%-1rem)] sm:max-w-none will-change-transform ${
+      className={`fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out select-none max-w-[calc(100%-1rem)] sm:max-w-none will-change-transform ${
         visible
           ? "translate-y-0 opacity-100 scale-100 pointer-events-auto"
           : "translate-y-24 opacity-0 scale-95 pointer-events-none"
       }`}
     >
-      <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-4 px-2.5 sm:px-5 py-2 rounded-full bg-[#0c101c] border border-white/20 shadow-[0_16px_50px_rgba(0,0,0,0.85)] text-white flex-nowrap">
-        {/* Left: "Get in touch" Label */}
-        <div className="hidden min-[430px]:flex items-center gap-2 pl-2 pr-3 sm:pr-4 border-r border-white/10 shrink-0">
+      <div className="flex items-center gap-0 px-2 py-1.5 sm:py-2 rounded-full bg-[#0c101c]/95 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.85)] text-white flex-nowrap">
+
+        {/* ─── Left: headphone icon + "Get in Touch" label ──────────── */}
+        <div className="flex items-center gap-2 pl-2 sm:pl-3 pr-2.5 sm:pr-4 border-r border-white/15 shrink-0">
+          <Headphones className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF004F] shrink-0 animate-pulse" aria-hidden="true" />
           <span
-            className="text-xs sm:text-sm font-bold text-white tracking-wide whitespace-nowrap"
+            className="hidden sm:inline text-sm font-bold text-white whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Get in touch
+            Get in Touch
           </span>
         </div>
 
-        {/* Action Pills */}
-        <div className="flex items-center gap-2 sm:gap-2.5 flex-nowrap shrink-0">
-          {/* Pill 1: Enquire */}
+        {/* ─── Middle: three circular icon buttons ──────────────────── */}
+        <div className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 shrink-0">
+          {/* Mail → scroll to contact form */}
           <a
             href="#get-on-board"
-            onClick={handleEnquireClick}
-            aria-label="Enquire about advertising"
-            title="Enquire"
-            className="group min-h-[44px] min-w-[44px] h-11 w-11 sm:w-auto px-0 sm:px-4 rounded-full bg-black hover:bg-[#FF004F] text-white text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center sm:justify-start gap-2 border border-white/20 hover:border-[#FF004F] shadow-md shrink-0 active:scale-95 whitespace-nowrap"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            onClick={handleSmoothScroll}
+            aria-label="Email us"
+            title="Email us"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/20 hover:border-[#FF004F] hover:bg-[#FF004F]/10 flex items-center justify-center transition-all duration-200 active:scale-95 group"
           >
-            <Mail className="w-4 h-4 text-white shrink-0" />
-            <span className="hidden sm:inline whitespace-nowrap">Enquire</span>
+            <Mail className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
           </a>
 
-          {/* Pill 2: Call us */}
+          {/* Phone */}
           <a
             href="tel:+250796883398"
             aria-label="Call Accelerate Media at +250 796 883 398"
             title="Call us"
-            className="group min-h-[44px] min-w-[44px] h-11 w-11 sm:w-auto px-0 sm:px-4 rounded-full bg-black hover:bg-white text-white hover:text-black text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center justify-center sm:justify-start gap-2 border border-white/20 hover:border-white shadow-md shrink-0 active:scale-95 whitespace-nowrap"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/20 hover:border-[#FF004F] hover:bg-[#FF004F]/10 flex items-center justify-center transition-all duration-200 active:scale-95 group"
           >
-            <Phone className="w-4 h-4 text-white group-hover:text-black transition-colors shrink-0" />
-            <span className="hidden sm:inline whitespace-nowrap">Call us</span>
+            <Phone className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
           </a>
 
-          {/* Pill 3: Customer support */}
+          {/* WhatsApp */}
           <a
             href="https://wa.me/250796883398?text=Hello%20Accelerate%20Media,%20I%20would%20like%20to%20enquire%20about%20in-bus%20digital%20advertising%20in%20Kigali."
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Customer support via WhatsApp"
-            title="Customer support"
-            className="group min-h-[44px] h-11 px-3.5 sm:px-4 rounded-full bg-black hover:bg-[#25D366] text-white text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border border-white/20 hover:border-[#25D366] shadow-md shrink-0 active:scale-95 whitespace-nowrap"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            aria-label="Chat on WhatsApp"
+            title="WhatsApp"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/20 hover:border-[#FF004F] hover:bg-[#FF004F]/10 flex items-center justify-center transition-all duration-200 active:scale-95 group"
           >
-            <MessageSquare className="w-4 h-4 text-white shrink-0" />
-            <span className="text-xs sm:text-sm whitespace-nowrap">Customer support</span>
+            <MessageSquare className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
           </a>
         </div>
+
+        {/* ─── Right: pink "Plan Your Campaign →" pill ──────────────── */}
+        <a
+          href="#get-on-board"
+          onClick={handleSmoothScroll}
+          aria-label="Plan your campaign"
+          className="ml-1.5 sm:ml-3 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] text-white text-xs sm:text-sm font-black flex items-center gap-1.5 sm:gap-2 transition-all shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 whitespace-nowrap active:scale-95"
+          style={{ fontFamily: "Montserrat, sans-serif" }}
+        >
+          <span>Plan Your Campaign</span>
+          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
+        </a>
+
       </div>
     </aside>
   );
