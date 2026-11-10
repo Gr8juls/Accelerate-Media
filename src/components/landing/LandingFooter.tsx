@@ -2,12 +2,30 @@ import BrandLogo from "@/components/BrandLogo";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 
 const FOOTER_NAV = [
-  { label: "Why In-Bus",        href: "#why-in-bus"       },
-  { label: "Route Coverage",    href: "#route-coverage"   },
-  { label: "Audience",          href: "#our-audience"     },
-  { label: "How It Works",      href: "#how-it-works"     },
-  { label: "Who We Work With",  href: "#who-we-work-with" },
-  { label: "Get On Board",      href: "#get-on-board"     },
+  { label: "Why In-Bus",        href: "/#why-in-bus"       },
+  { label: "Route Coverage",    href: "/#route-coverage"   },
+  { label: "Audience",          href: "/#our-audience"     },
+  { label: "How It Works",      href: "/#how-it-works"     },
+  { label: "Who We Work With",  href: "/#who-we-work-with" },
+  { label: "Get On Board",      href: "/#get-on-board"     },
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: "Instagram",
+    href: "https://instagram.com/acceleratemedia.rw",
+    path: "M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://linkedin.com/company/accelerate-media-rwanda",
+    path: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z",
+  },
+  {
+    label: "YouTube",
+    href: "https://youtube.com/@acceleratemedia-rw",
+    path: "M19.59 6.69a4.83 4.83 0 0 1-3.77-2.7A56.07 56.07 0 0 0 12 4a56.07 56.07 0 0 0-3.82.03 4.83 4.83 0 0 1-3.77 2.7A5.6 5.6 0 0 0 4 12a5.6 5.6 0 0 0 .41 5.27 4.83 4.83 0 0 1 3.77 2.7A56.07 56.07 0 0 0 12 20a56.07 56.07 0 0 0 3.82-.03 4.83 4.83 0 0 1 3.77-2.7A5.6 5.6 0 0 0 20 12a5.6 5.6 0 0 0-.41-5.31zM9.75 15.02V8.98L15.5 12z",
+  },
 ];
 
 export default function LandingFooter() {
@@ -18,7 +36,7 @@ export default function LandingFooter() {
 
           {/* Brand column */}
           <div className="md:col-span-5 space-y-5">
-            <BrandLogo size="md" variant="horizontal" href="#why-in-bus" />
+            <BrandLogo size="md" variant="horizontal" href="/" />
             <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
               Rwanda&apos;s first in-bus digital advertising network. Connecting brands with
               commuters across Kigali&apos;s public transport corridors through high-impact,
@@ -27,24 +45,28 @@ export default function LandingFooter() {
 
             {/* Social links */}
             <div className="flex items-center gap-2.5 pt-1">
-              <a
-                href="https://www.linkedin.com/company/accelerate-media-rwanda"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Accelerate Media Rwanda on LinkedIn"
-                className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:border-[#FF004F] hover:text-white flex items-center justify-center transition-colors"
-              >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Accelerate Media on ${social.label}`}
+                  className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:border-[#FF0055] hover:text-[#FF0055] text-slate-300 flex items-center justify-center transition-colors group"
+                >
+                  <svg className="w-4 h-4 fill-current transition-colors" viewBox="0 0 24 24">
+                    <path d={social.path} />
+                  </svg>
+                </a>
+              ))}
 
+              {/* WhatsApp Quick Link */}
               <a
-                href="https://wa.me/250796883398"
+                href="https://wa.me/250796883398?text=Hello%20Accelerate%20Media%2C%20I%20would%20like%20to%20enquire%20about%20in-bus%20advertising%20in%20Kigali."
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500 hover:text-emerald-400 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500 hover:text-emerald-400 text-slate-300 flex items-center justify-center transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
               </a>
@@ -83,16 +105,16 @@ export default function LandingFooter() {
             </h4>
             <div className="space-y-3 text-xs text-slate-300">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#FF004F] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#FF0055] shrink-0 mt-0.5" />
                 <span>Kigali Heights, 4th Floor, West Wing, Kimihurura, Kigali</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#FF004F] shrink-0" />
-                <span>+250 796 883 398</span>
+                <Phone className="w-4 h-4 text-[#FF0055] shrink-0" />
+                <a href="tel:+250796883398" className="hover:text-white transition-colors">+250 796 883 398</a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#FF004F] shrink-0" />
-                <span>info@acceleratemedia.rw</span>
+                <Mail className="w-4 h-4 text-[#FF0055] shrink-0" />
+                <a href="mailto:info@acceleratemedia.rw" className="hover:text-white transition-colors">info@acceleratemedia.rw</a>
               </div>
             </div>
           </div>
@@ -105,7 +127,7 @@ export default function LandingFooter() {
             &copy; {new Date().getFullYear()} Accelerate Media Rwanda Ltd. All rights reserved.
           </div>
           <div className="flex items-center gap-6">
-            <a href="#why-in-bus" className="hover:text-slate-300 transition-colors">
+            <a href="#hero" className="hover:text-slate-300 transition-colors">
               Back to Top ↑
             </a>
           </div>

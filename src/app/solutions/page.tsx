@@ -72,8 +72,8 @@ export default function SolutionsPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="/Accelerate_Media_Rate_Card_2025.pdf"
-              download
+              href="/media/Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
+              download="Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
               className="px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 hover:text-white font-semibold rounded-xl border border-[#2B3A54] transition-all text-sm flex items-center gap-2"
             >
               <Download className="w-4 h-4 text-[#FF004F]" />

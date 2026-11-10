@@ -291,7 +291,7 @@ export default function KigaliRouteMap() {
   const [hoveredRouteId, setHoveredRouteId] = useState<string | null>(null);
 
   return (
-    <div className="rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 overflow-hidden shadow-2xl space-y-0">
+    <div id="kigali-route-map" className="rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 overflow-hidden shadow-2xl space-y-0 scroll-mt-24">
       
       {/* ─── Map Header Strip (Client Spec 3) ────────────────────── */}
       <div className="p-6 sm:p-8 bg-[#0D1426] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">

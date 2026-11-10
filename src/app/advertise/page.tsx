@@ -152,8 +152,8 @@ export default function AdvertisePage() {
               </p>
             </div>
             <a
-              href="/Accelerate_Media_Rate_Card_2025.pdf"
-              download
+              href="/media/Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
+              download="Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#141C2E] hover:bg-[#1E273D] border border-[#2B3A54] text-xs font-semibold text-slate-200 transition-colors"
             >
               <Download className="w-4 h-4 text-[#FF004F]" />

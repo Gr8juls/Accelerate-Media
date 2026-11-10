@@ -153,9 +153,9 @@ export default function LandingRouteCoverage() {
             <p className="text-slate-400 text-sm">Explore key areas, routes and audience reach.</p>
           </div>
           <a
-            href="#route-coverage"
-            aria-label="Scroll to top of route coverage"
-            className="w-12 h-12 rounded-full bg-[#FF004F] flex items-center justify-center hover:bg-[#D10030] transition-colors shadow-lg shadow-[#FF004F]/30 shrink-0 self-end sm:self-auto"
+            href="#kigali-route-map"
+            aria-label="Explore interactive route coverage map"
+            className="w-12 h-12 rounded-full bg-[#FF0055] flex items-center justify-center hover:bg-[#D10030] transition-colors shadow-lg shadow-[#FF0055]/30 shrink-0 self-end sm:self-auto hover:scale-105 active:scale-95"
           >
             <ArrowRight className="w-5 h-5 text-white" />
           </a>
@@ -190,7 +190,7 @@ export default function LandingRouteCoverage() {
           {KEY_AREAS.map(({ icon: Icon, label, image }) => (
             <a
               key={label}
-              href="#route-coverage"
+              href="#kigali-route-map"
               className="group relative rounded-3xl overflow-hidden aspect-[16/10] sm:aspect-[16/9] cursor-pointer border border-white/10 hover:border-[#FF0055]/60 transition-all duration-500 shadow-2xl block hover:-translate-y-1"
             >
               <Image
