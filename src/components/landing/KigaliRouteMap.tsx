@@ -8,7 +8,6 @@ import {
   Clock,
   Users,
   ArrowRight,
-  Radio,
   ChevronDown,
   Layers,
   LayoutGrid,
@@ -341,16 +340,10 @@ export default function KigaliRouteMap() {
               }}
             />
 
-            {/* Map Telemetry Legend */}
-            <div className="absolute top-4 left-4 z-10 hidden sm:block bg-[#0A0F1E] border border-white/10 rounded-2xl p-3 text-[10px] text-slate-300 space-y-1.5 shadow-xl">
-              <div className="font-black text-white uppercase tracking-wider text-[9px] flex items-center gap-1.5">
-                <Radio className="w-3 h-3 text-[#FF004F]" />
-                <span>Transit Arterial Telemetry</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-1 rounded-full bg-[#FF004F]" />
-                <span>9 Radiating Destination Corridors</span>
-              </div>
+            {/* Map live-status pill (compact, top-left) */}
+            <div className="absolute top-4 left-4 z-10 hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-[#0A0F1E]/90 border border-[#FF004F]/30 rounded-full text-[10px] text-slate-300 shadow-xl backdrop-blur-sm">
+              <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse shrink-0" />
+              <span className="font-bold text-white tracking-wide">9 Active Corridors</span>
             </div>
 
             {/* ─── Route Network Map (Exact Visual from Client Spec) ─── */}
@@ -404,14 +397,7 @@ export default function KigaliRouteMap() {
               })}
             </div>
 
-            {/* Bottom Map Telemetry Bar */}
-            <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-              <span className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#FF004F]" />
-                <span>Fleet GPS Telemetry: 1°57&apos;S 30°04&apos;E</span>
-              </span>
-              <span className="text-[#FF004F] font-bold">● Active Fleet Telemetry</span>
-            </div>
+
 
           </div>
 
@@ -575,7 +561,7 @@ export default function KigaliRouteMap() {
           <div className="col-span-2 lg:col-span-1 flex justify-end">
             <a
               href="#get-on-board"
-              className="w-full lg:w-auto px-6 py-3.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] text-white text-xs font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#FF004F]/30"
+              className="w-full lg:w-auto px-6 py-3.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] text-white text-xs font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all shadow-[0_4px_14px_rgba(255,0,79,0.35)] hover:shadow-[0_4px_20px_rgba(255,0,79,0.55)]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Plan Your Campaign</span>
