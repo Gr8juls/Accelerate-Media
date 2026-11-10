@@ -1,18 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import {
-  QrCode,
   Globe,
   Smartphone,
   Users,
   BarChart3,
   ArrowRight,
   Sparkles,
-  ExternalLink,
-  CheckCircle2,
-  Scan,
 } from "lucide-react";
 
 const QR_FEATURES = [
@@ -51,8 +47,6 @@ const QR_FEATURES = [
 ];
 
 export default function LandingQRCodeSection() {
-  const [scanned, setScanned] = useState(false);
-
   return (
     <section
       id="qr-engagement"
@@ -172,139 +166,55 @@ export default function LandingQRCodeSection() {
             </div>
           </div>
 
-          {/* ── Right Column (5 cols): Live Interactive Mobile Device Preview Mockup ── */}
+          {/* ── Right Column (5 cols): In-Bus QR Screen Visual Mockup (Client Visual) ── */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[340px] rounded-[2.75rem] bg-[#0A0E1A] p-3.5 border-4 border-slate-700/80 shadow-[0_25px_60px_rgba(0,0,0,0.9)] shadow-[#FF0055]/15 select-none">
+            <div className="relative w-full max-w-lg rounded-3xl overflow-hidden border border-white/20 shadow-[0_25px_60px_rgba(0,0,0,0.9)] shadow-[#FF0055]/20 bg-[#0A0E1A] group">
               
-              {/* Speaker / Dynamic Island Top Bar */}
-              <div className="relative w-full bg-black rounded-[2.25rem] overflow-hidden border border-white/10 pt-3 pb-4 px-4 flex flex-col items-center">
-                
-                {/* Phone Speaker & Camera Notch */}
-                <div className="w-24 h-4 bg-slate-900 rounded-full mb-3 flex items-center justify-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-slate-700" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800" />
+              {/* Image Container */}
+              <div className="relative w-full aspect-[494/346] overflow-hidden">
+                <Image
+                  src="/media/qr-scan-engage-convert.jpg"
+                  alt="In-Bus QR Code Screen: Scan. Engage. Convert. - Commuter interactive advertising on Accelerate Media Kigali fleet"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 select-none"
+                />
+
+                {/* Ambient vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E1A] via-transparent to-black/30 pointer-events-none" />
+
+                {/* Floating Badges */}
+                <div className="absolute top-3 inset-x-3 flex items-center justify-between pointer-events-none z-10">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-wider shadow-lg">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>In-Bus Digital Display</span>
+                  </div>
+                  <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-[#FF0055]/40 text-[10px] font-black text-[#FF0055] uppercase tracking-wider shadow-lg">
+                    <span>Direct Action</span>
+                  </div>
                 </div>
+              </div>
 
-                {/* Viewfinder Header */}
-                <div className="w-full flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2">
-                  <span className="flex items-center gap-1">
-                    <Scan className="w-3 h-3 text-[#FF0055]" />
-                    <span>CAMERA VIEWFINDER</span>
-                  </span>
-                  <span className="text-emerald-400 font-bold">1080p SCAN</span>
-                </div>
-
-                {/* ── Viewfinder Box with Glowing Corner Reticles & Scanning Laser ── */}
-                <div className="relative w-full aspect-square bg-[#0D1426] rounded-2xl overflow-hidden border border-white/10 flex items-center justify-center p-6 shadow-inner group">
-                  
-                  {/* Glowing Hot-Pink Corner Reticles */}
-                  <div className="absolute top-3 left-3 w-6 h-6 border-t-2 border-l-2 border-[#FF0055]" />
-                  <div className="absolute top-3 right-3 w-6 h-6 border-t-2 border-r-2 border-[#FF0055]" />
-                  <div className="absolute bottom-3 left-3 w-6 h-6 border-b-2 border-l-2 border-[#FF0055]" />
-                  <div className="absolute bottom-3 right-3 w-6 h-6 border-b-2 border-r-2 border-[#FF0055]" />
-
-                  {/* Animated Scanning Laser Line */}
-                  <div
-                    className="absolute inset-x-4 h-0.5 bg-gradient-to-r from-transparent via-[#FF0055] to-transparent shadow-[0_0_12px_#FF0055] pointer-events-none animate-pulse"
-                    style={{ top: "45%" }}
-                  />
-
-                  {/* QR Code SVG Visual */}
-                  <div className="relative w-36 h-36 bg-white p-2.5 rounded-xl shadow-2xl flex flex-col items-center justify-between">
-                    {/* Branded QR Pattern SVG */}
-                    <svg viewBox="0 0 100 100" className="w-full h-full fill-black">
-                      {/* Top-Left Position Corner */}
-                      <rect x="0" y="0" width="30" height="30" rx="4" />
-                      <rect x="5" y="5" width="20" height="20" fill="white" rx="2" />
-                      <rect x="10" y="10" width="10" height="10" fill="#FF0055" rx="1" />
-
-                      {/* Top-Right Position Corner */}
-                      <rect x="70" y="0" width="30" height="30" rx="4" />
-                      <rect x="75" y="5" width="20" height="20" fill="white" rx="2" />
-                      <rect x="80" y="10" width="10" height="10" fill="#FF0055" rx="1" />
-
-                      {/* Bottom-Left Position Corner */}
-                      <rect x="0" y="70" width="30" height="30" rx="4" />
-                      <rect x="5" y="75" width="20" height="20" fill="white" rx="2" />
-                      <rect x="10" y="80" width="10" height="10" fill="#FF0055" rx="1" />
-
-                      {/* Data Dots & Matrix Elements */}
-                      <rect x="36" y="4" width="8" height="8" />
-                      <rect x="52" y="4" width="6" height="6" />
-                      <rect x="40" y="16" width="6" height="6" />
-                      <rect x="54" y="16" width="8" height="8" />
-                      <rect x="36" y="28" width="6" height="6" />
-                      <rect x="46" y="26" width="8" height="8" />
-
-                      <rect x="4" y="38" width="8" height="8" />
-                      <rect x="18" y="40" width="6" height="6" />
-                      <rect x="4" y="52" width="6" height="6" />
-                      <rect x="16" y="50" width="8" height="8" />
-
-                      {/* Center Brand Accent */}
-                      <rect x="40" y="40" width="20" height="20" rx="3" fill="#0A0F1D" />
-                      <circle cx="50" cy="50" r="5" fill="#FF0055" />
-
-                      <rect x="70" y="38" width="8" height="8" />
-                      <rect x="84" y="40" width="8" height="8" />
-                      <rect x="68" y="52" width="8" height="8" />
-                      <rect x="82" y="50" width="6" height="6" />
-
-                      <rect x="36" y="68" width="8" height="8" />
-                      <rect x="50" y="66" width="6" height="6" />
-                      <rect x="40" y="80" width="6" height="6" />
-                      <rect x="54" y="82" width="8" height="8" />
-                      <rect x="72" y="72" width="8" height="8" />
-                      <rect x="86" y="76" width="6" height="6" />
-                      <rect x="70" y="86" width="8" height="8" />
-                    </svg>
-
-                    <div className="text-[7px] font-black tracking-widest text-[#FF0055] uppercase">
-                      ACCELERATE MEDIA
-                    </div>
+              {/* Card Footer Strip */}
+              <div className="p-5 bg-[#090D1A] border-t border-white/10 flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-sm font-black text-white uppercase tracking-wide flex items-center gap-2" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                    <span className="w-2 h-2 rounded-full bg-[#FF0055] animate-pulse" />
+                    <span>Scan. <span className="text-[#FF0055]">Engage.</span> Convert.</span>
+                  </div>
+                  <div className="text-xs text-slate-400 mt-0.5">
+                    100% Smartphone compatible across all Kigali routes
                   </div>
                 </div>
 
-                {/* ── Pop-Up Scan Detection Notification Pill ── */}
-                <div className="w-full mt-3 p-3 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-[#FF0055]/50 shadow-xl flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[#FF0055] text-white flex items-center justify-center shrink-0 shadow-md">
-                      <QrCode className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[11px] font-black text-white truncate" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                        Special Campaign Offer
-                      </div>
-                      <div className="text-[10px] text-slate-400 truncate">
-                        acceleratemedia.rw/promo
-                      </div>
-                    </div>
-                  </div>
-
-                  <a
-                    href="#get-on-board"
-                    className="shrink-0 px-2.5 py-1 rounded-full bg-[#FF0055] text-[10px] font-black text-white uppercase tracking-wider flex items-center gap-1 shadow-md hover:bg-[#D10030] transition-colors"
-                  >
-                    <span>Open</span>
-                    <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
-                </div>
-
-                {/* ── Scan. Engage. Convert. Badge ── */}
-                <div className="mt-3.5 flex items-center justify-center gap-2 text-center">
-                  <span className="w-2 h-2 rounded-full bg-[#FF0055] animate-pulse" />
-                  <span
-                    className="text-xs font-black uppercase tracking-[0.25em] text-white"
-                    style={{ fontFamily: "Montserrat, sans-serif" }}
-                  >
-                    Scan. <span className="text-[#FF0055]">Engage.</span> Convert.
-                  </span>
-                </div>
-
-                <div className="text-[10px] text-slate-500 mt-1">
-                  100% Smartphone Compatible Across Kigali Corridors
-                </div>
-
+                <a
+                  href="#get-on-board"
+                  className="shrink-0 px-4 py-2 rounded-full bg-[#FF0055] hover:bg-[#D10030] text-white font-black text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all"
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  <span>Launch</span>
+                </a>
               </div>
 
             </div>
