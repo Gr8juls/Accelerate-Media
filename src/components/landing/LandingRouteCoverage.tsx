@@ -198,10 +198,10 @@ export default function LandingRouteCoverage() {
                 alt={label}
                 fill
                 sizes="(max-width: 640px) 100vw, 50vw"
-                className="object-cover object-center group-hover:scale-105 transition-transform duration-700 select-none"
+                className="object-cover object-top group-hover:scale-105 transition-transform duration-700 select-none"
               />
-              {/* Subtle bottom vignette to ensure pill legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+              {/* Strong bottom mask — hides any baked-in label text in the lower half of the source photo */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent pointer-events-none" />
               
               {/* Floating Bottom Card Strip (Directly Matching Mockup Badges) */}
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 pointer-events-none">
