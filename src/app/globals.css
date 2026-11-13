@@ -64,14 +64,15 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-/* ─── Performance: skip rendering below-fold sections until approached ─── */
-#our-audience,
+/* ─── Performance: skip layout/paint of below-fold sections until approached ─── */
+#creative-visualizer,
+#our-network,
 #how-it-works,
+#campaign-examples,
 #who-we-work-with,
-#faq,
 #get-on-board {
   content-visibility: auto;
-  contain-intrinsic-size: 0 600px;
+  contain-intrinsic-size: auto 750px;
 }
 
 /* ─── Performance: reduce motion for users who prefer it ─── */

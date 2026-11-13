@@ -1,16 +1,27 @@
+import dynamic from "next/dynamic";
 import LandingNavbar from "./LandingNavbar";
 import LandingHero from "./LandingHero";
 import LandingWhyInBus from "./LandingWhyInBus";
-import LandingQRCodeSection from "./LandingQRCodeSection";
-import LandingRouteCoverage from "./LandingRouteCoverage";
-import DeferredCreativeVisualizer from "./DeferredCreativeVisualizer";
-import LandingAudience from "./LandingAudience";
+import LandingBuiltForBrands from "./LandingBuiltForBrands";
 import LandingHowItWorks from "./LandingHowItWorks";
 import LandingWhoWeWorkWith from "./LandingWhoWeWorkWith";
-import LandingFAQ from "./LandingFAQ";
-import LandingGetOnBoard from "./LandingGetOnBoard";
 import LandingFooter from "./LandingFooter";
-import FloatingContactBar from "./FloatingContactBar";
+
+const LandingCreativeVisualizer = dynamic(
+  () => import("./LandingCreativeVisualizer")
+);
+const LandingRouteCoverage = dynamic(
+  () => import("./LandingRouteCoverage")
+);
+const LandingCampaignExamples = dynamic(
+  () => import("./LandingCampaignExamples")
+);
+const LandingGetOnBoard = dynamic(
+  () => import("./LandingGetOnBoard")
+);
+const FloatingContactBar = dynamic(
+  () => import("./FloatingContactBar")
+);
 
 export default function Phase1LandingPage() {
   return (
@@ -21,42 +32,39 @@ export default function Phase1LandingPage() {
 
       <main className="flex-grow">
 
-        {/* ─── 0. Hero Section ──────────────────────────────────────── */}
+        {/* ─── 0. Hero Section (Image 2) ────────────────────────────── */}
         <LandingHero />
 
-        {/* ─── 1. Why In-Bus Digital Advertising (Critical LCP Path) ─── */}
+        {/* ─── 1. Why In-Bus Advertising (Image 2: 4 Pillars) ───────── */}
         <LandingWhyInBus />
 
-        {/* ─── 1.5. Interactive QR Code Engagement Module ─────────── */}
-        <LandingQRCodeSection />
+        {/* ─── 2. Interactive Creative Ad Visualizer ─────────────────── */}
+        <LandingCreativeVisualizer />
 
-        {/* ─── 2. Route Coverage (Tangible Transit Network Map) ─────── */}
+        {/* ─── 3. Routes Across Kigali & Key Areas We Cover (Image 2) ─ */}
         <LandingRouteCoverage />
 
-        {/* ─── 3. Creative Visualizer (Deferred Viewport Load) ──────── */}
-        <DeferredCreativeVisualizer />
+        {/* ─── 3. Built For Brands (Image 2: 7 Sectors) ─────────────── */}
+        <LandingBuiltForBrands />
 
-        {/* ─── 4. Audience Demographics ────────────────────────────── */}
-        <LandingAudience />
-
-        {/* ─── 5. How It Works ─────────────────────────────────────── */}
+        {/* ─── 4. How It Works (Image 2: 3-Step Workflow) ───────────── */}
         <LandingHowItWorks />
 
-        {/* ─── 6. Who We Work With ─────────────────────────────────── */}
+        {/* ─── 5. Campaign Examples (Image 2: 3 In-Bus Concepts) ─────── */}
+        <LandingCampaignExamples />
+
+        {/* ─── 6. Who We Work With (Image 3: Featuring NFT Consult) ─── */}
         <LandingWhoWeWorkWith />
 
-        {/* ─── 7. FAQ ──────────────────────────────────────────────── */}
-        <LandingFAQ />
-
-        {/* ─── 8. Get On Board (Contact Form) ──────────────────────── */}
+        {/* ─── 7. Get On Board & Proposal Form ──────────────────────── */}
         <LandingGetOnBoard />
 
       </main>
 
-      {/* Footer */}
+      {/* Footer (Image 2) */}
       <LandingFooter />
 
-      {/* Sticky Floating Bottom Contact Bar (Zero Layout Thrashing) */}
+      {/* Sticky Floating Bottom Contact Bar */}
       <FloatingContactBar />
     </div>
   );

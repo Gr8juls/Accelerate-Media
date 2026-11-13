@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 
@@ -21,6 +19,9 @@ function SymbolImage({ heightClass }: { heightClass: string }) {
     <img
       src="/accelerate-symbol.png"
       alt="Accelerate Media Symbol"
+      width={40}
+      height={40}
+      decoding="async"
       className={`${heightClass} w-auto object-contain select-none shrink-0 filter drop-shadow-[0_2px_12px_rgba(255,0,79,0.45)] transition-transform duration-300 group-hover:scale-105 -translate-y-[1px]`}
       draggable={false}
     />

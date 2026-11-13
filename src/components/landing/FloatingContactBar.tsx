@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Headphones, Mail, Phone, MessageSquare, ArrowRight } from "lucide-react";
+import { Mail, Phone, ArrowRight } from "lucide-react";
+
+/** Official WhatsApp brand icon */
+const WhatsAppIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+  </svg>
+);
 
 export default function FloatingContactBar() {
   const [visible, setVisible] = useState(false);
@@ -74,18 +81,24 @@ export default function FloatingContactBar() {
           : "translate-y-24 opacity-0 scale-95 pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-0 px-2 py-1.5 sm:py-2 rounded-full bg-[#0c101c]/95 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.85)] text-white flex-nowrap">
+      <div className="flex items-center gap-0 px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/92 backdrop-blur-xl border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
 
-        {/* ─── Left: headphone icon + "Get in Touch" label ──────────── */}
-        <div className="flex items-center gap-2 pl-2 sm:pl-3 pr-2.5 sm:pr-4 border-r border-white/15 shrink-0">
-          <Headphones className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF004F] shrink-0 animate-pulse" aria-hidden="true" />
+        {/* ─── Left: WhatsApp icon + "Get in Touch" label ──────────── */}
+        <a
+          href="https://wa.me/250796883398?text=Hello%20Accelerate%20Media,%20I%20would%20like%20to%20enquire%20about%20in-bus%20digital%20advertising%20in%20Kigali."
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Chat on WhatsApp"
+          className="flex items-center gap-2 pl-2 sm:pl-3 pr-2.5 sm:pr-4 border-r border-white/15 shrink-0 hover:opacity-95 transition-all duration-200 ease-in-out group cursor-pointer"
+        >
+          <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#25D366] shrink-0 group-hover:scale-110 transition-transform duration-200" />
           <span
-            className="hidden sm:inline text-sm font-bold text-white whitespace-nowrap"
+            className="hidden sm:inline text-sm font-bold text-white whitespace-nowrap group-hover:text-[#25D366] transition-colors duration-200"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Get in Touch
           </span>
-        </div>
+        </a>
 
         {/* ─── Middle: three circular icon buttons ──────────────────── */}
         <div className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 shrink-0">
@@ -95,7 +108,7 @@ export default function FloatingContactBar() {
             onClick={handleSmoothScroll}
             aria-label="Email us"
             title="Email us"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/20 hover:border-[#FF004F] hover:bg-[#FF004F]/10 flex items-center justify-center transition-all duration-200 active:scale-95 group"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#FF004F] hover:bg-[#FF004F]/15 flex items-center justify-center transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
           >
             <Mail className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
           </a>
@@ -105,7 +118,7 @@ export default function FloatingContactBar() {
             href="tel:+250796883398"
             aria-label="Call Accelerate Media at +250 796 883 398"
             title="Call us"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/20 hover:border-[#FF004F] hover:bg-[#FF004F]/10 flex items-center justify-center transition-all duration-200 active:scale-95 group"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#FF004F] hover:bg-[#FF004F]/15 flex items-center justify-center transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
           >
             <Phone className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
           </a>
@@ -117,9 +130,9 @@ export default function FloatingContactBar() {
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
             title="WhatsApp"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/80 border border-white/20 hover:border-[#FF004F] hover:bg-[#FF004F]/10 flex items-center justify-center transition-all duration-200 active:scale-95 group"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#25D366] hover:bg-[#25D366]/15 flex items-center justify-center transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
           >
-            <MessageSquare className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
+            <WhatsAppIcon className="w-4 h-4 text-white group-hover:text-[#25D366] transition-colors" />
           </a>
         </div>
 
@@ -128,7 +141,7 @@ export default function FloatingContactBar() {
           href="#get-on-board"
           onClick={handleSmoothScroll}
           aria-label="Plan your campaign"
-          className="ml-1.5 sm:ml-3 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] text-white text-xs sm:text-sm font-black flex items-center gap-1.5 sm:gap-2 transition-all shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 whitespace-nowrap active:scale-95"
+          className="ml-1.5 sm:ml-3 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] border border-white/15 text-white text-xs sm:text-sm font-black flex items-center gap-1.5 sm:gap-2 transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_18px_-3px_rgba(255,0,79,0.45)] hover:shadow-[0_10px_24px_-3px_rgba(255,0,79,0.65)] whitespace-nowrap active:scale-95"
           style={{ fontFamily: "Montserrat, sans-serif" }}
         >
           <span>Plan Your Campaign</span>

@@ -1,185 +1,168 @@
-"use client";
+import React from "react";
+import Image from "next/image";
+import { ArrowRight, Building2, Handshake } from "lucide-react";
 
-import React, { useState } from "react";
-import {
-  Building2,
-  Radio,
-  ShoppingBag,
-  Landmark,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
-} from "lucide-react";
-
-const SECTORS = [
+// Partners & clients who work with Accelerate Media
+const PARTNERS = [
   {
     id: "telecom",
-    label: "Telecom & Tech",
-    icon: Radio,
-    brands: ["Mobile Network Operators", "Fiber & Broadband Providers", "FinTech & Digital Payments", "Consumer Tech & Devices"],
-    desc: "Drive subscriber acquisition, 4G/5G data package adoption, smartphone sales, and mobile money transactions across all commuter brackets.",
+    name: "Telecoms & Tech",
+    description: "Mobile network operators and digital payment providers.",
+    category: "Telecommunications",
   },
   {
     id: "banking",
-    label: "Banking & FinTech",
-    icon: Landmark,
-    brands: ["Commercial Banking Groups", "Digital Banking & Wallets", "Microfinance & SME Lending", "Insurance & Asset Management"],
-    desc: "Reach salaried employees and growing SME owners during their daily journey — right when financial planning and spending decisions occur.",
+    name: "Banking & FinTech",
+    description: "Commercial banking groups, wallets and financial services.",
+    category: "Financial Services",
   },
   {
     id: "fmcg",
-    label: "FMCG & Consumer Goods",
-    icon: ShoppingBag,
-    brands: ["Beverages & Breweries", "Dairy & Packaged Foods", "Personal Care & Hygiene", "Retail & Supermarket Chains"],
-    desc: "Spark immediate retail demand as commuters travel toward supermarkets, neighborhood trading centers, and weekend social hubs.",
+    name: "FMCG & Consumer Goods",
+    description: "Fast-moving consumer brands reaching shoppers on daily commutes.",
+    category: "Consumer Goods",
   },
   {
-    id: "public",
-    label: "Public Sector & Civic",
-    icon: Building2,
-    brands: ["Government & Civic Agencies", "Tourism & Cultural Initiatives", "Public Health & Safety", "Trade & Economic Development"],
-    desc: "Broadcast nationwide public health advisories, civic updates, road safety campaigns, and major cultural festivals with zero waste reach.",
+    id: "public-sector",
+    name: "Public Sector & Civic",
+    description: "Government agencies, civic announcements and public notices.",
+    category: "Public Sector",
+  },
+  {
+    id: "education",
+    name: "Universities & Colleges",
+    description: "Higher education institutions engaging the next generation.",
+    category: "Higher Education",
+  },
+  {
+    id: "entertainment",
+    name: "Events & Entertainment",
+    description: "Concerts, conferences and cultural events across Kigali.",
+    category: "Events & Media",
   },
 ];
 
 export default function LandingWhoWeWorkWith() {
-  const [activeSector, setActiveSector] = useState(SECTORS[0].id);
-  const current = SECTORS.find((s) => s.id === activeSector) || SECTORS[0];
-
   return (
-    <section id="who-we-work-with" className="py-24 md:py-36 bg-[#080D1D] relative overflow-hidden">
-      {/* Glows (Radial gradient, 0 blur) */}
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.10)_0%,transparent_70%)] pointer-events-none" />
+    <section id="who-we-work-with" className="py-20 lg:py-28 bg-[#080D1D] text-white relative overflow-hidden">
+      {/* Ambient Glows */}
+      <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.12)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[420px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.06)_0%,transparent_70%)] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
 
         {/* ─── Header ─────────────────────────────────────────────────── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em]">
-            Advertisers &amp; Sectors
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-sm border border-white/15 shadow-sm text-white text-[11px] font-black uppercase tracking-[0.2em]">
+            <Handshake className="w-3.5 h-3.5 text-[#FF0055]" />
+            <span>Partners &amp; Collaborators</span>
           </div>
 
           <h2
-            className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight"
+            className="text-4xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight drop-shadow-sm"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            Who We Work With
+            Who We <span className="text-[#FF0055]">Work With</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
-            From national telecommunications giants and premier commercial banks to fast-moving
-            consumer brands and civic institutions, Rwanda&apos;s leading organizations choose 
-            Accelerate Media to move their message across Kigali.
+            From leading HR &amp; recruitment consultancies to telecoms giants, banks, and consumer brands,
+            Rwanda&apos;s leading organisations partner with Accelerate Media to move their message across Kigali.
           </p>
         </div>
 
-        {/* ─── Interactive Industry Pill Selector (Global Media Style) ─── */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {SECTORS.map((sec) => {
-            const Icon = sec.icon;
-            const isActive = sec.id === activeSector;
-            return (
-              <button
-                key={sec.id}
-                onClick={() => setActiveSector(sec.id)}
-                className={`px-6 py-3 min-h-[44px] rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-2.5 transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "bg-white text-black shadow-2xl scale-105"
-                    : "bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 border border-white/15"
-                }`}
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{sec.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* ─── Active Sector Spotlight Card ───────────────────────────── */}
-        <div className="p-8 sm:p-14 rounded-[2.5rem] bg-[#0C1224] border border-white/10 space-y-8 shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
-            <div className="lg:col-span-7 space-y-5">
-              <span className="text-[10px] font-black text-[#FF004F] uppercase tracking-[0.25em]">
-                SECTOR FLIGHTING BLUEPRINT
-              </span>
-              <h3
-                className="text-3xl sm:text-4xl font-black text-white uppercase"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                {current.label}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                {current.desc}
-              </p>
-              <div className="pt-3 flex flex-wrap items-center gap-5 text-xs text-slate-400">
-                <span className="flex items-center gap-2 text-white font-bold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Verified GPS Broadcast Logs
-                </span>
-                <span className="flex items-center gap-2 text-white font-bold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Morning &amp; Evening Rush Hour Weighting
-                </span>
+        {/* ─── Featured Partner: NFT Consult (From Client Image 3) ─── */}
+        <div className="relative overflow-hidden p-8 sm:p-12 rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-br from-[#0F172E]/95 via-[#0C1224]/95 to-[#090D1A]/95 backdrop-blur-md border border-[#FF0055]/35 shadow-[0_24px_60px_-15px_rgba(255,0,79,0.16),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-6">
+          <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF0055]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
+            <div className="space-y-4 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF0055]/15 border border-[#FF0055]/30 text-[#FF0055] text-[10px] font-black uppercase tracking-widest shadow-sm">
+                Official Network Partner
               </div>
-            </div>
 
-            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-              {current.brands.map((brand) => (
-                <div
-                  key={brand}
-                  className="group p-6 rounded-2xl bg-[#080D1A] border border-white/10 flex items-center justify-center text-center hover:border-[#FF004F]/60 transition-all duration-300 hover:scale-105 shadow-xl"
-                >
-                  <span
-                    className="text-xs sm:text-sm font-black text-white uppercase tracking-wider group-hover:text-[#FF004F] transition-colors"
+              {/* NFT Consult Logo & Brand Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                <div className="relative w-36 h-20 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] border border-white/40 shrink-0 overflow-hidden">
+                  <Image
+                    src="/media/nft-consult-transparent.png"
+                    alt="NFT Consult Rwanda – HR & Recruitment Solutions"
+                    fill
+                    loading="lazy"
+                    sizes="144px"
+                    className="object-contain p-1"
+                    quality={85}
+                  />
+                </div>
+                <div>
+                  <h3
+                    className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight"
                     style={{ fontFamily: "Montserrat, sans-serif" }}
                   >
-                    {brand}
-                  </span>
+                    NFT Consult
+                  </h3>
+                  <p className="text-xs text-[#FF0055] font-bold uppercase tracking-widest mt-0.5">
+                    HR &amp; Recruitment Solutions · East Africa
+                  </p>
                 </div>
-              ))}
+              </div>
+
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                NFT Consult is one of East Africa&apos;s foremost HR and staffing consultancies.
+                Working in partnership with Accelerate Media, NFT Consult leverages Kigali&apos;s in-bus
+                transit network to reach hundreds of thousands of daily working professionals with
+                career opportunities, talent placement campaigns, and employer branding.
+              </p>
             </div>
 
+            <div className="shrink-0">
+              <a
+                href="#get-on-board"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#FF0055] hover:bg-[#D10030] border border-white/15 text-white text-xs font-black uppercase tracking-wider shadow-[0_8px_24px_-4px_rgba(255,0,85,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] hover:shadow-[0_14px_32px_-4px_rgba(255,0,85,0.65)] transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 whitespace-nowrap"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                <span>Partner With Us</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* ─── Certified Flighting Guarantee ──────────────────────────── */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
-          <div className="p-8 rounded-[2rem] bg-[#0A0E1C] border border-white/10 space-y-3 hover:border-white/20 transition-all duration-300">
-            <div className="w-12 h-12 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] flex items-center justify-center">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              100% Verified Playback
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Every broadcast is logged electronically with exact timestamps and vehicle route verification.
-            </p>
+        {/* ─── Industry Partners Grid ──────────────────────────────────── */}
+        <div className="space-y-6">
+          <div className="text-center">
+            <h3
+              className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight"
+              style={{ fontFamily: "Montserrat, sans-serif" }}
+            >
+              Industries We <span className="text-[#FF0055]">Empower</span>
+            </h3>
           </div>
 
-          <div className="p-8 rounded-[2rem] bg-[#0A0E1C] border border-white/10 space-y-3 hover:border-white/20 transition-all duration-300">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center">
-              <Radio className="w-6 h-6" />
-            </div>
-            <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              Rapid 24-48h Deployment
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Launch time-sensitive campaigns, weekend product promotions, and emergency notices rapidly.
-            </p>
-          </div>
-
-          <div className="p-8 rounded-[2rem] bg-[#0A0E1C] border border-white/10 space-y-3 hover:border-white/20 transition-all duration-300">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center">
-              <Building2 className="w-6 h-6" />
-            </div>
-            <div className="text-base font-black text-white uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
-              Tailored Route Allocation
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Target exact demographic zones and corporate corridors aligned with your brand objectives.
-            </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {PARTNERS.map((partner) => (
+              <div
+                key={partner.id}
+                className="group p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#0E1426]/90 to-[#090D1A]/90 backdrop-blur-sm border border-white/10 hover:border-[#FF0055]/45 transition-all duration-200 ease-in-out hover:-translate-y-1 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.15)] space-y-3.5"
+              >
+                <div className="w-11 h-11 rounded-2xl bg-[#FF0055]/10 border border-[#FF0055]/20 shadow-sm flex items-center justify-center group-hover:bg-[#FF0055] group-hover:border-[#FF0055] group-hover:shadow-[0_6px_16px_-3px_rgba(255,0,85,0.4)] transition-all duration-200 ease-in-out">
+                  <Building2 className="w-5 h-5 text-[#FF0055] group-hover:text-white transition-colors duration-200" />
+                </div>
+                <div>
+                  <div className="text-[10px] font-black text-[#FF0055] uppercase tracking-widest mb-1">
+                    {partner.category}
+                  </div>
+                  <h4
+                    className="text-base font-black text-white uppercase group-hover:text-[#FF0055] transition-colors duration-200"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    {partner.name}
+                  </h4>
+                  <p className="text-xs text-slate-400 leading-relaxed mt-1 font-normal">
+                    {partner.description}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 

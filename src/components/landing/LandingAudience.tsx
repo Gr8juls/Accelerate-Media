@@ -147,7 +147,7 @@ export default function LandingAudience() {
           })}
         </div>
 
-        {/* ─── The Captive Advantage: Comparison Grid ─────────────────── */}
+        {/* ─── Performance Benchmark: Comparison Grid ──────────────── */}
         <div className="p-8 sm:p-14 rounded-[2.5rem] bg-slate-50/90 border border-slate-200/90 space-y-10 shadow-xl shadow-slate-100">
           <div className="text-center space-y-2">
             <span className="text-[#FF0055] text-xs font-black uppercase tracking-widest">
@@ -157,7 +157,7 @@ export default function LandingAudience() {
               className="text-3xl sm:text-4xl font-black text-slate-950 uppercase tracking-tight"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              The Captive Audience <span className="text-[#FF0055]">Advantage</span>
+              Why In-Bus <span className="text-[#FF0055]">Outperforms</span>
             </h3>
             <p className="text-sm text-slate-600 max-w-xl mx-auto">
               How in-bus digital screens outperform traditional outdoor and digital marketing channels.

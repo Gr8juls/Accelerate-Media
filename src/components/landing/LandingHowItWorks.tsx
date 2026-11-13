@@ -1,92 +1,98 @@
-import { Target, Palette, Send } from "lucide-react";
+import React from "react";
+import { FileText, MonitorPlay, BarChart3, ChevronRight } from "lucide-react";
 
 const STEPS = [
   {
-    num: "01",
-    icon: Target,
-    title: "Reserve Your Corridor",
-    desc: "Select your priority routes across Kigali and lock in introductory founding partner rates before public slots release.",
+    num: "1",
+    icon: FileText,
+    title: "Tell Us Your Objectives",
+    desc: "Share your audience, locations and campaign goals.",
   },
   {
-    num: "02",
-    icon: Palette,
-    title: "Hardware Simulation",
-    desc: "Preview and optimize your 1080p video commercial on physical screen hardware in our Kigali demonstration room.",
+    num: "2",
+    icon: MonitorPlay,
+    title: "Build Your Campaign",
+    desc: "We'll recommend the right coverage and format.",
   },
   {
-    num: "03",
-    icon: Send,
-    title: "Broadcast On Day One",
-    desc: "Your campaign airs across the bus fleet the moment Phase 1 launches, with audit-ready GPS proof-of-play.",
+    num: "3",
+    icon: BarChart3,
+    title: "Launch & Measure",
+    desc: "Your campaign goes live with clear performance insights (e.g. QR scans, redemptions, enquiries).",
   },
 ];
 
 export default function LandingHowItWorks() {
   return (
-    <section id="how-it-works" className="py-24 md:py-32 bg-[#080C16] relative overflow-hidden">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.06)_0%,transparent_70%)] pointer-events-none" />
+    <section
+      id="how-it-works"
+      className="relative py-20 sm:py-26 bg-gradient-to-b from-white via-slate-50/60 to-white text-slate-900 border-b border-slate-200/60 overflow-hidden"
+    >
+      {/* Subtle atmospheric glow */}
+      <div
+        className="absolute bottom-0 right-1/4 w-[500px] h-[320px] pointer-events-none"
+        style={{
+          background: "radial-gradient(ellipse at center, rgba(255,0,85,0.04) 0%, transparent 70%)",
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
 
-        {/* Header */}
-        <div className="max-w-xl space-y-5">
-          <span
-            className="text-[#FF004F] text-xs font-black tracking-[0.25em] uppercase"
+        {/* Section Header */}
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-1.5 bg-[#FF0055] rounded-full shadow-[0_0_12px_rgba(255,0,85,0.45)]" />
+          <h2
+            className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             How It Works
-          </span>
-          <h2
-            className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[0.92]"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
-          >
-            Three steps from<br />
-            <span className="text-[#FF004F]">waitlist to broadcast.</span>
           </h2>
-          <p className="text-slate-300 text-base leading-relaxed">
-            How founding brand partners secure launch loop frequency before day one.
-          </p>
         </div>
 
-        {/* Steps */}
-        <div className="relative">
-          {/* Desktop connecting line */}
-          <div className="hidden lg:block absolute top-[52px] left-[15%] right-[15%] h-px bg-white/[0.08]" />
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-            {STEPS.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.num}
-                  className="group flex flex-col items-center text-center space-y-5"
-                >
-                  {/* Circle */}
-                  <div className="relative">
-                    <div className="w-[104px] h-[104px] rounded-full bg-[#0A0F1C] border border-white/[0.08] group-hover:border-[#FF004F]/60 group-hover:bg-[#FF004F]/5 flex flex-col items-center justify-center transition-all duration-300 shadow-lg">
-                      <div className="text-[10px] font-mono font-bold text-[#FF004F] uppercase tracking-wider mb-1">
-                        {step.num}
-                      </div>
-                      <Icon className="w-5 h-5 text-slate-400 group-hover:text-[#FF004F] transition-colors" />
-                    </div>
+        {/* 3 Step Workflow */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative items-stretch">
+          {STEPS.map((step, idx) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={step.num}
+                className="group relative flex flex-col sm:flex-row items-start gap-4 p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-sm border border-slate-200/75 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.05),0_2px_6px_-1px_rgba(15,23,42,0.03)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.12),0_4px_12px_-2px_rgba(15,23,42,0.05)] hover:border-[#FF0055]/35 hover:-translate-y-1 transition-all duration-200 ease-in-out"
+              >
+                {/* Circular Icon with Number Badge */}
+                <div className="relative shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FF0055]/12 to-[#FF0055]/5 border border-[#FF0055]/15 shadow-sm flex items-center justify-center text-[#FF0055] group-hover:bg-[#FF0055] group-hover:text-white group-hover:shadow-[0_8px_20px_-4px_rgba(255,0,85,0.4)] transition-all duration-200 ease-in-out">
+                    <Icon className="w-6 h-6" />
                   </div>
-
-                  <div className="space-y-2">
-                    <h3
-                      className="text-sm font-black text-white group-hover:text-[#FF004F] transition-colors"
-                      style={{ fontFamily: "Montserrat, sans-serif" }}
-                    >
-                      {step.title}
-                    </h3>
-                    <p className="text-xs text-slate-400 leading-relaxed max-w-[160px] mx-auto">
-                      {step.desc}
-                    </p>
+                  <div
+                    className="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-[#FF0055] border-2 border-white text-white text-xs font-black flex items-center justify-center shadow-md shadow-[#FF0055]/40"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    {step.num}
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Content */}
+                <div className="space-y-1.5 flex-grow">
+                  <h3
+                    className="text-base sm:text-lg font-black text-slate-950 tracking-tight group-hover:text-[#FF0055] transition-colors duration-200"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    {step.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                    {step.desc}
+                  </p>
+                </div>
+
+                {/* Forward Chevron between steps on desktop */}
+                {idx < 2 && (
+                  <div className="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-slate-200/80 items-center justify-center text-[#FF0055] shadow-md group-hover:border-[#FF0055]/40 group-hover:scale-110 transition-all duration-200 ease-in-out">
+                    <ChevronRight className="w-4 h-4 stroke-[3]" />
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
       </div>

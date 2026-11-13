@@ -110,12 +110,18 @@ export default function LandingCreativeVisualizer() {
   }, []);
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files?.[0]) processFile(e.target.files[0]);
+    if (e.target.files?.[0]) {
+      processFile(e.target.files[0]);
+    }
+    e.target.value = "";
   };
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault();
+    e.stopPropagation();
     setIsDragging(false);
-    if (e.dataTransfer.files?.[0]) processFile(e.dataTransfer.files[0]);
+    if (e.dataTransfer.files?.[0]) {
+      processFile(e.dataTransfer.files[0]);
+    }
   };
 
   const isUpload = tab === "upload" && Boolean(uploadedMedia);
@@ -124,7 +130,9 @@ export default function LandingCreativeVisualizer() {
   const hasCustomTyped = isType && (Boolean(brandName.trim()) || Boolean(headline.trim()));
   const isStyleModified = tab === "styles" && activeStyle.id !== "default";
 
-  // When on default and nothing custom is chosen, show the original photo naturally!
+  // Screen overlay only activates when user has selected a non-default template, typed custom text,
+  // chosen video mode, or uploaded creative — otherwise the baked-in "YOUR BRAND HERE" on the
+  // base photo renders crisply with zero pixel ghosting.
   const showCustomOverlay = isUpload || isVideoMode || hasCustomTyped || isStyleModified;
 
   const dispTop = isType && brandName.trim()
@@ -157,34 +165,34 @@ export default function LandingCreativeVisualizer() {
     try {
       setIsGeneratingMockup(true);
       const canvas = document.createElement("canvas");
-      canvas.width = 1024;
-      canvas.height = 878;
+      canvas.width = 957;
+      canvas.height = 720;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
       // 1. Draw base bus photo
       const baseImg = new window.Image();
       baseImg.crossOrigin = "anonymous";
-      baseImg.src = "/bus-interior-your-brand.jpg";
+      baseImg.src = "/bus-interior-your-brand-clean.jpg";
       await new Promise((resolve, reject) => {
         baseImg.onload = resolve;
         baseImg.onerror = reject;
       });
-      ctx.drawImage(baseImg, 0, 0, 1024, 878);
+      ctx.drawImage(baseImg, 0, 0, 957, 720);
 
       // 2. If night mode, add subtle tint
       if (night) {
         ctx.fillStyle = "rgba(15, 23, 42, 0.35)";
-        ctx.fillRect(0, 0, 1024, 878);
+        ctx.fillRect(0, 0, 957, 720);
       }
 
-      // 3. Screen display coordinates: x=350, y=89, w=318, h=173
-      const sx = 350;
-      const sy = 89;
-      const sw = 318;
-      const sh = 173;
+      // 3. Screen display coordinates matching 957x720 photo: x=323, y=48, w=315, h=170
+      const sx = 323;
+      const sy = 48;
+      const sw = 315;
+      const sh = 170;
 
-      if (isUpload && uploadedMedia && !uploadedMedia.isVideo) {
+      if (showCustomOverlay && isUpload && uploadedMedia && !uploadedMedia.isVideo) {
         // Draw user uploaded image inside screen
         const userImg = new window.Image();
         userImg.src = uploadedMedia.url;
@@ -198,7 +206,7 @@ export default function LandingCreativeVisualizer() {
         ctx.clip();
         ctx.drawImage(userImg, sx, sy, sw, sh);
         ctx.restore();
-      } else if (hasCustomTyped || isStyleModified) {
+      } else if (showCustomOverlay) {
         // Draw styled neon graphic
         ctx.save();
         ctx.beginPath();
@@ -230,7 +238,7 @@ export default function LandingCreativeVisualizer() {
         ctx.shadowColor = "rgba(0,0,0,0.8)";
         ctx.shadowBlur = 6;
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "900 16px Montserrat, sans-serif";
+        ctx.font = "900 18px Montserrat, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(dispTop, sx + sw / 2, sy + sh * 0.42);
 
@@ -238,25 +246,20 @@ export default function LandingCreativeVisualizer() {
         ctx.shadowColor = dispAccent;
         ctx.shadowBlur = 12;
         ctx.fillStyle = dispAccent;
-        ctx.font = "900 18px Montserrat, sans-serif";
-        ctx.fillText(dispBottom, sx + sw / 2, sy + sh * 0.58);
+        ctx.font = "900 20px Montserrat, sans-serif";
+        ctx.fillText(dispBottom, sx + sw / 2, sy + sh * 0.60);
 
         ctx.restore();
       }
 
-      // 4. Add subtle branded presentation frame at the bottom
-      ctx.fillStyle = "rgba(6, 9, 19, 0.92)";
-      ctx.fillRect(0, 828, 1024, 50);
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "bold 12px Montserrat, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText("ACCELERATE MEDIA RWANDA  •  IN-BUS DIGITAL SCREEN MOCKUP", 24, 858);
+      // 4. Add subtle branded presentation frame at the bottom right
+      ctx.fillStyle = "rgba(6, 9, 19, 0.85)";
+      ctx.fillRect(580, 682, 377, 38);
 
       ctx.fillStyle = "#FF004F";
-      ctx.font = "bold 12px Montserrat, sans-serif";
+      ctx.font = "bold 11px Montserrat, sans-serif";
       ctx.textAlign = "right";
-      ctx.fillText("KIGALI TRANSIT NETWORK  •  +250 796 883 398", 1000, 858);
+      ctx.fillText("KIGALI TRANSIT NETWORK  •  +250 796 883 398", 942, 705);
 
       // 5. Trigger download
       const dataUrl = canvas.toDataURL("image/png");
@@ -288,19 +291,20 @@ export default function LandingCreativeVisualizer() {
   return (
     <section id="creative-visualizer" className="py-24 md:py-32 bg-[#060913] relative overflow-hidden">
 
-      {/* Ambient background glow — hardware accelerated radial gradient, 0 blur */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.10)_0%,transparent_70%)] pointer-events-none" />
+      {/* Ambient background glows — radial gradients need no expensive blur-3xl filter */}
+      <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[850px] h-[520px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.11)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[650px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.06)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
 
         {/* ─── Section Header ─── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A0F1D] border border-white/15 text-white text-[11px] font-black uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-sm border border-white/15 shadow-sm text-white text-[11px] font-black uppercase tracking-[0.2em]">
             <Sparkles className="w-3.5 h-3.5 text-[#FF004F]" />
             In-Bus Screen Visualizer
           </div>
           <h2
-            className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight leading-[1.02]"
+            className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight leading-[1.02] drop-shadow-sm"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             See Your Brand Inside The Bus
@@ -314,7 +318,7 @@ export default function LandingCreativeVisualizer() {
             <button
               type="button"
               onClick={() => setShowSpecsModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-300 hover:text-white text-xs font-bold transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-sm border border-white/15 hover:border-white/25 text-slate-300 hover:text-white text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-in-out cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#FF004F]" />
               <span>View Technical Ad Specs (1080p FHD)</span>
@@ -323,7 +327,7 @@ export default function LandingCreativeVisualizer() {
         </div>
 
         {/* ─── Main Interactive Two-Column Grid ─── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
           {/*
             ════════════════════════════════════════════════════════
@@ -332,230 +336,189 @@ export default function LandingCreativeVisualizer() {
             Screen inner box: left: 34.18%, top: 10.14%, width: 31.05%, height: 19.70%
             ════════════════════════════════════════════════════════
           */}
-          <div className="lg:col-span-7 space-y-3">
+          <div className="lg:col-span-7 space-y-4">
+            {/* Outer dark card container matching reference design — supports drag & drop anywhere on card */}
             <div
-              className={`relative w-full overflow-hidden rounded-[2rem] border-2 shadow-2xl select-none transition-all duration-300 ${
+              className={`relative rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#0D1426]/95 to-[#090D1A]/95 backdrop-blur-md border p-4 sm:p-5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)] space-y-4 transition-all duration-300 ${
                 isDragging
-                  ? "border-[#FF004F] shadow-[0_0_60px_rgba(255,0,79,0.5)] scale-[1.01]"
-                  : "border-white/15"
+                  ? "border-[#FF004F] ring-2 ring-[#FF004F]/50"
+                  : "border-white/12"
               }`}
-              style={{ aspectRatio: "1024 / 878" }}
               onDrop={onDrop}
               onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
               onDragLeave={() => setIsDragging(false)}
             >
 
-              {/* ── Authentic Full-Resolution Bus Interior Photo ── */}
-              <Image
-                src="/bus-interior-your-brand.jpg"
-                alt="Inside Kigali municipal bus — overhead digital screen view"
-                fill
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className={`object-cover object-center pointer-events-none transition-all duration-700 ${
-                  night ? "brightness-[0.65] saturate-75" : "brightness-100"
-                }`}
-              />
-
-              {/* Night Commute Ambient Tint */}
-              {night && (
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/40 via-transparent to-blue-950/30 pointer-events-none" />
-              )}
-
-              {/*
-                ══════════════════════════════════════════════════════
-                DYNAMIC SCREEN OVERLAY
-                left: 34.18%, top: 10.14%, width: 31.05%, height: 19.70%
-                ══════════════════════════════════════════════════════
-              */}
-              {showCustomOverlay && (
-                <div
-                  className="absolute z-20 overflow-hidden cursor-pointer rounded-[2px]"
-                  style={{
-                    left:   "34.18%",
-                    top:    "10.14%",
-                    width:  "31.05%",
-                    height: "19.70%",
-                    boxShadow: `0 0 25px ${dispAccent}40, inset 0 0 15px rgba(0,0,0,0.8)`,
-                  }}
-                  onClick={() => fileRef.current?.click()}
-                >
-                  {/* Subtle glass reflection sheen */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.08] to-transparent z-30 pointer-events-none" />
-
-                  {/* ── MODE A: VIDEO LOOP (Sample Reel or Uploaded MP4) ── */}
-                  {(isVideoMode || (isUpload && uploadedMedia?.isVideo)) ? (
-                    <div className="relative w-full h-full bg-black">
-                      <video
-                        ref={videoRef}
-                        src={uploadedMedia?.isVideo ? uploadedMedia.url : "/media/hero-reel-web.mp4"}
-                        poster="/media/video-thumbnail.png"
-                        autoPlay
-                        loop
-                        muted={isAudioMuted}
-                        playsInline
-                        className="w-full h-full object-cover"
-                      />
-
-                      {/* Video status overlay */}
-                      <div className="absolute bottom-1 left-1.5 z-40 flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded text-[7px] font-mono text-white">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                        <span>VIDEO • 1080p</span>
-                      </div>
-
-                      {/* Video Audio Control */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsAudioMuted(!isAudioMuted);
-                        }}
-                        className="absolute bottom-1 right-1 z-40 p-1 rounded bg-black/70 hover:bg-black text-white cursor-pointer"
-                        title={isAudioMuted ? "Unmute commercial audio" : "Mute"}
-                      >
-                        {isAudioMuted ? <VolumeX className="w-2.5 h-2.5" /> : <Volume2 className="w-2.5 h-2.5 text-emerald-400" />}
-                      </button>
-
-                      {isUpload && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setUploadedMedia(null);
-                            setTab("styles");
-                          }}
-                          className="absolute top-1 right-1 z-40 w-5 h-5 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
-                        >
-                          <X className="w-3 h-3 text-white" />
-                        </button>
-                      )}
-                    </div>
-                  ) : isUpload && uploadedMedia ? (
-                    /* ── MODE B: UPLOADED IMAGE ── */
-                    <div className="relative w-full h-full bg-black">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={uploadedMedia.url}
-                        alt="Uploaded brand creative"
-                        className="w-full h-full object-cover"
-                      />
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setUploadedMedia(null);
-                          setTab("styles");
-                        }}
-                        className="absolute top-1 right-1 z-40 w-5 h-5 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
-                        title="Remove image"
-                      >
-                        <X className="w-3 h-3 text-white" />
-                      </button>
-                    </div>
-                  ) : (
-                    /* ── MODE C: CUSTOM TYPED OR STYLED TEMPLATE ── */
-                    <div className="relative w-full h-full bg-[#070709] flex flex-col items-center justify-center overflow-hidden">
-                      {/* Deep red/accent ambient vignette glow */}
-                      <div
-                        className="absolute inset-0 pointer-events-none"
-                        style={{
-                          background: `radial-gradient(ellipse 90% 70% at 50% 60%, ${dispAccent}55 0%, #1a0208 60%, #050507 100%)`,
-                        }}
-                      />
-
-                      {/* Glowing energy wave line */}
-                      <div
-                        className="absolute w-[160%] h-[35%] bottom-[12%] -left-[30%] pointer-events-none blur-[0.5px]"
-                        style={{
-                          background: `radial-gradient(ellipse 100% 60% at 50% 50%, ${dispAccent}99 0%, transparent 70%)`,
-                          transform: "rotate(-4deg)",
-                        }}
-                      />
-                      <div
-                        className="absolute w-[140%] h-[1px] bottom-[28%] -left-[20%] pointer-events-none"
-                        style={{
-                          background: `linear-gradient(90deg, transparent 10%, ${dispAccent} 50%, transparent 90%)`,
-                          boxShadow: `0 0 10px ${dispAccent}`,
-                          transform: "rotate(-3deg)",
-                        }}
-                      />
-
-                      {/* Text content matching original typography */}
-                      <div className="relative z-10 text-center px-2 space-y-0.5">
-                        <div
-                          className="text-white font-black uppercase tracking-tight"
-                          style={{
-                            fontFamily: "Montserrat, sans-serif",
-                            fontSize: "clamp(9px, 1.9vw, 19px)",
-                            lineHeight: 1.05,
-                            textShadow: "0 2px 10px rgba(0,0,0,0.9)",
-                          }}
-                        >
-                          {dispTop}
-                        </div>
-                        <div
-                          className="font-black uppercase tracking-tight"
-                          style={{
-                            fontFamily: "Montserrat, sans-serif",
-                            fontSize: "clamp(9px, 2.1vw, 21px)",
-                            lineHeight: 1.05,
-                            color: dispAccent,
-                            textShadow: `0 0 16px ${dispAccent}, 0 2px 8px rgba(0,0,0,0.9)`,
-                          }}
-                        >
-                          {dispBottom}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* ── Click Target on the screen (when in default mode) ── */}
-              {!showCustomOverlay && (
-                <div
-                  className="absolute z-20 cursor-pointer rounded-[2px] transition-all hover:ring-2 hover:ring-[#FF004F]/60"
-                  style={{
-                    left:   "34.18%",
-                    top:    "10.14%",
-                    width:  "31.05%",
-                    height: "19.70%",
-                  }}
-                  onClick={() => fileRef.current?.click()}
-                  title="Click to upload ad poster or video onto this screen"
-                />
-              )}
-
-              {/* ── Day / Night Commute Toggle Button ── */}
-              <button
-                type="button"
-                onClick={() => setNight(!night)}
-                className="absolute top-4 right-4 z-30 flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-full bg-black/85 border border-white/20 text-xs font-bold text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
-              >
-                {night
-                  ? <><Moon className="w-3.5 h-3.5 text-cyan-400" /><span>Night Commute</span></>
-                  : <><Sun  className="w-3.5 h-3.5 text-amber-400"/><span>Day Commute</span></>
-                }
-              </button>
-
-              {/* ── Drag & Drop / Upload Hint ── */}
-              <div className="absolute bottom-4 inset-x-0 flex justify-center z-30 pointer-events-none">
-                <div className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${
+              {/* ── Bus Interior Photo + Screen Container ── */}
+              <div
+                className={`relative w-full rounded-2xl border select-none transition-all duration-300 shadow-inner ${
                   isDragging
-                    ? "bg-[#FF004F] text-white border-[#FF004F]"
-                    : "bg-black/85 text-slate-300 border-white/20"
-                }`}>
-                  <Upload className="w-3.5 h-3.5 text-[#FF004F]" />
-                  <span>{isDragging ? "Drop poster or video here" : "Click screen or drag creative here"}</span>
+                    ? "border-[#FF004F] shadow-[0_0_60px_rgba(255,0,79,0.5)] scale-[1.01]"
+                    : "border-white/10"
+                }`}
+                style={{ aspectRatio: "957 / 720" }}
+              >
+                {/* ── Image clip layer (pure photo, no outer card border baked in) ── */}
+                <div className="absolute inset-0 rounded-2xl overflow-hidden">
+                  {/* ── Authentic Full-Resolution Bus Interior Photo ── */}
+                  <Image
+                    src="/bus-interior-your-brand-clean.jpg"
+                    alt="Inside Kigali municipal bus — overhead digital screen view"
+                    fill
+                    loading="lazy"
+                    quality={85}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className={`object-cover object-center pointer-events-none transition-all duration-700 ${
+                      night ? "brightness-[0.65] saturate-75" : "brightness-100"
+                    }`}
+                  />
+
+                  {/* Night Commute Ambient Tint */}
+                  {night && (
+                    <div className="absolute inset-0 bg-gradient-to-t from-blue-950/40 via-transparent to-blue-950/30 pointer-events-none" />
+                  )}
+
+                  {/*
+                    ══════════════════════════════════════════════════════
+                    INTERACTIVE OVERHEAD SCREEN HOTSPOT & OVERLAY
+                    Always mounted and clickable so clicking "YOUR BRAND HERE"
+                    in the default state opens the file upload dialog immediately.
+                    Coordinates calibrated for pure_bus_cropped photo:
+                    left: 33.65%, top: 6.53%, width: 33.23%, height: 24.03%
+                    ══════════════════════════════════════════════════════
+                  */}
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Click in-bus screen to upload your brand creative or video"
+                    title="Click screen to upload your ad creative or video"
+                    className="group/screen absolute z-20 overflow-hidden cursor-pointer rounded-[3px] transition-all duration-200 hover:ring-2 hover:ring-[#FF004F] focus:outline-none focus:ring-2 focus:ring-[#FF004F]"
+                    style={{
+                      left:   "33.65%",
+                      top:    "6.53%",
+                      width:  "33.23%",
+                      height: "24.03%",
+                      boxShadow: showCustomOverlay
+                        ? `0 0 25px ${dispAccent}40, inset 0 0 15px rgba(0,0,0,0.8)`
+                        : undefined,
+                    }}
+                    onClick={() => fileRef.current?.click()}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        fileRef.current?.click();
+                      }
+                    }}
+                  >
+                    {showCustomOverlay ? (
+                      <>
+                        {/* Subtle glass reflection sheen */}
+                        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.08] to-transparent z-20 pointer-events-none" />
+
+                        {/* ── MODE A: VIDEO LOOP ── */}
+                        {(isVideoMode || (isUpload && uploadedMedia?.isVideo)) ? (
+                          <div className="relative w-full h-full bg-black">
+                            <video
+                              ref={videoRef}
+                              src={uploadedMedia?.isVideo ? uploadedMedia.url : "/media/hero-reel-web.mp4"}
+                              poster="/media/video-thumbnail.png"
+                              preload="metadata"
+                              autoPlay
+                              loop
+                              muted={isAudioMuted}
+                              playsInline
+                              className="w-full h-full object-cover"
+                            />
+                            <div className="absolute bottom-1 left-1.5 z-30 flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded text-[7px] font-mono text-white">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                              <span>VIDEO • 1080p</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setIsAudioMuted(!isAudioMuted); }}
+                              className="absolute bottom-1 right-1 z-30 p-1 rounded bg-black/70 hover:bg-black text-white cursor-pointer"
+                              title={isAudioMuted ? "Unmute commercial audio" : "Mute"}
+                            >
+                              {isAudioMuted ? <VolumeX className="w-2.5 h-2.5" /> : <Volume2 className="w-2.5 h-2.5 text-emerald-400" />}
+                            </button>
+                            {isUpload && (
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); setUploadedMedia(null); setTab("styles"); }}
+                                className="absolute top-1 right-1 z-30 w-5 h-5 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
+                              >
+                                <X className="w-3 h-3 text-white" />
+                              </button>
+                            )}
+                          </div>
+                        ) : isUpload && uploadedMedia ? (
+                          /* ── MODE B: UPLOADED IMAGE ── */
+                          <div className="relative w-full h-full bg-black">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={uploadedMedia.url} alt="Uploaded brand creative" className="w-full h-full object-cover" />
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setUploadedMedia(null); setTab("styles"); }}
+                              className="absolute top-1 right-1 z-30 w-5 h-5 rounded-full bg-black/80 border border-white/30 flex items-center justify-center hover:bg-[#FF004F] transition-colors cursor-pointer"
+                              title="Remove image"
+                            >
+                              <X className="w-3 h-3 text-white" />
+                            </button>
+                          </div>
+                        ) : (
+                          /* ── MODE C: CUSTOM TYPED OR STYLED TEMPLATE ── */
+                          <div className="relative w-full h-full bg-[#070709] flex flex-col items-center justify-center overflow-hidden">
+                            <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 90% 70% at 50% 60%, ${dispAccent}55 0%, #1a0208 60%, #050507 100%)` }} />
+                            <div className="absolute w-[160%] h-[35%] bottom-[12%] -left-[30%] pointer-events-none blur-[0.5px]" style={{ background: `radial-gradient(ellipse 100% 60% at 50% 50%, ${dispAccent}99 0%, transparent 70%)`, transform: "rotate(-4deg)" }} />
+                            <div className="absolute w-[140%] h-[1px] bottom-[28%] -left-[20%] pointer-events-none" style={{ background: `linear-gradient(90deg, transparent 10%, ${dispAccent} 50%, transparent 90%)`, boxShadow: `0 0 10px ${dispAccent}`, transform: "rotate(-3deg)" }} />
+                            <div className="relative z-10 text-center px-2 space-y-0.5">
+                              <div className="text-white font-black uppercase tracking-tight" style={{ fontFamily: "Montserrat, sans-serif", fontSize: "clamp(9px, 1.9vw, 19px)", lineHeight: 1.05, textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>
+                                {dispTop}
+                              </div>
+                              <div className="font-black uppercase tracking-tight" style={{ fontFamily: "Montserrat, sans-serif", fontSize: "clamp(9px, 2.1vw, 21px)", lineHeight: 1.05, color: dispAccent, textShadow: `0 0 16px ${dispAccent}, 0 2px 8px rgba(0,0,0,0.9)` }}>
+                                {dispBottom}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      /* Default "YOUR BRAND HERE" interactive hover prompt */
+                      <div className="w-full h-full flex items-end justify-center pb-2 bg-black/0 group-hover/screen:bg-black/45 transition-colors duration-200">
+                        <span className="opacity-0 group-hover/screen:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FF004F] text-white text-[10px] font-black uppercase tracking-wider shadow-lg">
+                          <Upload className="w-3 h-3" />
+                          <span>Click to Upload</span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
+                {/* ── end image clip layer ── */}
+
+              </div>
+              {/* ── end photo wrapper ── */}
+
+              {/* ── Under-Photo Info Bar (inside dark card) ── */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-1.5 pt-1">
+                <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
+                  Actual passenger perspective inside our active transit fleet. 100% captive attention with zero ad-skip ability.
+                </p>
+                <label
+                  htmlFor="bus-screen-creative-upload"
+                  className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-full bg-white/[0.05] hover:bg-white hover:text-black border border-white/15 text-slate-200 text-xs font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-in-out cursor-pointer shrink-0 select-none"
+                >
+                  <Upload className="w-3.5 h-3.5 text-[#FF004F]" />
+                  <span>Click screen or drag creative here</span>
+                </label>
               </div>
 
             </div>
+            {/* ── end dark card container ── */}
 
             {/* ── Under-Screen Quick Action Bar ── */}
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 px-1 pt-1">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 px-2 pt-1">
+              <span className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>21.5&rdquo; Commercial Transit Display • 1080p FHD</span>
               </span>
 
@@ -564,7 +527,7 @@ export default function LandingCreativeVisualizer() {
                 type="button"
                 onClick={downloadMockup}
                 disabled={isGeneratingMockup}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-white/[0.08] hover:bg-[#FF004F] text-white font-bold transition-all cursor-pointer border border-white/15 hover:border-[#FF004F] shadow-lg disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-white/[0.07] hover:bg-[#FF004F] text-white font-bold transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 cursor-pointer border border-white/15 hover:border-[#FF004F] shadow-md hover:shadow-[0_10px_25px_-5px_rgba(255,0,79,0.5)] disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5 text-white" />
                 <span>{isGeneratingMockup ? "Generating Mockup..." : "Download Pitch Mockup (PNG)"}</span>
@@ -577,7 +540,7 @@ export default function LandingCreativeVisualizer() {
             RIGHT: Advertiser Interactive Sandbox
             ════════════════════════════════════════════════════════
           */}
-          <div className="lg:col-span-5 rounded-[2.5rem] bg-[#0A0F1E] border border-white/15 shadow-2xl p-7 sm:p-9 flex flex-col space-y-6">
+          <div className="lg:col-span-5 rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#0D1426]/95 to-[#090D1A]/95 backdrop-blur-md border border-white/12 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)] p-7 sm:p-9 flex flex-col space-y-6">
 
             <div>
               <span className="text-[10px] font-black text-[#FF004F] uppercase tracking-[0.25em]">
@@ -589,13 +552,13 @@ export default function LandingCreativeVisualizer() {
               >
                 Preview Your Campaign
               </h3>
-              <p className="text-xs text-slate-400 mt-1.5">
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
                 Upload your ad creative, play a motion video commercial, or type your brand name to simulate in-cabin commuter engagement.
               </p>
             </div>
 
             {/* ── Mode Switcher Tabs (4 Tabs) ── */}
-            <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-white/[0.05] border border-white/10">
+            <div className="grid grid-cols-4 gap-1 p-1.5 rounded-2xl bg-[#050812]/90 border border-white/10 shadow-inner">
               {[
                 { id: "styles", label: "Styles", icon: <Sparkles className="w-3.5 h-3.5" /> },
                 { id: "type", label: "Type", icon: <RefreshCw className="w-3.5 h-3.5" /> },
@@ -606,18 +569,20 @@ export default function LandingCreativeVisualizer() {
                   key={t.id}
                   type="button"
                   onClick={() => {
+                    setTab(t.id as Tab);
                     if (t.id === "upload") {
                       fileRef.current?.click();
                       return;
                     }
-                    setTab(t.id as Tab);
                     if (t.id === "type" && !brandName) {
                       setBrandName("YOUR BRAND");
                       setHeadline("ACROSS KIGALI");
                     }
                   }}
-                  className={`py-2.5 min-h-[44px] rounded-xl transition-all flex items-center justify-center gap-1 cursor-pointer text-xs font-bold ${
-                    tab === t.id ? "bg-white text-black font-black shadow-md" : "text-slate-400 hover:text-white"
+                  className={`py-2.5 min-h-[44px] rounded-xl transition-all duration-200 ease-in-out flex items-center justify-center gap-1 cursor-pointer text-xs font-bold ${
+                    tab === t.id
+                      ? "bg-white text-slate-950 font-black shadow-[0_4px_12px_rgba(255,255,255,0.2)]"
+                      : "text-slate-400 hover:text-white hover:bg-white/[0.05]"
                   }`}
                 >
                   {t.icon}
@@ -627,16 +592,17 @@ export default function LandingCreativeVisualizer() {
             </div>
 
             <input
+              id="bus-screen-creative-upload"
               type="file"
               ref={fileRef}
               onChange={onFileChange}
               accept="image/*,video/*"
-              className="hidden"
+              className="sr-only"
             />
 
             {/* ── TAB 1: Campaign Styles ── */}
             {tab === "styles" && (
-              <div className="space-y-2 flex-1">
+              <div className="space-y-2.5 flex-1">
                 <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
                   Select a template:
                 </div>
@@ -650,14 +616,14 @@ export default function LandingCreativeVisualizer() {
                         setActiveStyle(s);
                         setUploadedMedia(null);
                       }}
-                      className={`w-full text-left px-4 py-2.5 min-h-[44px] rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
+                      className={`w-full text-left px-4 py-3 min-h-[48px] rounded-2xl border transition-all duration-200 ease-in-out hover:-translate-y-0.5 cursor-pointer flex items-center gap-3.5 ${
                         isSelected
-                          ? "bg-white/10 border-white"
-                          : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06]"
+                          ? "bg-white/10 border-white/35 shadow-[0_8px_20px_-4px_rgba(0,0,0,0.5)]"
+                          : "bg-white/[0.03] border-white/10 hover:bg-white/[0.07] hover:border-white/20 shadow-sm"
                       }`}
                     >
                       <span
-                        className="w-4 h-4 rounded-full border border-white/30 shrink-0"
+                        className="w-3.5 h-3.5 rounded-full shrink-0"
                         style={{ backgroundColor: s.accent }}
                       />
                       <div className="flex-1 min-w-0">
@@ -667,12 +633,21 @@ export default function LandingCreativeVisualizer() {
                         >
                           {s.label}
                         </div>
-                        <div className="text-[10px] text-slate-400">{s.tag}</div>
+                        <div className="text-[10px] text-slate-400 font-medium">{s.tag}</div>
                       </div>
                       <span
-                        className="w-3 h-3 rounded-full border border-white/40 shrink-0"
-                        style={{ backgroundColor: isSelected ? "#FF004F" : "transparent" }}
-                      />
+                        className="w-4 h-4 rounded-full border flex items-center justify-center shrink-0"
+                        style={{
+                          borderColor: isSelected ? s.accent : "rgba(255,255,255,0.3)",
+                        }}
+                      >
+                        {isSelected && (
+                          <span
+                            className="w-2 h-2 rounded-full"
+                            style={{ backgroundColor: s.accent }}
+                          />
+                        )}
+                      </span>
                     </button>
                   );
                 })}
@@ -771,7 +746,14 @@ export default function LandingCreativeVisualizer() {
                 <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
                   Your Uploaded Artwork or Video:
                 </div>
-                <div className="p-4 sm:p-5 rounded-2xl bg-white/[0.04] border-2 border-dashed border-white/20 text-center space-y-3">
+                <div
+                  className={`p-4 sm:p-5 rounded-2xl bg-white/[0.04] border-2 border-dashed text-center space-y-3 transition-colors ${
+                    isDragging ? "border-[#FF004F] bg-[#FF004F]/10" : "border-white/20"
+                  }`}
+                  onDrop={onDrop}
+                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                  onDragLeave={() => setIsDragging(false)}
+                >
                   {uploadedMedia ? (
                     <div className="space-y-3">
                       <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/20 bg-black shadow-lg group">
@@ -852,7 +834,7 @@ export default function LandingCreativeVisualizer() {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 min-h-[44px] rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg"
+                className="w-full py-4 min-h-[48px] rounded-full bg-[#00C853] hover:bg-[#00B548] border border-white/15 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow-[0_8px_24px_-4px_rgba(0,200,83,0.4)] hover:shadow-[0_12px_30px_-4px_rgba(0,200,83,0.6)]"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <MessageCircle className="w-4 h-4" />
@@ -861,7 +843,7 @@ export default function LandingCreativeVisualizer() {
 
               <a
                 href="#get-on-board"
-                className="w-full py-3.5 min-h-[44px] rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-4 min-h-[48px] rounded-full bg-white hover:bg-slate-100 text-slate-950 font-black text-xs uppercase tracking-wider transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-4px_rgba(255,255,255,0.2)] hover:shadow-[0_12px_30px_-4px_rgba(255,255,255,0.3)]"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <span>Book Kigali Fleet Space Now</span>

@@ -2,12 +2,13 @@ import BrandLogo from "@/components/BrandLogo";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 
 const FOOTER_NAV = [
+  { label: "Home",              href: "/#"                 },
   { label: "Why In-Bus",        href: "/#why-in-bus"       },
-  { label: "Route Coverage",    href: "/#route-coverage"   },
-  { label: "Audience",          href: "/#our-audience"     },
+  { label: "Our Network",       href: "/#our-network"      },
   { label: "How It Works",      href: "/#how-it-works"     },
-  { label: "Who We Work With",  href: "/#who-we-work-with" },
-  { label: "Get On Board",      href: "/#get-on-board"     },
+  { label: "Campaigns",         href: "/#campaign-examples"},
+  { label: "About",             href: "/#who-we-work-with" },
+  { label: "Contact",           href: "/#get-on-board"     },
 ];
 
 const SOCIAL_LINKS = [
@@ -30,8 +31,11 @@ const SOCIAL_LINKS = [
 
 export default function LandingFooter() {
   return (
-    <footer className="bg-[#030609] border-t border-white/10 text-slate-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <footer className="relative bg-[#03060C] border-t border-white/10 text-slate-400 overflow-hidden">
+      {/* Subtle atmospheric glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,85,0.06)_0%,transparent_70%)] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 pb-12 border-b border-white/10">
 
           {/* Brand column */}
@@ -52,7 +56,7 @@ export default function LandingFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Accelerate Media on ${social.label}`}
-                  className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:border-[#FF0055] hover:text-[#FF0055] text-slate-300 flex items-center justify-center transition-colors group"
+                  className="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#FF0055] hover:text-[#FF0055] text-slate-300 flex items-center justify-center shadow-sm hover:shadow-[0_6px_16px_-3px_rgba(255,0,85,0.35)] hover:-translate-y-0.5 transition-all duration-200 ease-in-out group"
                 >
                   <svg className="w-4 h-4 fill-current transition-colors" viewBox="0 0 24 24">
                     <path d={social.path} />
@@ -66,7 +70,7 @@ export default function LandingFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 hover:border-emerald-500 hover:text-emerald-400 text-slate-300 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-emerald-500/10 border border-white/10 hover:border-emerald-500 hover:text-emerald-400 text-slate-300 flex items-center justify-center shadow-sm hover:shadow-[0_6px_16px_-3px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 transition-all duration-200 ease-in-out"
               >
                 <MessageCircle className="w-4 h-4" />
               </a>
@@ -86,7 +90,7 @@ export default function LandingFooter() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-xs text-slate-400 hover:text-white transition-colors"
+                    className="text-xs text-slate-400 hover:text-white hover:translate-x-0.5 inline-block transition-all duration-200 ease-in-out"
                   >
                     {link.label}
                   </a>

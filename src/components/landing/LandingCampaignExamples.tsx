@@ -1,0 +1,239 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import { Target, Tag, Megaphone, X, ArrowUpRight } from "lucide-react";
+
+interface CampaignItem {
+  id: string;
+  title: string;
+  desc: string;
+  imageSrc: string;
+  icon: React.ComponentType<{ className?: string }>;
+  accent: string;
+  iconBg: string;
+  iconBorder: string;
+  iconColor: string;
+  accentColor: string;
+  accentDot: string;
+}
+
+const CAMPAIGNS: CampaignItem[] = [
+  {
+    id: "awareness",
+    title: "AWARENESS & ENGAGEMENT",
+    desc: "Drive interaction with QR codes and gamified scanning prompts that commuters engage with on every ride.",
+    imageSrc: "/media/campaign-mockup-scanwin-4k.webp",
+    icon: Target,
+    accent: "CAPTIVE AUDIENCE",
+    iconBg: "bg-[#FF0055]/15",
+    iconBorder: "border-[#FF0055]/30",
+    iconColor: "text-[#FF0055]",
+    accentColor: "text-[#FF0055]",
+    accentDot: "bg-[#FF0055]",
+  },
+  {
+    id: "sales",
+    title: "SALES & PROMOTIONS",
+    desc: "Track redemptions with unique promo codes broadcast citywide, turning daily commutes into conversion moments.",
+    imageSrc: "/media/campaign-mockup-promo-4k.webp",
+    icon: Tag,
+    accent: "MEASURABLE RESULTS",
+    iconBg: "bg-[#F59E0B]/15",
+    iconBorder: "border-[#F59E0B]/30",
+    iconColor: "text-[#FBBF24]",
+    accentColor: "text-[#FBBF24]",
+    accentDot: "bg-[#FBBF24]",
+  },
+  {
+    id: "launch",
+    title: "PRODUCT LAUNCH",
+    desc: "Build citywide awareness and generate qualified enquiries for new services, products, or brand moments.",
+    imageSrc: "/media/campaign-mockup-launch-4k.webp",
+    icon: Megaphone,
+    accent: "CITY-SCALE REACH",
+    iconBg: "bg-[#3B82F6]/15",
+    iconBorder: "border-[#3B82F6]/30",
+    iconColor: "text-[#60A5FA]",
+    accentColor: "text-[#60A5FA]",
+    accentDot: "bg-[#60A5FA]",
+  },
+];
+
+export default function LandingCampaignExamples() {
+  const [activeModal, setActiveModal] = useState<string | null>(null);
+  const active = CAMPAIGNS.find((c) => c.id === activeModal);
+
+  return (
+    <section
+      id="campaign-examples"
+      className="py-20 sm:py-28 bg-[#0A0A0A] relative overflow-hidden"
+    >
+      {/* ── Background Subtle Glows ── */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+        style={{
+          width: "1050px",
+          height: "520px",
+          background:
+            "radial-gradient(ellipse at center, rgba(255,0,85,0.08) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        className="absolute top-10 right-10 pointer-events-none"
+        style={{
+          width: "400px",
+          height: "400px",
+          background:
+            "radial-gradient(circle, rgba(59,130,246,0.06) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        {/* ── 1. CENTERED SECTION HEADER (CLEAN VERTICAL FLOW) ── */}
+        <div className="mb-12 sm:mb-16 text-center max-w-3xl mx-auto space-y-3.5">
+          <div className="w-10 h-1 bg-[#FF0055] rounded-full shadow-[0_0_12px_#FF0055] mx-auto" />
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight drop-shadow-sm"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            Campaign <span className="text-[#FF0055]">Examples</span>
+          </h2>
+
+          <p className="text-sm sm:text-base text-slate-400 font-normal max-w-2xl mx-auto leading-relaxed">
+            Illustrative campaign concepts showing how brands engage Kigali&apos;s daily commuters with high-impact in-bus digital displays.
+          </p>
+        </div>
+
+        {/* ── 2. STRICT 3-COLUMN CSS GRID ── */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          {CAMPAIGNS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.id}
+                className="group rounded-3xl bg-gradient-to-b from-[#141928]/95 to-[#0D111C]/95 backdrop-blur-sm border border-white/10 hover:border-white/25 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_24px_60px_-12px_rgba(255,0,85,0.18),inset_0_1px_0_rgba(255,255,255,0.15)] transition-all duration-200 ease-in-out flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
+              >
+                {/* ── Top: High-Definition In-Bus Screen Mockup (4K Source Asset) ── */}
+                <div
+                  onClick={() => setActiveModal(item.id)}
+                  className="relative w-full aspect-[16/8] cursor-pointer select-none bg-[#05070D] overflow-hidden border-b border-white/[0.06]"
+                  title="Click to view full-screen preview"
+                >
+                  <Image
+                    src={item.imageSrc}
+                    alt={`${item.title} – In-bus digital screen mockup`}
+                    width={1600}
+                    height={800}
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 420px"
+                    className="w-full h-full object-cover object-center select-none group-hover:scale-[1.03] transition-transform duration-500 rounded-t-3xl"
+                    quality={82}
+                  />
+                </div>
+
+                {/* ── Card Content Body with Shared Baseline Footer ── */}
+                <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-6 bg-gradient-to-b from-[#141928]/50 to-[#0C1019]/80">
+                  
+                  {/* Headline & Description */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-9 h-9 rounded-xl ${item.iconBg} border ${item.iconBorder} ${item.iconColor} flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform duration-200`}
+                      >
+                        <Icon className="w-4.5 h-4.5" />
+                      </div>
+                      <h3
+                        className="text-sm sm:text-base font-black text-white uppercase tracking-tight group-hover:text-white transition-colors"
+                        style={{ fontFamily: "Montserrat, sans-serif" }}
+                      >
+                        {item.title}
+                      </h3>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed pl-12">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  {/* ── Shared Baseline Footer ── */}
+                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.08]">
+                    <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
+                      <span className={`w-2 h-2 rounded-full ${item.accentDot} shadow-sm`} />
+                      <span className={item.accentColor}>{item.accent}</span>
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveModal(item.id)}
+                      className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.10] border border-white/10 hover:border-white/25 inline-flex items-center justify-end gap-1.5 text-xs font-bold text-slate-200 hover:text-white transition-all duration-200 ease-in-out hover:-translate-y-0.5 uppercase tracking-wider cursor-pointer group/btn shadow-sm"
+                    >
+                      <span>PREVIEW</span>
+                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all duration-200" />
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ── High-Res Lightbox Modal ── */}
+      {active && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+          onClick={() => setActiveModal(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full rounded-3xl bg-[#121622] border border-white/15 p-6 sm:p-8 space-y-5 shadow-2xl text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <span className={`text-[10px] font-black uppercase tracking-widest ${active.accentColor}`}>
+                  Live Kigali Fleet Display
+                </span>
+                <h3
+                  className="text-xl sm:text-2xl font-black text-white uppercase tracking-tight mt-0.5"
+                  style={{ fontFamily: "Montserrat, sans-serif" }}
+                >
+                  {active.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveModal(null)}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                aria-label="Close preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div
+              className="relative w-full aspect-[16/8] rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl"
+            >
+              <Image
+                src={active.imageSrc}
+                alt={active.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 1400px"
+                className="w-full h-full object-cover object-center"
+                style={{ imageRendering: "-webkit-optimize-contrast" }}
+                quality={95}
+              />
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+              {active.desc} Broadcast across Accelerate Media&apos;s full-HD 1080p screen network throughout Kigali.
+            </p>
+          </div>
+        </div>
+      )}
+
+    </section>
+  );
+}
