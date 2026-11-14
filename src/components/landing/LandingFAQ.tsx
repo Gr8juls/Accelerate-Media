@@ -265,7 +265,7 @@ export default function LandingFAQ() {
               Have a question about a specific route or fleet?
             </h3>
             <p className="text-slate-400 text-xs sm:text-sm font-normal">
-              Our commercial planning team is based in Kigali Heights and ready to assist your media desk.
+              Our commercial planning team at KG 9 Ave, House No. 11 (near RDB), Kigali is ready to assist your media desk.
             </p>
           </div>
 

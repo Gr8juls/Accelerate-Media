@@ -116,10 +116,10 @@ export default function RootLayout({
         "foundingDate": "2023",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Kigali Heights, 4th Floor, West Wing, KG 7 Ave",
+          "streetAddress": "KG 9 Ave, House No. 11 (near RDB)",
           "addressLocality": "Kigali",
           "addressRegion": "Kigali City",
-          "postalCode": "P.O. Box 7120",
+          "postalCode": "P.O. Box 5595",
           "addressCountry": "RW"
         },
         "contactPoint": {
@@ -144,7 +144,7 @@ export default function RootLayout({
         "email": "hello@acceleratemedia.rw",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "KG 7 Ave, Kimihurura",
+          "streetAddress": "P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB)",
           "addressLocality": "Kigali",
           "addressCountry": "RW"
         }

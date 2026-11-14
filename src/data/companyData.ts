@@ -18,10 +18,10 @@ export const COMPANY_PROFILE = {
   legalRegistration: "RDB Registered Entity #109283742",
   tagline: "Rwanda's First In-Bus Digital Advertising Network",
   headquarters: {
-    building: "Kigali Heights, 4th Floor, West Wing",
-    street: "KG 7 Ave, Kimihurura",
+    building: "House No. 11 (near RDB)",
+    street: "KG 9 Ave",
     city: "Kigali, Rwanda",
-    poBox: "P.O. Box 7120 Kigali",
+    poBox: "P.O. Box 5595",
     phone: "+250 796 883 398",
     phoneSecondary: "+250 796 883 398",
     email: "hello@acceleratemedia.rw",

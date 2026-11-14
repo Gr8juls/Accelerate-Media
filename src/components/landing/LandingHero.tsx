@@ -180,7 +180,7 @@ export default function LandingHero() {
           <div className="pt-4 flex items-center gap-2 text-xs text-slate-300 font-medium">
             <MapPin className="w-3.5 h-3.5 text-[#FF0055] shrink-0" />
             <span>
-              <strong className="text-white font-semibold">Commercial Headquarters:</strong> Kigali Heights, 4th Floor, West Wing, Kimihurura
+              <strong className="text-white font-semibold">HQ address:</strong> P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda
             </span>
           </div>
         </div>

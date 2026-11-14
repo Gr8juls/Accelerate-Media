@@ -1025,7 +1025,7 @@ export default function FullSitePreview({
             <span>•</span>
             <span>✉ hello@acceleratemedia.rw</span>
             <span>•</span>
-            <span>📍 Kigali Heights, Kimihurura</span>
+            <span>📍 P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda</span>
           </div>
         </div>
 

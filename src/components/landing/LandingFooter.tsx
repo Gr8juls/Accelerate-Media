@@ -110,7 +110,7 @@ export default function LandingFooter() {
             <div className="space-y-3 text-xs text-slate-300">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#FF0055] shrink-0 mt-0.5" />
-                <span>Kigali Heights, 4th Floor, West Wing, Kimihurura, Kigali</span>
+                <span>P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#FF0055] shrink-0" />

@@ -51,9 +51,9 @@ export default function LandingContact() {
               <MapPin className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Commercial Headquarters</div>
+              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">HQ Address</div>
               <div className="text-sm font-black text-white leading-snug" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                Kigali Heights, 4th Floor, West Wing, Kimihurura
+                P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda
               </div>
             </div>
           </div>

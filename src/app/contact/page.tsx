@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Contact & Corporate RFP | Accelerate Media Rwanda",
   description:
-    "Get in touch with Accelerate Media Rwanda. Headquarters in Kigali Heights. Request a campaign proposal, discuss fleet partnerships, or schedule an executive consultation.",
+    "Get in touch with Accelerate Media Rwanda. HQ address: P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda. Request a campaign proposal, discuss fleet partnerships, or schedule an executive consultation.",
   openGraph: {
     title: "Contact Accelerate Media Rwanda",
     description: "Corporate headquarters and RFP desk for Rwanda's premier transit advertising network.",
@@ -64,7 +64,7 @@ export default function ContactPage() {
                   Kigali Commercial Headquarters
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Located in the business center of Kimihurura, Kigali Heights. Visits by corporate brand teams and agency partners are welcomed by prior appointment.
+                  Located at P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda. Visits by corporate brand teams and agency partners are welcomed by prior appointment.
                 </p>
               </div>
 

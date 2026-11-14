@@ -103,7 +103,7 @@ export default function LeadModal({
         if (mode === 'mediakit') {
           setSubmissionMessage("Your 2026 Accelerate Media Rate Card & Media Kit download has been prepared. A high-resolution copy has also been routed to your work email.");
         } else if (mode === 'consultation') {
-          setSubmissionMessage("Your briefing has been logged. Our Senior Media Strategist will confirm calendar invites via Google Meet / in-person at Kigali Heights.");
+          setSubmissionMessage("Your briefing has been logged. Our Senior Media Strategist will confirm calendar invites via Google Meet / in-person at our Kigali HQ (KG 9 Ave, House No. 11, near RDB).");
         } else {
           setSubmissionMessage("Your formal RFP submission has been assigned to our Corporate Accounts Division. A detailed proposal will be delivered within 24 business hours.");
         }

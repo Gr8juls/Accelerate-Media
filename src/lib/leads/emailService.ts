@@ -173,7 +173,7 @@ export async function sendInquiryEmails(lead: InquiryData): Promise<{
 
             <div style="font-size: 12px; color: #64748B; line-height: 1.5;">
               <strong style="color: #94A3B8;">Accelerate Media Rwanda Ltd.</strong><br />
-              Kigali Heights, 4th Floor, West Wing, KG 7 Ave, Kigali, Rwanda<br />
+              P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda<br />
               Email: hello@acceleratemedia.rw | Web: acceleratemedia.rw
             </div>
           </div>
@@ -314,7 +314,7 @@ export async function sendWaitlistEmails(data: WaitlistEmailPayload): Promise<{
 
         <div style="font-size: 12px; color: #64748B; line-height: 1.5;">
           <strong style="color: #94A3B8;">Accelerate Media Rwanda Ltd.</strong><br />
-          Kigali Heights, 4th Floor, West Wing, KG 7 Ave, Kigali, Rwanda<br />
+          P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda<br />
           Email: hello@acceleratemedia.rw | Web: acceleratemedia.rw
         </div>
       </div>

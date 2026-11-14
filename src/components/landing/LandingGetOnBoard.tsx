@@ -350,8 +350,8 @@ export default function LandingGetOnBoard() {
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-[10px] text-slate-500 uppercase font-bold">Commercial Headquarters</div>
-                <div className="font-bold text-white leading-snug">Kigali Heights, 4th Floor, West Wing, Kimihurura</div>
+                <div className="text-[10px] text-slate-500 uppercase font-bold">HQ Address</div>
+                <div className="font-bold text-white leading-snug">P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda</div>
               </div>
             </div>
 
