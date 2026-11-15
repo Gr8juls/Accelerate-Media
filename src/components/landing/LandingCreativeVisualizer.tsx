@@ -289,13 +289,12 @@ export default function LandingCreativeVisualizer() {
   };
 
   return (
-    <section id="creative-visualizer" className="py-24 md:py-32 bg-[#060913] relative overflow-hidden">
+    <section id="creative-visualizer" className="py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden">
 
       {/* Ambient background glows — radial gradients need no expensive blur-3xl filter */}
       <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[850px] h-[520px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.11)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[650px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.06)_0%,transparent_70%)] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-12">
 
         {/* ─── Section Header ─── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
@@ -339,7 +338,7 @@ export default function LandingCreativeVisualizer() {
           <div className="lg:col-span-7 space-y-4">
             {/* Outer dark card container matching reference design — supports drag & drop anywhere on card */}
             <div
-              className={`relative rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#0D1426]/95 to-[#090D1A]/95 backdrop-blur-md border p-4 sm:p-5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)] space-y-4 transition-all duration-300 ${
+              className={`relative rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#16161D]/95 to-[#0E0E13]/95 backdrop-blur-md border p-4 sm:p-5 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)] space-y-4 transition-all duration-300 ${
                 isDragging
                   ? "border-[#FF004F] ring-2 ring-[#FF004F]/50"
                   : "border-white/12"
@@ -540,7 +539,7 @@ export default function LandingCreativeVisualizer() {
             RIGHT: Advertiser Interactive Sandbox
             ════════════════════════════════════════════════════════
           */}
-          <div className="lg:col-span-5 rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#0D1426]/95 to-[#090D1A]/95 backdrop-blur-md border border-white/12 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)] p-7 sm:p-9 flex flex-col space-y-6">
+          <div className="lg:col-span-5 rounded-3xl sm:rounded-[2.25rem] bg-gradient-to-b from-[#16161D]/95 to-[#0E0E13]/95 backdrop-blur-md border border-white/12 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_0_rgba(255,255,255,0.1)] p-7 sm:p-9 flex flex-col space-y-6">
 
             <div>
               <span className="text-[10px] font-black text-[#FF004F] uppercase tracking-[0.25em]">

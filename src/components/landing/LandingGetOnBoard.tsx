@@ -82,18 +82,17 @@ export default function LandingGetOnBoard() {
   };
 
   return (
-    <section id="get-on-board" className="py-24 md:py-36 bg-[#060913] relative overflow-hidden">
+    <section id="get-on-board" className="py-24 md:py-36 bg-[#0A0A0A] relative overflow-hidden">
       
-      {/* ─── Global Media Signature: Ambient Cyan & Magenta Gradient Mesh ─── */}
+      {/* ─── Global Media Signature: Ambient Gradient Mesh ─── */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] pointer-events-none z-0">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.12)_0%,transparent_70%)]" />
-        <div className="absolute bottom-0 right-0 w-[520px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,122,0.13)_0%,transparent_70%)]" />
+        <div className="absolute bottom-0 right-0 w-[520px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,122,0.11)_0%,transparent_70%)]" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-16">
 
         {/* ─── Header: "Every great campaign starts with a conversation" ─── */}
-        <div id="inquiry-form-container" className="text-center space-y-4 max-w-3xl mx-auto">
+        <div id="inquiry-form-container" className="text-center space-y-4 max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-sm border border-white/15 shadow-sm text-white text-[11px] font-black uppercase tracking-[0.2em]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF004F] shadow-[0_0_8px_#FF004F]" />
             <span>Get On Board</span>
@@ -112,7 +111,7 @@ export default function LandingGetOnBoard() {
         </div>
 
         {/* ─── Global Media Contact Div: Clean, Curving Luxury Form Card (Image 2) ─── */}
-        <div className="rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-b from-[#0E1426]/95 to-[#090D1A]/95 backdrop-blur-xl border border-white/12 p-8 sm:p-14 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-10">
+        <div className="rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-b from-[#16161D]/95 to-[#0E0E13]/95 backdrop-blur-xl border border-white/12 p-8 sm:p-14 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-10">
           
           {success ? (
             <div className="text-center py-16 space-y-6">
@@ -161,7 +160,7 @@ export default function LandingGetOnBoard() {
                     value={form.firstName}
                     onChange={handleChange}
                     placeholder="e.g. Eric"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#050811]/90 hover:bg-[#070B16] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
                   />
                 </div>
 
@@ -177,7 +176,7 @@ export default function LandingGetOnBoard() {
                     value={form.surname}
                     onChange={handleChange}
                     placeholder="e.g. Mugisha"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#050811]/90 hover:bg-[#070B16] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
                   />
                 </div>
               </div>
@@ -196,7 +195,7 @@ export default function LandingGetOnBoard() {
                     value={form.companyName}
                     onChange={handleChange}
                     placeholder="e.g. Your Company / Brand Name"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#050811]/90 hover:bg-[#070B16] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
                   />
                 </div>
 
@@ -212,7 +211,7 @@ export default function LandingGetOnBoard() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="name@company.rw"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#050811]/90 hover:bg-[#070B16] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
                   />
                 </div>
               </div>
@@ -231,7 +230,7 @@ export default function LandingGetOnBoard() {
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+250 796 883 398"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#050811]/90 hover:bg-[#070B16] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
                   />
                 </div>
 
@@ -245,7 +244,7 @@ export default function LandingGetOnBoard() {
                       name="fleetSize"
                       value={form.fleetSize}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 pr-12 rounded-xl sm:rounded-2xl bg-[#050811]/90 hover:bg-[#070B16] border border-white/10 hover:border-white/20 text-white text-sm shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out cursor-pointer appearance-none"
+                      className="w-full px-5 py-4 pr-12 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out cursor-pointer appearance-none"
                     >
                       <option value="10 Buses (Corridor Starter)">10 Buses (Corridor Starter)</option>
                       <option value="25 Buses (Core Corridors)">25 Buses (Core Corridors)</option>
@@ -271,7 +270,7 @@ export default function LandingGetOnBoard() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell us about your campaign goals, target flight dates, or preferred transit routes..."
-                  className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#050811]/90 hover:bg-[#070B16] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out resize-none"
+                  className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out resize-none"
                 />
               </div>
 

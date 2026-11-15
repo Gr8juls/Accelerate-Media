@@ -292,11 +292,11 @@ export default function KigaliRouteMap() {
   return (
     <div
       id="kigali-route-map"
-      className="rounded-3xl sm:rounded-[2.25rem] bg-[#0A0F1E]/95 backdrop-blur-md border border-white/12 overflow-hidden shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-0 scroll-mt-24"
+      className="rounded-3xl sm:rounded-[2.25rem] bg-[#121218]/95 backdrop-blur-md border border-white/12 overflow-hidden shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-0 scroll-mt-24"
     >
       
       {/* ─── Map Header Strip (Client Spec 3) ────────────────────── */}
-      <div className="p-6 sm:p-8 bg-gradient-to-r from-[#0E162B] via-[#0D1426] to-[#0E162B] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+      <div className="p-6 sm:p-8 bg-gradient-to-r from-[#16161E] via-[#13131A] to-[#16161E] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-[10px] font-black text-[#FF0055] uppercase tracking-[0.25em]">
             <span className="w-2 h-2 rounded-full bg-[#FF0055] animate-pulse shadow-[0_0_8px_#FF0055]" />
@@ -315,7 +315,7 @@ export default function KigaliRouteMap() {
 
         {/* Controls right strip */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 self-stretch md:self-auto shrink-0">
-          <div className="flex items-center gap-3 bg-[#060913]/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/12 shadow-inner shrink-0">
+          <div className="flex items-center gap-3 bg-[#0A0A0D]/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/12 shadow-inner shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] animate-pulse shadow-[0_0_8px_#FF004F]" />
             <div>
               <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Active Corridor</div>
@@ -331,7 +331,7 @@ export default function KigaliRouteMap() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
           
           {/* Left (7 cols): The Vector Route Network Map (Matching Client Graphic) */}
-          <div className="lg:col-span-7 p-6 sm:p-8 bg-[#070B16] relative flex flex-col justify-between overflow-hidden">
+          <div className="lg:col-span-7 p-6 sm:p-8 bg-[#0C0C10] relative flex flex-col justify-between overflow-hidden">
             
             {/* Subtle grid background */}
             <div 
@@ -394,7 +394,7 @@ export default function KigaliRouteMap() {
           </div>
 
           {/* Right (5 cols): "Explore Route Coverage" Panel (Matching Client Spec 3) */}
-          <div className="lg:col-span-5 relative bg-[#090D1A] border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+          <div className="lg:col-span-5 relative bg-[#111116] border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
             
             <div className="space-y-5">
               {/* Card Header */}
@@ -498,7 +498,7 @@ export default function KigaliRouteMap() {
         </div>
 
       {/* ─── Bottom Bar: 4 Features + CTA (Client Spec 3) ─────────────── */}
-      <div className="p-6 sm:p-8 bg-gradient-to-r from-[#0E162B] via-[#0D1426] to-[#0E162B] border-t border-white/10">
+      <div className="p-6 sm:p-8 bg-gradient-to-r from-[#16161E] via-[#13131A] to-[#16161E] border-t border-white/10">
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 items-center">
           
           <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-all duration-200 ease-in-out">

@@ -40,11 +40,6 @@ const SOCIAL_LINKS = [
     href: "https://linkedin.com/company/accelerate-media-rwanda",
     path: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z",
   },
-  {
-    label: "YouTube",
-    href: "https://youtube.com/@acceleratemedia-rw",
-    path: "M19.59 6.69a4.83 4.83 0 0 1-3.77-2.7A56.07 56.07 0 0 0 12 4a56.07 56.07 0 0 0-3.82.03 4.83 4.83 0 0 1-3.77 2.7A5.6 5.6 0 0 0 4 12a5.6 5.6 0 0 0 .41 5.27 4.83 4.83 0 0 1 3.77 2.7A56.07 56.07 0 0 0 12 20a56.07 56.07 0 0 0 3.82-.03 4.83 4.83 0 0 1 3.77-2.7A5.6 5.6 0 0 0 20 12a5.6 5.6 0 0 0-.41-5.31zM9.75 15.02V8.98L15.5 12z",
-  },
 ];
 
 export default function LandingNavbar() {
@@ -85,14 +80,45 @@ export default function LandingNavbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full select-none transition-all duration-300 bg-[#080B14]/85 backdrop-blur-xl border-b border-white/10 ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full select-none transition-all duration-300 bg-[#0A0A0A]/90 backdrop-blur-xl border-b border-white/10 ${
           scrolled
-            ? "bg-[#060913]/92 border-white/15 shadow-[0_10px_35px_-10px_rgba(0,0,0,0.85),inset_0_-1px_0_0_rgba(255,255,255,0.05)]"
-            : "shadow-sm shadow-black/30"
+            ? "bg-[#0A0A0A]/95 border-white/15 shadow-[0_10px_35px_-10px_rgba(0,0,0,0.9),inset_0_-1px_0_0_rgba(255,255,255,0.05)]"
+            : "shadow-sm shadow-black/40"
         }`}
       >
+        {/* ─── Top-Right Office Address & Social Icons Strip ─── */}
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-1.5 bg-white/[0.02] border-b border-white/[0.07] flex items-center justify-end gap-3 sm:gap-4 text-[11px] sm:text-xs text-slate-300">
+          <div className="flex items-center gap-1.5 truncate">
+            <MapPin className="w-3.5 h-3.5 text-[#FF0055] shrink-0" />
+            <span className="truncate">
+              <strong className="text-white font-semibold hidden sm:inline">Office: </strong>
+              P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda
+            </span>
+          </div>
+
+          <span className="h-3.5 w-px bg-white/15 shrink-0" />
+
+          <div className="flex items-center gap-2 shrink-0">
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Accelerate Media on ${social.label}`}
+                title={social.label}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white/[0.06] hover:bg-[#FF0055] border border-white/15 hover:border-[#FF0055] text-white flex items-center justify-center transition-all duration-200 hover:scale-105 shadow-sm"
+              >
+                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d={social.path} />
+                </svg>
+              </a>
+            ))}
+          </div>
+        </div>
+
         {/* Full-width header container strictly anchoring logo to top-left and CTA to top-right */}
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 h-16 sm:h-20 flex items-center justify-between gap-4">
 
           {/* ─── Top-Left Anchor: Brand Logo ─── */}
           <div className="flex items-center transition-all duration-200 ease-in-out hover:scale-[1.02] shrink-0">
@@ -100,7 +126,7 @@ export default function LandingNavbar() {
           </div>
 
           {/* ─── Center: Nav Links (desktop clean horizontal flow) ─────── */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-8 shrink-0" aria-label="Primary navigation">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-10 shrink-0" aria-label="Primary navigation">
             {NAV_LINKS.map((link) => {
               const isActive = activeLink === link.href;
               return (
@@ -122,7 +148,7 @@ export default function LandingNavbar() {
           </nav>
 
           {/* ─── Top-Right: GET ON BOARD → Pill CTA Button ────────────── */}
-          <div className="hidden lg:flex items-center shrink-0">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <a
               href="#get-on-board"
               className="px-6 py-2.5 rounded-full bg-[#FF0055] hover:bg-[#D10030] border border-white/15 text-white text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 transition-all duration-200 ease-in-out shadow-[0_6px_20px_-3px_rgba(255,0,85,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] hover:shadow-[0_10px_28px_-4px_rgba(255,0,85,0.65),inset_0_1px_0_rgba(255,255,255,0.3)] hover:-translate-y-0.5 active:translate-y-0 active:scale-95 whitespace-nowrap shrink-0"

@@ -31,11 +31,11 @@ const SOCIAL_LINKS = [
 
 export default function LandingFooter() {
   return (
-    <footer className="relative bg-[#03060C] border-t border-white/10 text-slate-400 overflow-hidden">
+    <footer className="relative bg-[#070709] border-t border-white/10 text-slate-400 overflow-hidden">
       {/* Subtle atmospheric glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,85,0.06)_0%,transparent_70%)] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 pb-12 border-b border-white/10">
 
           {/* Brand column */}

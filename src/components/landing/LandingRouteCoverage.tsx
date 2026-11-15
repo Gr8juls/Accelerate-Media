@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Bus, Users, Clock, Calendar } from "lucide-react";
+import { ArrowRight, Bus, Users, Calendar } from "lucide-react";
 import KigaliRouteMap from "./KigaliRouteMap";
 
 const KEY_AREAS = [
@@ -39,13 +39,12 @@ const KEY_AREAS = [
 const NETWORK_STATS = [
   { icon: Bus, value: "200+", label: "Buses in network" },
   { icon: Users, value: "500", label: "Passengers per bus per day" },
-  { icon: Clock, value: "20–45", label: "Minutes average dwell time" },
-  { icon: Calendar, value: "6", label: "Days per week" },
+  { icon: Calendar, value: "7", label: "Days per week" },
 ];
 
 export default function LandingRouteCoverage() {
   return (
-    <section id="our-network" className="bg-[#080D1D] text-white py-20 lg:py-28 relative overflow-hidden">
+    <section id="our-network" className="bg-[#0A0A0A] text-white py-20 lg:py-28 relative overflow-hidden">
       <div id="route-coverage" className="absolute -top-20 left-0 pointer-events-none" />
       {/* Ambient Radial Glow */}
       <div
@@ -65,13 +64,13 @@ export default function LandingRouteCoverage() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-16">
         
         {/* Main 2-Panel Grid matching client image 2 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           
           {/* ─── LEFT PANEL: ROUTES ACROSS KIGALI ─── */}
-          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#0F172E]/95 via-[#0C1224]/95 to-[#090E1C]/95 backdrop-blur-md border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 relative overflow-hidden">
+          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#16161D]/95 via-[#121218]/95 to-[#0E0E13]/95 backdrop-blur-md border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 relative overflow-hidden">
             {/* Subtle internal gradient */}
             <div className="absolute top-0 right-0 w-72 h-72 bg-[#FF0055]/8 rounded-full blur-3xl pointer-events-none" />
 
@@ -115,12 +114,12 @@ export default function LandingRouteCoverage() {
               </div>
             </div>
 
-            {/* Kigali Network Stats Row (Direct from Client Mockup 1 & 2) */}
-            <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-3.5 relative z-10">
+            {/* Kigali Network Stats Row */}
+            <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-3 gap-3.5 relative z-10">
               {NETWORK_STATS.map(({ icon: Icon, value, label }) => (
                 <div
                   key={label}
-                  className="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/15 shadow-sm transition-all duration-200 ease-in-out hover:-translate-y-0.5 space-y-1"
+                  className="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/15 shadow-sm transition-all duration-200 ease-in-out hover:-translate-y-0.5 space-y-1"
                 >
                   <div className="flex items-center gap-2 text-[#FF0055]">
                     <Icon className="w-4 h-4 shrink-0" />
@@ -138,7 +137,7 @@ export default function LandingRouteCoverage() {
           </div>
 
           {/* ─── RIGHT PANEL: KEY AREAS WE COVER (2x3 Grid) ─── */}
-          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#0F172E]/95 via-[#0C1224]/95 to-[#090E1C]/95 backdrop-blur-md border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 relative overflow-hidden">
+          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#16161D]/95 via-[#121218]/95 to-[#0E0E13]/95 backdrop-blur-md border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 relative overflow-hidden">
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-sky-500/5 rounded-full blur-3xl pointer-events-none" />
             <div className="space-y-6 relative z-10">
               

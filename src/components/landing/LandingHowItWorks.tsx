@@ -26,7 +26,7 @@ export default function LandingHowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative py-20 sm:py-26 bg-gradient-to-b from-white via-slate-50/60 to-white text-slate-900 border-b border-slate-200/60 overflow-hidden"
+      className="relative py-20 sm:py-26 bg-white text-slate-950 border-b border-slate-200/80 overflow-hidden"
     >
       {/* Subtle atmospheric glow */}
       <div
@@ -36,7 +36,7 @@ export default function LandingHowItWorks() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 space-y-12 relative z-10">
 
         {/* Section Header */}
         <div className="flex items-center gap-3">
@@ -45,7 +45,7 @@ export default function LandingHowItWorks() {
             className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
-            How It Works
+            How It <span className="text-[#FF0055]">Works</span>
           </h2>
         </div>
 
@@ -56,11 +56,11 @@ export default function LandingHowItWorks() {
             return (
               <div
                 key={step.num}
-                className="group relative flex flex-col sm:flex-row items-start gap-4 p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-sm border border-slate-200/75 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.05),0_2px_6px_-1px_rgba(15,23,42,0.03)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.12),0_4px_12px_-2px_rgba(15,23,42,0.05)] hover:border-[#FF0055]/35 hover:-translate-y-1 transition-all duration-200 ease-in-out"
+                className="group relative flex flex-col sm:flex-row items-start gap-4 p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.14)] hover:border-[#FF0055]/45 hover:-translate-y-1 transition-all duration-200 ease-in-out"
               >
                 {/* Circular Icon with Number Badge */}
                 <div className="relative shrink-0">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FF0055]/12 to-[#FF0055]/5 border border-[#FF0055]/15 shadow-sm flex items-center justify-center text-[#FF0055] group-hover:bg-[#FF0055] group-hover:text-white group-hover:shadow-[0_8px_20px_-4px_rgba(255,0,85,0.4)] transition-all duration-200 ease-in-out">
+                  <div className="w-14 h-14 rounded-2xl bg-[#FF0055]/10 border border-[#FF0055]/20 shadow-sm flex items-center justify-center text-[#FF0055] group-hover:bg-[#FF0055] group-hover:text-white group-hover:shadow-[0_8px_20px_-4px_rgba(255,0,85,0.4)] transition-all duration-200 ease-in-out">
                     <Icon className="w-6 h-6" />
                   </div>
                   <div
@@ -86,7 +86,7 @@ export default function LandingHowItWorks() {
 
                 {/* Forward Chevron between steps on desktop */}
                 {idx < 2 && (
-                  <div className="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-slate-200/80 items-center justify-center text-[#FF0055] shadow-md group-hover:border-[#FF0055]/40 group-hover:scale-110 transition-all duration-200 ease-in-out">
+                  <div className="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-slate-200 items-center justify-center text-[#FF0055] shadow-md group-hover:border-[#FF0055]/50 group-hover:scale-110 transition-all duration-200 ease-in-out">
                     <ChevronRight className="w-4 h-4 stroke-[3]" />
                   </div>
                 )}

@@ -25,7 +25,7 @@ const FloatingContactBar = dynamic(
 
 export default function Phase1LandingPage() {
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100 flex flex-col selection:bg-[#FF0055] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#0A0A0A] text-slate-100 flex flex-col selection:bg-[#FF0055] selection:text-white relative overflow-x-hidden">
 
       {/* Top Navigation */}
       <LandingNavbar />

@@ -89,7 +89,7 @@ export default function LandingCampaignExamples() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10">
 
         {/* ── 1. CENTERED SECTION HEADER (CLEAN VERTICAL FLOW) ── */}
         <div className="mb-12 sm:mb-16 text-center max-w-3xl mx-auto space-y-3.5">
@@ -113,7 +113,7 @@ export default function LandingCampaignExamples() {
             return (
               <div
                 key={item.id}
-                className="group rounded-3xl bg-gradient-to-b from-[#141928]/95 to-[#0D111C]/95 backdrop-blur-sm border border-white/10 hover:border-white/25 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_24px_60px_-12px_rgba(255,0,85,0.18),inset_0_1px_0_rgba(255,255,255,0.15)] transition-all duration-200 ease-in-out flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
+                className="group rounded-3xl bg-gradient-to-b from-[#16161D]/95 to-[#0E0E13]/95 backdrop-blur-sm border border-white/10 hover:border-white/25 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_24px_60px_-12px_rgba(255,0,85,0.18),inset_0_1px_0_rgba(255,255,255,0.15)] transition-all duration-200 ease-in-out flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
               >
                 {/* ── Top: High-Definition In-Bus Screen Mockup (4K Source Asset) ── */}
                 <div
@@ -134,7 +134,7 @@ export default function LandingCampaignExamples() {
                 </div>
 
                 {/* ── Card Content Body with Shared Baseline Footer ── */}
-                <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-6 bg-gradient-to-b from-[#141928]/50 to-[#0C1019]/80">
+                <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-6 bg-gradient-to-b from-[#16161D]/50 to-[#0E0E13]/80">
                   
                   {/* Headline & Description */}
                   <div className="space-y-3">
