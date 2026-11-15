@@ -43,17 +43,17 @@ export default function LandingWhyInBus() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Heading & Description */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-4 min-w-0 space-y-4 pr-2">
             <div className="w-12 h-1.5 bg-[#FF0055] rounded-full shadow-[0_0_12px_rgba(255,0,85,0.35)]" />
             <h2
-              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black text-slate-950 leading-[1.03] tracking-tight uppercase"
+              className="text-3xl sm:text-4xl lg:text-[2.1rem] xl:text-[2.6rem] 2xl:text-[3.1rem] font-black text-slate-950 leading-[1.05] tracking-tight uppercase"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               Why<br />
               <span className="text-[#FF0055]">In-Bus</span><br />
               Advertising?
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed font-medium max-w-md">
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium max-w-md">
               A high-impact way to build brand awareness, drive engagement and deliver
               measurable results.
             </p>
