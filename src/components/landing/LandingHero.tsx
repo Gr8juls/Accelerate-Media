@@ -73,12 +73,12 @@ export default function LandingHero() {
       {/* ─── Full-Bleed Bus Interior Background with Overhead Accelerate Media Screen & Commuters ─── */}
       <div className="absolute inset-x-0 top-8 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
         <Image
-          src="/media/hero-bus-your-brand-clean.webp"
-          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Your Brand On The Move"
+          src="/media/hero-bus-3line-hd.webp"
+          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Your Brand On The Move Every Journey Every Day"
           fill
           priority
           fetchPriority="high"
-          quality={92}
+          unoptimized
           sizes="100vw"
           className="object-cover object-[54%_38%] sm:object-[52%_36%]"
         />
