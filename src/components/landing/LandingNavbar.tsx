@@ -75,19 +75,19 @@ export default function LandingNavbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full select-none">
       {/* ─── White Top Bar: Left Office Address & Right Pink Social Icons ─── */}
-      <div className="w-full bg-white text-slate-900 border-b border-slate-200/80 px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 h-10 sm:h-11 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 min-w-0">
-          <PinIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#E60050] shrink-0" />
+      <div className="w-full bg-white text-slate-900 border-b border-slate-200/80 px-3 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 h-8 sm:h-11 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <PinIcon className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] text-[#E60050] shrink-0" />
           <span
-            className="truncate text-xs sm:text-[13.5px] font-normal text-slate-900 tracking-normal"
+            className="truncate text-[10px] sm:text-[13.5px] font-normal text-slate-900 tracking-tight sm:tracking-normal"
             style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
           >
             KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda
           </span>
         </div>
 
-        <div className="flex items-center gap-4 sm:gap-5 shrink-0">
-          <span className="h-5 w-px bg-slate-300 shrink-0" />
+        <div className="flex items-center gap-2.5 sm:gap-5 shrink-0">
+          <span className="h-3.5 sm:h-5 w-px bg-slate-300 shrink-0" />
 
           <a
             href="https://wa.me/250796883398?text=Hello%20Accelerate%20Media,%20I%20would%20like%20to%20enquire%20about%20in-bus%20digital%20advertising%20in%20Kigali."
@@ -97,7 +97,7 @@ export default function LandingNavbar() {
             title="WhatsApp"
             className="text-[#E60050] hover:text-[#b80040] transition-transform duration-200 hover:scale-110"
           >
-            <WhatsAppIcon className="w-5 h-5 sm:w-[22px] sm:h-[22px]" />
+            <WhatsAppIcon className="w-4 h-4 sm:w-[22px] sm:h-[22px]" />
           </a>
 
           <a
@@ -108,7 +108,7 @@ export default function LandingNavbar() {
             title="Instagram"
             className="text-[#E60050] hover:text-[#b80040] transition-transform duration-200 hover:scale-110"
           >
-            <InstagramIcon className="w-5 h-5 sm:w-[21px] sm:h-[21px]" />
+            <InstagramIcon className="w-4 h-4 sm:w-[21px] sm:h-[21px]" />
           </a>
 
           <a
@@ -119,21 +119,21 @@ export default function LandingNavbar() {
             title="LinkedIn"
             className="text-[#E60050] hover:text-[#b80040] transition-transform duration-200 hover:scale-110"
           >
-            <LinkedInIcon className="w-5 h-5 sm:w-[21px] sm:h-[21px]" />
+            <LinkedInIcon className="w-4 h-4 sm:w-[21px] sm:h-[21px]" />
           </a>
         </div>
       </div>
 
       {/* ─── Main Navigation Row (Overlays Hero Top Ceiling) ─── */}
       <div
-        className={`w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 h-16 sm:h-20 flex items-center justify-between gap-4 transition-all duration-300 ${
+        className={`w-full px-3 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 h-12 sm:h-20 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 ${
           scrolled
             ? "bg-[#0A0A0A]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >
         {/* ─── Top-Left: Pink 'a' Ribbon Symbol + Vertical Divider ─── */}
-        <div className="flex items-center gap-5 sm:gap-7 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-7 shrink-0">
           <Link
             href="#"
             aria-label="Accelerate Media Home"
@@ -145,11 +145,11 @@ export default function LandingNavbar() {
               width={48}
               height={48}
               decoding="async"
-              className="h-9 sm:h-11 w-auto object-contain select-none drop-shadow-[0_2px_12px_rgba(230,0,80,0.45)]"
+              className="h-7 sm:h-11 w-auto object-contain select-none drop-shadow-[0_2px_12px_rgba(230,0,80,0.45)]"
               draggable={false}
             />
           </Link>
-          <span className="hidden lg:block h-7 w-px bg-white/40" />
+          <span className="h-5 sm:h-7 w-px bg-white/40" />
         </div>
 
         {/* ─── Center: Nav Links ─── */}
@@ -186,16 +186,24 @@ export default function LandingNavbar() {
           </a>
         </div>
 
-        {/* ─── Mobile: Hamburger Toggle ─── */}
+        {/* ─── Mobile: CTA + Hamburger Toggle ─── */}
         <div className="flex lg:hidden items-center gap-2 shrink-0">
+          <a
+            href="#get-on-board"
+            className="px-2.5 py-1.5 rounded-md bg-[#E60050] hover:bg-[#cc0046] text-white text-[11px] font-bold flex items-center gap-1 shadow-[0_4px_14px_rgba(230,0,80,0.5)] whitespace-nowrap"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            <span>Get On Board</span>
+            <ArrowRight className="w-3 h-3 shrink-0" />
+          </a>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="min-h-[44px] min-w-[44px] p-2.5 text-white rounded-xl bg-black/50 hover:bg-black/70 border border-white/20 backdrop-blur-md shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-all duration-200"
+            className="h-8 w-8 p-1.5 text-white rounded-lg bg-black/50 hover:bg-black/70 border border-white/20 backdrop-blur-md shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-all duration-200"
             aria-label="Toggle mobile navigation"
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
