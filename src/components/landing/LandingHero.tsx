@@ -2,68 +2,120 @@ import React from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
+const BusStatIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <rect x="4" y="3" width="16" height="15" rx="2.5" />
+    <path d="M4 11h16" />
+    <path d="M7.5 14.5h.01" strokeWidth="2.5" />
+    <path d="M16.5 14.5h.01" strokeWidth="2.5" />
+    <path d="M6 18v2.5" />
+    <path d="M18 18v2.5" />
+  </svg>
+);
+
+const PeopleStatIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <circle cx="12" cy="6.5" r="2.6" />
+    <circle cx="6.5" cy="8" r="2" />
+    <circle cx="17.5" cy="8" r="2" />
+    <path d="M12 11c-2.67 0-5.2 1.34-5.2 3.6V17h10.4v-2.4c0-2.26-2.53-3.6-5.2-3.6z" />
+    <path d="M6.5 12c-1.9 0-3.8 1-3.8 2.8V17h2.6v-2.2c0-1.1.5-2.05 1.35-2.75-.05 0-.1-.05-.15-.05z" />
+    <path d="M17.5 12c-.05 0-.1.05-.15.05.85.7 1.35 1.65 1.35 2.75V17h2.6v-2.2c0-1.8-1.9-2.8-3.8-2.8z" />
+    <path d="M2.5 19.5h19" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+);
+
+const PinStatIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M12 21s-7-6.58-7-12a7 7 0 1 1 14 0c0 5.42-7 12-7 12z" />
+    <circle cx="12" cy="9" r="2.5" />
+  </svg>
+);
+
+const CalendarStatIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <rect x="3" y="4" width="18" height="17" rx="2.5" />
+    <path d="M8 2.5v3" />
+    <path d="M16 2.5v3" />
+    <path d="M3 9.5h18" />
+  </svg>
+);
+
+const HERO_STATS = [
+  {
+    icon: BusStatIcon,
+    value: "200+",
+    label: "Buses in network",
+  },
+  {
+    icon: PeopleStatIcon,
+    value: "500,000+",
+    label: "Daily reach",
+  },
+  {
+    icon: PinStatIcon,
+    value: "Kigali",
+    label: "Citywide coverage",
+  },
+  {
+    icon: CalendarStatIcon,
+    value: "7 Days",
+    label: "Every week",
+  },
+];
+
 export default function LandingHero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] lg:min-h-[740px] xl:min-h-[820px] flex items-center bg-[#0A0A0A] overflow-hidden pt-28 sm:pt-32 lg:pt-28"
+      className="relative min-h-[730px] lg:min-h-[775px] xl:min-h-[800px] flex flex-col justify-between bg-[#0A0A0A] overflow-hidden pt-10 sm:pt-11"
     >
-      {/* ─── Desktop Visual (Right Side): Immersive Bus Interior with Commuters & Ceiling Screen ─── */}
-      <div className="absolute right-0 top-0 lg:top-28 bottom-0 w-full lg:w-[62%] z-0 hidden lg:block select-none pointer-events-none">
+      {/* ─── Full-Bleed Bus Interior Background with Overhead Accelerate Media Screen & Commuters ─── */}
+      <div className="absolute inset-x-0 top-10 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
         <Image
-          src="/media/hero-bus-desktop-aligned.webp"
-          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen"
+          src="/media/hero-bus-your-brand-clean.webp"
+          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Your Brand On The Move"
           fill
           priority
           fetchPriority="high"
-          quality={90}
-          sizes="(min-width: 1024px) 62vw, 1px"
-          className="object-cover object-[58%_center]"
+          quality={92}
+          sizes="100vw"
+          className="object-cover object-[52%_36%]"
         />
 
-        {/* Left soft-blend transition — stops clear of the 3D-aligned ceiling screen */}
+        {/* Subtle left gradient for crisp headline legibility while preserving bus interior & commuters */}
         <div
-          className="absolute inset-y-0 left-0 w-48 lg:w-72 xl:w-80 pointer-events-none"
+          className="absolute inset-y-0 left-0 w-full lg:w-[58%] pointer-events-none"
           style={{
             background:
-              "linear-gradient(90deg, #0A0A0A 0%, rgba(10,10,10,0.95) 38%, rgba(10,10,10,0.45) 72%, transparent 100%)",
+              "linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.48) 42%, rgba(0,0,0,0.12) 76%, transparent 100%)",
           }}
         />
 
-        {/* Bottom vignette blending cleanly into next section */}
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0A0A0A] to-transparent pointer-events-none" />
+        {/* Bottom dark gradient vignette anchoring the 4-column statistics strip */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-56 sm:h-64 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 38%, rgba(0,0,0,0.92) 75%, #050505 100%)",
+          }}
+        />
       </div>
 
-      {/* ─── Ambient Glow Accents (Desktop & Mobile Depth — Pure GPU Radial Gradients, Zero Blur Filter) ─── */}
-      <div
-        className="absolute top-1/4 left-6 pointer-events-none hidden lg:block"
-        style={{
-          width: "560px",
-          height: "560px",
-          background:
-            "radial-gradient(circle, rgba(255,0,85,0.14) 0%, rgba(255,0,85,0.04) 45%, transparent 70%)",
-        }}
-      />
-
-      {/* ─── Main Content Container (Full-Width Fluid Alignment) ─── */}
-      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-10 sm:py-12 lg:py-14 xl:py-18">
-        <div className="max-w-2xl lg:max-w-[580px] xl:max-w-[680px] 2xl:max-w-[780px]">
-          {/* 1. Top Accent Line */}
-          <div className="w-16 sm:w-20 h-1.5 bg-[#FF0055] rounded-full shadow-[0_0_18px_#FF0055] mb-5" />
-
-          {/* 2. Prominent Eyebrow Banner: RWANDA'S [FIRST] */}
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-5 sm:mb-6">
+      {/* ─── Upper/Middle Left Hero Typography & Actions ─── */}
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-24 sm:pt-28 lg:pt-32 xl:pt-36 pb-16 lg:pb-24">
+        <div className="max-w-xl lg:max-w-[540px] xl:max-w-[600px]">
+          {/* 1. Eyebrow Banner: RWANDA'S [FIRST] */}
+          <div className="flex flex-wrap items-center gap-3 sm:gap-3.5 mb-2.5 sm:mb-3">
             <span
-              className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] 2xl:text-5xl font-black text-white tracking-[0.14em] uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)] leading-none"
+              className="text-2xl sm:text-3xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold text-white tracking-wide uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] leading-none"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              RWANDA&apos;S
+              RWANDA’S
             </span>
-            <span
-              className="inline-block -skew-x-12 px-4 sm:px-5 py-1 sm:py-1.5 rounded-md bg-gradient-to-r from-[#FF0055] to-[#D90048] border border-white/25 shadow-[0_8px_28px_rgba(255,0,85,0.55)]"
-            >
+            <span className="inline-flex items-center justify-center -skew-x-12 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-lg bg-[#E60050] shadow-[0_6px_22px_rgba(230,0,80,0.5)]">
               <span
-                className="inline-block skew-x-12 italic text-2xl sm:text-3xl lg:text-4xl xl:text-[2.75rem] 2xl:text-5xl font-black text-white tracking-[0.12em] uppercase leading-none drop-shadow-sm"
+                className="inline-block skew-x-12 italic text-2xl sm:text-3xl lg:text-[2.1rem] xl:text-[2.35rem] font-black text-white tracking-wide uppercase leading-none"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 FIRST
@@ -71,101 +123,66 @@ export default function LandingHero() {
             </span>
           </div>
 
-          {/* 3. Main Prominent Headline: IN-BUS DIGITAL ADVERTISING NETWORK */}
-          <div className="mb-5 sm:mb-6">
+          {/* 2. Main Headline: IN-BUS DIGITAL / ADVERTISING / NETWORK. */}
+          <div>
             <h1
-              className="text-4xl sm:text-6xl lg:text-[4rem] xl:text-[4.75rem] 2xl:text-[5.5rem] font-black leading-[0.98] tracking-tight uppercase drop-shadow-[0_6px_28px_rgba(0,0,0,0.8)] space-y-1"
+              className="text-4xl sm:text-5xl lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.03] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
-              <span className="text-white block font-black">IN-BUS DIGITAL</span>
-              <span className="text-[#FF0055] block font-black drop-shadow-[0_0_30px_rgba(255,0,85,0.35)]">
-                ADVERTISING
-              </span>
-              <span className="text-white block font-black">NETWORK</span>
+              <span className="text-white block">IN-BUS DIGITAL</span>
+              <span className="text-[#E60050] block">ADVERTISING</span>
+              <span className="text-white block">NETWORK.</span>
             </h1>
-            <div className="w-16 sm:w-20 h-1.5 bg-[#FF0055] rounded-full shadow-[0_0_16px_#FF0055] mt-5" />
+
+            {/* Solid Pink Accent Bar below NETWORK. */}
+            <div className="w-16 sm:w-20 h-1 bg-[#E60050] mt-4 mb-4" />
           </div>
 
-          {/* 4. Tagline: EVERY JOURNEY IS AN OPPORTUNITY */}
+          {/* 3. Sentence-case Tagline: Every journey is an opportunity. */}
           <p
-            className="text-lg sm:text-xl lg:text-2xl xl:text-[1.65rem] font-extrabold uppercase tracking-[0.12em] text-white/95 leading-snug mb-7 sm:mb-9 drop-shadow-sm"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            className="text-base sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-6 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
           >
-            Every Journey Is An <span className="text-[#FF0055]">Opportunity</span>
+            Every journey is an opportunity.
           </p>
 
-          {/* ─── MOBILE ONLY VISUAL CARD (< lg: Clean Single-Column Stack, No Overflow) ─── */}
-          <div className="lg:hidden w-full relative overflow-hidden rounded-2xl border border-white/15 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.85)] mb-6 bg-[#0A0A0A]">
-            <Image
-              src="/media/hero-bus-mobile-aligned.webp"
-              alt="Inside Kigali Bus: Digital advertising screen displaying Your Brand On The Move with commuters"
-              width={1110}
-              height={764}
-              loading="eager"
-              quality={90}
-              sizes="(max-width: 1023px) 100vw, 1px"
-              className="w-full h-auto block select-none"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10 pointer-events-none" />
-
-            <div className="absolute top-3 left-3 z-10">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/85 backdrop-blur-md border border-white/20 text-[10px] font-black text-white uppercase tracking-wider shadow-lg">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>200+ Buses Across Kigali</span>
-              </span>
-            </div>
+          {/* 4. CTA Row: Explore Our Network → */}
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
+            <a
+              href="#our-network"
+              className="group inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-sm sm:text-[15px] shadow-[0_8px_24px_-4px_rgba(230,0,80,0.55)] hover:shadow-[0_12px_30px_-4px_rgba(230,0,80,0.75)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+              style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
+            >
+              <span>Explore Our Network</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+            </a>
           </div>
+        </div>
+      </div>
 
-          {/* 5. Primary Call-to-Action */}
-          <div className="mb-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="#our-network"
-                className="group inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#FF0055] hover:bg-[#D10030] border border-white/15 text-white font-bold text-sm tracking-wider uppercase shadow-[0_10px_30px_-5px_rgba(255,0,85,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] hover:shadow-[0_14px_36px_-4px_rgba(255,0,85,0.65),inset_0_1px_0_rgba(255,255,255,0.35)] transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                <span>Explore Our Network</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200 ease-in-out" />
-              </a>
-            </div>
-          </div>
-
-          {/* 6. Proof Metrics Strip: 200+ Buses | 500K+ Daily Reach | 7 Days Per Week */}
-          <div className="pt-6 border-t border-white/10 grid grid-cols-3 gap-3 sm:gap-4 max-w-xl">
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-sm border border-white/10 hover:border-white/20 shadow-sm transition-all duration-200 ease-in-out hover:-translate-y-0.5">
+      {/* ─── Bottom 4-Column Statistics Strip ─── */}
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-6 sm:pb-8 pt-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x lg:divide-white/30 max-w-6xl mx-auto">
+          {HERO_STATS.map(({ icon: Icon, value, label }) => (
+            <div
+              key={value}
+              className="flex flex-col items-center justify-center text-center px-3 sm:px-6"
+            >
+              <Icon className="w-8 h-8 sm:w-9 sm:h-9 text-[#E60050] mb-1.5 shrink-0" />
               <div
-                className="text-2xl lg:text-3xl font-black text-white tracking-tight"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
+                className="text-2xl sm:text-3xl lg:text-[2.15rem] font-black text-white tracking-tight leading-tight"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
-                200+
+                {value}
               </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5 leading-snug">
-                Screen-Equipped Buses
-              </div>
-            </div>
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-sm border border-white/10 hover:border-[#FF0055]/30 shadow-sm transition-all duration-200 ease-in-out hover:-translate-y-0.5">
               <div
-                className="text-2xl lg:text-3xl font-black text-[#FF0055] tracking-tight drop-shadow-[0_0_14px_rgba(255,0,85,0.25)]"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
+                className="text-xs sm:text-[13.5px] text-white/95 font-normal mt-0.5"
+                style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
               >
-                500K+
-              </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5 leading-snug">
-                Daily Reach
+                {label}
               </div>
             </div>
-            <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-sm border border-white/10 hover:border-white/20 shadow-sm transition-all duration-200 ease-in-out hover:-translate-y-0.5">
-              <div
-                className="text-2xl lg:text-3xl font-black text-white tracking-tight"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
-                7 Days
-              </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5 leading-snug">
-                Per Week
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

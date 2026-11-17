@@ -29,7 +29,7 @@ export default function LandingWhyInBus() {
   return (
     <section
       id="why-in-bus"
-      className="relative bg-white text-slate-950 py-20 sm:py-24 border-b border-slate-200/80 overflow-hidden"
+      className="relative bg-white text-slate-950 pt-10 sm:pt-12 pb-20 sm:pb-24 border-b border-slate-200/80 overflow-hidden"
     >
       {/* Subtle atmospheric radial glow */}
       <div
@@ -39,52 +39,50 @@ export default function LandingWhyInBus() {
         }}
       />
 
-      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          
-          {/* Left Column: Heading & Description */}
-          <div className="lg:col-span-4 min-w-0 space-y-4 pr-2">
-            <div className="w-12 h-1.5 bg-[#FF0055] rounded-full shadow-[0_0_12px_rgba(255,0,85,0.35)]" />
-            <h2
-              className="text-3xl sm:text-4xl lg:text-[2.1rem] xl:text-[2.6rem] 2xl:text-[3.1rem] font-black text-slate-950 leading-[1.05] tracking-tight uppercase"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-12">
+        {/* Top Heading Block matching reference visual */}
+        <div className="max-w-3xl">
+          <div
+            className="text-sm sm:text-base font-extrabold text-[#E60050] uppercase tracking-wide mb-2.5"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            WHY IN-BUS?
+          </div>
+          <h2
+            className="text-2xl sm:text-3xl lg:text-4xl xl:text-[2.65rem] font-black text-slate-950 leading-[1.1] tracking-tight uppercase"
+            style={{ fontFamily: "Montserrat, sans-serif" }}
+          >
+            A HIGH-IMPACT WAY TO
+            <br />
+            REACH RWANDA’S PEOPLE.
+          </h2>
+          <div className="w-16 sm:w-20 h-1 bg-[#E60050] mt-4" />
+        </div>
+
+        {/* 4 Pillar Feature Columns */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          {CORE_FEATURES.map(({ icon: Icon, label, desc }) => (
+            <div
+              key={label}
+              className="flex flex-col items-start sm:items-center text-left sm:text-center p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.07)] hover:border-[#E60050]/45 hover:shadow-[0_18px_38px_-8px_rgba(230,0,80,0.14)] hover:-translate-y-1 transition-all duration-200 ease-in-out group"
             >
-              Why<br />
-              <span className="text-[#FF0055]">In-Bus</span><br />
-              Advertising?
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-medium max-w-md">
-              A high-impact way to build brand awareness, drive engagement and deliver
-              measurable results.
-            </p>
-          </div>
-
-          {/* Right Column: 4 Pillar Feature Columns */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {CORE_FEATURES.map(({ icon: Icon, label, desc }) => (
-              <div
-                key={label}
-                className="flex flex-col items-start sm:items-center text-left sm:text-center p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.07)] hover:border-[#FF0055]/45 hover:shadow-[0_18px_38px_-8px_rgba(255,0,85,0.14)] hover:-translate-y-1 transition-all duration-200 ease-in-out group"
-              >
-                {/* Circular Pink Icon Badge */}
-                <div className="w-14 h-14 rounded-2xl bg-[#FF0055]/10 border border-[#FF0055]/20 shadow-sm flex items-center justify-center mb-4 group-hover:scale-105 group-hover:bg-[#FF0055] group-hover:border-[#FF0055] group-hover:shadow-[0_8px_20px_-4px_rgba(255,0,85,0.45)] transition-all duration-200 ease-in-out">
-                  <Icon className="w-6 h-6 text-[#FF0055] group-hover:text-white transition-colors duration-200" />
-                </div>
-
-                <h3
-                  className="text-xs sm:text-sm font-black text-slate-950 uppercase tracking-wider mb-2 group-hover:text-[#FF0055] transition-colors duration-200"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {label}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                  {desc}
-                </p>
+              {/* Circular Pink Icon Badge */}
+              <div className="w-14 h-14 rounded-2xl bg-[#E60050]/10 border border-[#E60050]/20 shadow-sm flex items-center justify-center mb-4 group-hover:scale-105 group-hover:bg-[#E60050] group-hover:border-[#E60050] group-hover:shadow-[0_8px_20px_-4px_rgba(230,0,80,0.45)] transition-all duration-200 ease-in-out">
+                <Icon className="w-6 h-6 text-[#E60050] group-hover:text-white transition-colors duration-200" />
               </div>
-            ))}
-          </div>
 
+              <h3
+                className="text-xs sm:text-sm font-black text-slate-950 uppercase tracking-wider mb-2 group-hover:text-[#E60050] transition-colors duration-200"
+                style={{ fontFamily: "Montserrat, sans-serif" }}
+              >
+                {label}
+              </h3>
+
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                {desc}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
