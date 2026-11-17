@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { ArrowRight, Play, X, Clock, QrCode, Tag } from "lucide-react";
+import { ArrowRight, Clock, QrCode, Tag } from "lucide-react";
 
 /** Custom crisp outline icons matching the second-page visual system */
 const PeopleOutlineIcon = ({ className }: { className?: string }) => (
@@ -154,8 +154,6 @@ const AUDIENCE_SEGMENTS = [
 ];
 
 export default function LandingWhyInBus() {
-  const [videoOpen, setVideoOpen] = useState(false);
-
   return (
     <div id="why-in-bus" className="relative overflow-hidden bg-[#08060A] scroll-mt-20 sm:scroll-mt-[124px]">
       {/* ════════════════════════════════════════════════════════════════════
@@ -267,26 +265,14 @@ export default function LandingWhyInBus() {
                   <span>Explore the network</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
                 </a>
-
-                <button
-                  type="button"
-                  onClick={() => setVideoOpen(true)}
-                  className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-white/60 hover:border-[#FF0055] bg-black/45 hover:bg-[#FF0055]/15 text-white transition-all duration-200 cursor-pointer"
-                  style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
-                >
-                  <span className="w-6 h-6 rounded-full border border-white/85 group-hover:border-[#FF0055] group-hover:bg-[#FF0055] flex items-center justify-center transition-colors">
-                    <Play className="w-3 h-3 fill-white text-white ml-0.5" />
-                  </span>
-                  <span className="text-xs sm:text-sm font-medium">Watch overview</span>
-                </button>
               </div>
             </div>
 
             {/* Right Column: 3 Staggered Slanted Engagement Cards */}
             <div className="lg:col-span-7">
-              <div className="grid grid-cols-[1fr_1.34fr_1.06fr] items-center max-w-[660px] mx-auto lg:ml-auto lg:mr-0 px-3 sm:px-6">
-                {/* Card 1: KIGALI10 Promo Card (tucks cleanly behind center card) */}
-                <div className="mt-2 sm:mt-4 -mr-2 sm:-mr-3.5 z-10 group">
+              <div className="grid grid-cols-[1fr_1.34fr_1.06fr] items-center max-w-[670px] mx-auto lg:ml-auto lg:mr-0 px-3 sm:px-6">
+                {/* Card 1: KIGALI10 Promo Card */}
+                <div className="mt-2 sm:mt-4 mr-1.5 sm:mr-3 z-10 group">
                   <div className="relative aspect-[228/373] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-all duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
@@ -318,7 +304,7 @@ export default function LandingWhyInBus() {
                 </div>
 
                 {/* Card 3: Smiling Commuter Using Smartphone */}
-                <div className="mt-6 sm:mt-10 ml-1.5 sm:ml-3 z-10 group">
+                <div className="mt-6 sm:mt-10 ml-2 sm:ml-4 z-10 group">
                   <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-all duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[14%] sm:-inset-x-[19%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
@@ -509,35 +495,6 @@ export default function LandingWhyInBus() {
           </div>
         </div>
       </section>
-
-      {/* Video Overview Modal */}
-      {videoOpen && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
-          onClick={() => setVideoOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-4xl rounded-2xl overflow-hidden bg-black border border-white/15 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setVideoOpen(false)}
-              aria-label="Close video overview"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-[#FF0055] text-white flex items-center justify-center border border-white/20 transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <video
-              src="/media/hero-reel-web.mp4"
-              controls
-              autoPlay
-              playsInline
-              className="w-full h-auto max-h-[80vh] block"
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
