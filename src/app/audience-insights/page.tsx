@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import AudienceCharts from "@/components/AudienceCharts";
+import PageShell from "@/components/layout/PageShell";
+import AudienceCharts from "@/components/interactive/AudienceCharts";
 
 export const metadata: Metadata = {
   title: "Audience Insights | Accelerate Media Rwanda — Commuter Demographics & Data",

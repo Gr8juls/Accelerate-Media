@@ -163,7 +163,7 @@ const LandingNavbar = memo(function LandingNavbar() {
             className="inline-flex items-center transition-transform duration-200 hover:scale-105 focus:outline-none"
           >
             <Image
-              src="/accelerate-symbol.png"
+              src="/images/brand/accelerate-symbol.png"
               alt="Accelerate Media"
               width={48}
               height={48}

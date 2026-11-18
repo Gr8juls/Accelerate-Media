@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { persistLead } from "@/lib/leads";
+import { persistLead } from "@/lib/leads/leadRepository";
 import { sendWaitlistEmails } from "@/lib/leads/emailService";
 import { appendToGoogleSheets } from "@/lib/leads/googleSheets";
-import { getDatabase } from "@/lib/mongodb";
+import { getDatabase } from "@/lib/db/mongodb";
 
 export async function POST(request: Request) {
   try {

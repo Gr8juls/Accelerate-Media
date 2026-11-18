@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import RoiCalculator from "@/components/RoiCalculator";
+import PageShell from "@/components/layout/PageShell";
+import RoiCalculator from "@/components/interactive/RoiCalculator";
 import {
   ShieldCheck,
   MapPin,
@@ -149,7 +149,7 @@ export default function AdvertisePage() {
               </p>
             </div>
             <a
-              href="/media/Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
+              href="/docs/accelerate-media-rwanda-rate-card-2026.pdf"
               download="Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#141C2E] hover:bg-[#1E273D] border border-[#2B3A54] text-xs font-semibold text-slate-200 transition-colors"
             >

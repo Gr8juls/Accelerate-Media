@@ -6,32 +6,32 @@ import KigaliRouteMap from "./KigaliRouteMap";
 const KEY_AREAS = [
   {
     label: "City Centre (CBD)",
-    image: "/media/area-commercial-districts.jpg",
+    image: "/images/routes/area-commercial-districts.jpg",
     objectPosition: "object-center",
   },
   {
     label: "Convention & Events",
-    image: "/media/area-convention-events.jpg",
+    image: "/images/routes/area-convention-events.jpg",
     objectPosition: "object-[center_28%]",
   },
   {
     label: "Business Districts",
-    image: "/media/hub-city-transport.jpg",
+    image: "/images/hubs/hub-city-transport.jpg",
     objectPosition: "object-center",
   },
   {
     label: "Residential Neighbourhoods",
-    image: "/media/area-residential-neighbourhoods.jpg",
+    image: "/images/routes/area-residential-neighbourhoods.jpg",
     objectPosition: "object-center",
   },
   {
     label: "Universities & Schools",
-    image: "/media/area-universities-schools.jpg",
+    image: "/images/routes/area-universities-schools.jpg",
     objectPosition: "object-center",
   },
   {
     label: "Transport Hubs & Interchanges",
-    image: "/media/hub-daylight-terminal.jpg",
+    image: "/images/hubs/hub-daylight-terminal.jpg",
     objectPosition: "object-center",
   },
 ];

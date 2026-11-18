@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import BrandLogo from "@/components/BrandLogo";
+import BrandLogo from "@/components/common/BrandLogo";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 
 const FOOTER_NAV = [

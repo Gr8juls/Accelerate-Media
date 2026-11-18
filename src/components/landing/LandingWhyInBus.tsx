@@ -126,28 +126,28 @@ const AUDIENCE_SEGMENTS = [
   {
     title: "Students",
     desc: "A young, connected audience",
-    image: "/media/audience-students-v4.webp",
+    image: "/images/why-in-bus/audience-students-v4.webp",
     alt: "University student with white headphones riding a Kigali bus",
     icon: StudentCapIcon,
   },
   {
     title: "Professionals",
     desc: "High-value, working audience",
-    image: "/media/audience-professionals-v4.webp",
+    image: "/images/why-in-bus/audience-professionals-v4.webp",
     alt: "Young Kigali professional commuting by bus",
     icon: BriefcaseOutlineIcon,
   },
   {
     title: "Families",
     desc: "Broad, everyday appeal",
-    image: "/media/audience-families-v4.webp",
+    image: "/images/why-in-bus/audience-families-v4.webp",
     alt: "Mother and young child smiling together on a Kigali bus",
     icon: PeopleOutlineIcon,
   },
   {
     title: "Everyday Commuters",
     desc: "A large and consistent audience",
-    image: "/media/audience-commuters-v4.webp",
+    image: "/images/why-in-bus/audience-commuters-v4.webp",
     alt: "Everyday commuter smiling inside a Kigali public bus",
     icon: BusOutlineIcon,
   },
@@ -267,7 +267,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                   <div className="relative aspect-[228/373] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
-                        src="/media/why-card-promo-kigali10-v4.webp"
+                        src="/images/why-in-bus/why-card-promo-kigali10-v4.webp"
                         alt="Commuter holding KIGALI10 10% off promotional code card inside a Kigali bus"
                         fill
                         loading="lazy"
@@ -284,7 +284,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                   <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_24px_60px_-6px_rgba(0,0,0,0.95),0_12px_36px_-8px_rgba(255,0,85,0.3)] transition-[transform,border-color] duration-300 group-hover:-translate-y-2 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
-                        src="/media/why-card-scan-win-phone-v4.webp"
+                        src="/images/why-in-bus/why-card-scan-win-phone-v4.webp"
                         alt="Smartphone displaying Scan and Win QR code promo offer inside a Kigali bus"
                         fill
                         loading="lazy"
@@ -301,7 +301,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                   <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[14%] sm:-inset-x-[19%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
-                        src="/media/why-card-commuter-phone-v4.webp"
+                        src="/images/why-in-bus/why-card-commuter-phone-v4.webp"
                         alt="Smiling Kigali commuter engaging with an in-bus offer on his smartphone"
                         fill
                         loading="lazy"

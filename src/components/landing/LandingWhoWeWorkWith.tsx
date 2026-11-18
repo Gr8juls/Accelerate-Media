@@ -86,7 +86,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
                 <div className="relative w-32 sm:w-36 h-16 sm:h-20 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] border border-white/40 shrink-0 overflow-hidden">
                   <Image
-                    src="/media/nft-consult-transparent.png"
+                    src="/images/brand/nft-consult-transparent.png"
                     alt="NFT Consult Rwanda – HR & Recruitment Solutions"
                     fill
                     loading="lazy"

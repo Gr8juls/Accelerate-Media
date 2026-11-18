@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import { COMPANY_PROFILE } from "@/data/companyData";
 import { ShieldCheck } from "lucide-react";
 

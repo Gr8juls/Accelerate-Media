@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, memo } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Target, Tag, Megaphone, X, ArrowUpRight } from "lucide-react";
 
@@ -23,7 +24,7 @@ const CAMPAIGNS: CampaignItem[] = [
     id: "awareness",
     title: "AWARENESS & ENGAGEMENT",
     desc: "Drive interaction with QR codes and gamified scanning prompts that commuters engage with on every ride.",
-    imageSrc: "/media/campaign-mockup-scanwin-4k.webp",
+    imageSrc: "/images/campaigns/campaign-mockup-scanwin-4k.webp",
     icon: Target,
     accent: "CAPTIVE AUDIENCE",
     iconBg: "bg-[#FF0055]/15",
@@ -36,7 +37,7 @@ const CAMPAIGNS: CampaignItem[] = [
     id: "sales",
     title: "SALES & PROMOTIONS",
     desc: "Track redemptions with unique promo codes broadcast citywide, turning daily commutes into conversion moments.",
-    imageSrc: "/media/campaign-mockup-promo-4k.webp",
+    imageSrc: "/images/campaigns/campaign-mockup-promo-4k.webp",
     icon: Tag,
     accent: "MEASURABLE RESULTS",
     iconBg: "bg-[#F59E0B]/15",
@@ -49,7 +50,7 @@ const CAMPAIGNS: CampaignItem[] = [
     id: "launch",
     title: "PRODUCT LAUNCH",
     desc: "Build citywide awareness and generate qualified enquiries for new services, products, or brand moments.",
-    imageSrc: "/media/campaign-mockup-launch-4k.webp",
+    imageSrc: "/images/campaigns/campaign-mockup-launch-4k.webp",
     icon: Megaphone,
     accent: "CITY-SCALE REACH",
     iconBg: "bg-[#3B82F6]/15",
@@ -193,57 +194,63 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
         </div>
       </div>
 
-      {/* ── High-Res Lightbox Modal ── */}
-      {active && (
-        <div
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
-          onClick={() => setActiveModal(null)}
-        >
+      {/* ── High-Res Lightbox Modal (Portaled to document.body to escape section containment) ── */}
+      {active &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="relative max-w-4xl w-full max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#121622] border border-white/15 p-5 sm:p-8 space-y-4 sm:space-y-5 shadow-2xl text-white"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={active.title}
+            className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-3 sm:p-6"
+            onClick={() => setActiveModal(null)}
           >
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <span className={`text-[10px] font-black uppercase tracking-widest ${active.accentColor}`}>
-                  Live Kigali Fleet Display
-                </span>
-                <h3
-                  className="text-lg sm:text-2xl font-black text-white uppercase tracking-tight mt-0.5"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
-                  {active.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModal(null)}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                aria-label="Close preview"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
             <div
-              className="relative w-full aspect-[16/8] rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl"
+              className="relative max-w-4xl w-full max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#121622] border border-white/15 p-5 sm:p-8 space-y-4 sm:space-y-5 shadow-2xl text-white"
+              onClick={(e) => e.stopPropagation()}
             >
-              <Image
-                src={active.imageSrc}
-                alt={active.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 1200px"
-                className="w-full h-full object-cover object-center"
-                quality={90}
-              />
-            </div>
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <span className={`text-[10px] font-black uppercase tracking-widest ${active.accentColor}`}>
+                    Live Kigali Fleet Display
+                  </span>
+                  <h3
+                    className="text-lg sm:text-2xl font-black text-white uppercase tracking-tight mt-0.5"
+                    style={{ fontFamily: "Montserrat, sans-serif" }}
+                  >
+                    {active.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveModal(null)}
+                  className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  aria-label="Close preview"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
-              {active.desc} Broadcast across Accelerate Media&apos;s full-HD 1080p screen network throughout Kigali.
-            </p>
-          </div>
-        </div>
-      )}
+              <div
+                className="relative w-full aspect-[16/8] rounded-xl sm:rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl"
+              >
+                <Image
+                  src={active.imageSrc}
+                  alt={active.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 1200px"
+                  className="w-full h-full object-cover object-center"
+                  quality={90}
+                />
+              </div>
+
+              <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+                {active.desc} Broadcast across Accelerate Media&apos;s full-HD 1080p screen network throughout Kigali.
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
 
     </section>
   );

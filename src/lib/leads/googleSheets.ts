@@ -1,4 +1,4 @@
-import { InquiryData } from "./types";
+import { InquiryData } from "@/types/lead";
 
 /**
  * Appends a new inquiry row to Google Sheets via Google Apps Script Webhook.

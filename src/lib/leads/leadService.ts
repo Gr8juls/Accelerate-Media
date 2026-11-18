@@ -1,7 +1,7 @@
-import { InquiryData, LeadProcessingResult } from "./types";
+import { InquiryData, LeadProcessingResult } from "@/types/lead";
 import { appendToGoogleSheets } from "./googleSheets";
 import { sendInquiryEmails } from "./emailService";
-import { persistLead } from "@/lib/leads";
+import { persistLead } from "./leadRepository";
 
 /**
  * Lead Management Service — Phase 1 CRM Architecture

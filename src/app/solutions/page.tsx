@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
+import PageShell from "@/components/layout/PageShell";
 import { ADVERTISING_SOLUTIONS } from "@/data/advertisingSolutions";
 import {
   Tv,
@@ -72,7 +72,7 @@ export default function SolutionsPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="/media/Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
+              href="/docs/accelerate-media-rwanda-rate-card-2026.pdf"
               download="Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
               className="px-6 sm:px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 hover:text-white font-semibold rounded-xl border border-[#2B3A54] transition-colors text-sm flex items-center gap-2"
             >

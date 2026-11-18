@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import MediaLightbox from "@/components/MediaLightbox";
+import PageShell from "@/components/layout/PageShell";
+import MediaLightbox from "@/components/interactive/MediaLightbox";
 import { Camera, ArrowRight } from "lucide-react";
 import Link from "next/link";
 

@@ -1,4 +1,4 @@
-import { InquiryData } from "./types";
+import { InquiryData } from "@/types/lead";
 
 /**
  * Handles sending automated notification and acknowledgment emails.

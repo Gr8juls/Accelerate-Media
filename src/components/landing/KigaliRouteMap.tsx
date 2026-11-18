@@ -50,7 +50,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "55 mins",
     fleet: "60+ Active Buses",
     screens: "120+ Digital Displays",
-    image: "/media/hub-nyabugogo-aerial.jpg",
+    image: "/images/hubs/hub-nyabugogo-aerial.jpg",
     caption:
       "A key transport hub with strong connectivity across multiple routes.",
     targetSectors: [
@@ -76,7 +76,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "45 mins",
     fleet: "50+ Active Buses",
     screens: "100+ Digital Displays",
-    image: "/media/hub-nyarugenge-sign.jpg",
+    image: "/images/hubs/hub-nyarugenge-sign.jpg",
     caption:
       "Direct access to corporate headquarters, banking towers, government ministries, and central retail markets in downtown. High concentration of working professionals and commercial traders.",
     targetSectors: [
@@ -102,7 +102,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "40 mins",
     fleet: "45+ Active Buses",
     screens: "90+ Digital Displays",
-    image: "/media/hub-kimironko-buses.jpg",
+    image: "/images/hubs/hub-kimironko-buses.jpg",
     caption:
       "Home to premier commercial open-air markets and shopping complexes. High-frequency consumer traffic connecting residential neighborhoods to vital retail hubs.",
     targetSectors: [
@@ -128,7 +128,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "35 mins",
     fleet: "35+ Active Buses",
     screens: "70+ Digital Displays",
-    image: "/media/hub-kacyiru-cbd-night.jpg",
+    image: "/images/hubs/hub-kacyiru-cbd-night.jpg",
     caption:
       "Servicing ministerial staff, diplomats, international NGOs, and Rwanda Revenue Authority. Captures upper-middle-class civil servants and policy influencers traveling on major boulevards.",
     targetSectors: [
@@ -154,7 +154,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "35 mins",
     fleet: "32+ Active Buses",
     screens: "65+ Digital Displays",
-    image: "/media/hub-kimihurura-arena.jpg",
+    image: "/images/hubs/hub-kimihurura-arena.jpg",
     caption:
       "Direct transit corridor past Kigali Convention Centre (KCC), Heights, and upscale dining nodes. Premium exposure for tech brands, conferences, and high-purchasing-power audiences.",
     targetSectors: [
@@ -181,7 +181,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "50 mins",
     fleet: "30+ Active Buses",
     screens: "60+ Digital Displays",
-    image: "/media/hub-kanombe-yutong.jpg",
+    image: "/images/hubs/hub-kanombe-yutong.jpg",
     caption:
       "Direct corridor linking international passengers, airport personnel, Rwanda Military Hospital, and affluent residential Kanombe. High-dwell exposure along the eastern transit corridor.",
     targetSectors: [
@@ -207,7 +207,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "45 mins",
     fleet: "40+ Active Buses",
     screens: "80+ Digital Displays",
-    image: "/media/hub-kicukiro-depot.jpg",
+    image: "/images/hubs/hub-kicukiro-depot.jpg",
     caption:
       "A dynamic urban corridor connecting IPRC, major academic campuses, tech incubators, and high-density family residential communities.",
     targetSectors: [
@@ -233,7 +233,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "40 mins",
     fleet: "28+ Active Buses",
     screens: "55+ Digital Displays",
-    image: "/media/hub-gisozi-fleet.jpg",
+    image: "/images/hubs/hub-gisozi-fleet.jpg",
     caption:
       "Commercial link connecting northern districts, ULK (Independent University), and major furniture and construction material trade centers.",
     targetSectors: [
@@ -259,7 +259,7 @@ export const KIGALI_KEY_ROUTES: TransitRoute[] = [
     avgDwell: "35 mins",
     fleet: "25+ Active Buses",
     screens: "50+ Digital Displays",
-    image: "/media/hub-gacuriro-night-road.jpg",
+    image: "/images/hubs/hub-gacuriro-night-road.jpg",
     caption:
       "Exclusive upper-income residential corridor serving Vision City, Nyarutarama golf club vicinity, and high-net-worth households with strong purchasing power.",
     targetSectors: [
@@ -352,7 +352,7 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
             {/* ─── Route Network Map ─── */}
             <div className="w-full aspect-[990/576] relative my-auto rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FF004F]/40 shadow-[0_0_50px_rgba(255,0,79,0.25)] bg-[#070B16] select-none group">
               <Image
-                src="/media/kigali-neon-map-clean.webp"
+                src="/images/visualizer/kigali-neon-map-clean.webp"
                 alt="Transit Route Network"
                 fill
                 loading="lazy"

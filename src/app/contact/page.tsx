@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import ContactForm from "@/components/ContactForm";
+import PageShell from "@/components/layout/PageShell";
+import ContactForm from "@/components/common/ContactForm";
 import { COMPANY_PROFILE } from "@/data/companyData";
 import {
   MapPin,

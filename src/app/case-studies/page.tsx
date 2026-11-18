@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import CaseStudiesClient from "@/components/CaseStudiesClient";
+import PageShell from "@/components/layout/PageShell";
+import CaseStudiesClient from "@/components/interactive/CaseStudiesClient";
 import { ArrowRight, BarChart3 } from "lucide-react";
 import Link from "next/link";
 

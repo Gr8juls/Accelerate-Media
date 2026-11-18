@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { persistLead } from "@/lib/leads";
+import { persistLead } from "@/lib/leads/leadRepository";
 
 export async function POST(request: Request) {
   try {
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      downloadUrl: "/media/Accelerate_Media_Rwanda_Rate_Card_2026.pdf",
+      downloadUrl: "/docs/accelerate-media-rwanda-rate-card-2026.pdf",
       version: "2026-Q1-Official",
       message: "Media Kit unlocked. Direct download URL authorized."
     });

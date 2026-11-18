@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { persistLead } from "@/lib/leads";
+import { persistLead } from "@/lib/leads/leadRepository";
 
 export async function POST(request: Request) {
   try {

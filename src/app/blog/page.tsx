@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import BlogClient from "@/components/BlogClient";
+import PageShell from "@/components/layout/PageShell";
+import BlogClient from "@/components/interactive/BlogClient";
 import { BookOpen, ArrowRight } from "lucide-react";
 import Link from "next/link";
 

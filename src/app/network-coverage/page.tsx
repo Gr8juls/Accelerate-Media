@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import RwandaInteractiveMap from "@/components/RwandaInteractiveMap";
+import PageShell from "@/components/layout/PageShell";
+import RwandaInteractiveMap from "@/components/interactive/RwandaInteractiveMap";
 import { NETWORK_TOTALS } from "@/data/networkRoutes";
 
 export const metadata: Metadata = {

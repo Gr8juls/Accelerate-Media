@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { processInquiry } from "@/lib/leads/leadService";
-import { InquiryData } from "@/lib/leads/types";
+import { InquiryData } from "@/types/lead";
 
 export async function POST(request: Request) {
   try {
