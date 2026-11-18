@@ -154,9 +154,16 @@ const LandingNavbar = memo(function LandingNavbar() {
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >
-        {/* ─── Far-Left: Updated Folded 'A' Brand Logo + Vertical Divider (desktop) ─── */}
+        {/* ─── Far-Left: Clickable Updated Folded 'A' Brand Logo + Vertical Divider ─── */}
         <div className="flex items-center gap-2 sm:gap-5 shrink-0">
-          <BrandLogo size="xs" href="#" />
+          <BrandLogo
+            size="xs"
+            href="/"
+            onNavigateHome={() => {
+              setActiveLink("");
+              setMobileMenuOpen(false);
+            }}
+          />
           <span className="hidden lg:block h-8 w-px bg-white/40" />
         </div>
 

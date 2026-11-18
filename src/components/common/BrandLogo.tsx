@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useId } from "react";
 import Link from "next/link";
 
@@ -7,6 +9,7 @@ interface BrandLogoProps {
   showTagline?: boolean;
   variant?: "horizontal" | "stacked";
   href?: string | null;
+  onNavigateHome?: () => void;
 }
 
 /**
@@ -150,7 +153,22 @@ export default function BrandLogo({
   showTagline = false,
   variant = "horizontal",
   href = "/",
+  onNavigateHome,
 }: BrandLogoProps) {
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    onNavigateHome?.();
+    if (
+      href === "/" &&
+      typeof window !== "undefined" &&
+      window.location.pathname === "/"
+    ) {
+      e.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
   const headingStyle = {
     fontFamily: "Montserrat, var(--font-heading), sans-serif",
   };
@@ -224,8 +242,9 @@ export default function BrandLogo({
     return (
       <Link
         href={href}
+        onClick={handleHomeClick}
         aria-label="Accelerate Media Rwanda Home"
-        className="inline-flex items-center min-h-[40px] sm:min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF0055] rounded-lg"
+        className="inline-flex items-center min-h-[40px] sm:min-h-[44px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF0055] rounded-lg"
       >
         {content}
       </Link>
