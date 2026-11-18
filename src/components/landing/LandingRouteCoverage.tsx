@@ -153,11 +153,11 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
         {/* Background Kigali Dusk Express Bus + Convention Centre Skyline */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <Image
-            src="/images/routes/our-network-bus-banner.webp"
+            src="/images/routes/our-network-bus-banner-hd.webp"
             alt="Accelerate Media Rwanda branded express transit bus travelling along Kigali avenue with Kigali Convention Centre behind it"
             fill
             loading="lazy"
-            quality={84}
+            quality={95}
             sizes="100vw"
             className="object-cover object-[74%_42%] sm:object-[80%_46%] lg:object-right"
           />
