@@ -1,33 +1,15 @@
-import dynamic from "next/dynamic";
 import LandingNavbar from "@/components/landing/LandingNavbar";
 import LandingHero from "@/components/landing/LandingHero";
 import LandingWhyInBus from "@/components/landing/LandingWhyInBus";
+import LandingRouteCoverage from "@/components/landing/LandingRouteCoverage";
 import DeferredCreativeVisualizer from "@/components/landing/DeferredCreativeVisualizer";
-
-const LandingRouteCoverage = dynamic(
-  () => import("@/components/landing/LandingRouteCoverage")
-);
-const LandingBuiltForBrands = dynamic(
-  () => import("@/components/landing/LandingBuiltForBrands")
-);
-const LandingHowItWorks = dynamic(
-  () => import("@/components/landing/LandingHowItWorks")
-);
-const LandingCampaignExamples = dynamic(
-  () => import("@/components/landing/LandingCampaignExamples")
-);
-const LandingWhoWeWorkWith = dynamic(
-  () => import("@/components/landing/LandingWhoWeWorkWith")
-);
-const LandingGetOnBoard = dynamic(
-  () => import("@/components/landing/LandingGetOnBoard")
-);
-const LandingFooter = dynamic(
-  () => import("@/components/landing/LandingFooter")
-);
-const FloatingContactBar = dynamic(
-  () => import("@/components/landing/FloatingContactBar")
-);
+import LandingBuiltForBrands from "@/components/landing/LandingBuiltForBrands";
+import LandingHowItWorks from "@/components/landing/LandingHowItWorks";
+import LandingCampaignExamples from "@/components/landing/LandingCampaignExamples";
+import LandingWhoWeWorkWith from "@/components/landing/LandingWhoWeWorkWith";
+import LandingGetOnBoard from "@/components/landing/LandingGetOnBoard";
+import LandingFooter from "@/components/landing/LandingFooter";
+import DeferredFloatingBar from "@/components/landing/DeferredFloatingBar";
 
 export default function Phase1LandingPage() {
   return (
@@ -44,11 +26,11 @@ export default function Phase1LandingPage() {
         {/* ─── 1. Why In-Bus Advertising & Our Audience ────── */}
         <LandingWhyInBus />
 
-        {/* ─── 2. Interactive Creative Ad Visualizer (Viewport-Deferred) ─── */}
-        <DeferredCreativeVisualizer />
-
-        {/* ─── 3. Routes Across Kigali & Key Areas We Cover ── */}
+        {/* ─── 2. Our Network: Kigali Coverage & Key Destinations ── */}
         <LandingRouteCoverage />
+
+        {/* ─── 3. Interactive Campaign Visualiser (Viewport-Deferred) ─── */}
+        <DeferredCreativeVisualizer />
 
         {/* ─── 4. Built For Brands (7 Sectors) ─────────────── */}
         <LandingBuiltForBrands />
@@ -70,8 +52,8 @@ export default function Phase1LandingPage() {
       {/* Footer */}
       <LandingFooter />
 
-      {/* Sticky Floating Bottom Contact Bar */}
-      <FloatingContactBar />
+      {/* Sticky Floating Bottom Contact Bar (scroll-activated chunk) */}
+      <DeferredFloatingBar />
     </div>
   );
 }

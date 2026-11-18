@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { BLOG_POSTS, BlogPost } from "@/data/blogInsights";
 import { Clock, User, ArrowRight, Search, CheckCircle2, X } from "lucide-react";
 
@@ -45,7 +46,7 @@ function BlogClient() {
       {/* Controls Bar: Category Pills + Search */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+        <div className="flex flex-wrap md:flex-nowrap items-center gap-2 md:overflow-x-auto pb-1 md:pb-0 scrollbar-none">
           {CATEGORIES.map((cat) => (
             <button
               type="button"
@@ -179,15 +180,17 @@ function BlogClient() {
         </div>
       )}
 
-      {/* Full Article Reading Modal */}
-      {activeArticle && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeArticle.title}
-          onClick={() => setActiveArticle(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 animate-fadeIn"
-        >
+      {/* Full Article Reading Modal (Portaled to document.body) */}
+      {activeArticle &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeArticle.title}
+            onClick={() => setActiveArticle(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 animate-fadeIn"
+          >
           <div
             className="relative w-full max-w-3xl max-h-[90dvh] flex flex-col bg-[#0D1424] border border-[#2B3A54] rounded-2xl shadow-2xl overflow-hidden text-slate-200"
             onClick={(e) => e.stopPropagation()}
@@ -264,7 +267,8 @@ function BlogClient() {
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

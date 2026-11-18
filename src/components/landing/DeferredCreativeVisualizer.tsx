@@ -19,7 +19,7 @@ export default function DeferredCreativeVisualizer() {
           observer.disconnect();
         }
       },
-      { rootMargin: "700px 0px" },
+      { rootMargin: "450px 0px" },
     );
 
     observer.observe(section);

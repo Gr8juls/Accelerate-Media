@@ -238,7 +238,7 @@ function RoiCalculator() {
         {/* 2-Column Calculator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-8">
           {/* Left Column: Interactive Controls */}
-          <div className="lg:col-span-6 space-y-8">
+          <div className="lg:col-span-6 min-w-0 space-y-8">
             {/* Control 1: Fleet Size */}
             <div className="space-y-3">
               <div className="flex flex-wrap justify-between items-center gap-2">
@@ -393,7 +393,7 @@ function RoiCalculator() {
           </div>
 
           {/* Right Column: Output Summary & Financial Projection */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 min-w-0 space-y-6">
             <div className="rounded-2xl bg-[#090D18] border border-[#232F46] p-4 sm:p-8 space-y-6 relative overflow-hidden shadow-xl">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E273D] pb-4">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">

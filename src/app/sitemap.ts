@@ -1,6 +1,4 @@
 import { MetadataRoute } from 'next';
-import { BLOG_POSTS } from '@/data/blogInsights';
-import { CASE_STUDIES } from '@/data/caseStudies';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://acceleratemedia.rw';

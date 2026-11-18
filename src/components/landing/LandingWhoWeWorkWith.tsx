@@ -44,7 +44,7 @@ const PARTNERS = [
 
 const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
   return (
-    <section id="who-we-work-with" className="py-16 sm:py-24 bg-white text-slate-950 border-y border-slate-200/80 relative overflow-hidden">
+    <section id="who-we-work-with" className="py-12 sm:py-20 lg:py-24 bg-white text-slate-950 border-y border-slate-200/80 relative overflow-hidden">
       {/* Ambient Glow */}
       <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.05)_0%,transparent_70%)] pointer-events-none" />
 

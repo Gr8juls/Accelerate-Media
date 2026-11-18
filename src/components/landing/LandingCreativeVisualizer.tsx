@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useRef, useCallback, useEffect, useMemo } from "react";
-import { createPortal } from "react-dom";
+import React, { useState, useRef, useCallback, useEffect, useMemo, memo } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
   Upload,
@@ -15,10 +15,12 @@ import {
   VolumeX,
   FileText,
   CheckCircle2,
-  Copy,
-  Check,
   Film,
 } from "lucide-react";
+
+const VisualizerSpecsModal = dynamic(() => import("./VisualizerSpecsModal"), {
+  ssr: false,
+});
 
 /* ─── Generic campaign style templates ─── */
 interface Style {
@@ -82,6 +84,57 @@ const TABS: { id: Tab; label: string; icon: React.ComponentType<{ className?: st
   { id: "upload", label: "Upload", icon: Upload },
 ];
 
+interface StyleOptionButtonProps {
+  styleItem: Style;
+  isSelected: boolean;
+  onSelect: (styleItem: Style) => void;
+}
+
+const StyleOptionButton = memo(function StyleOptionButton({
+  styleItem,
+  isSelected,
+  onSelect,
+}: StyleOptionButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(styleItem)}
+      className={`w-full text-left px-3.5 sm:px-4 py-3 min-h-[48px] rounded-2xl border transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 ${
+        isSelected
+          ? "bg-white/10 border-white/35 shadow-[0_8px_20px_-4px_rgba(0,0,0,0.5)]"
+          : "bg-white/[0.03] border-white/10 hover:bg-white/[0.07] hover:border-white/20 shadow-sm"
+      }`}
+    >
+      <span
+        className="w-3.5 h-3.5 rounded-full shrink-0"
+        style={{ backgroundColor: styleItem.accent }}
+      />
+      <div className="flex-1 min-w-0">
+        <div
+          className="text-xs font-black uppercase text-white truncate"
+          style={{ fontFamily: "Montserrat, sans-serif" }}
+        >
+          {styleItem.label}
+        </div>
+        <div className="text-[10px] text-slate-400 font-medium">{styleItem.tag}</div>
+      </div>
+      <span
+        className="w-4 h-4 rounded-full border flex items-center justify-center shrink-0"
+        style={{
+          borderColor: isSelected ? styleItem.accent : "rgba(255,255,255,0.3)",
+        }}
+      >
+        {isSelected && (
+          <span
+            className="w-2 h-2 rounded-full"
+            style={{ backgroundColor: styleItem.accent }}
+          />
+        )}
+      </span>
+    </button>
+  );
+});
+
 export default function LandingCreativeVisualizer() {
   const [activeStyle, setActiveStyle]   = useState<Style>(STYLES[0]);
   const [tab, setTab]                   = useState<Tab>("styles");
@@ -89,8 +142,8 @@ export default function LandingCreativeVisualizer() {
   const [isDragging, setIsDragging]     = useState(false);
   const [isAudioMuted, setIsAudioMuted]   = useState(true);
   const [showSpecsModal, setShowSpecsModal] = useState(false);
-  const [copiedSpecs, setCopiedSpecs]     = useState(false);
   const [isGeneratingMockup, setIsGeneratingMockup] = useState(false);
+  const [isSectionInView, setIsSectionInView] = useState(true);
 
   const [brandName, setBrandName] = useState("");
   const [headline, setHeadline]   = useState("");
@@ -99,6 +152,7 @@ export default function LandingCreativeVisualizer() {
   const sectionRef = useRef<HTMLElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const uploadedVideoRef = useRef<HTMLVideoElement>(null);
   const prevUrlRef = useRef<string | null>(null);
 
   const clearUploadedMedia = useCallback(() => {
@@ -109,6 +163,11 @@ export default function LandingCreativeVisualizer() {
     setUploadedMedia(null);
   }, []);
 
+  const handleSelectStyle = useCallback((styleItem: Style) => {
+    setActiveStyle(styleItem);
+    clearUploadedMedia();
+  }, [clearUploadedMedia]);
+
   useEffect(() => {
     return () => {
       if (prevUrlRef.current) {
@@ -117,34 +176,44 @@ export default function LandingCreativeVisualizer() {
     };
   }, []);
 
-  // Pause background video playback when scrolled outside viewport & support ESC for modal
+  // Sync main and uploaded video playback with viewport visibility and tab focus
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const vid = videoRef.current;
-        if (!vid) return;
-        if (entry.isIntersecting) {
+    const syncPlayback = (visible: boolean) => {
+      const shouldPlay = visible && !document.hidden;
+      for (const vid of [videoRef.current, uploadedVideoRef.current]) {
+        if (!vid) continue;
+        if (shouldPlay) {
           vid.play().catch(() => {});
         } else {
           vid.pause();
         }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!showSpecsModal) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowSpecsModal(false);
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [showSpecsModal]);
+
+    const el = sectionRef.current;
+    let inView = true;
+
+    let observer: IntersectionObserver | null = null;
+    if (el && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          setIsSectionInView(inView);
+          syncPlayback(inView);
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(el);
+    }
+
+    const onVisibility = () => syncPlayback(inView);
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [tab, uploadedMedia]);
 
   const processFile = useCallback((file: File) => {
     const isVideo = file.type.startsWith("video/");
@@ -316,27 +385,13 @@ export default function LandingCreativeVisualizer() {
     }
   }, [activeBrandName, dispAccent, dispBottom, dispTop, isUpload, showCustomOverlay, uploadedMedia]);
 
-  const copySpecsToClipboard = useCallback(() => {
-    const text = `ACCELERATE MEDIA — IN-BUS TRANSIT AD SPECS:
-• Resolution: 1920 × 1080 (16:9 Full HD)
-• Video Format: MP4 (H.264), 30 fps
-• Image Format: JPEG / PNG (72–150 DPI)
-• Durations: 10s or 15s commercial loops
-• Audio: Stereo, 48 kHz, Normalized to -14 LUFS
-• Over-The-Air Turnaround: 24 to 48 Hours
-• Contact: +250 796 883 398 | info@acceleratemedia.rw`;
-    navigator.clipboard.writeText(text);
-    setCopiedSpecs(true);
-    setTimeout(() => setCopiedSpecs(false), 2500);
-  }, []);
-
   return (
-    <section ref={sectionRef} id="creative-visualizer" className="py-20 sm:py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden">
+    <section ref={sectionRef} id="creative-visualizer" className="py-12 sm:py-20 lg:py-24 bg-[#0A0A0A] relative overflow-hidden">
 
       {/* Ambient background glow — radial gradient needs no blur filter */}
       <div className="absolute top-1/4 left-1/3 -translate-x-1/2 w-[850px] h-[520px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.11)_0%,transparent_70%)] pointer-events-none" />
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-10 sm:space-y-12">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-8 sm:space-y-12">
 
         {/* ─── Section Header ─── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
@@ -379,7 +434,10 @@ export default function LandingCreativeVisualizer() {
                   : "border-white/12"
               }`}
               onDrop={onDrop}
-              onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                if (!isDragging) setIsDragging(true);
+              }}
               onDragLeave={() => setIsDragging(false)}
             >
 
@@ -397,7 +455,7 @@ export default function LandingCreativeVisualizer() {
                     src="/images/visualizer/bus-interior-your-brand-clean.jpg"
                     alt="Inside Kigali municipal bus — overhead digital screen view"
                     fill
-                    loading="eager"
+                    loading="lazy"
                     quality={85}
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover object-center pointer-events-none"
@@ -454,8 +512,8 @@ export default function LandingCreativeVisualizer() {
                               playsInline
                               className="w-full h-full object-cover"
                             />
-                            <div className="absolute bottom-1 left-1.5 z-30 flex items-center gap-1 bg-black/70 px-1.5 py-0.5 rounded text-[7px] font-mono text-white">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+                            <div className="absolute bottom-1 left-1.5 z-30 flex items-center gap-1 bg-black/75 px-1.5 py-0.5 rounded text-[7px] font-mono text-white">
+                              <span className={`w-1.5 h-1.5 rounded-full bg-emerald-400 ${isSectionInView ? "animate-pulse" : ""}`} />
                               <span>VIDEO • 1080p</span>
                             </div>
                             <button
@@ -494,7 +552,7 @@ export default function LandingCreativeVisualizer() {
                           /* ── MODE C: CUSTOM TYPED OR STYLED TEMPLATE ── */
                           <div className="relative w-full h-full bg-[#070709] flex flex-col items-center justify-center overflow-hidden">
                             <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse 90% 70% at 50% 60%, ${dispAccent}55 0%, #1a0208 60%, #050507 100%)` }} />
-                            <div className="absolute w-[160%] h-[35%] bottom-[12%] -left-[30%] pointer-events-none blur-[0.5px]" style={{ background: `radial-gradient(ellipse 100% 60% at 50% 50%, ${dispAccent}99 0%, transparent 70%)`, transform: "rotate(-4deg)" }} />
+                            <div className="absolute w-[160%] h-[35%] bottom-[12%] -left-[30%] pointer-events-none" style={{ background: `radial-gradient(ellipse 100% 60% at 50% 50%, ${dispAccent}99 0%, transparent 70%)`, transform: "rotate(-4deg)" }} />
                             <div className="absolute w-[140%] h-[1px] bottom-[28%] -left-[20%] pointer-events-none" style={{ background: `linear-gradient(90deg, transparent 10%, ${dispAccent} 50%, transparent 90%)`, boxShadow: `0 0 10px ${dispAccent}`, transform: "rotate(-3deg)" }} />
                             <div className="relative z-10 text-center px-2 space-y-0.5">
                               <div className="text-white font-black uppercase tracking-tight truncate max-w-full" style={{ fontFamily: "Montserrat, sans-serif", fontSize: "clamp(7px, 1.9vw, 19px)", lineHeight: 1.05, textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>
@@ -626,51 +684,14 @@ export default function LandingCreativeVisualizer() {
                 <div className="text-[10px] font-black text-slate-400 uppercase tracking-wider">
                   Select a template:
                 </div>
-                {STYLES.map((s) => {
-                  const isSelected = activeStyle.id === s.id && !uploadedMedia;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveStyle(s);
-                        clearUploadedMedia();
-                      }}
-                      className={`w-full text-left px-3.5 sm:px-4 py-3 min-h-[48px] rounded-2xl border transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 cursor-pointer flex items-center gap-3 ${
-                        isSelected
-                          ? "bg-white/10 border-white/35 shadow-[0_8px_20px_-4px_rgba(0,0,0,0.5)]"
-                          : "bg-white/[0.03] border-white/10 hover:bg-white/[0.07] hover:border-white/20 shadow-sm"
-                      }`}
-                    >
-                      <span
-                        className="w-3.5 h-3.5 rounded-full shrink-0"
-                        style={{ backgroundColor: s.accent }}
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div
-                          className="text-xs font-black uppercase text-white truncate"
-                          style={{ fontFamily: "Montserrat, sans-serif" }}
-                        >
-                          {s.label}
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-medium">{s.tag}</div>
-                      </div>
-                      <span
-                        className="w-4 h-4 rounded-full border flex items-center justify-center shrink-0"
-                        style={{
-                          borderColor: isSelected ? s.accent : "rgba(255,255,255,0.3)",
-                        }}
-                      >
-                        {isSelected && (
-                          <span
-                            className="w-2 h-2 rounded-full"
-                            style={{ backgroundColor: s.accent }}
-                          />
-                        )}
-                      </span>
-                    </button>
-                  );
-                })}
+                {STYLES.map((s) => (
+                  <StyleOptionButton
+                    key={s.id}
+                    styleItem={s}
+                    isSelected={activeStyle.id === s.id && !uploadedMedia}
+                    onSelect={handleSelectStyle}
+                  />
+                ))}
               </div>
             )}
 
@@ -771,7 +792,10 @@ export default function LandingCreativeVisualizer() {
                     isDragging ? "border-[#FF004F] bg-[#FF004F]/10" : "border-white/20"
                   }`}
                   onDrop={onDrop}
-                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (!isDragging) setIsDragging(true);
+                  }}
                   onDragLeave={() => setIsDragging(false)}
                 >
                   {uploadedMedia ? (
@@ -779,6 +803,7 @@ export default function LandingCreativeVisualizer() {
                       <div className="relative aspect-video w-full rounded-xl overflow-hidden border border-white/20 bg-black shadow-lg group">
                         {uploadedMedia.isVideo ? (
                           <video
+                            ref={uploadedVideoRef}
                             src={uploadedMedia.url}
                             className="w-full h-full object-cover"
                             muted
@@ -876,99 +901,13 @@ export default function LandingCreativeVisualizer() {
         </div>
       </div>
 
-      {/* ─── Creative Delivery Specs Modal (Portaled to document.body to escape section containment) ─── */}
-      {showSpecsModal &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Transit Creative Guidelines and Specs"
-            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-black/85"
-            onClick={() => setShowSpecsModal(false)}
-          >
-            <div
-              className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-[2.5rem] bg-[#0A0F1E] border border-white/20 p-5 sm:p-8 shadow-2xl space-y-5 sm:space-y-6"
-              onClick={(e) => e.stopPropagation()}
-            >
-              
-              <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <FileText className="w-5 h-5 text-[#FF004F] shrink-0" />
-                  <h3 className="text-base sm:text-xl font-black text-white uppercase truncate" style={{ fontFamily: "Montserrat, sans-serif" }}>
-                    Transit Creative Guidelines &amp; Specs
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowSpecsModal(false)}
-                  aria-label="Close technical specifications"
-                  className="w-10 h-10 min-h-[40px] min-w-[40px] rounded-full bg-white/10 hover:bg-[#FF004F] flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                  <div className="font-black uppercase text-[11px] text-[#FF004F]">Video Specifications</div>
-                  <div className="text-slate-300">• Resolution: 1920 × 1080 (16:9 FHD)</div>
-                  <div className="text-slate-300">• Format: MP4 (H.264 / AVC)</div>
-                  <div className="text-slate-300">• Frame Rate: 30 fps (progressive)</div>
-                  <div className="text-slate-300">• Bitrate: 8,000–12,000 kbps</div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                  <div className="font-black uppercase text-[11px] text-[#FF004F]">Still Image Specifications</div>
-                  <div className="text-slate-300">• Resolution: 1920 × 1080 px</div>
-                  <div className="text-slate-300">• Format: JPEG / PNG (24-bit RGB)</div>
-                  <div className="text-slate-300">• Max File Size: 15 MB</div>
-                  <div className="text-slate-300">• Color Profile: sRGB</div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                  <div className="font-black uppercase text-[11px] text-[#FF004F]">Audio Delivery</div>
-                  <div className="text-slate-300">• Format: Stereo AAC 48 kHz / 320 kbps</div>
-                  <div className="text-slate-300">• Target Loudness: -14 LUFS (broadcast)</div>
-                  <div className="text-slate-300">• Max Peak: -1 dBFS</div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 space-y-1.5">
-                  <div className="font-black uppercase text-[11px] text-[#FF004F]">Broadcast &amp; Turnaround</div>
-                  <div className="text-slate-300">• Slot Durations: 10s, 15s or 30s loop</div>
-                  <div className="text-slate-300">• OTA Turnaround: 24 to 48 hours</div>
-                  <div className="text-slate-300">• Emergency Mid-Flight Swap: Under 2h</div>
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="text-slate-400">Need creative adaptation from TV/Social to Transit?</span>
-                <span className="text-white font-bold">In-House Studio Support Available</span>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={copySpecsToClipboard}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-white/10 hover:bg-white text-white hover:text-black font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
-                >
-                  {copiedSpecs ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedSpecs ? "Copied to Clipboard!" : "Copy Spec Sheet"}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowSpecsModal(false)}
-                  className="px-6 py-2.5 min-h-[44px] rounded-full bg-[#FF004F] hover:bg-[#d00040] text-white font-black text-xs uppercase tracking-wider cursor-pointer transition-colors"
-                >
-                  Done
-                </button>
-              </div>
-
-            </div>
-          </div>,
-          document.body
-        )}
+      {/* ─── Creative Delivery Specs Modal (Lazy chunk, portaled to document.body) ─── */}
+      {showSpecsModal && (
+        <VisualizerSpecsModal
+          isOpen={showSpecsModal}
+          onClose={() => setShowSpecsModal(false)}
+        />
+      )}
 
     </section>
   );

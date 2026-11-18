@@ -73,11 +73,10 @@ const LandingHero = memo(function LandingHero() {
       {/* ─── Full-Bleed Bus Interior Background with Overhead Accelerate Media Screen & Commuters ─── */}
       <div className="absolute inset-x-0 top-8 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
         <Image
-          src="/images/hero/hero-bus-3line-logo-hd.webp"
+          src="/images/hero/hero-bus-brand-hd.webp"
           alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Accelerate Media and Your Brand On The Move Every Journey Every Day"
           fill
-          priority
-          fetchPriority="high"
+          preload
           quality={90}
           sizes="100vw"
           className="object-cover object-[54%_38%] sm:object-[52%_36%]"
@@ -104,7 +103,7 @@ const LandingHero = memo(function LandingHero() {
 
       {/* ─── Upper/Middle Left Hero Typography & Actions ─── */}
       <div className="relative z-10 w-full max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-14 sm:pt-24 lg:pt-32 xl:pt-36 pb-6 sm:pb-14 lg:pb-24">
-        <div className="max-w-[54%] sm:max-w-[50%] lg:max-w-[540px] xl:max-w-[600px]">
+        <div className="max-w-[56%] min-[380px]:max-w-[54%] sm:max-w-[50%] lg:max-w-[540px] xl:max-w-[600px]">
           {/* 1. Eyebrow Banner: RWANDA'S [FIRST] */}
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-3.5 mb-1.5 sm:mb-3">
             <span
@@ -126,7 +125,7 @@ const LandingHero = memo(function LandingHero() {
           {/* 2. Main Headline: IN-BUS DIGITAL / ADVERTISING / NETWORK. */}
           <div>
             <h1
-              className="text-[clamp(15.5px,4.9vw,21px)] sm:text-4xl lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
+              className="text-[clamp(15px,4.6vw,21px)] sm:text-4xl lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span className="text-white block whitespace-nowrap">IN-BUS DIGITAL</span>
@@ -140,7 +139,7 @@ const LandingHero = memo(function LandingHero() {
 
           {/* 3. Sentence-case Tagline: Every journey is an opportunity. */}
           <p
-            className="text-[9.5px] min-[375px]:text-[10px] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] whitespace-nowrap"
+            className="text-[clamp(9.5px,2.85vw,11px)] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:whitespace-nowrap"
             style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
           >
             Every journey is an opportunity.
@@ -166,7 +165,7 @@ const LandingHero = memo(function LandingHero() {
           {HERO_STATS.map(({ icon: Icon, value, label }) => (
             <div
               key={value}
-              className="flex flex-col items-center justify-center text-center px-1 sm:px-6"
+              className="flex flex-col items-center justify-start text-center px-1 sm:px-6 pt-0.5"
             >
               <Icon className="w-4 h-4 sm:w-9 sm:h-9 text-[#E60050] mb-0.5 sm:mb-1.5 shrink-0" />
               <div

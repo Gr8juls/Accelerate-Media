@@ -60,9 +60,20 @@ h1, h2, h3, h4, h5, h6 {
   background: #FF004F;
 }
 
-/* ─── Performance: smooth native momentum scrolling ─── */
-body {
-  -webkit-overflow-scrolling: touch;
+/* ─── Performance: GPU-composited modal & overlay fade-in ─── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* ─── Performance: skip layout/paint of below-fold sections until approached ─── */
@@ -83,7 +94,8 @@ footer {
   .animate-ping,
   .animate-pulse,
   .animate-spin,
-  .animate-bounce {
+  .animate-bounce,
+  .animate-fadeIn {
     animation: none !important;
   }
   * {

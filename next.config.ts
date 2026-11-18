@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
       },
       {
         // Media video: 30-day cache with partial-content range support
-        source: "/media/:path(.*\\.mp4$)",
+        source: "/videos/:path(.*\\.(?:mp4|webm)$)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=2592000" },
           { key: "Accept-Ranges", value: "bytes" },

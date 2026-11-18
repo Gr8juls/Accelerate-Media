@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef, memo } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { Menu, X, ArrowRight } from "lucide-react";
+import BrandLogo from "@/components/common/BrandLogo";
 
 /** Official WhatsApp brand icon (SVG path) */
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -98,18 +97,18 @@ const LandingNavbar = memo(function LandingNavbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full select-none">
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
-      <div className="w-full bg-white text-black border-b border-slate-200/80 px-2.5 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="w-full bg-white text-black border-b border-slate-200/80 px-2 min-[360px]:px-3 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-1.5 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-2 min-w-0">
-          <PinIcon className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] text-black shrink-0" />
+          <PinIcon className="w-3 h-3 min-[360px]:w-3.5 min-[360px]:h-3.5 sm:w-[18px] sm:h-[18px] text-black shrink-0" />
           <span
-            className="truncate text-[10px] sm:text-[13px] font-bold text-[#E60050] tracking-tight"
+            className="truncate text-[9px] min-[360px]:text-[10px] sm:text-[13px] font-bold text-[#E60050] tracking-tight"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda
           </span>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-4 shrink-0">
           <span className="h-3.5 sm:h-5 w-px bg-slate-300 shrink-0" />
 
           <a
@@ -120,7 +119,7 @@ const LandingNavbar = memo(function LandingNavbar() {
             title="WhatsApp"
             className="text-[#25D366] hover:opacity-85 transition-[transform,opacity] duration-200 hover:scale-110"
           >
-            <WhatsAppIcon className="w-4 h-4 sm:w-[21px] sm:h-[21px]" />
+            <WhatsAppIcon className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 sm:w-[21px] sm:h-[21px]" />
           </a>
 
           <a
@@ -131,7 +130,7 @@ const LandingNavbar = memo(function LandingNavbar() {
             title="Instagram"
             className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-200 hover:scale-110"
           >
-            <InstagramIcon className="w-4 h-4 sm:w-[20px] sm:h-[20px]" />
+            <InstagramIcon className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 sm:w-[20px] sm:h-[20px]" />
           </a>
 
           <a
@@ -142,7 +141,7 @@ const LandingNavbar = memo(function LandingNavbar() {
             title="LinkedIn"
             className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-200 hover:scale-110"
           >
-            <LinkedInIcon className="w-4 h-4 sm:w-[20px] sm:h-[20px]" />
+            <LinkedInIcon className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 sm:w-[20px] sm:h-[20px]" />
           </a>
         </div>
       </div>
@@ -151,28 +150,14 @@ const LandingNavbar = memo(function LandingNavbar() {
       <div
         className={`w-full px-2.5 sm:px-5 lg:px-6 xl:px-8 h-12 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
-            ? "bg-[#0A0A0A]/94 backdrop-blur-md border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+            ? "bg-[#0A0A0A]/96 backdrop-blur-sm border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >
-        {/* ─── Far-Left: Pink 'a' Ribbon Symbol + Vertical Divider ─── */}
-        <div className="flex items-center gap-2.5 sm:gap-5 shrink-0">
-          <Link
-            href="#"
-            aria-label="Accelerate Media Home"
-            className="inline-flex items-center transition-transform duration-200 hover:scale-105 focus:outline-none"
-          >
-            <Image
-              src="/images/brand/accelerate-symbol.png"
-              alt="Accelerate Media"
-              width={48}
-              height={48}
-              priority
-              className="h-7 sm:h-11 w-auto object-contain select-none drop-shadow-[0_2px_12px_rgba(230,0,80,0.45)]"
-              draggable={false}
-            />
-          </Link>
-          <span className="h-5 sm:h-7 w-px bg-white/40" />
+        {/* ─── Far-Left: Updated Folded 'A' Brand Logo + Vertical Divider (desktop) ─── */}
+        <div className="flex items-center gap-2 sm:gap-5 shrink-0">
+          <BrandLogo size="xs" href="#" />
+          <span className="hidden lg:block h-8 w-px bg-white/40" />
         </div>
 
         {/* ─── Center: Nav Links ─── */}
@@ -233,7 +218,7 @@ const LandingNavbar = memo(function LandingNavbar() {
 
       {/* ─── Mobile Dropdown Drawer ─── */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#080B14]/98 backdrop-blur-md px-4 pb-6 pt-4 space-y-2 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/10 bg-[#080B14]/98 backdrop-blur-sm px-4 pb-6 pt-4 space-y-2 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => {
               const isActive = activeLink === link.href;

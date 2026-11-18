@@ -1,9 +1,14 @@
 "use client";
 
 import React, { useState, useMemo, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { CASE_STUDIES, CaseStudy } from "@/data/caseStudies";
-import CaseStudyModal from "@/components/interactive/CaseStudyModal";
 import { ArrowRight, Quote } from "lucide-react";
+
+const CaseStudyModal = dynamic(
+  () => import("@/components/interactive/CaseStudyModal"),
+  { ssr: false }
+);
 
 const INDUSTRIES = [
   "All",

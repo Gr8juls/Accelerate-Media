@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { CaseStudy } from "@/data/caseStudies";
 import {
   X,
@@ -27,9 +28,9 @@ function CaseStudyModal({ study, onClose, onRequestProposal }: CaseStudyModalPro
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [study, onClose]);
 
-  if (!study) return null;
+  if (!study || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -186,7 +187,8 @@ function CaseStudyModal({ study, onClose, onRequestProposal }: CaseStudyModalPro
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

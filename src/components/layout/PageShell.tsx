@@ -34,6 +34,7 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
       <Footer onRequestProposal={handleOpen} />
       {leadModalOpen && (
         <LeadModal
+          key={modalMode}
           isOpen={leadModalOpen}
           initialMode={modalMode}
           onClose={handleClose}

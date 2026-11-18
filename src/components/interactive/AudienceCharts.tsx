@@ -63,7 +63,7 @@ function AudienceCharts() {
       {/* Main Analytics Visualizations Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Peak Viewing Times Commuter Curve Chart (7 Cols) */}
-        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
+        <div className="lg:col-span-7 min-w-0 p-4 sm:p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-[11px] font-bold uppercase tracking-wider mb-1">
@@ -113,10 +113,10 @@ function AudienceCharts() {
                     {/* Bar */}
                     <div
                       style={{ height: `${time.passengersIndex}%` }}
-                      className={`w-full max-w-[28px] rounded-t transition-colors duration-300 ${
+                      className={`w-full max-w-[28px] rounded-t transition-opacity duration-200 group-hover:opacity-85 ${
                         isPeak
-                          ? "bg-gradient-to-t from-[#B80039] to-[#FF004F] group-hover:brightness-125 shadow-sm shadow-[#FF004F]/40"
-                          : "bg-[#1E2C44] group-hover:bg-[#2F4468]"
+                          ? "bg-gradient-to-t from-[#B80039] to-[#FF004F] shadow-sm shadow-[#FF004F]/40"
+                          : "bg-[#1E2C44]"
                       }`}
                     />
                     <span className="text-[10px] font-mono text-slate-400 group-hover:text-white">
@@ -160,7 +160,7 @@ function AudienceCharts() {
         </div>
 
         {/* Right: Demographics Interactive Visualizer (5 Cols) */}
-        <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
+        <div className="lg:col-span-5 min-w-0 p-4 sm:p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h4 className="text-lg font-bold text-white font-heading">
               Audience Demographics

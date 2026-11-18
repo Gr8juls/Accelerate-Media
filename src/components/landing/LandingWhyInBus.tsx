@@ -159,7 +159,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
       {/* ════════════════════════════════════════════════════════════════════
           BAND 1: WHY IN-BUS ADVERTISING — Dark Showcase & 3 Slanted Cards
       ════════════════════════════════════════════════════════════════════ */}
-      <section className="relative pt-14 sm:pt-20 pb-16 sm:pb-24 bg-[#070509] text-white overflow-hidden">
+      <section className="relative pt-12 sm:pt-20 pb-12 sm:pb-24 bg-[#070509] text-white overflow-hidden">
         {/* Ambient Hot-Pink Lighting */}
         <div
           className="absolute -top-24 right-1/4 w-[680px] h-[520px] pointer-events-none"
@@ -176,7 +176,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           }}
         />
 
-        {/* Sweeping Hot-Pink Neon Wave Ribbons across the bottom/right */}
+        {/* Sweeping Hot-Pink Neon Wave Ribbons across the bottom/right (layered stroke glow avoids expensive SVG feGaussianBlur filter) */}
         <svg
           viewBox="0 0 1440 240"
           fill="none"
@@ -197,13 +197,6 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               <stop offset="45%" stopColor="#FF0055" stopOpacity="0.6" />
               <stop offset="100%" stopColor="#FF5599" stopOpacity="0.9" />
             </linearGradient>
-            <filter id="neonWaveGlow" x="-10%" y="-40%" width="120%" height="180%">
-              <feGaussianBlur stdDeviation="8" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
           </defs>
           <path
             d="M0,190 C280,145 520,210 820,175 C1090,144 1280,78 1440,32 L1440,240 L0,240 Z"
@@ -212,8 +205,13 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           <path
             d="M-40,186 C260,148 510,214 820,174 C1090,139 1275,72 1460,24"
             stroke="url(#whyWaveGrad1)"
+            strokeWidth="12"
+            strokeOpacity="0.25"
+          />
+          <path
+            d="M-40,186 C260,148 510,214 820,174 C1090,139 1275,72 1460,24"
+            stroke="url(#whyWaveGrad1)"
             strokeWidth="4"
-            filter="url(#neonWaveGlow)"
           />
           <path
             d="M-40,208 C310,175 560,224 890,185 C1150,154 1310,98 1460,64"
@@ -223,9 +221,9 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
         </svg>
 
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 xl:gap-12 items-center">
             {/* Left Copy & CTA */}
-            <div className="lg:col-span-5 space-y-5">
+            <div className="lg:col-span-5 space-y-4 sm:space-y-5">
               <div
                 className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.08em]"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -234,7 +232,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               </div>
 
               <h2
-                className="text-2xl min-[375px]:text-3xl sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem] 2xl:text-[3.1rem] font-black uppercase leading-[1.03] tracking-tight"
+                className="text-[clamp(1.5rem,6.4vw,2.25rem)] sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem] 2xl:text-[3.1rem] font-black uppercase leading-[1.03] tracking-tight"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <span className="text-white block">A HIGH-IMPACT</span>
@@ -271,8 +269,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         alt="Commuter holding KIGALI10 10% off promotional code card inside a Kigali bus"
                         fill
                         loading="lazy"
-                        unoptimized
-                        sizes="(max-width: 768px) 32vw, 260px"
+                        quality={85}
+                        sizes="(max-width: 768px) 32vw, 240px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
@@ -288,8 +286,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         alt="Smartphone displaying Scan and Win QR code promo offer inside a Kigali bus"
                         fill
                         loading="lazy"
-                        unoptimized
-                        sizes="(max-width: 768px) 40vw, 340px"
+                        quality={85}
+                        sizes="(max-width: 768px) 40vw, 310px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
@@ -305,8 +303,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         alt="Smiling Kigali commuter engaging with an in-bus offer on his smartphone"
                         fill
                         loading="lazy"
-                        unoptimized
-                        sizes="(max-width: 768px) 34vw, 280px"
+                        quality={85}
+                        sizes="(max-width: 768px) 34vw, 260px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
@@ -321,15 +319,15 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
       {/* ════════════════════════════════════════════════════════════════════
           BAND 2: CRISP WHITE 5-COLUMN FEATURE STRIP
       ════════════════════════════════════════════════════════════════════ */}
-      <section className="relative bg-white text-slate-950 py-10 sm:py-12 border-y border-slate-200/90">
+      <section className="relative bg-white text-slate-950 py-8 sm:py-12 border-y border-slate-200/90">
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:gap-y-8 lg:gap-y-0 lg:divide-x lg:divide-slate-300/80">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:gap-y-6 lg:gap-y-0 lg:divide-x lg:divide-slate-300/80">
             {PILLAR_FEATURES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="flex flex-col items-center text-center px-4 sm:px-6 py-5 sm:py-2 group"
+                className="flex flex-col items-center text-center px-4 sm:px-6 py-4 sm:py-2 group"
               >
-                <Icon className="w-8 h-8 sm:w-9 sm:h-9 text-[#FF0055] mb-3 shrink-0 group-hover:scale-110 transition-transform duration-200" />
+                <Icon className="w-7 h-7 sm:w-9 sm:h-9 text-[#FF0055] mb-2.5 sm:mb-3 shrink-0 group-hover:scale-110 transition-transform duration-200" />
                 <h3
                   className="text-sm sm:text-[15px] font-extrabold text-slate-950 leading-snug mb-1.5"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -353,7 +351,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
       ════════════════════════════════════════════════════════════════════ */}
       <section
         id="our-audience"
-        className="relative pt-14 sm:pt-20 pb-20 sm:pb-24 bg-[#070509] text-white overflow-hidden scroll-mt-20 sm:scroll-mt-[124px]"
+        className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 bg-[#070509] text-white overflow-hidden scroll-mt-20 sm:scroll-mt-[124px]"
       >
         {/* Top-left atmospheric magenta glow behind OUR AUDIENCE copy */}
         <div
@@ -398,7 +396,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           />
         </svg>
 
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10 space-y-10 sm:space-y-12">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10 space-y-8 sm:space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
             {/* Left Heading & Audience Narrative */}
             <div className="lg:col-span-3 space-y-4">
@@ -440,14 +438,14 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                           alt={alt}
                           fill
                           loading="lazy"
-                          unoptimized
-                          sizes="(max-width: 768px) 46vw, 260px"
+                          quality={85}
+                          sizes="(max-width: 768px) 46vw, 240px"
                           className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
 
                       {/* Fixed-top Un-skewed Caption Content so all 4 icons & titles share an exact baseline */}
-                      <div className="absolute inset-x-0 top-[56%] bottom-0 px-1.5 sm:px-3 pt-1.5 sm:pt-2 flex flex-col items-center justify-start text-center skew-x-[6deg] md:skew-x-[13.5deg] z-10">
+                      <div className="absolute inset-x-0 top-[53%] sm:top-[56%] bottom-0 px-1.5 sm:px-3 pt-1.5 sm:pt-2 flex flex-col items-center justify-start text-center skew-x-[6deg] md:skew-x-[13.5deg] z-10">
                         <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-[#FF0055] mb-1 sm:mb-1.5 shrink-0" />
                         <h3
                           className="text-[11px] min-[375px]:text-xs sm:text-sm xl:text-[15px] font-black text-white leading-tight"

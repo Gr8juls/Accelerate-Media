@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { MEDIA_GALLERY_ITEMS, MediaItem } from "@/data/mediaGallery";
 import { Tv, Play, MapPin, X, Maximize2, Bus, Wrench } from "lucide-react";
 
@@ -183,15 +184,17 @@ function MediaLightbox() {
         ))}
       </div>
 
-      {/* Lightbox Modal */}
-      {selectedMedia && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedMedia.title}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/90 animate-fadeIn"
-          onClick={() => setSelectedMedia(null)}
-        >
+      {/* Lightbox Modal (Portaled to document.body) */}
+      {selectedMedia &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedMedia.title}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/90 animate-fadeIn"
+            onClick={() => setSelectedMedia(null)}
+          >
           <div
             className="relative w-full max-w-2xl max-h-[90dvh] flex flex-col bg-[#0D1424] border border-[#2B3A54] rounded-2xl shadow-2xl overflow-hidden text-slate-200"
             onClick={(e) => e.stopPropagation()}
@@ -263,7 +266,8 @@ function MediaLightbox() {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );

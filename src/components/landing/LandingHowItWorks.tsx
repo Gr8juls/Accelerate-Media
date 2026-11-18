@@ -26,7 +26,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative py-16 sm:py-24 bg-white text-slate-950 border-b border-slate-200/80 overflow-hidden"
+      className="relative py-12 sm:py-20 lg:py-24 bg-white text-slate-950 border-b border-slate-200/80 overflow-hidden"
     >
       {/* Subtle atmospheric glow */}
       <div
@@ -36,7 +36,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
         }}
       />
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 space-y-10 sm:space-y-12 relative z-10">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 space-y-8 sm:space-y-12 relative z-10">
 
         {/* Section Header */}
         <div className="flex items-center gap-3">
@@ -50,13 +50,13 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
         </div>
 
         {/* 3 Step Workflow */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 relative items-stretch">
           {STEPS.map((step, idx) => {
             const Icon = step.icon;
             return (
               <div
                 key={step.num}
-                className="group relative flex flex-col sm:flex-row items-start gap-4 p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.14)] hover:border-[#FF0055]/45 hover:-translate-y-1 transition-[transform,border-color,box-shadow] duration-200"
+                className="group relative flex flex-col sm:flex-row md:flex-col xl:flex-row items-start gap-4 p-5 sm:p-6 md:p-5 lg:p-6 xl:p-8 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.14)] hover:border-[#FF0055]/45 hover:-translate-y-1 transition-[transform,border-color,box-shadow] duration-200"
               >
                 {/* Circular Icon with Number Badge */}
                 <div className="relative shrink-0">
@@ -72,9 +72,9 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                 </div>
 
                 {/* Content */}
-                <div className="space-y-1.5 flex-grow">
+                <div className="space-y-1.5 flex-grow min-w-0">
                   <h3
-                    className="text-base sm:text-lg font-black text-slate-950 tracking-tight group-hover:text-[#FF0055] transition-colors duration-200"
+                    className="text-base sm:text-lg md:text-base xl:text-lg font-black text-slate-950 tracking-tight group-hover:text-[#FF0055] transition-colors duration-200 leading-snug"
                     style={{ fontFamily: "Montserrat, sans-serif" }}
                   >
                     {step.title}
@@ -84,9 +84,9 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                   </p>
                 </div>
 
-                {/* Forward Chevron between steps on desktop */}
+                {/* Forward Chevron between steps on tablet & desktop */}
                 {idx < 2 && (
-                  <div className="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white border border-slate-200 items-center justify-center text-[#FF0055] shadow-md group-hover:border-[#FF0055]/50 group-hover:scale-110 transition-[transform,border-color] duration-200">
+                  <div className="hidden md:flex absolute -right-3.5 lg:-right-4 top-1/2 -translate-y-1/2 z-10 w-7 h-7 lg:w-8 lg:h-8 rounded-full bg-white border border-slate-200 items-center justify-center text-[#FF0055] shadow-md group-hover:border-[#FF0055]/50 group-hover:scale-110 transition-[transform,border-color] duration-200">
                     <ChevronRight className="w-4 h-4 stroke-[3]" />
                   </div>
                 )}

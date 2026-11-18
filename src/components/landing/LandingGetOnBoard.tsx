@@ -84,14 +84,14 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
   }, [agreeTerms, form]);
 
   return (
-    <section id="get-on-board" className="py-16 sm:py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden">
+    <section id="get-on-board" className="py-12 sm:py-20 lg:py-24 bg-[#0A0A0A] relative overflow-hidden">
       
       {/* ─── Global Media Signature: Ambient Gradient Mesh ─── */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] pointer-events-none z-0">
         <div className="absolute bottom-0 right-0 w-[520px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,122,0.11)_0%,transparent_70%)]" />
       </div>
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-12 sm:space-y-16">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-10 sm:space-y-14">
 
         {/* ─── Header: "Every great campaign starts with a conversation" ─── */}
         <div id="inquiry-form-container" className="text-center space-y-4 max-w-4xl mx-auto">
@@ -101,7 +101,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
           </div>
 
           <h2
-            className="text-3xl sm:text-5xl lg:text-7xl font-black text-white uppercase tracking-tight leading-[1.02] drop-shadow-sm"
+            className="text-[clamp(1.7rem,6.4vw,2.75rem)] sm:text-5xl lg:text-6xl xl:text-7xl font-black text-white uppercase tracking-tight leading-[1.02] drop-shadow-sm"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Every Great Campaign Starts With A Conversation
@@ -318,7 +318,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:w-auto px-10 py-4 rounded-full bg-white hover:bg-[#FF004F] text-slate-950 hover:text-white font-black text-xs uppercase tracking-wider shadow-[0_10px_30px_-5px_rgba(255,255,255,0.2)] hover:shadow-[0_14px_35px_-5px_rgba(255,0,79,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,color,box-shadow] duration-200 ease-in-out flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-6 sm:px-10 py-3.5 sm:py-4 rounded-full bg-white hover:bg-[#FF004F] text-slate-950 hover:text-white font-black text-xs uppercase tracking-wider shadow-[0_10px_30px_-5px_rgba(255,255,255,0.2)] hover:shadow-[0_14px_35px_-5px_rgba(255,0,79,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,color,box-shadow] duration-200 ease-in-out flex items-center justify-center gap-2.5 sm:gap-3 cursor-pointer disabled:opacity-50 whitespace-nowrap"
                   style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
                   {loading ? (

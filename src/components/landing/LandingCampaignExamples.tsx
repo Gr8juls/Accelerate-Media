@@ -80,7 +80,7 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
   return (
     <section
       id="campaign-examples"
-      className="py-16 sm:py-28 bg-[#0A0A0A] relative overflow-hidden"
+      className="py-12 sm:py-20 lg:py-24 bg-[#0A0A0A] relative overflow-hidden"
     >
       {/* ── Background Subtle Glows ── */}
       <div
@@ -120,7 +120,7 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
         </div>
 
         {/* ── 2. STRICT 3-COLUMN CSS GRID ── */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8 items-stretch">
           {CAMPAIGNS.map((item) => {
             const Icon = item.icon;
             return (
@@ -140,14 +140,14 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
                     width={1600}
                     height={800}
                     loading="lazy"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 420px"
+                    sizes="(max-width: 767px) 95vw, (max-width: 1200px) 32vw, 480px"
                     className="w-full h-full object-cover object-center select-none group-hover:scale-[1.03] transition-transform duration-500 rounded-t-2xl sm:rounded-t-3xl"
                     quality={82}
                   />
                 </div>
 
                 {/* ── Card Content Body ── */}
-                <div className="flex-1 p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6 bg-gradient-to-b from-[#16161D]/50 to-[#0E0E13]/80">
+                <div className="flex-1 p-4 sm:p-6 md:p-5 xl:p-7 flex flex-col justify-between gap-5 sm:gap-6 bg-gradient-to-b from-[#16161D]/50 to-[#0E0E13]/80">
                   
                   {/* Headline & Description */}
                   <div className="space-y-2.5 sm:space-y-3">
@@ -158,29 +158,29 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
                         <Icon className="w-4.5 h-4.5" />
                       </div>
                       <h3
-                        className="text-sm sm:text-base font-black text-white uppercase tracking-tight"
+                        className="text-[13px] min-[375px]:text-sm md:text-[13px] lg:text-sm xl:text-base font-black text-white uppercase tracking-tight leading-snug"
                         style={{ fontFamily: "Montserrat, sans-serif" }}
                       >
                         {item.title}
                       </h3>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed pl-12">
+                    <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed pl-0 sm:pl-12 md:pl-0 xl:pl-12">
                       {item.desc}
                     </p>
                   </div>
 
                   {/* ── Shared Baseline Footer ── */}
-                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.08] gap-2">
-                    <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
+                  <div className="flex flex-wrap items-center justify-between pt-4 border-t border-white/[0.08] gap-2 min-w-0">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] md:text-[9px] lg:text-[10px] xl:text-[11px] font-black uppercase tracking-wide xl:tracking-wider min-w-0">
                       <span className={`w-2 h-2 rounded-full ${item.accentDot} shadow-sm shrink-0`} />
-                      <span className={item.accentColor}>{item.accent}</span>
+                      <span className={`${item.accentColor} leading-tight`}>{item.accent}</span>
                     </span>
 
                     <button
                       type="button"
                       onClick={() => setActiveModal(item.id)}
-                      className="min-h-[38px] px-3 sm:px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.10] border border-white/10 hover:border-white/25 inline-flex items-center justify-end gap-1.5 text-xs font-bold text-slate-200 hover:text-white transition-[transform,background-color,border-color,color] duration-200 hover:-translate-y-0.5 uppercase tracking-wider cursor-pointer group/btn shadow-sm shrink-0"
+                      className="min-h-[38px] px-3 md:px-2.5 lg:px-3 xl:px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.10] border border-white/10 hover:border-white/25 inline-flex items-center justify-end gap-1.5 text-[11px] md:text-[10.5px] xl:text-xs font-bold text-slate-200 hover:text-white transition-[transform,background-color,border-color,color] duration-200 hover:-translate-y-0.5 uppercase tracking-wider cursor-pointer group/btn shadow-sm shrink-0 ml-auto"
                     >
                       <span>PREVIEW</span>
                       <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover/btn:text-white group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-200" />

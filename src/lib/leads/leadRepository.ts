@@ -7,7 +7,7 @@ export interface BaseLeadPayload {
   email?: string;
   phone?: string;
   industry?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export async function persistLead(

@@ -89,19 +89,19 @@ const FloatingContactBar = memo(function FloatingContactBar() {
           : "translate-y-24 opacity-0 scale-95 pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/95 backdrop-blur-md border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
+      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/95 backdrop-blur-sm border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
 
-        {/* ─── Left: WhatsApp icon + "Get in Touch" label ──────────── */}
+        {/* ─── Left: WhatsApp icon + "Get in Touch" label (hidden below sm to avoid duplicate icon next to middle WA button) ──────────── */}
         <a
           href="https://wa.me/250796883398?text=Hello%20Accelerate%20Media,%20I%20would%20like%20to%20enquire%20about%20in-bus%20digital%20advertising%20in%20Kigali."
           target="_blank"
           rel="noopener noreferrer"
           title="Chat on WhatsApp"
-          className="flex items-center gap-2 pl-2 sm:pl-3 pr-2 sm:pr-4 border-r border-white/15 shrink-0 hover:opacity-95 transition-opacity duration-200 group cursor-pointer"
+          className="hidden sm:flex items-center gap-2 pl-3 pr-4 border-r border-white/15 shrink-0 hover:opacity-95 transition-opacity duration-200 group cursor-pointer"
         >
-          <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#25D366] shrink-0 group-hover:scale-110 transition-transform duration-200" />
+          <WhatsAppIcon className="w-5 h-5 text-[#25D366] shrink-0 group-hover:scale-110 transition-transform duration-200" />
           <span
-            className="hidden sm:inline text-sm font-bold text-white whitespace-nowrap group-hover:text-[#25D366] transition-colors duration-200"
+            className="text-sm font-bold text-white whitespace-nowrap group-hover:text-[#25D366] transition-colors duration-200"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Get in Touch
