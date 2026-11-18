@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, memo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, ArrowRight } from "lucide-react";
 
 /** Official WhatsApp brand icon (SVG path) */
@@ -13,16 +14,7 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 
 const InstagramIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <defs>
-      <radialGradient id="ig-original-grad" cx="30%" cy="107%" r="150%">
-        <stop offset="0%" stopColor="#fdf497" />
-        <stop offset="5%" stopColor="#fdf497" />
-        <stop offset="45%" stopColor="#fd5949" />
-        <stop offset="60%" stopColor="#d6249f" />
-        <stop offset="90%" stopColor="#285AEB" />
-      </radialGradient>
-    </defs>
-    <rect width="24" height="24" rx="6" fill="url(#ig-original-grad)" />
+    <rect width="24" height="24" rx="6" fill="#E60050" />
     <rect
       x="4.5"
       y="4.5"
@@ -48,7 +40,7 @@ const InstagramIcon = ({ className }: { className?: string }) => (
 const LinkedInIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
     <path
-      fill="#0A66C2"
+      fill="#E60050"
       d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
     />
   </svg>
@@ -68,7 +60,7 @@ const NAV_LINKS = [
   { label: "Clients",                 href: "#who-we-work-with"    },
 ];
 
-export default function LandingNavbar() {
+const LandingNavbar = memo(function LandingNavbar() {
   const [scrolled, setScrolled]             = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeLink, setActiveLink]         = useState("");
@@ -106,18 +98,18 @@ export default function LandingNavbar() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full select-none">
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
-      <div className="w-full bg-white text-black border-b border-slate-200/80 px-3 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-2 sm:gap-4">
-        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <div className="w-full bg-white text-black border-b border-slate-200/80 px-2.5 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-1 sm:gap-2 min-w-0">
           <PinIcon className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] text-black shrink-0" />
           <span
-            className="truncate text-[10px] sm:text-[13px] font-bold text-black tracking-tight"
+            className="truncate text-[10px] sm:text-[13px] font-bold text-[#E60050] tracking-tight"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           <span className="h-3.5 sm:h-5 w-px bg-slate-300 shrink-0" />
 
           <a
@@ -126,7 +118,7 @@ export default function LandingNavbar() {
             rel="noopener noreferrer"
             aria-label="Accelerate Media on WhatsApp"
             title="WhatsApp"
-            className="text-[#25D366] hover:opacity-85 transition-transform duration-200 hover:scale-110"
+            className="text-[#25D366] hover:opacity-85 transition-[transform,opacity] duration-200 hover:scale-110"
           >
             <WhatsAppIcon className="w-4 h-4 sm:w-[21px] sm:h-[21px]" />
           </a>
@@ -137,7 +129,7 @@ export default function LandingNavbar() {
             rel="noopener noreferrer"
             aria-label="Accelerate Media on Instagram"
             title="Instagram"
-            className="inline-flex items-center justify-center hover:opacity-90 transition-transform duration-200 hover:scale-110"
+            className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-200 hover:scale-110"
           >
             <InstagramIcon className="w-4 h-4 sm:w-[20px] sm:h-[20px]" />
           </a>
@@ -148,7 +140,7 @@ export default function LandingNavbar() {
             rel="noopener noreferrer"
             aria-label="Accelerate Media on LinkedIn"
             title="LinkedIn"
-            className="inline-flex items-center justify-center hover:opacity-90 transition-transform duration-200 hover:scale-110"
+            className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-200 hover:scale-110"
           >
             <LinkedInIcon className="w-4 h-4 sm:w-[20px] sm:h-[20px]" />
           </a>
@@ -157,25 +149,25 @@ export default function LandingNavbar() {
 
       {/* ─── Main Navigation Row (Overlays Hero Top Ceiling) ─── */}
       <div
-        className={`w-full px-3 sm:px-5 lg:px-6 xl:px-8 h-12 sm:h-20 flex items-center justify-between gap-3 sm:gap-5 transition-all duration-300 ${
+        className={`w-full px-2.5 sm:px-5 lg:px-6 xl:px-8 h-12 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
-            ? "bg-[#0A0A0A]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+            ? "bg-[#0A0A0A]/94 backdrop-blur-md border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >
         {/* ─── Far-Left: Pink 'a' Ribbon Symbol + Vertical Divider ─── */}
-        <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-5 shrink-0">
           <Link
             href="#"
             aria-label="Accelerate Media Home"
             className="inline-flex items-center transition-transform duration-200 hover:scale-105 focus:outline-none"
           >
-            <img
+            <Image
               src="/accelerate-symbol.png"
               alt="Accelerate Media"
               width={48}
               height={48}
-              decoding="async"
+              priority
               className="h-7 sm:h-11 w-auto object-contain select-none drop-shadow-[0_2px_12px_rgba(230,0,80,0.45)]"
               draggable={false}
             />
@@ -192,7 +184,7 @@ export default function LandingNavbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setActiveLink(link.href)}
-                className={`text-[13.5px] xl:text-[15px] py-1 transition-all duration-200 whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${
+                className={`text-[13.5px] xl:text-[15px] py-1 transition-colors duration-200 whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${
                   isActive
                     ? "text-white font-semibold border-b-2 border-[#E60050]"
                     : "text-white/95 hover:text-white font-medium"
@@ -209,7 +201,7 @@ export default function LandingNavbar() {
         <div className="hidden lg:flex items-center shrink-0">
           <a
             href="#get-on-board"
-            className="px-5 py-2.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-sm font-bold flex items-center gap-2 transition-all duration-200 shadow-[0_6px_20px_-2px_rgba(230,0,80,0.5)] hover:shadow-[0_10px_26px_-2px_rgba(230,0,80,0.7)] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+            className="px-5 py-2.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-sm font-bold flex items-center gap-2 transition-[transform,background-color,box-shadow] duration-200 shadow-[0_6px_20px_-2px_rgba(230,0,80,0.5)] hover:shadow-[0_10px_26px_-2px_rgba(230,0,80,0.7)] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span>Get On Board</span>
@@ -218,10 +210,10 @@ export default function LandingNavbar() {
         </div>
 
         {/* ─── Mobile: CTA + Hamburger Toggle ─── */}
-        <div className="flex lg:hidden items-center gap-2 shrink-0">
+        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href="#get-on-board"
-            className="px-2.5 py-1.5 rounded-md bg-[#E60050] hover:bg-[#cc0046] text-white text-[11px] font-bold flex items-center gap-1 shadow-[0_4px_14px_rgba(230,0,80,0.5)] whitespace-nowrap"
+            className="px-2 min-[375px]:px-2.5 py-1.5 rounded-md bg-[#E60050] hover:bg-[#cc0046] text-white text-[10.5px] min-[375px]:text-[11px] font-bold flex items-center gap-1 shadow-[0_4px_14px_rgba(230,0,80,0.5)] whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span>Get On Board</span>
@@ -230,7 +222,7 @@ export default function LandingNavbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="h-8 w-8 p-1.5 text-white rounded-lg bg-black/50 hover:bg-black/70 border border-white/20 backdrop-blur-md shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-all duration-200"
+            className="h-8 w-8 p-1.5 text-white rounded-lg bg-black/50 hover:bg-black/70 border border-white/20 shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-[transform,background-color] duration-200"
             aria-label="Toggle mobile navigation"
             aria-expanded={mobileMenuOpen}
           >
@@ -241,7 +233,7 @@ export default function LandingNavbar() {
 
       {/* ─── Mobile Dropdown Drawer ─── */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#080B14]/98 backdrop-blur-xl px-4 pb-6 pt-4 space-y-2 shadow-2xl">
+        <div className="lg:hidden border-t border-white/10 bg-[#080B14]/98 backdrop-blur-md px-4 pb-6 pt-4 space-y-2 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => {
               const isActive = activeLink === link.href;
@@ -253,7 +245,7 @@ export default function LandingNavbar() {
                     setActiveLink(link.href);
                     setMobileMenuOpen(false);
                   }}
-                  className={`text-sm font-bold px-4 py-3 min-h-[44px] flex items-center rounded-xl transition-all ${
+                  className={`text-sm font-bold px-4 py-3 min-h-[44px] flex items-center rounded-xl transition-colors ${
                     isActive
                       ? "text-[#E60050] bg-white/5"
                       : "text-slate-200 hover:text-white hover:bg-white/5"
@@ -270,7 +262,7 @@ export default function LandingNavbar() {
             <a
               href="#get-on-board"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-3.5 min-h-[44px] rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm transition-all shadow-lg shadow-[#E60050]/30 active:scale-95"
+              className="flex items-center justify-center gap-2 py-3.5 min-h-[44px] rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm transition-[transform,background-color] shadow-lg shadow-[#E60050]/30 active:scale-95"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Get On Board</span>
@@ -281,4 +273,6 @@ export default function LandingNavbar() {
       )}
     </header>
   );
-}
+});
+
+export default LandingNavbar;

@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import RoiCalculator from "@/components/RoiCalculator";
-import { 
-  ShieldCheck, 
-  MapPin, 
-  Tv, 
-  Award, 
-  CheckCircle2, 
-  HelpCircle, 
-  FileCheck, 
-  Clock, 
+import {
+  ShieldCheck,
+  MapPin,
+  Tv,
+  HelpCircle,
+  FileCheck,
+  Clock,
   Zap,
   ArrowRight,
-  TrendingUp,
-  Download
+  Download,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -31,20 +28,20 @@ export default function AdvertisePage() {
   return (
     <PageShell>
       {/* Header / Hero */}
-      <section className="relative pt-16 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0D1424] to-[#0A0F1C] border-b border-[#1E273D]">
+      <section className="relative pt-24 sm:pt-28 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0D1424] to-[#0A0F1C] border-b border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF004F] animate-pulse"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF004F]"></span>
               Enterprise Media Planning
             </span>
             <span className="text-xs text-slate-400">•</span>
-            <span className="text-xs text-slate-300 font-medium">B2B Media Buyers & Agency Portal</span>
+            <span className="text-xs text-slate-300 font-medium">B2B Media Buyers &amp; Agency Portal</span>
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.15]">
-              Advertise on Rwanda's Largest <span className="text-[#FF004F]">In-Bus Digital Screen</span> Network
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.15]">
+              Advertise on Rwanda&apos;s Largest <span className="text-[#FF004F]">In-Bus Digital Screen</span> Network
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               Capture uninterrupted commuter attention across 500+ high-capacity buses connecting Kigali with all five provinces. Model your campaign reach, estimate CPM, and request a formal proposal below.
@@ -84,8 +81,8 @@ export default function AdvertisePage() {
       <section className="py-16 bg-[#080C16] border-y border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12">
           <div className="text-center max-w-3xl mx-auto space-y-3">
-            <h2 className="text-3xl font-extrabold text-white font-heading">
-              Why Rwanda's Enterprise Leaders Choose In-Bus Transit DOOH
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
+              Why Rwanda&apos;s Enterprise Leaders Choose In-Bus Transit DOOH
             </h2>
             <p className="text-sm text-slate-400 leading-relaxed">
               Commuters spend an average of 45 to 120 minutes seated with front-facing eye-level screens. In-bus digital advertising combines the authority of outdoor media with the visual dynamism of video.
@@ -254,14 +251,14 @@ export default function AdvertisePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <a
               href="#rfp-section"
-              className="px-8 py-4 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-xl shadow-[#FF004F]/30 transition-all text-sm flex items-center gap-2"
+              className="px-7 sm:px-8 py-4 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-xl shadow-[#FF004F]/30 transition-colors text-sm flex items-center gap-2"
             >
               <span>Submit Campaign RFP</span>
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
               href="tel:+250788000000"
-              className="px-8 py-4 bg-[#0A0F1C] hover:bg-[#0E1526] text-slate-200 font-semibold rounded-xl border border-[#2B3A54] transition-all text-sm"
+              className="px-7 sm:px-8 py-4 bg-[#0A0F1C] hover:bg-[#0E1526] text-slate-200 font-semibold rounded-xl border border-[#2B3A54] transition-colors text-sm"
             >
               Schedule Direct Executive Call
             </a>

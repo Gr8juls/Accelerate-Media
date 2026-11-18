@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
@@ -64,7 +64,7 @@ const HERO_STATS = [
   },
 ];
 
-export default function LandingHero() {
+const LandingHero = memo(function LandingHero() {
   return (
     <section
       id="hero"
@@ -73,12 +73,12 @@ export default function LandingHero() {
       {/* ─── Full-Bleed Bus Interior Background with Overhead Accelerate Media Screen & Commuters ─── */}
       <div className="absolute inset-x-0 top-8 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
         <Image
-          src="/media/hero-bus-3line-hd.webp"
-          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Your Brand On The Move Every Journey Every Day"
+          src="/media/hero-bus-3line-logo-hd.webp"
+          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Accelerate Media and Your Brand On The Move Every Journey Every Day"
           fill
           priority
           fetchPriority="high"
-          unoptimized
+          quality={90}
           sizes="100vw"
           className="object-cover object-[54%_38%] sm:object-[52%_36%]"
         />
@@ -103,19 +103,19 @@ export default function LandingHero() {
       </div>
 
       {/* ─── Upper/Middle Left Hero Typography & Actions ─── */}
-      <div className="relative z-10 w-full px-3.5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-14 sm:pt-24 lg:pt-32 xl:pt-36 pb-6 sm:pb-14 lg:pb-24">
-        <div className="max-w-[52%] sm:max-w-[50%] lg:max-w-[540px] xl:max-w-[600px]">
+      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-14 sm:pt-24 lg:pt-32 xl:pt-36 pb-6 sm:pb-14 lg:pb-24">
+        <div className="max-w-[54%] sm:max-w-[50%] lg:max-w-[540px] xl:max-w-[600px]">
           {/* 1. Eyebrow Banner: RWANDA'S [FIRST] */}
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-3.5 mb-1.5 sm:mb-3">
             <span
-              className="text-[13px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold text-white tracking-wide uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] leading-none"
+              className="text-[12px] min-[375px]:text-[13px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold text-white tracking-wide uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] leading-none"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               RWANDA’S
             </span>
             <span className="inline-flex items-center justify-center -skew-x-12 px-2 sm:px-4 py-0.5 sm:py-1.5 rounded sm:rounded-lg bg-[#E60050] shadow-[0_6px_22px_rgba(230,0,80,0.5)]">
               <span
-                className="inline-block skew-x-12 italic text-[13px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-black text-white tracking-wide uppercase leading-none"
+                className="inline-block skew-x-12 italic text-[12px] min-[375px]:text-[13px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-black text-white tracking-wide uppercase leading-none"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 FIRST
@@ -126,7 +126,7 @@ export default function LandingHero() {
           {/* 2. Main Headline: IN-BUS DIGITAL / ADVERTISING / NETWORK. */}
           <div>
             <h1
-              className="text-[19px] sm:text-4xl lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
+              className="text-[clamp(15.5px,4.9vw,21px)] sm:text-4xl lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span className="text-white block whitespace-nowrap">IN-BUS DIGITAL</span>
@@ -140,7 +140,7 @@ export default function LandingHero() {
 
           {/* 3. Sentence-case Tagline: Every journey is an opportunity. */}
           <p
-            className="text-[10px] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] whitespace-nowrap"
+            className="text-[9.5px] min-[375px]:text-[10px] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] whitespace-nowrap"
             style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
           >
             Every journey is an opportunity.
@@ -150,7 +150,7 @@ export default function LandingHero() {
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <a
               href="#our-network"
-              className="group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3.5 rounded-md sm:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-[10.5px] sm:text-[15px] shadow-[0_8px_24px_-4px_rgba(230,0,80,0.55)] hover:shadow-[0_12px_30px_-4px_rgba(230,0,80,0.75)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+              className="group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3.5 rounded-md sm:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-[10.5px] sm:text-[15px] shadow-[0_8px_24px_-4px_rgba(230,0,80,0.55)] hover:shadow-[0_12px_30px_-4px_rgba(230,0,80,0.75)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
               style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
             >
               <span>Explore Our Network</span>
@@ -161,7 +161,7 @@ export default function LandingHero() {
       </div>
 
       {/* ─── Bottom 4-Column Statistics Strip (Aligned 4 Columns on Both Mobile & Desktop) ─── */}
-      <div className="relative z-10 w-full px-2 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-3.5 sm:pb-8 pt-2 sm:pt-4">
+      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-2 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-3.5 sm:pb-8 pt-2 sm:pt-4">
         <div className="grid grid-cols-4 divide-x divide-white/30 max-w-6xl mx-auto">
           {HERO_STATS.map(({ icon: Icon, value, label }) => (
             <div
@@ -170,13 +170,13 @@ export default function LandingHero() {
             >
               <Icon className="w-4 h-4 sm:w-9 sm:h-9 text-[#E60050] mb-0.5 sm:mb-1.5 shrink-0" />
               <div
-                className="text-[13px] sm:text-3xl lg:text-[2.15rem] font-black text-white tracking-tight leading-tight whitespace-nowrap"
+                className="text-[11.5px] min-[375px]:text-[13px] sm:text-3xl lg:text-[2.15rem] font-black text-white tracking-tight leading-tight whitespace-nowrap"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 {value}
               </div>
               <div
-                className="text-[8.5px] sm:text-[13.5px] text-white/95 font-normal mt-0.5 leading-tight"
+                className="text-[8px] min-[375px]:text-[8.5px] sm:text-[13.5px] text-white/95 font-normal mt-0.5 leading-tight"
                 style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
               >
                 {label}
@@ -187,4 +187,6 @@ export default function LandingHero() {
       </div>
     </section>
   );
-}
+});
+
+export default LandingHero;

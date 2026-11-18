@@ -2,16 +2,14 @@ import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import ContactForm from "@/components/ContactForm";
 import { COMPANY_PROFILE } from "@/data/companyData";
-import { 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Clock, 
-  ShieldCheck, 
-  Building2, 
-  Calendar,
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ShieldCheck,
+  Building2,
   MessageCircle,
-  ExternalLink
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -31,7 +29,7 @@ export default function ContactPage() {
   return (
     <PageShell>
       {/* Page Header */}
-      <section className="relative pt-16 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
+      <section className="relative pt-24 sm:pt-28 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider">
@@ -39,11 +37,11 @@ export default function ContactPage() {
               Corporate Communications
             </span>
             <span className="text-xs text-slate-500">•</span>
-            <span className="text-xs text-slate-400">Headquarters & Commercial Inquiries</span>
+            <span className="text-xs text-slate-400">Headquarters &amp; Commercial Inquiries</span>
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
               Connect with Our <span className="text-[#FF004F]">Enterprise Media Desk</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
@@ -145,7 +143,7 @@ export default function ContactPage() {
               </div>
 
               {/* WhatsApp Quick Action */}
-              <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/30 flex items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
                     <MessageCircle className="w-3.5 h-3.5" />

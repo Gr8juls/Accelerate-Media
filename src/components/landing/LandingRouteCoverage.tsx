@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import Image from "next/image";
 import { ArrowRight, Bus, Users, Calendar } from "lucide-react";
 import KigaliRouteMap from "./KigaliRouteMap";
@@ -42,7 +42,7 @@ const NETWORK_STATS = [
   { icon: Calendar, value: "7", label: "Days per week" },
 ];
 
-export default function LandingRouteCoverage() {
+const LandingRouteCoverage = memo(function LandingRouteCoverage() {
   return (
     <section id="our-network" className="bg-[#0A0A0A] text-white py-20 lg:py-28 relative overflow-hidden">
       <div id="route-coverage" className="absolute -top-20 left-0 pointer-events-none" />
@@ -64,15 +64,18 @@ export default function LandingRouteCoverage() {
         }}
       />
 
-      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-16">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-12 sm:space-y-16">
         
         {/* Main 2-Panel Grid matching client image 2 */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
           
           {/* ─── LEFT PANEL: ROUTES ACROSS KIGALI ─── */}
-          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#16161D]/95 via-[#121218]/95 to-[#0E0E13]/95 backdrop-blur-md border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 relative overflow-hidden">
-            {/* Subtle internal gradient */}
-            <div className="absolute top-0 right-0 w-72 h-72 bg-[#FF0055]/8 rounded-full blur-3xl pointer-events-none" />
+          <div className="lg:col-span-6 p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#16161D] via-[#121218] to-[#0E0E13] border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300 relative overflow-hidden">
+            {/* Subtle radial glow (zero blur filter cost) */}
+            <div
+              className="absolute top-0 right-0 w-72 h-72 pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(255,0,85,0.10) 0%, transparent 70%)" }}
+            />
 
             <div className="space-y-6 relative z-10">
               {/* Eyebrow */}
@@ -88,7 +91,7 @@ export default function LandingRouteCoverage() {
 
               {/* Heading */}
               <h2
-                className="text-4xl sm:text-5xl font-black text-white leading-[1.05] tracking-tight uppercase drop-shadow-sm"
+                className="text-3xl sm:text-5xl font-black text-white leading-[1.05] tracking-tight uppercase drop-shadow-sm"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 Routes<br />
@@ -105,7 +108,7 @@ export default function LandingRouteCoverage() {
               <div>
                 <a
                   href="#kigali-route-map"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF0055]/10 border-2 border-[#FF0055] hover:bg-[#FF0055] text-white text-xs font-black uppercase tracking-wider transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_20px_-4px_rgba(255,0,85,0.3)] hover:shadow-[0_10px_28px_-4px_rgba(255,0,85,0.55)]"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF0055]/10 border-2 border-[#FF0055] hover:bg-[#FF0055] text-white text-xs font-black uppercase tracking-wider transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_20px_-4px_rgba(255,0,85,0.3)] hover:shadow-[0_10px_28px_-4px_rgba(255,0,85,0.55)]"
                   style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
                   <span>View Route Coverage</span>
@@ -115,19 +118,19 @@ export default function LandingRouteCoverage() {
             </div>
 
             {/* Kigali Network Stats Row */}
-            <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-3 gap-3.5 relative z-10">
+            <div className="mt-8 pt-6 sm:pt-8 border-t border-white/10 grid grid-cols-1 min-[360px]:grid-cols-3 gap-2.5 sm:gap-3.5 relative z-10">
               {NETWORK_STATS.map(({ icon: Icon, value, label }) => (
                 <div
                   key={label}
-                  className="p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/15 shadow-sm transition-all duration-200 ease-in-out hover:-translate-y-0.5 space-y-1"
+                  className="p-3 sm:p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/15 shadow-sm transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 space-y-1"
                 >
-                  <div className="flex items-center gap-2 text-[#FF0055]">
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span className="text-xl sm:text-2xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
+                  <div className="flex items-center gap-1.5 sm:gap-2 text-[#FF0055]">
+                    <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                    <span className="text-lg sm:text-2xl font-black text-white tracking-tight" style={{ fontFamily: "Montserrat, sans-serif" }}>
                       {value}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400 font-medium leading-tight">
+                  <div className="text-[10.5px] sm:text-[11px] text-slate-400 font-medium leading-tight">
                     {label}
                   </div>
                 </div>
@@ -137,8 +140,11 @@ export default function LandingRouteCoverage() {
           </div>
 
           {/* ─── RIGHT PANEL: KEY AREAS WE COVER (2x3 Grid) ─── */}
-          <div className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-gradient-to-br from-[#16161D]/95 via-[#121218]/95 to-[#0E0E13]/95 backdrop-blur-md border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300 relative overflow-hidden">
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-sky-500/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="lg:col-span-6 p-5 sm:p-8 lg:p-10 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#16161D] via-[#121218] to-[#0E0E13] border border-white/10 hover:border-white/20 flex flex-col justify-between shadow-[0_24px_60px_-15px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-300 relative overflow-hidden">
+            <div
+              className="absolute bottom-0 left-0 w-64 h-64 pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(56,189,248,0.06) 0%, transparent 70%)" }}
+            />
             <div className="space-y-6 relative z-10">
               
               {/* Header */}
@@ -152,11 +158,11 @@ export default function LandingRouteCoverage() {
               </div>
 
               {/* 2x3 Grid of 6 Area Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 {KEY_AREAS.map(({ label, image, objectPosition }) => (
                   <div
                     key={label}
-                    className="group relative rounded-2xl overflow-hidden aspect-[4/3] border border-white/12 hover:border-[#FF0055]/60 transition-all duration-200 ease-in-out hover:-translate-y-1 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_14px_30px_-6px_rgba(255,0,85,0.3)] cursor-pointer"
+                    className="group relative rounded-xl sm:rounded-2xl overflow-hidden aspect-[4/3] border border-white/12 hover:border-[#FF0055]/60 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 shadow-[0_8px_24px_-6px_rgba(0,0,0,0.7)] hover:shadow-[0_14px_30px_-6px_rgba(255,0,85,0.3)] cursor-pointer"
                   >
                     <Image
                       src={image}
@@ -196,4 +202,6 @@ export default function LandingRouteCoverage() {
       </div>
     </section>
   );
-}
+});
+
+export default LandingRouteCoverage;

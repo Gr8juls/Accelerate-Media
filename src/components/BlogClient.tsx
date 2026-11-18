@@ -1,34 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { BLOG_POSTS, BlogPost } from "@/data/blogInsights";
-import { 
-  BookOpen, 
-  Calendar, 
-  Clock, 
-  User, 
-  ArrowRight, 
-  Tag, 
-  Search,
-  CheckCircle2,
-  Share2,
-  X
-} from "lucide-react";
+import { Clock, User, ArrowRight, Search, CheckCircle2, X } from "lucide-react";
 
-export default function BlogClient() {
+const CATEGORIES = [
+  "All",
+  "Advertising",
+  "Consumer Trends",
+  "Marketing",
+  "Rwanda Business",
+  "Digital Media",
+] as const;
+
+function BlogClient() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeArticle, setActiveArticle] = useState<BlogPost | null>(null);
 
-  const categories = ["All", "Advertising", "Consumer Trends", "Marketing", "Rwanda Business", "Digital Media"];
+  useEffect(() => {
+    if (!activeArticle) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveArticle(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeArticle]);
 
-  const filteredPosts = BLOG_POSTS.filter((post) => {
-    const matchesCategory = selectedCategory === "All" || post.category === selectedCategory;
-    const matchesSearch = 
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.summary.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const filteredPosts = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return BLOG_POSTS.filter((post) => {
+      const matchesCategory =
+        selectedCategory === "All" || post.category === selectedCategory;
+      const matchesSearch =
+        !query ||
+        post.title.toLowerCase().includes(query) ||
+        post.summary.toLowerCase().includes(query);
+      return matchesCategory && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
 
   return (
     <div className="space-y-12">
@@ -36,11 +46,12 @@ export default function BlogClient() {
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-          {categories.map((cat) => (
+          {CATEGORIES.map((cat) => (
             <button
+              type="button"
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+              className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedCategory === cat
                   ? "bg-[#FF004F] text-white shadow-md shadow-[#FF004F]/25"
                   : "bg-[#0E1526] border border-[#232F46] text-slate-400 hover:text-white"
@@ -52,7 +63,7 @@ export default function BlogClient() {
         </div>
 
         {/* Search Input */}
-        <div className="relative min-w-[260px]">
+        <div className="relative w-full md:w-72 shrink-0">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -66,9 +77,9 @@ export default function BlogClient() {
 
       {/* Featured Post (If first in list and no search active) */}
       {!searchQuery && selectedCategory === "All" && filteredPosts.length > 0 && (
-        <div className="rounded-2xl bg-gradient-to-r from-[#121A2E] via-[#0E1526] to-[#0A0F1C] border border-[#2B3A54] p-8 lg:p-10 shadow-2xl relative overflow-hidden">
+        <div className="rounded-2xl bg-gradient-to-r from-[#121A2E] via-[#0E1526] to-[#0A0F1C] border border-[#2B3A54] p-5 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden">
           <div className="max-w-3xl space-y-4 relative z-10">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <span className="px-3 py-1 rounded-full bg-[#FF004F]/20 text-[#FF004F] border border-[#FF004F]/40 text-xs font-bold uppercase tracking-wider">
                 Featured Editorial
               </span>
@@ -99,8 +110,9 @@ export default function BlogClient() {
 
             <div className="pt-2">
               <button
+                type="button"
                 onClick={() => setActiveArticle(filteredPosts[0])}
-                className="px-6 py-3 bg-[#FF004F] hover:bg-[#E60046] text-white text-xs font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-all flex items-center gap-2"
+                className="px-6 py-3 bg-[#FF004F] hover:bg-[#E60046] text-white text-xs font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-colors flex items-center gap-2"
               >
                 <span>Read Full Analysis</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -115,7 +127,7 @@ export default function BlogClient() {
         {filteredPosts.map((post) => (
           <article
             key={post.id}
-            className="rounded-2xl bg-[#0D1424] border border-[#232F46] hover:border-[#FF004F]/50 transition-all p-6 flex flex-col justify-between space-y-5 group shadow-xl"
+            className="rounded-2xl bg-[#0D1424] border border-[#232F46] hover:border-[#FF004F]/50 transition-colors p-5 sm:p-6 flex flex-col justify-between space-y-5 group shadow-xl"
           >
             <div className="space-y-4">
               <div className="flex justify-between items-center text-xs">
@@ -169,13 +181,19 @@ export default function BlogClient() {
 
       {/* Full Article Reading Modal */}
       {activeArticle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/85 backdrop-blur-md animate-fadeIn">
-          <div 
-            className="relative w-full max-w-3xl bg-[#0D1424] border border-[#2B3A54] rounded-2xl shadow-2xl overflow-hidden text-slate-200 my-8"
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeArticle.title}
+          onClick={() => setActiveArticle(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 animate-fadeIn"
+        >
+          <div
+            className="relative w-full max-w-3xl max-h-[90dvh] flex flex-col bg-[#0D1424] border border-[#2B3A54] rounded-2xl shadow-2xl overflow-hidden text-slate-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="bg-[#090D18] border-b border-[#1E273D] p-6 flex items-center justify-between">
+            <div className="bg-[#090D18] border-b border-[#1E273D] px-4 py-4 sm:p-6 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-3">
                 <span className="px-2.5 py-1 rounded bg-[#FF004F]/20 text-[#FF004F] text-xs font-bold">
                   {activeArticle.category}
@@ -185,7 +203,9 @@ export default function BlogClient() {
                 </span>
               </div>
               <button
+                type="button"
                 onClick={() => setActiveArticle(null)}
+                aria-label="Close Article"
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#1E273D] transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -193,22 +213,24 @@ export default function BlogClient() {
             </div>
 
             {/* Modal Content */}
-            <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto space-y-6">
+            <div className="p-4 sm:p-8 flex-1 min-h-0 overflow-y-auto space-y-6">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-heading leading-tight">
+                <h2 className="text-xl sm:text-3xl font-extrabold text-white font-heading leading-tight">
                   {activeArticle.title}
                 </h2>
-                <div className="flex items-center gap-4 mt-3 text-xs text-slate-400 pb-4 border-b border-[#1E273D]">
-                  <span>By {activeArticle.author.name} • {activeArticle.author.role}</span>
-                  <span>•</span>
+                <div className="flex flex-wrap items-center gap-2 sm:gap-4 mt-3 text-xs text-slate-400 pb-4 border-b border-[#1E273D]">
+                  <span>
+                    By {activeArticle.author.name} • {activeArticle.author.role}
+                  </span>
+                  <span className="hidden sm:inline">•</span>
                   <span>{activeArticle.readTimeMin} min read</span>
                 </div>
               </div>
 
               {/* Key Takeaways */}
-              <div className="p-5 rounded-xl bg-[#080C16] border border-[#1E273D] space-y-2">
+              <div className="p-4 sm:p-5 rounded-xl bg-[#080C16] border border-[#1E273D] space-y-2">
                 <div className="text-xs font-bold text-white uppercase tracking-wider">
-                  Executive Summary & Takeaways
+                  Executive Summary &amp; Takeaways
                 </div>
                 <ul className="space-y-2 text-xs text-slate-300">
                   {activeArticle.keyTakeaways.map((takeaway, tIdx) => (
@@ -229,13 +251,14 @@ export default function BlogClient() {
             </div>
 
             {/* Modal Footer */}
-            <div className="bg-[#090D18] border-t border-[#1E273D] p-5 flex items-center justify-between">
+            <div className="bg-[#090D18] border-t border-[#1E273D] px-4 py-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shrink-0">
               <span className="text-xs text-slate-400">
-                Accelerate Media Rwanda Research & Insights
+                Accelerate Media Rwanda Research &amp; Insights
               </span>
               <button
+                type="button"
                 onClick={() => setActiveArticle(null)}
-                className="px-5 py-2 rounded-lg bg-[#1E273D] text-white text-xs font-bold hover:bg-[#253350] transition-colors"
+                className="px-5 py-2 rounded-lg bg-[#1E273D] text-white text-xs font-bold hover:bg-[#253350] transition-colors ml-auto"
               >
                 Close Article
               </button>
@@ -246,3 +269,5 @@ export default function BlogClient() {
     </div>
   );
 }
+
+export default React.memo(BlogClient);

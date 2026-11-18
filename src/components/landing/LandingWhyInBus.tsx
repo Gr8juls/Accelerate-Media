@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import Image from "next/image";
 import { ArrowRight, Clock, QrCode, Tag } from "lucide-react";
 
@@ -153,7 +153,7 @@ const AUDIENCE_SEGMENTS = [
   },
 ];
 
-export default function LandingWhyInBus() {
+const LandingWhyInBus = memo(function LandingWhyInBus() {
   return (
     <div id="why-in-bus" className="relative overflow-hidden bg-[#08060A] scroll-mt-20 sm:scroll-mt-[124px]">
       {/* ════════════════════════════════════════════════════════════════════
@@ -222,9 +222,9 @@ export default function LandingWhyInBus() {
           />
         </svg>
 
-        <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
-            {/* Left Copy & Dual CTAs */}
+            {/* Left Copy & CTA */}
             <div className="lg:col-span-5 space-y-5">
               <div
                 className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.08em]"
@@ -234,7 +234,7 @@ export default function LandingWhyInBus() {
               </div>
 
               <h2
-                className="text-3xl sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem] 2xl:text-[3.1rem] font-black uppercase leading-[1.03] tracking-tight"
+                className="text-2xl min-[375px]:text-3xl sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem] 2xl:text-[3.1rem] font-black uppercase leading-[1.03] tracking-tight"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <span className="text-white block">A HIGH-IMPACT</span>
@@ -247,19 +247,10 @@ export default function LandingWhyInBus() {
 
               <div className="w-16 h-[3px] bg-[#FF0055]" />
 
-              <p
-                className="text-sm sm:text-[15.5px] text-white/90 leading-relaxed max-w-md font-normal"
-                style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
-              >
-                Put your brand in front of a large, captive and diverse audience across
-                Kigali&apos;s public transport network — with the power to build
-                awareness, drive engagement and deliver real results.
-              </p>
-
               <div className="pt-1 flex flex-wrap items-center gap-3.5 sm:gap-4">
                 <a
                   href="#our-network"
-                  className="group inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-[10px] bg-[#FF0055] hover:bg-[#dc004a] text-white font-semibold text-sm shadow-[0_8px_24px_-4px_rgba(255,0,85,0.6)] hover:shadow-[0_12px_30px_-4px_rgba(255,0,85,0.75)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                  className="group inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-[10px] bg-[#FF0055] hover:bg-[#dc004a] text-white font-semibold text-sm shadow-[0_8px_24px_-4px_rgba(255,0,85,0.6)] hover:shadow-[0_12px_30px_-4px_rgba(255,0,85,0.75)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0"
                   style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
                 >
                   <span>Explore the network</span>
@@ -270,15 +261,16 @@ export default function LandingWhyInBus() {
 
             {/* Right Column: 3 Staggered Slanted Engagement Cards */}
             <div className="lg:col-span-7">
-              <div className="grid grid-cols-[1fr_1.34fr_1.06fr] items-center max-w-[670px] mx-auto lg:ml-auto lg:mr-0 px-3 sm:px-6">
+              <div className="grid grid-cols-[1fr_1.34fr_1.06fr] items-center max-w-[670px] mx-auto lg:ml-auto lg:mr-0 px-1 min-[375px]:px-3 sm:px-6">
                 {/* Card 1: KIGALI10 Promo Card */}
                 <div className="mt-2 sm:mt-4 mr-1.5 sm:mr-3 z-10 group">
-                  <div className="relative aspect-[228/373] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-all duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
+                  <div className="relative aspect-[228/373] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/media/why-card-promo-kigali10-v4.webp"
                         alt="Commuter holding KIGALI10 10% off promotional code card inside a Kigali bus"
                         fill
+                        loading="lazy"
                         unoptimized
                         sizes="(max-width: 768px) 32vw, 260px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -289,12 +281,13 @@ export default function LandingWhyInBus() {
 
                 {/* Card 2: Center Tall SCAN & WIN Phone Card */}
                 <div className="z-20 group">
-                  <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_24px_60px_-6px_rgba(0,0,0,0.95),0_12px_36px_-8px_rgba(255,0,85,0.3)] transition-all duration-300 group-hover:-translate-y-2 bg-[#110D14]">
+                  <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_24px_60px_-6px_rgba(0,0,0,0.95),0_12px_36px_-8px_rgba(255,0,85,0.3)] transition-[transform,border-color] duration-300 group-hover:-translate-y-2 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/media/why-card-scan-win-phone-v4.webp"
                         alt="Smartphone displaying Scan and Win QR code promo offer inside a Kigali bus"
                         fill
+                        loading="lazy"
                         unoptimized
                         sizes="(max-width: 768px) 40vw, 340px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -305,12 +298,13 @@ export default function LandingWhyInBus() {
 
                 {/* Card 3: Smiling Commuter Using Smartphone */}
                 <div className="mt-6 sm:mt-10 ml-2 sm:ml-4 z-10 group">
-                  <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-all duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
+                  <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[14%] sm:-inset-x-[19%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/media/why-card-commuter-phone-v4.webp"
                         alt="Smiling Kigali commuter engaging with an in-bus offer on his smartphone"
                         fill
+                        loading="lazy"
                         unoptimized
                         sizes="(max-width: 768px) 34vw, 280px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -328,7 +322,7 @@ export default function LandingWhyInBus() {
           BAND 2: CRISP WHITE 5-COLUMN FEATURE STRIP
       ════════════════════════════════════════════════════════════════════ */}
       <section className="relative bg-white text-slate-950 py-10 sm:py-12 border-y border-slate-200/90">
-        <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-20">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:gap-y-8 lg:gap-y-0 lg:divide-x lg:divide-slate-300/80">
             {PILLAR_FEATURES.map(({ icon: Icon, title, desc }) => (
               <div
@@ -404,7 +398,7 @@ export default function LandingWhyInBus() {
           />
         </svg>
 
-        <div className="w-full px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10 space-y-10 sm:space-y-12">
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10 space-y-10 sm:space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
             {/* Left Heading & Audience Narrative */}
             <div className="lg:col-span-3 space-y-4">
@@ -431,28 +425,21 @@ export default function LandingWhyInBus() {
               </h2>
 
               <div className="w-14 h-[3px] bg-[#FF0055]" />
-
-              <p
-                className="text-xs sm:text-sm text-white/85 leading-relaxed max-w-xs"
-                style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
-              >
-                Connect with people across all walks of life — from students and
-                young professionals to families and everyday commuters.
-              </p>
             </div>
 
             {/* Right: 4 Slanted Audience Cards */}
             <div className="lg:col-span-9">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-2.5 lg:gap-3 px-2 sm:px-5">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 md:gap-2.5 lg:gap-3 px-1 min-[375px]:px-2 sm:px-5">
                 {AUDIENCE_SEGMENTS.map(({ title, desc, image, alt, icon: Icon }) => (
                   <div key={title} className="group">
-                    <div className="relative aspect-[202/356] -skew-x-[6deg] md:-skew-x-[13.5deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.9)] transition-all duration-300 group-hover:-translate-y-1.5 bg-[#08080D]">
+                    <div className="relative aspect-[202/356] -skew-x-[6deg] md:-skew-x-[13.5deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#08080D]">
                       {/* Un-skewed Portrait Layer */}
                       <div className="absolute -inset-x-[11%] md:-inset-x-[21%] inset-y-0 skew-x-[6deg] md:skew-x-[13.5deg]">
                         <Image
                           src={image}
                           alt={alt}
                           fill
+                          loading="lazy"
                           unoptimized
                           sizes="(max-width: 768px) 46vw, 260px"
                           className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
@@ -460,16 +447,16 @@ export default function LandingWhyInBus() {
                       </div>
 
                       {/* Fixed-top Un-skewed Caption Content so all 4 icons & titles share an exact baseline */}
-                      <div className="absolute inset-x-0 top-[56%] bottom-0 px-2 sm:px-3 pt-1.5 sm:pt-2 flex flex-col items-center justify-start text-center skew-x-[6deg] md:skew-x-[13.5deg] z-10">
-                        <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#FF0055] mb-1.5 shrink-0" />
+                      <div className="absolute inset-x-0 top-[56%] bottom-0 px-1.5 sm:px-3 pt-1.5 sm:pt-2 flex flex-col items-center justify-start text-center skew-x-[6deg] md:skew-x-[13.5deg] z-10">
+                        <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-[#FF0055] mb-1 sm:mb-1.5 shrink-0" />
                         <h3
-                          className="text-xs sm:text-sm xl:text-[15px] font-black text-white leading-tight"
+                          className="text-[11px] min-[375px]:text-xs sm:text-sm xl:text-[15px] font-black text-white leading-tight"
                           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                         >
                           {title}
                         </h3>
                         <p
-                          className="text-[10px] sm:text-xs text-white/85 leading-snug mt-1 max-w-[165px]"
+                          className="text-[9.5px] min-[375px]:text-[10px] sm:text-xs text-white/85 leading-snug mt-0.5 sm:mt-1 max-w-[165px]"
                           style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
                         >
                           {desc}
@@ -486,7 +473,7 @@ export default function LandingWhyInBus() {
           <div className="flex justify-center pt-2 pb-2 sm:pb-0">
             <a
               href="#get-on-board"
-              className="group inline-flex items-center justify-center gap-3 px-6 sm:px-12 py-3.5 sm:py-4 rounded-full bg-[#FF0055] hover:bg-[#dc004a] text-white font-extrabold text-xs sm:text-sm lg:text-base uppercase tracking-wide shadow-[0_12px_36px_-4px_rgba(255,0,85,0.65)] hover:shadow-[0_16px_44px_-4px_rgba(255,0,85,0.8)] transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center"
+              className="group inline-flex items-center justify-center gap-2 sm:gap-3 px-5 sm:px-12 py-3.5 sm:py-4 rounded-full bg-[#FF0055] hover:bg-[#dc004a] text-white font-extrabold text-[11px] sm:text-sm lg:text-base uppercase tracking-wide shadow-[0_12px_36px_-4px_rgba(255,0,85,0.65)] hover:shadow-[0_16px_44px_-4px_rgba(255,0,85,0.8)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               <span>TURN KIGALI&apos;S COMMUTE INTO YOUR BRAND ADVANTAGE</span>
@@ -497,4 +484,6 @@ export default function LandingWhyInBus() {
       </section>
     </div>
   );
-}
+});
+
+export default LandingWhyInBus;

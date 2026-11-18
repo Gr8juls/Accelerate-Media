@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import CaseStudiesClient from "@/components/CaseStudiesClient";
-import { 
-  Building2, 
-  CheckCircle2, 
-  TrendingUp, 
-  ArrowRight, 
-  ShieldCheck, 
-  FileText,
-  BarChart3,
-  Award
-} from "lucide-react";
+import { ArrowRight, BarChart3 } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -28,7 +19,7 @@ export default function CaseStudiesPage() {
   return (
     <PageShell>
       {/* Page Header */}
-      <section className="relative pt-16 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
+      <section className="relative pt-24 sm:pt-28 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider">
@@ -40,8 +31,8 @@ export default function CaseStudiesPage() {
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
-              Real Business Results from <span className="text-[#FF004F]">Rwanda's Transit Arteries</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
+              Real Business Results from <span className="text-[#FF004F]">Rwanda&apos;s Transit Arteries</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               Examine detailed flight briefs, execution strategies, and verified audience response metrics from leading Rwandan financial institutions, telecommunications providers, FMCG manufacturers, and civic authorities.
@@ -112,14 +103,14 @@ export default function CaseStudiesPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/advertise"
-              className="px-7 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-all text-xs flex items-center gap-2"
+              className="px-7 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-colors text-xs flex items-center gap-2"
             >
               <span>Launch Campaign Planner</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/network-coverage"
-              className="px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 font-semibold rounded-xl border border-[#2B3A54] transition-all text-xs"
+              className="px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 font-semibold rounded-xl border border-[#2B3A54] transition-colors text-xs"
             >
               Explore Network Coverage
             </Link>

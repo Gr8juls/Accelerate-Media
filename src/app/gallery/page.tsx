@@ -1,15 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import MediaLightbox from "@/components/MediaLightbox";
-import { 
-  Tv, 
-  Layers, 
-  Camera, 
-  ShieldCheck, 
-  CheckCircle2, 
-  ArrowRight,
-  Sparkles
-} from "lucide-react";
+import { Camera, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -27,23 +19,23 @@ export default function GalleryPage() {
   return (
     <PageShell>
       {/* Page Header */}
-      <section className="relative pt-16 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
+      <section className="relative pt-24 sm:pt-28 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider">
               <Camera className="w-3.5 h-3.5" />
-              Visual Proof & Installations
+              Visual Proof &amp; Installations
             </span>
             <span className="text-xs text-slate-500">•</span>
-            <span className="text-xs text-slate-400">Fleet Screen Photography & Live Runs</span>
+            <span className="text-xs text-slate-400">Fleet Screen Photography &amp; Live Runs</span>
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
               In-Bus Digital Screens in <span className="text-[#FF004F]">Physical Action</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Explore actual screen installations, cabin viewing angles, passenger viewing conditions, and live campaign broadcasts on Rwanda's leading express coaches.
+              Explore actual screen installations, cabin viewing angles, passenger viewing conditions, and live campaign broadcasts on Rwanda&apos;s leading express coaches.
             </p>
           </div>
         </div>
@@ -110,8 +102,8 @@ export default function GalleryPage() {
       {/* CTA Section */}
       <section className="py-16 bg-[#0A0F1C] border-t border-[#1E273D]">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 text-center space-y-6">
-          <h2 className="text-3xl font-extrabold text-white font-heading">
-            See Your Brand on Rwanda's Transit Screens
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
+            See Your Brand on Rwanda&apos;s Transit Screens
           </h2>
           <p className="text-sm text-slate-300 max-w-xl mx-auto">
             Test and model your creative assets against our high-contrast transit display standards.
@@ -119,14 +111,14 @@ export default function GalleryPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/advertise"
-              className="px-7 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-all text-xs flex items-center gap-2"
+              className="px-7 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-colors text-xs flex items-center gap-2"
             >
               <span>Model Your Campaign</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/solutions"
-              className="px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 font-semibold rounded-xl border border-[#2B3A54] transition-all text-xs"
+              className="px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 font-semibold rounded-xl border border-[#2B3A54] transition-colors text-xs"
             >
               View Format Specs
             </Link>

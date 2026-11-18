@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import { COMPANY_PROFILE } from "@/data/companyData";
-import { ShieldCheck, CheckCircle2, ArrowRight, Calendar } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About Accelerate Media Rwanda | Rwanda's In-Bus Digital Advertising Pioneer",
@@ -18,17 +18,17 @@ export default function AboutPage() {
   return (
     <PageShell>
       {/* Page Header */}
-      <section className="pt-16 pb-12 bg-[#0A0F1C] border-b border-[#1E273D]">
+      <section className="pt-24 sm:pt-28 pb-12 bg-[#0A0F1C] border-b border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider">
               Company Profile
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white font-heading tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white font-heading tracking-tight">
               About Accelerate Media Rwanda
             </h1>
             <p className="text-base text-slate-400 leading-relaxed">
-              Pioneering digital transit media across Rwanda since {COMPANY_PROFILE.story.foundedYear}. Connecting enterprise brands with commuters on Rwanda's most travelled intercity routes.
+              Pioneering digital transit media across Rwanda since {COMPANY_PROFILE.story.foundedYear}. Connecting enterprise brands with commuters on Rwanda&apos;s most travelled intercity routes.
             </p>
           </div>
         </div>
@@ -137,7 +137,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="text-center text-xs text-slate-500 italic">
-            * Figures marked "Est." are projected estimates based on fleet capacity. They are not independently audited or guaranteed.
+            * Figures marked &ldquo;Est.&rdquo; are projected estimates based on fleet capacity. They are not independently audited or guaranteed.
           </p>
         </div>
       </section>
@@ -149,7 +149,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {COMPANY_PROFILE.clientTestimonials.map((t, idx) => (
               <div key={idx} className="p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] flex flex-col justify-between space-y-4">
-                <p className="text-sm text-slate-300 italic leading-relaxed">"{t.quote}"</p>
+                <p className="text-sm text-slate-300 italic leading-relaxed">&ldquo;{t.quote}&rdquo;</p>
                 <div className="pt-3 border-t border-[#1E273D] text-xs">
                   <div className="font-bold text-white">{t.author}</div>
                   <div className="text-slate-400">{t.role}, {t.organization}</div>

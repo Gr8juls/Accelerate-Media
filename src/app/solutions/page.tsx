@@ -1,21 +1,21 @@
+import React from "react";
 import type { Metadata } from "next";
 import PageShell from "@/components/PageShell";
 import { ADVERTISING_SOLUTIONS } from "@/data/advertisingSolutions";
-import { 
-  Tv, 
-  Video, 
-  TrendingUp, 
-  Rocket, 
-  Calendar, 
-  Megaphone, 
-  CheckCircle2, 
-  ArrowRight, 
-  Layers, 
-  ShieldCheck, 
-  Sparkles,
+import {
+  Tv,
+  Video,
+  TrendingUp,
+  Rocket,
+  Calendar,
+  Megaphone,
+  CheckCircle2,
+  ArrowRight,
+  Layers,
+  ShieldCheck,
   Download,
   Clock,
-  Compass
+  Compass,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
 };
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   "in-bus-digital": Tv,
   "video-campaigns": Video,
   "brand-awareness-campaigns": TrendingUp,
@@ -43,7 +43,7 @@ export default function SolutionsPage() {
   return (
     <PageShell>
       {/* Page Header */}
-      <section className="relative pt-16 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
+      <section className="relative pt-24 sm:pt-28 pb-14 bg-gradient-to-b from-[#0A0F1C] via-[#0E1526] to-[#0A0F1C] border-b border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider">
@@ -51,22 +51,22 @@ export default function SolutionsPage() {
               Corporate Portfolio
             </span>
             <span className="text-xs text-slate-500">•</span>
-            <span className="text-xs text-slate-400">DOOH Formats & Technical Specs</span>
+            <span className="text-xs text-slate-400">DOOH Formats &amp; Technical Specs</span>
           </div>
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white font-heading tracking-tight leading-[1.12]">
               Transit Advertising Solutions Built for <span className="text-[#FF004F]">Enterprise Impact</span>
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              From continuous institutional brand dominance to high-frequency product launch blitzes and civic announcements — configure your broadcast presence across Rwanda's commercial arteries.
+              From continuous institutional brand dominance to high-frequency product launch blitzes and civic announcements — configure your broadcast presence across Rwanda&apos;s commercial arteries.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/advertise"
-              className="px-7 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-all text-sm flex items-center gap-2"
+              className="px-6 sm:px-7 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-xl shadow-lg shadow-[#FF004F]/30 transition-colors text-sm flex items-center gap-2"
             >
               <span>Calculate Campaign ROI</span>
               <ArrowRight className="w-4 h-4" />
@@ -74,7 +74,7 @@ export default function SolutionsPage() {
             <a
               href="/media/Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
               download="Accelerate_Media_Rwanda_Rate_Card_2026.pdf"
-              className="px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 hover:text-white font-semibold rounded-xl border border-[#2B3A54] transition-all text-sm flex items-center gap-2"
+              className="px-6 sm:px-7 py-3.5 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 hover:text-white font-semibold rounded-xl border border-[#2B3A54] transition-colors text-sm flex items-center gap-2"
             >
               <Download className="w-4 h-4 text-[#FF004F]" />
               <span>Download Technical Spec Sheet</span>
@@ -85,16 +85,15 @@ export default function SolutionsPage() {
 
       {/* Solutions Grid */}
       <section className="py-16 bg-[#0A0F1C]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16">
-          {ADVERTISING_SOLUTIONS.map((solution, idx) => {
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-12 sm:space-y-16">
+          {ADVERTISING_SOLUTIONS.map((solution) => {
             const Icon = iconMap[solution.id] || Tv;
-            const isEven = idx % 2 === 0;
 
             return (
               <div
                 key={solution.id}
                 id={solution.id}
-                className="scroll-mt-24 rounded-2xl bg-[#0D1424] border border-[#232F46] p-8 lg:p-12 shadow-xl"
+                className="scroll-mt-24 rounded-2xl bg-[#0D1424] border border-[#232F46] p-5 sm:p-8 lg:p-12 shadow-xl"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                   {/* Left Column: Solution Narrative & Benefits */}
@@ -193,18 +192,18 @@ export default function SolutionsPage() {
                       {solution.availablePackages.map((pkg, pIdx) => (
                         <div
                           key={pIdx}
-                          className={`p-5 rounded-xl border transition-all ${
+                          className={`p-4 sm:p-5 rounded-xl border transition-colors ${
                             pkg.isPopular
                               ? "bg-gradient-to-b from-[#16213A] to-[#0E1628] border-[#FF004F]/60 shadow-lg shadow-[#FF004F]/10"
                               : "bg-[#0B101E] border-[#1E273D]"
                           }`}
                         >
-                          <div className="flex justify-between items-baseline">
+                          <div className="flex flex-wrap justify-between items-baseline gap-2">
                             <div>
                               <div className="text-sm font-bold text-white font-heading">{pkg.name}</div>
                               <div className="text-[11px] text-slate-400">{pkg.busesCount}</div>
                             </div>
-                            <div className="text-right">
+                            <div className="text-left sm:text-right">
                               <div className="text-sm font-extrabold text-[#FF004F] font-mono">
                                 {pkg.priceGuideRwf}
                               </div>
@@ -226,7 +225,7 @@ export default function SolutionsPage() {
 
                     <Link
                       href="/advertise"
-                      className="w-full py-3 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 hover:text-white font-semibold rounded-xl border border-[#2B3A54] transition-all text-xs flex items-center justify-center gap-2"
+                      className="w-full py-3 bg-[#141C2E] hover:bg-[#1E273D] text-slate-200 hover:text-white font-semibold rounded-xl border border-[#2B3A54] transition-colors text-xs flex items-center justify-center gap-2"
                     >
                       <span>Custom Media Modeling for {solution.category}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

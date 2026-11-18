@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, memo, useCallback } from "react";
 import { Mail, Phone, ArrowRight } from "lucide-react";
 
 /** Official WhatsApp brand icon */
@@ -10,34 +10,43 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export default function FloatingContactBar() {
+const FloatingContactBar = memo(function FloatingContactBar() {
   const [visible, setVisible] = useState(false);
   const isPastThresholdRef = useRef(false);
   const isAtContactRef    = useRef(false);
+  const isAtFooterRef     = useRef(false);
 
   useEffect(() => {
     const updateVisibility = () => {
-      const shouldBeVisible = isPastThresholdRef.current && !isAtContactRef.current;
+      const shouldBeVisible =
+        isPastThresholdRef.current && !isAtContactRef.current && !isAtFooterRef.current;
       setVisible((prev) => (prev !== shouldBeVisible ? shouldBeVisible : prev));
     };
 
-    // 1. Observe contact section with IntersectionObserver (zero layout thrashing)
-    const target = document.getElementById("get-on-board");
+    // 1. Observe contact & footer sections with IntersectionObserver (zero layout thrashing)
+    const contactEl = document.getElementById("get-on-board");
+    const footerEl = document.querySelector("footer");
     let observer: IntersectionObserver | null = null;
 
-    if (target && "IntersectionObserver" in window) {
+    if ((contactEl || footerEl) && "IntersectionObserver" in window) {
       observer = new IntersectionObserver(
         (entries) => {
-          const entry = entries[0];
-          isAtContactRef.current = entry.isIntersecting;
+          for (const entry of entries) {
+            if (entry.target === contactEl) {
+              isAtContactRef.current = entry.isIntersecting;
+            } else if (entry.target === footerEl) {
+              isAtFooterRef.current = entry.isIntersecting;
+            }
+          }
           updateVisibility();
         },
-        { rootMargin: "0px 0px -30% 0px" }
+        { rootMargin: "0px 0px -15% 0px" }
       );
-      observer.observe(target);
+      if (contactEl) observer.observe(contactEl);
+      if (footerEl) observer.observe(footerEl);
     }
 
-    // 2. Throttled scroll listener using requestAnimationFrame for top threshold check
+    // 2. Throttled scroll listener using requestAnimationFrame
     let ticking = false;
     const handleScroll = () => {
       if (!ticking) {
@@ -54,7 +63,6 @@ export default function FloatingContactBar() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    // Initial evaluation
     isPastThresholdRef.current = window.scrollY > 100;
     updateVisibility();
 
@@ -64,24 +72,24 @@ export default function FloatingContactBar() {
     };
   }, []);
 
-  const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleSmoothScroll = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const el = document.getElementById("get-on-board");
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  };
+  }, []);
 
   return (
     <aside
       aria-label="Quick contact floating bar"
-      className={`fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-out select-none max-w-[calc(100%-1rem)] sm:max-w-none will-change-transform ${
+      className={`fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 transition-[transform,opacity] duration-300 ease-out select-none max-w-[calc(100vw-1rem)] sm:max-w-none will-change-transform ${
         visible
           ? "translate-y-0 opacity-100 scale-100 pointer-events-auto"
           : "translate-y-24 opacity-0 scale-95 pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-0 px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/92 backdrop-blur-xl border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
+      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/95 backdrop-blur-md border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
 
         {/* ─── Left: WhatsApp icon + "Get in Touch" label ──────────── */}
         <a
@@ -89,7 +97,7 @@ export default function FloatingContactBar() {
           target="_blank"
           rel="noopener noreferrer"
           title="Chat on WhatsApp"
-          className="flex items-center gap-2 pl-2 sm:pl-3 pr-2.5 sm:pr-4 border-r border-white/15 shrink-0 hover:opacity-95 transition-all duration-200 ease-in-out group cursor-pointer"
+          className="flex items-center gap-2 pl-2 sm:pl-3 pr-2 sm:pr-4 border-r border-white/15 shrink-0 hover:opacity-95 transition-opacity duration-200 group cursor-pointer"
         >
           <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#25D366] shrink-0 group-hover:scale-110 transition-transform duration-200" />
           <span
@@ -101,16 +109,16 @@ export default function FloatingContactBar() {
         </a>
 
         {/* ─── Middle: three circular icon buttons ──────────────────── */}
-        <div className="flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 px-1 sm:px-2 shrink-0">
           {/* Mail → scroll to contact form */}
           <a
             href="#get-on-board"
             onClick={handleSmoothScroll}
             aria-label="Email us"
             title="Email us"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#FF004F] hover:bg-[#FF004F]/15 flex items-center justify-center transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#FF004F] hover:bg-[#FF004F]/15 flex items-center justify-center transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
           >
-            <Mail className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
+            <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
           </a>
 
           {/* Phone */}
@@ -118,9 +126,9 @@ export default function FloatingContactBar() {
             href="tel:+250796883398"
             aria-label="Call Accelerate Media at +250 796 883 398"
             title="Call us"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#FF004F] hover:bg-[#FF004F]/15 flex items-center justify-center transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#FF004F] hover:bg-[#FF004F]/15 flex items-center justify-center transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
           >
-            <Phone className="w-4 h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
+            <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:text-[#FF004F] transition-colors" aria-hidden="true" />
           </a>
 
           {/* WhatsApp */}
@@ -130,9 +138,9 @@ export default function FloatingContactBar() {
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
             title="WhatsApp"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#25D366] hover:bg-[#25D366]/15 flex items-center justify-center transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/[0.04] border border-white/15 hover:border-[#25D366] hover:bg-[#25D366]/15 flex items-center justify-center transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 group shadow-sm"
           >
-            <WhatsAppIcon className="w-4 h-4 text-white group-hover:text-[#25D366] transition-colors" />
+            <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white group-hover:text-[#25D366] transition-colors" />
           </a>
         </div>
 
@@ -141,14 +149,17 @@ export default function FloatingContactBar() {
           href="#get-on-board"
           onClick={handleSmoothScroll}
           aria-label="Plan your campaign"
-          className="ml-1.5 sm:ml-3 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] border border-white/15 text-white text-xs sm:text-sm font-black flex items-center gap-1.5 sm:gap-2 transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_18px_-3px_rgba(255,0,79,0.45)] hover:shadow-[0_10px_24px_-3px_rgba(255,0,79,0.65)] whitespace-nowrap active:scale-95"
+          className="ml-1 sm:ml-3 px-2.5 min-[380px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] border border-white/15 text-white text-[11px] min-[380px]:text-xs sm:text-sm font-black flex items-center gap-1 min-[380px]:gap-1.5 sm:gap-2 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_18px_-3px_rgba(255,0,79,0.45)] hover:shadow-[0_10px_24px_-3px_rgba(255,0,79,0.65)] whitespace-nowrap active:scale-95"
           style={{ fontFamily: "Montserrat, sans-serif" }}
         >
-          <span>Plan Your Campaign</span>
+          <span className="hidden min-[380px]:inline">Plan Your Campaign</span>
+          <span className="min-[380px]:hidden">Plan Campaign</span>
           <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" aria-hidden="true" />
         </a>
 
       </div>
     </aside>
   );
-}
+});
+
+export default FloatingContactBar;

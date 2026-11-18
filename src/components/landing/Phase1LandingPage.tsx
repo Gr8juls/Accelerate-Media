@@ -2,22 +2,28 @@ import dynamic from "next/dynamic";
 import LandingNavbar from "./LandingNavbar";
 import LandingHero from "./LandingHero";
 import LandingWhyInBus from "./LandingWhyInBus";
-import LandingBuiltForBrands from "./LandingBuiltForBrands";
-import LandingHowItWorks from "./LandingHowItWorks";
-import LandingWhoWeWorkWith from "./LandingWhoWeWorkWith";
-import LandingFooter from "./LandingFooter";
+import DeferredCreativeVisualizer from "./DeferredCreativeVisualizer";
 
-const LandingCreativeVisualizer = dynamic(
-  () => import("./LandingCreativeVisualizer")
-);
 const LandingRouteCoverage = dynamic(
   () => import("./LandingRouteCoverage")
+);
+const LandingBuiltForBrands = dynamic(
+  () => import("./LandingBuiltForBrands")
+);
+const LandingHowItWorks = dynamic(
+  () => import("./LandingHowItWorks")
 );
 const LandingCampaignExamples = dynamic(
   () => import("./LandingCampaignExamples")
 );
+const LandingWhoWeWorkWith = dynamic(
+  () => import("./LandingWhoWeWorkWith")
+);
 const LandingGetOnBoard = dynamic(
   () => import("./LandingGetOnBoard")
+);
+const LandingFooter = dynamic(
+  () => import("./LandingFooter")
 );
 const FloatingContactBar = dynamic(
   () => import("./FloatingContactBar")
@@ -25,43 +31,43 @@ const FloatingContactBar = dynamic(
 
 export default function Phase1LandingPage() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-slate-100 flex flex-col selection:bg-[#FF0055] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#0A0A0A] text-slate-100 flex flex-col selection:bg-[#FF0055] selection:text-white relative overflow-x-clip">
 
       {/* Top Navigation */}
       <LandingNavbar />
 
       <main className="flex-grow">
 
-        {/* ─── 0. Hero Section (Image 2) ────────────────────────────── */}
+        {/* ─── 0. Hero Section ────────────────────────────── */}
         <LandingHero />
 
-        {/* ─── 1. Why In-Bus Advertising (Image 2: 4 Pillars) ───────── */}
+        {/* ─── 1. Why In-Bus Advertising & Our Audience ────── */}
         <LandingWhyInBus />
 
-        {/* ─── 2. Interactive Creative Ad Visualizer ─────────────────── */}
-        <LandingCreativeVisualizer />
+        {/* ─── 2. Interactive Creative Ad Visualizer (Viewport-Deferred) ─── */}
+        <DeferredCreativeVisualizer />
 
-        {/* ─── 3. Routes Across Kigali & Key Areas We Cover (Image 2) ─ */}
+        {/* ─── 3. Routes Across Kigali & Key Areas We Cover ── */}
         <LandingRouteCoverage />
 
-        {/* ─── 3. Built For Brands (Image 2: 7 Sectors) ─────────────── */}
+        {/* ─── 4. Built For Brands (7 Sectors) ─────────────── */}
         <LandingBuiltForBrands />
 
-        {/* ─── 4. How It Works (Image 2: 3-Step Workflow) ───────────── */}
+        {/* ─── 5. How It Works (3-Step Workflow) ───────────── */}
         <LandingHowItWorks />
 
-        {/* ─── 5. Campaign Examples (Image 2: 3 In-Bus Concepts) ─────── */}
+        {/* ─── 6. Campaign Examples (3 In-Bus Concepts) ─────── */}
         <LandingCampaignExamples />
 
-        {/* ─── 6. Who We Work With (Image 3: Featuring NFT Consult) ─── */}
+        {/* ─── 7. Who We Work With ────────────────────────── */}
         <LandingWhoWeWorkWith />
 
-        {/* ─── 7. Get On Board & Proposal Form ──────────────────────── */}
+        {/* ─── 8. Get On Board & Proposal Form ────────────── */}
         <LandingGetOnBoard />
 
       </main>
 
-      {/* Footer (Image 2) */}
+      {/* Footer */}
       <LandingFooter />
 
       {/* Sticky Floating Bottom Contact Bar */}

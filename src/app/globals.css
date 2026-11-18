@@ -24,6 +24,7 @@
 html {
   scroll-behavior: auto;
   color-scheme: dark;
+  overflow-x: clip;
 }
 
 body {
@@ -32,7 +33,7 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -67,12 +68,14 @@ body {
 /* ─── Performance: skip layout/paint of below-fold sections until approached ─── */
 #creative-visualizer,
 #our-network,
+#built-for-brands,
 #how-it-works,
 #campaign-examples,
 #who-we-work-with,
-#get-on-board {
+#get-on-board,
+footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 750px;
+  contain-intrinsic-size: auto 720px;
 }
 
 /* ─── Performance: reduce motion for users who prefer it ─── */

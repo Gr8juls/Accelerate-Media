@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, memo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Calculator, ArrowRight } from "lucide-react";
@@ -26,23 +26,48 @@ const NAV_LINKS = [
   { name: "Contact", href: "/contact" },
 ];
 
-export default function Navbar({ onRequestProposal }: NavbarProps) {
+const Navbar = memo(function Navbar({ onRequestProposal }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const pathname = usePathname();
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const passed = window.scrollY > 30;
+          if (passed !== scrolledRef.current) {
+            scrolledRef.current = passed;
+            setIsScrolled(passed);
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMobileOpen(false);
+        setActiveDropdown(null);
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding,box-shadow] duration-300 ${
         isScrolled
-          ? "bg-[#050810]/95 backdrop-blur-2xl border-b border-white/10 shadow-2xl shadow-black/80 py-2.5"
+          ? "bg-[#050810]/96 backdrop-blur-md border-b border-white/10 shadow-2xl shadow-black/80 py-2.5"
           : "bg-gradient-to-b from-[#050810]/95 via-[#050810]/60 to-transparent py-3.5"
       }`}
     >
@@ -51,7 +76,7 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
         <BrandLogo size="md" showTagline={false} />
 
         {/* Desktop Navigation links — Financial Times / Bloomberg sleek authority */}
-        <div className="hidden lg:flex items-center gap-1 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1 backdrop-blur-md">
+        <div className="hidden lg:flex items-center gap-1 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1">
           {NAV_LINKS.map((link) => (
             <div
               key={link.name}
@@ -61,7 +86,7 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
             >
               <Link
                 href={link.href}
-                className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all duration-200 ${
+                className={`flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-colors duration-200 ${
                   pathname === link.href || pathname?.startsWith(link.href + "/")
                     ? "text-white bg-[#FF004F] shadow-md shadow-[#FF004F]/30"
                     : "text-slate-300 hover:text-white hover:bg-white/10"
@@ -74,7 +99,7 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
 
               {/* Enterprise Dropdown Menu */}
               {link.dropdown && activeDropdown === link.name && (
-                <div className="absolute top-full left-0 mt-2 w-60 bg-[#0A0F1C]/98 border border-white/15 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-2xl p-2 z-50">
+                <div className="absolute top-full left-0 mt-2 w-60 bg-[#0A0F1C]/98 border border-white/15 rounded-2xl shadow-2xl overflow-hidden p-2 z-50">
                   {link.dropdown.map((item) => (
                     <Link
                       key={item.href}
@@ -105,7 +130,7 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
           
           <button
             onClick={() => onRequestProposal('proposal')}
-            className="group px-4 py-2 bg-gradient-to-r from-[#FF004F] to-[#E60046] hover:from-[#E60046] hover:to-[#CC003E] text-white text-[11px] font-black uppercase tracking-wider rounded-lg transition-all shadow-md shadow-[#FF004F]/40 hover:shadow-[#FF004F]/60 flex items-center gap-1.5"
+            className="group px-4 py-2 bg-gradient-to-r from-[#FF004F] to-[#E60046] hover:from-[#E60046] hover:to-[#CC003E] text-white text-[11px] font-black uppercase tracking-wider rounded-lg transition-[transform,box-shadow] shadow-md shadow-[#FF004F]/40 hover:shadow-[#FF004F]/60 flex items-center gap-1.5"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span>Request Proposal</span>
@@ -117,6 +142,8 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
         <button
           onClick={() => setIsMobileOpen(!isMobileOpen)}
           className="lg:hidden p-2 text-slate-300 hover:text-white transition-colors rounded-lg bg-white/5 border border-white/10"
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMobileOpen}
         >
           {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -124,7 +151,7 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
 
       {/* Mobile Menu Panel */}
       {isMobileOpen && (
-        <div className="lg:hidden bg-[#050810]/98 backdrop-blur-2xl border-t border-white/10 px-4 py-5 space-y-2">
+        <div className="lg:hidden bg-[#050810]/98 backdrop-blur-md border-t border-white/10 px-4 py-5 space-y-2 max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
           {NAV_LINKS.map((link) => (
             <div key={link.name}>
               <Link
@@ -174,4 +201,6 @@ export default function Navbar({ onRequestProposal }: NavbarProps) {
       )}
     </header>
   );
-}
+});
+
+export default Navbar;

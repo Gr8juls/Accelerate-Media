@@ -1,12 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo, memo } from "react";
 import Image from "next/image";
 import {
   MapPin,
-  Bus,
-  Clock,
-  Users,
   ArrowRight,
   ChevronDown,
   Layers,
@@ -286,37 +283,41 @@ const PIN_BOUNDS: Record<string, { left: string; top: string; width: string; hei
   kimironko:  { left: "31.1%", top: "31.9%", width: "17.5%", height: "7.5%" },
 };
 
-export default function KigaliRouteMap() {
+const KigaliRouteMap = memo(function KigaliRouteMap() {
   const [activeRoute, setActiveRoute] = useState<TransitRoute>(KIGALI_KEY_ROUTES[0]);
+  const otherRoutes = useMemo(
+    () => KIGALI_KEY_ROUTES.filter((r) => r.id !== activeRoute.id),
+    [activeRoute.id]
+  );
 
   return (
     <div
       id="kigali-route-map"
-      className="rounded-3xl sm:rounded-[2.25rem] bg-[#121218]/95 backdrop-blur-md border border-white/12 overflow-hidden shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-0 scroll-mt-24"
+      className="rounded-2xl sm:rounded-[2.25rem] bg-[#121218] border border-white/12 overflow-hidden shadow-[0_28px_70px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-0 scroll-mt-24"
     >
       
-      {/* ─── Map Header Strip (Client Spec 3) ────────────────────── */}
-      <div className="p-6 sm:p-8 bg-gradient-to-r from-[#16161E] via-[#13131A] to-[#16161E] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+      {/* ─── Map Header Strip ────────────────────── */}
+      <div className="p-4 sm:p-8 bg-gradient-to-r from-[#16161E] via-[#13131A] to-[#16161E] border-b border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 sm:gap-5">
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 text-[10px] font-black text-[#FF0055] uppercase tracking-[0.25em]">
-            <span className="w-2 h-2 rounded-full bg-[#FF0055] animate-pulse shadow-[0_0_8px_#FF0055]" />
+            <span className="w-2 h-2 rounded-full bg-[#FF0055] shadow-[0_0_8px_#FF0055]" />
             <span>Route Coverage</span>
           </div>
           <h3
-            className="text-2xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight"
+            className="text-xl sm:text-3xl lg:text-4xl font-black text-white uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Key Routes. <span className="text-[#FF0055]">Greater Reach.</span>
           </h3>
-          <p className="text-sm text-slate-300 max-w-2xl">
+          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
             Connecting brands across key transport corridors.
           </p>
         </div>
 
         {/* Controls right strip */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 self-stretch md:self-auto shrink-0">
-          <div className="flex items-center gap-3 bg-[#0A0A0D]/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/12 shadow-inner shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] animate-pulse shadow-[0_0_8px_#FF004F]" />
+          <div className="flex items-center gap-3 bg-[#0A0A0D] px-4 py-2.5 rounded-2xl border border-white/12 shadow-inner shrink-0">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] shadow-[0_0_8px_#FF004F] shrink-0" />
             <div>
               <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Active Corridor</div>
               <div className="text-xs font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
@@ -330,8 +331,8 @@ export default function KigaliRouteMap() {
       {/* ─── Main Content: Interactive Vector Map + Real Terminal Photography ─── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-white/10">
           
-          {/* Left (7 cols): The Vector Route Network Map (Matching Client Graphic) */}
-          <div className="lg:col-span-7 p-6 sm:p-8 bg-[#0C0C10] relative flex flex-col justify-between overflow-hidden">
+          {/* Left (7 cols): The Route Network Map */}
+          <div className="lg:col-span-7 p-4 sm:p-8 bg-[#0C0C10] relative flex flex-col justify-between overflow-hidden">
             
             {/* Subtle grid background */}
             <div 
@@ -343,28 +344,27 @@ export default function KigaliRouteMap() {
             />
 
             {/* Map live-status pill (compact, top-left) */}
-            <div className="absolute top-4 left-4 z-10 hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-[#0A0F1E]/90 border border-[#FF004F]/30 rounded-full text-[10px] text-slate-300 shadow-xl backdrop-blur-sm">
-              <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse shrink-0" />
+            <div className="absolute top-4 left-4 z-10 hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-[#0A0F1E]/95 border border-[#FF004F]/30 rounded-full text-[10px] text-slate-300 shadow-xl">
+              <span className="w-2 h-2 rounded-full bg-[#FF004F] shrink-0" />
               <span className="font-bold text-white tracking-wide">9 Active Corridors</span>
             </div>
 
-            {/* ─── Route Network Map (Exact Visual from Client Spec) ─── */}
-            <div className="w-full aspect-[990/576] relative my-auto rounded-3xl overflow-hidden border border-[#FF004F]/40 shadow-[0_0_50px_rgba(255,0,79,0.25)] bg-[#070B16] select-none group">
-              {/* Authentic Neon Route Map Graphic with Next.js modern WebP/AVIF compression */}
+            {/* ─── Route Network Map ─── */}
+            <div className="w-full aspect-[990/576] relative my-auto rounded-2xl sm:rounded-3xl overflow-hidden border border-[#FF004F]/40 shadow-[0_0_50px_rgba(255,0,79,0.25)] bg-[#070B16] select-none group">
               <Image
                 src="/media/kigali-neon-map-clean.webp"
                 alt="Transit Route Network"
                 fill
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="w-full h-full object-cover object-center pointer-events-none rounded-3xl"
+                className="w-full h-full object-cover object-center pointer-events-none rounded-2xl sm:rounded-3xl"
                 quality={85}
               />
 
               {/* Ambient radial vignette */}
               <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#070B16]/30 via-transparent to-transparent z-10" />
 
-              {/* 9 Interactive Destination Corridor Hotspots (Aligned with Map Badges — Zero Duplicate Text) */}
+              {/* 9 Interactive Destination Corridor Hotspots */}
               {KIGALI_KEY_ROUTES.map((route) => {
                 const bounds = PIN_BOUNDS[route.id];
                 if (!bounds) return null;
@@ -388,16 +388,12 @@ export default function KigaliRouteMap() {
                 );
               })}
             </div>
-
-
-
           </div>
 
-          {/* Right (5 cols): "Explore Route Coverage" Panel (Matching Client Spec 3) */}
-          <div className="lg:col-span-5 relative bg-[#111116] border-t lg:border-t-0 lg:border-l border-white/10 p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+          {/* Right (5 cols): "Explore Route Coverage" Panel */}
+          <div className="lg:col-span-5 relative bg-[#111116] border-t lg:border-t-0 lg:border-l border-white/10 p-4 sm:p-8 flex flex-col justify-between overflow-hidden">
             
-            <div className="space-y-5">
-              {/* Card Header */}
+            <div className="space-y-4 sm:space-y-5">
               <div>
                 <h4
                   className="text-xl sm:text-2xl font-black text-white leading-tight"
@@ -415,7 +411,7 @@ export default function KigaliRouteMap() {
                     const found = KIGALI_KEY_ROUTES.find((r) => r.id === e.target.value);
                     if (found) setActiveRoute(found);
                   }}
-                  className="w-full appearance-none px-4 py-3.5 rounded-2xl bg-[#060913] border border-[#FF004F]/40 text-white font-bold text-sm focus:outline-none focus:border-[#FF004F] transition-all cursor-pointer pr-10"
+                  className="w-full appearance-none px-4 py-3.5 rounded-2xl bg-[#060913] border border-[#FF004F]/40 text-white font-bold text-sm focus:outline-none focus:border-[#FF004F] transition-colors cursor-pointer pr-10"
                   style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
                   {KIGALI_KEY_ROUTES.map((route) => (
@@ -450,7 +446,7 @@ export default function KigaliRouteMap() {
                 {/* Badges */}
                 <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none z-10">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/90 border border-white/20 text-[9px] font-black text-white uppercase tracking-wider shrink-0">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     <span>{activeRoute.terminalCode}</span>
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/90 border border-white/20 text-white shadow-lg shrink-0">
@@ -477,15 +473,15 @@ export default function KigaliRouteMap() {
                   Other Key Routes
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  {KIGALI_KEY_ROUTES.filter((r) => r.id !== activeRoute.id).map((r) => (
+                  {otherRoutes.map((r) => (
                     <button
                       key={r.id}
                       onClick={() => setActiveRoute(r)}
-                      className="px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.10] border border-white/10 hover:border-[#FF004F]/45 text-left text-xs font-bold text-slate-200 hover:text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-in-out flex items-center justify-between group cursor-pointer"
+                      className="px-3 sm:px-3.5 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.10] border border-white/10 hover:border-[#FF004F]/45 text-left text-xs font-bold text-slate-200 hover:text-white shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,border-color,color] duration-200 flex items-center justify-between group cursor-pointer"
                       style={{ fontFamily: "Montserrat, sans-serif" }}
                     >
                       <span className="truncate">{r.title}</span>
-                      <ArrowRight className="w-3 h-3 text-slate-500 group-hover:text-[#FF004F] group-hover:translate-x-0.5 transition-all duration-200 shrink-0 ml-1" />
+                      <ArrowRight className="w-3 h-3 text-slate-500 group-hover:text-[#FF004F] group-hover:translate-x-0.5 transition-[transform,color] duration-200 shrink-0 ml-1" />
                     </button>
                   ))}
                 </div>
@@ -497,52 +493,52 @@ export default function KigaliRouteMap() {
 
         </div>
 
-      {/* ─── Bottom Bar: 4 Features + CTA (Client Spec 3) ─────────────── */}
-      <div className="p-6 sm:p-8 bg-gradient-to-r from-[#16161E] via-[#13131A] to-[#16161E] border-t border-white/10">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 items-center">
+      {/* ─── Bottom Bar: 4 Features + CTA ─────────────── */}
+      <div className="p-4 sm:p-8 bg-gradient-to-r from-[#16161E] via-[#13131A] to-[#16161E] border-t border-white/10">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-center">
           
-          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-all duration-200 ease-in-out">
+          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-[background-color,border-color] duration-200">
             <div className="w-10 h-10 rounded-xl bg-[#FF004F]/15 border border-[#FF004F]/30 shadow-sm flex items-center justify-center shrink-0">
               <Layers className="w-5 h-5 text-[#FF004F]" />
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-black text-white truncate" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 City-Wide Visibility
               </div>
               <div className="text-[10px] text-slate-400">Total network presence</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-all duration-200 ease-in-out">
+          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-[background-color,border-color] duration-200">
             <div className="w-10 h-10 rounded-xl bg-[#FF004F]/15 border border-[#FF004F]/30 shadow-sm flex items-center justify-center shrink-0">
               <MapPin className="w-5 h-5 text-[#FF004F]" />
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-black text-white truncate" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 Targeted Locations
               </div>
               <div className="text-[10px] text-slate-400">Key commercial hubs</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-all duration-200 ease-in-out">
+          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-[background-color,border-color] duration-200">
             <div className="w-10 h-10 rounded-xl bg-[#FF004F]/15 border border-[#FF004F]/30 shadow-sm flex items-center justify-center shrink-0">
               <LayoutGrid className="w-5 h-5 text-[#FF004F]" />
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-black text-white truncate" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 Flexible Fleet Packages
               </div>
               <div className="text-[10px] text-slate-400">Tailored bus volume</div>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-all duration-200 ease-in-out">
+          <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.05] hover:border-white/10 transition-[background-color,border-color] duration-200">
             <div className="w-10 h-10 rounded-xl bg-[#FF004F]/15 border border-[#FF004F]/30 shadow-sm flex items-center justify-center shrink-0">
               <Calendar className="w-5 h-5 text-[#FF004F]" />
             </div>
-            <div>
-              <div className="text-xs sm:text-sm font-black text-white" style={{ fontFamily: "Montserrat, sans-serif" }}>
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-black text-white truncate" style={{ fontFamily: "Montserrat, sans-serif" }}>
                 Tailored Planning
               </div>
               <div className="text-[10px] text-slate-400">Custom flight schedules</div>
@@ -550,14 +546,14 @@ export default function KigaliRouteMap() {
           </div>
 
           {/* CTA Button */}
-          <div className="col-span-2 lg:col-span-1 flex justify-end">
+          <div className="min-[380px]:col-span-2 lg:col-span-1 flex justify-end">
             <a
               href="#get-on-board"
-              className="w-full lg:w-auto px-6 py-3.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] border border-white/15 text-white text-xs font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_20px_-3px_rgba(255,0,79,0.45)] hover:shadow-[0_10px_28px_-3px_rgba(255,0,79,0.65)]"
+              className="w-full lg:w-auto px-6 py-3.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] border border-white/15 text-white text-xs font-black uppercase tracking-wider text-center flex items-center justify-center gap-2 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_20px_-3px_rgba(255,0,79,0.45)] hover:shadow-[0_10px_28px_-3px_rgba(255,0,79,0.65)]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Plan Your Campaign</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
 
@@ -566,4 +562,6 @@ export default function KigaliRouteMap() {
 
     </div>
   );
-}
+});
+
+export default KigaliRouteMap;

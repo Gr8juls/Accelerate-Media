@@ -1,45 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
-import { 
-  RWANDA_ROUTES, 
-  RWANDA_HUB_KIGALI, 
-  NETWORK_TOTALS, 
-  RouteData 
+import React, { useState, useMemo } from "react";
+import {
+  RWANDA_ROUTES,
+  RWANDA_HUB_KIGALI,
+  NETWORK_TOTALS,
+  RouteData,
 } from "@/data/networkRoutes";
-import { 
-  Bus, 
-  Tv, 
-  Users, 
-  Calendar, 
-  MapPin, 
-  CheckCircle2, 
-  ArrowRight, 
-  Clock, 
-  Gauge, 
-  Sparkles,
-  Layers
-} from "lucide-react";
+import { Bus, Tv, Users, Calendar, ArrowRight, Clock, Layers } from "lucide-react";
 
 interface RwandaInteractiveMapProps {
   onSelectRouteForProposal?: (route: RouteData) => void;
 }
 
-export default function RwandaInteractiveMap({ onSelectRouteForProposal }: RwandaInteractiveMapProps) {
-  const [selectedRoute, setSelectedRoute] = useState<RouteData>(RWANDA_ROUTES[0]);
-  const [activeFilter, setActiveFilter] = useState<'all' | 'high_demand' | 'intercity'>('all');
+function RwandaInteractiveMap({
+  onSelectRouteForProposal,
+}: RwandaInteractiveMapProps) {
+  const [selectedRoute, setSelectedRoute] = useState<RouteData>(
+    RWANDA_ROUTES[0]
+  );
+  const [activeFilter, setActiveFilter] = useState<
+    "all" | "high_demand" | "intercity"
+  >("all");
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
-  const filteredRoutes = RWANDA_ROUTES.filter(route => {
-    if (activeFilter === 'high_demand') return route.status === 'HIGH_DEMAND';
-    if (activeFilter === 'intercity') return route.distanceKm > 70;
-    return true;
-  });
+  const filteredRoutes = useMemo(
+    () =>
+      RWANDA_ROUTES.filter((route) => {
+        if (activeFilter === "high_demand")
+          return route.status === "HIGH_DEMAND";
+        if (activeFilter === "intercity") return route.distanceKm > 70;
+        return true;
+      }),
+    [activeFilter]
+  );
 
   return (
     <div className="bg-[#0A0F1C] border border-[#232D42] rounded-2xl overflow-hidden shadow-2xl">
       {/* Map Header Controls */}
-      <div className="p-6 md:p-8 bg-[#0D1424] border-b border-[#1E273D] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div className="p-4 sm:p-6 md:p-8 bg-[#0D1424] border-b border-[#1E273D] flex flex-col md:flex-row md:items-center md:justify-between gap-5">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider mb-2">
             National Arterial Network
@@ -53,33 +52,36 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center gap-2 bg-[#141A2A] p-1.5 rounded-lg border border-[#232D42] self-start md:self-auto">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#141A2A] p-1.5 rounded-lg border border-[#232D42] self-start md:self-auto">
           <button
-            onClick={() => setActiveFilter('all')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-              activeFilter === 'all' 
-                ? 'bg-[#FF004F] text-white shadow-sm' 
-                : 'text-slate-400 hover:text-white'
+            type="button"
+            onClick={() => setActiveFilter("all")}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+              activeFilter === "all"
+                ? "bg-[#FF004F] text-white shadow-sm"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             All 11 Districts
           </button>
           <button
-            onClick={() => setActiveFilter('high_demand')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-              activeFilter === 'high_demand' 
-                ? 'bg-[#FF004F] text-white shadow-sm' 
-                : 'text-slate-400 hover:text-white'
+            type="button"
+            onClick={() => setActiveFilter("high_demand")}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+              activeFilter === "high_demand"
+                ? "bg-[#FF004F] text-white shadow-sm"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             High Frequency Arterials
           </button>
           <button
-            onClick={() => setActiveFilter('intercity')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all ${
-              activeFilter === 'intercity' 
-                ? 'bg-[#FF004F] text-white shadow-sm' 
-                : 'text-slate-400 hover:text-white'
+            type="button"
+            onClick={() => setActiveFilter("intercity")}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
+              activeFilter === "intercity"
+                ? "bg-[#FF004F] text-white shadow-sm"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             Long-Haul Express
@@ -90,18 +92,19 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
       {/* Main Interactive Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
         {/* Left Interactive SVG Map Canvas (7 Cols) */}
-        <div className="lg:col-span-7 p-6 md:p-8 bg-[#090D1A] flex flex-col items-center justify-center relative min-h-[480px]">
+        <div className="lg:col-span-7 p-4 sm:p-6 md:p-8 bg-[#090D1A] flex flex-col items-center justify-center relative min-h-[340px] sm:min-h-[480px]">
           {/* Subtle Grid overlay for high-tech corporate look */}
-          <div 
+          <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
             style={{
-              backgroundImage: 'radial-gradient(#FFFFFF 1px, transparent 1px)',
-              backgroundSize: '24px 24px'
+              backgroundImage:
+                "radial-gradient(#FFFFFF 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
             }}
           />
 
           {/* Compass & Legend */}
-          <div className="absolute top-4 left-4 z-10 bg-[#0E1526]/90 border border-[#232D42] backdrop-blur-sm rounded-lg p-3 text-[11px] text-slate-300 space-y-1.5 shadow-md">
+          <div className="w-full sm:w-auto sm:absolute sm:top-4 sm:left-4 z-10 mb-3 sm:mb-0 bg-[#0E1526]/95 border border-[#232D42] rounded-lg p-3 text-[11px] text-slate-300 space-y-1.5 shadow-md">
             <div className="font-bold text-white uppercase tracking-wider text-[10px] flex items-center gap-1.5">
               <Layers className="w-3 h-3 text-[#FF004F]" />
               Route Telemetry Legend
@@ -122,23 +125,11 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
 
           {/* Vector SVG Map of Rwanda */}
           <div className="w-full max-w-[650px] aspect-[4/3] relative">
-            <svg 
-              viewBox="100 150 700 600" 
-              className="w-full h-full drop-shadow-xl"
+            <svg
+              viewBox="100 150 700 600"
+              className="w-full h-full"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <defs>
-                {/* Glow filter for active route */}
-                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-                <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FF004F" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.8" />
-                </linearGradient>
-              </defs>
-
               {/* Simplified stylized outline of Rwanda */}
               <path
                 d="M 220 280 
@@ -184,12 +175,17 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
                       y1={RWANDA_HUB_KIGALI.coordinates.y}
                       x2={route.coordinates.x}
                       y2={route.coordinates.y}
-                      stroke={isSelected ? "#FF004F" : isHovered ? "#38BDF8" : "#2E3F5F"}
+                      stroke={
+                        isSelected
+                          ? "#FF004F"
+                          : isHovered
+                          ? "#38BDF8"
+                          : "#2E3F5F"
+                      }
                       strokeWidth={isSelected ? "3.5" : "2"}
                       strokeDasharray={isSelected ? "none" : "3 3"}
                       strokeLinecap="round"
-                      filter={isSelected ? "url(#glow)" : undefined}
-                      className="transition-all duration-200 cursor-pointer"
+                      className="transition-colors duration-200 cursor-pointer"
                       onClick={() => setSelectedRoute(route)}
                     />
                   </g>
@@ -202,14 +198,14 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
                 const isHovered = hoveredNode === route.id;
 
                 return (
-                  <g 
+                  <g
                     key={`node-${route.id}`}
                     className="cursor-pointer"
                     onClick={() => setSelectedRoute(route)}
                     onMouseEnter={() => setHoveredNode(route.id)}
                     onMouseLeave={() => setHoveredNode(null)}
                   >
-                    {/* Pulsing ring on selected */}
+                    {/* Highlight halo on selected */}
                     {isSelected && (
                       <circle
                         cx={route.coordinates.x}
@@ -218,7 +214,7 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
                         fill="none"
                         stroke="#FF004F"
                         strokeWidth="2"
-                        className="animate-ping opacity-75"
+                        className="opacity-70"
                       />
                     )}
 
@@ -227,21 +223,33 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
                       cx={route.coordinates.x}
                       cy={route.coordinates.y}
                       r={isSelected ? "9" : "7"}
-                      fill={isSelected ? "#FF004F" : isHovered ? "#38BDF8" : "#1B273E"}
+                      fill={
+                        isSelected
+                          ? "#FF004F"
+                          : isHovered
+                          ? "#38BDF8"
+                          : "#1B273E"
+                      }
                       stroke={isSelected ? "#FFFFFF" : "#3B4D70"}
                       strokeWidth="2"
-                      className="transition-all duration-200"
+                      className="transition-colors duration-200"
                     />
 
                     {/* Node label */}
                     <text
                       x={route.coordinates.x}
                       y={route.coordinates.y - 14}
-                      fill={isSelected ? "#FFFFFF" : isHovered ? "#38BDF8" : "#94A3B8"}
+                      fill={
+                        isSelected
+                          ? "#FFFFFF"
+                          : isHovered
+                          ? "#38BDF8"
+                          : "#94A3B8"
+                      }
                       fontSize={isSelected ? "14" : "12"}
                       fontWeight={isSelected ? "bold" : "600"}
                       textAnchor="middle"
-                      className="select-none font-heading transition-all duration-200"
+                      className="select-none font-heading transition-colors duration-200"
                     >
                       {route.destination}
                     </text>
@@ -250,7 +258,7 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
               })}
 
               {/* Kigali Central Hub Node */}
-              <g 
+              <g
                 className="cursor-pointer"
                 onClick={() => setSelectedRoute(RWANDA_ROUTES[0])}
               >
@@ -261,7 +269,7 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
                   fill="none"
                   stroke="#FF004F"
                   strokeWidth="2"
-                  className="animate-pulse opacity-80"
+                  className="opacity-70"
                 />
                 <circle
                   cx={RWANDA_HUB_KIGALI.coordinates.x}
@@ -286,13 +294,13 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
             </svg>
           </div>
 
-          <div className="text-center mt-3 text-xs text-slate-500">
+          <div className="text-center mt-3 text-xs text-slate-400">
             Click any node on the map or select from the route list to view corridor telemetry
           </div>
         </div>
 
         {/* Right Active Corridor Telemetry Panel (5 Cols) */}
-        <div className="lg:col-span-5 p-6 md:p-8 bg-[#0D1424] border-t lg:border-t-0 lg:border-l border-[#1E273D] flex flex-col justify-between">
+        <div className="lg:col-span-5 p-4 sm:p-6 md:p-8 bg-[#0D1424] border-t lg:border-t-0 lg:border-l border-[#1E273D] flex flex-col justify-between gap-6">
           <div className="space-y-6">
             {/* Active Corridor Card */}
             <div>
@@ -372,7 +380,7 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-[#1D273D] flex items-center justify-between">
+              <div className="pt-2 border-t border-[#1D273D] flex flex-wrap items-center justify-between gap-2">
                 <span className="text-slate-400">Display Hardware:</span>
                 <span className="text-slate-300 font-mono font-medium">
                   {selectedRoute.primeScreenResolution}
@@ -398,11 +406,12 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
           {/* Bottom Action Buttons */}
           <div className="pt-6 border-t border-[#1E273D] space-y-2.5">
             <button
+              type="button"
               onClick={() => onSelectRouteForProposal && onSelectRouteForProposal(selectedRoute)}
-              className="w-full py-3 px-4 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-lg shadow-md shadow-[#FF004F]/30 hover:shadow-lg hover:shadow-[#FF004F]/45 transition-all flex items-center justify-center gap-2 text-sm"
+              className="w-full py-3 px-4 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-lg shadow-md shadow-[#FF004F]/30 transition-colors flex items-center justify-center gap-2 text-xs sm:text-sm text-center"
             >
               <span>Book Space on {selectedRoute.destination} Corridor</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
             <p className="text-[11px] text-center text-slate-500">
               Guaranteed flighting slot confirmation in 24 business hours
@@ -412,7 +421,7 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
       </div>
 
       {/* Network Overview Ticker Footer */}
-      <div className="bg-[#0B101E] border-t border-[#1E273D] px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+      <div className="bg-[#0B101E] border-t border-[#1E273D] px-4 sm:px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
         <div>
           <div className="text-xs text-slate-400">Total National Buses</div>
           <div className="text-lg font-bold text-white font-heading">{NETWORK_TOTALS.totalBuses}+</div>
@@ -433,3 +442,5 @@ export default function RwandaInteractiveMap({ onSelectRouteForProposal }: Rwand
     </div>
   );
 }
+
+export default React.memo(RwandaInteractiveMap);

@@ -19,7 +19,7 @@ export default function DeferredCreativeVisualizer() {
           observer.disconnect();
         }
       },
-      { rootMargin: "1200px 0px" },
+      { rootMargin: "700px 0px" },
     );
 
     observer.observe(section);
@@ -31,8 +31,9 @@ export default function DeferredCreativeVisualizer() {
       {shouldLoad ? (
         <Suspense
           fallback={
-            <div
-              className="min-h-[700px] bg-[#060913]"
+            <section
+              id="creative-visualizer"
+              className="min-h-[680px] bg-[#0A0A0A]"
               aria-hidden="true"
             />
           }
@@ -42,23 +43,22 @@ export default function DeferredCreativeVisualizer() {
       ) : (
         <section
           id="creative-visualizer"
-          className="min-h-[700px] bg-[#060913] px-4 py-24 text-center md:py-32"
+          className="min-h-[680px] bg-[#0A0A0A] px-5 py-24 text-center md:py-32"
           aria-labelledby="creative-visualizer-heading"
           aria-busy="true"
         >
           <div className="mx-auto max-w-3xl space-y-4">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#FF004F]">
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#FF004F]">
               In-Bus Screen Visualizer
             </p>
             <h2
               id="creative-visualizer-heading"
-              className="text-4xl font-black uppercase leading-tight text-white sm:text-6xl"
+              className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase leading-tight text-white"
             >
               See Your Brand Inside The Bus
             </h2>
-            <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
-              Preview your campaign on a Kigali commuter-bus screen. The
-              interactive editor loads as you approach this section.
+            <p className="text-sm sm:text-lg leading-relaxed text-slate-300">
+              Rwanda&apos;s first in-bus digital screen network. Upload your ad creative, play a video commercial, or type your campaign message to see it live inside the Kigali commuter cabin.
             </p>
           </div>
         </section>

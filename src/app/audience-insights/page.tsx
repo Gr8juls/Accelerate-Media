@@ -17,14 +17,14 @@ export default function AudienceInsightsPage() {
   return (
     <PageShell>
       {/* Page Header */}
-      <section className="pt-16 pb-12 bg-[#0A0F1C] border-b border-[#1E273D]">
+      <section className="pt-24 sm:pt-28 pb-12 bg-[#0A0F1C] border-b border-[#1E273D]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-xs font-semibold uppercase tracking-wider">
               Audience Intelligence
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white font-heading tracking-tight">
-              Audience Insights & Commuter Data
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white font-heading tracking-tight">
+              Audience Insights &amp; Commuter Data
             </h1>
             <p className="text-base text-slate-400 leading-relaxed">
               Demographic profiles, route performance metrics, peak travel windows, and engagement benchmarks to help enterprise advertisers plan effective campaigns on our transit network.

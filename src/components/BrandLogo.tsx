@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
@@ -16,13 +17,12 @@ interface BrandLogoProps {
  */
 function SymbolImage({ heightClass }: { heightClass: string }) {
   return (
-    <img
+    <Image
       src="/accelerate-symbol.png"
       alt="Accelerate Media Symbol"
-      width={40}
-      height={40}
-      decoding="async"
-      className={`${heightClass} w-auto object-contain select-none shrink-0 filter drop-shadow-[0_2px_12px_rgba(255,0,79,0.45)] transition-transform duration-300 group-hover:scale-105 -translate-y-[1px]`}
+      width={72}
+      height={50}
+      className={`${heightClass} w-auto object-contain select-none shrink-0 drop-shadow-[0_2px_12px_rgba(255,0,79,0.45)] transition-transform duration-300 group-hover:scale-105 -translate-y-[1px]`}
       draggable={false}
     />
   );

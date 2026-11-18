@@ -199,9 +199,15 @@ export default function FullSitePreview({
         <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#050810] via-[#050810]/85 to-[#050810]/40" />
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#050810] via-transparent to-[#050810]/80" />
 
-        {/* Layer 3: Red Route-Line Illumination Glows (Matching Poster Brand DNA) */}
-        <div className="absolute top-1/4 -left-40 w-[650px] h-[650px] rounded-full bg-[#FF004F]/12 blur-[140px] z-10 pointer-events-none" />
-        <div className="absolute bottom-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-[#FF004F]/10 blur-[130px] z-10 pointer-events-none" />
+        {/* Layer 3: Red Route-Line Illumination Glows (Gradient instead of large blur filter) */}
+        <div
+          className="absolute top-1/4 -left-40 w-[650px] h-[650px] rounded-full z-10 pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(255,0,79,0.12) 0%, transparent 70%)" }}
+        />
+        <div
+          className="absolute bottom-1/3 right-1/4 w-[500px] h-[500px] rounded-full z-10 pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(255,0,79,0.1) 0%, transparent 70%)" }}
+        />
 
         {/* Layer 4: Neon Transit Route Paths Grid (Brand DNA Asset #3) */}
         <svg className="absolute inset-0 w-full h-full z-10 opacity-20 pointer-events-none" viewBox="0 0 1440 900">
@@ -219,9 +225,9 @@ export default function FullSitePreview({
           <div className="lg:col-span-7 space-y-6">
             
             {/* Brand Emblem & Authority Badge */}
-            <div className={`flex flex-wrap items-center gap-3 transition-all duration-700 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
+            <div className={`flex flex-wrap items-center gap-3 transition-[opacity,transform] duration-700 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF004F]/15 border border-[#FF004F]/40 shadow-md shadow-[#FF004F]/20">
-                <span className="w-2 h-2 rounded-full bg-[#FF004F] animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#FF004F]" />
                 <span className="text-[10px] sm:text-[11px] font-black text-white tracking-widest uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
                   Rwanda&apos;s Exclusive Transit Media Network
                 </span>
@@ -230,13 +236,13 @@ export default function FullSitePreview({
             </div>
 
             {/* Poster Artwork Editorial Headline — Sleek Proportioned 3-Line Composition */}
-            <div className={`space-y-2 transition-all duration-700 delay-100 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+            <div className={`space-y-2 transition-[opacity,transform] duration-700 delay-100 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               <h1
                 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight uppercase"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <span className="text-white block">Rwanda&apos;s First</span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-[#FF004F] block filter drop-shadow-[0_0_20px_rgba(255,0,79,0.4)]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF004F] via-[#FF3370] to-[#FF004F] block">
                   In-Bus Digital
                 </span>
                 <span className="text-white block">Advertising Network</span>
@@ -244,7 +250,7 @@ export default function FullSitePreview({
             </div>
 
             {/* Subheadline & Value Statement */}
-            <div className={`space-y-3 border-l-2 border-[#FF004F] pl-4 transition-all duration-700 delay-200 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+            <div className={`space-y-3 border-l-2 border-[#FF004F] pl-4 transition-[opacity,transform] duration-700 delay-200 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               <p className="text-[11px] font-bold text-[#FF004F] tracking-[0.2em] uppercase">
                 PEOPLE IN MOTION. BRANDS IN FOCUS.
               </p>
@@ -254,10 +260,11 @@ export default function FullSitePreview({
             </div>
 
             {/* Primary Action Buttons */}
-            <div className={`flex flex-wrap items-center gap-3.5 pt-1 transition-all duration-700 delay-300 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+            <div className={`flex flex-wrap items-center gap-3.5 pt-1 transition-[opacity,transform] duration-700 delay-300 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               <button
+                type="button"
                 onClick={() => openModal("proposal")}
-                className="group px-7 py-3.5 bg-gradient-to-r from-[#FF004F] to-[#E60046] hover:from-[#E60046] hover:to-[#CC003E] text-white font-black rounded-xl shadow-xl shadow-[#FF004F]/40 hover:shadow-[#FF004F]/70 transition-all flex items-center gap-2.5 text-xs uppercase tracking-wider"
+                className="group px-7 py-3.5 bg-gradient-to-r from-[#FF004F] to-[#E60046] hover:from-[#E60046] hover:to-[#CC003E] text-white font-black rounded-xl shadow-xl shadow-[#FF004F]/40 transition-colors flex items-center gap-2.5 text-xs uppercase tracking-wider"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <span>Request Proposal</span>
@@ -266,7 +273,7 @@ export default function FullSitePreview({
 
               <Link
                 href="/network-coverage"
-                className="group px-6 py-3.5 bg-white/5 hover:bg-white/10 border border-white/20 hover:border-[#FF004F]/50 text-white font-bold rounded-xl backdrop-blur-md transition-all flex items-center gap-2 text-xs uppercase tracking-wider"
+                className="group px-6 py-3.5 bg-white/10 hover:bg-white/15 border border-white/20 hover:border-[#FF004F]/50 text-white font-bold rounded-xl transition-colors flex items-center gap-2 text-xs uppercase tracking-wider"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <MapPin className="w-4 h-4 text-[#FF004F]" />
@@ -275,7 +282,7 @@ export default function FullSitePreview({
             </div>
 
             {/* Metrics Row Strip */}
-            <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10 transition-all duration-700 delay-500 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
+            <div className={`grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/10 transition-[opacity,transform] duration-700 delay-500 ${heroLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
               {[
                 { value: "500+", label: "Contracted Buses", sub: "Ritco & Express Fleets" },
                 { value: "1,000+", label: "Digital HD Screens", sub: "Full Synchronized Audio" },
@@ -311,10 +318,10 @@ export default function FullSitePreview({
                 <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-black/40" />
 
                 {/* Real In-Bus HD Screen Simulation Overlay */}
-                <div className="absolute top-4 left-4 right-4 p-3 rounded-xl bg-[#050810]/90 border border-[#FF004F]/50 backdrop-blur-xl shadow-xl shadow-[#FF004F]/30">
+                <div className="absolute top-4 left-4 right-4 p-3 rounded-xl bg-[#050810]/95 border border-[#FF004F]/50 shadow-xl shadow-[#FF004F]/30">
                   <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/10 text-[9px] text-slate-300">
                     <div className="flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       <span className="font-mono text-emerald-400 font-bold uppercase">LIVE BROADCAST FEED</span>
                     </div>
                     <span className="font-mono bg-[#FF004F]/20 text-[#FF004F] px-1.5 py-0.5 rounded font-bold">1080P HD SYNCHRONIZED</span>
@@ -343,7 +350,7 @@ export default function FullSitePreview({
                 </div>
 
                 {/* Live Transit Route Overlay Badge (Bottom Right) */}
-                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-[#0A0F1C]/95 border border-white/15 backdrop-blur-xl space-y-1.5">
+                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-[#0A0F1C]/95 border border-white/15 space-y-1.5">
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-slate-400 font-mono uppercase text-[9px]">CORRIDOR STATUS</span>
                     <span className="text-emerald-400 font-bold text-[9px] flex items-center gap-1">
@@ -390,7 +397,7 @@ export default function FullSitePreview({
             {PARTNER_CATEGORIES.map((group) => (
               <div
                 key={group.category}
-                className="p-5 rounded-2xl bg-[#0A0F1C]/80 border border-white/5 hover:border-[#FF004F]/30 transition-all space-y-4"
+                className="p-5 rounded-2xl bg-[#0A0F1C]/80 border border-white/5 hover:border-[#FF004F]/30 transition-colors space-y-4"
               >
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider border-b border-white/10 pb-2 flex items-center justify-between">
                   <span>{group.category}</span>
@@ -422,7 +429,10 @@ export default function FullSitePreview({
       <section className="py-24 sm:py-32 bg-[#080C16] relative overflow-hidden">
         
         {/* Subtle background glow */}
-        <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#FF004F]/5 rounded-full blur-[140px] pointer-events-none" />
+        <div
+          className="absolute top-1/2 left-0 w-96 h-96 rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(255,0,79,0.06) 0%, transparent 70%)" }}
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-16 relative z-10">
           
@@ -483,10 +493,10 @@ export default function FullSitePreview({
               return (
                 <div
                   key={pillar.title}
-                  className="p-5 rounded-2xl bg-[#0A0F1C] border border-white/10 hover:border-[#FF004F]/50 transition-all duration-300 flex flex-col justify-between space-y-4 group hover:-translate-y-1 shadow-lg"
+                  className="p-5 rounded-2xl bg-[#0A0F1C] border border-white/10 hover:border-[#FF004F]/50 transition-[transform,border-color] duration-300 flex flex-col justify-between space-y-4 group hover:-translate-y-1 shadow-lg"
                 >
                   <div className="space-y-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 flex items-center justify-center text-[#FF004F] group-hover:bg-[#FF004F] group-hover:text-white transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-[#FF004F]/10 border border-[#FF004F]/30 flex items-center justify-center text-[#FF004F] group-hover:bg-[#FF004F] group-hover:text-white transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="text-sm font-black text-white leading-tight uppercase" style={{ fontFamily: "Montserrat, sans-serif" }}>
@@ -541,14 +551,14 @@ export default function FullSitePreview({
                 {CHANNEL_COMPARISON.map((ch) => (
                   <div
                     key={ch.channel}
-                    className={`p-4 rounded-xl border transition-all ${
+                    className={`p-4 rounded-xl border transition-[border-color,opacity,background-color] ${
                       ch.highlight
                         ? "bg-gradient-to-r from-[#FF004F]/20 via-[#0A0F1C] to-[#0A0F1C] border-[#FF004F]/60 shadow-xl shadow-[#FF004F]/10 scale-[1.01]"
                         : "bg-[#0D1220]/80 border-white/5 opacity-80 hover:opacity-100"
                     }`}
                   >
-                    <div className="grid grid-cols-12 gap-2 items-center">
-                      <div className="col-span-4 flex items-center gap-2.5">
+                    <div className="grid grid-cols-2 min-[460px]:grid-cols-12 gap-2 items-center">
+                      <div className="col-span-2 min-[460px]:col-span-4 flex items-center gap-2.5">
                         <div
                           className="w-2.5 h-2.5 rounded-full shrink-0"
                           style={{ backgroundColor: ch.color }}
@@ -558,17 +568,17 @@ export default function FullSitePreview({
                         </span>
                       </div>
 
-                      <div className="col-span-2 text-center">
+                      <div className="min-[460px]:col-span-2 text-left min-[460px]:text-center">
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${ch.captive ? "bg-emerald-500/20 text-emerald-400" : "bg-white/5 text-slate-400"}`}>
                           {ch.captive ? "Captive" : "Passive"}
                         </span>
                       </div>
 
-                      <div className="col-span-3 text-center text-xs font-mono font-bold text-slate-200">
+                      <div className="min-[460px]:col-span-3 text-right min-[460px]:text-center text-xs font-mono font-bold text-slate-200">
                         {ch.avgDwell}
                       </div>
 
-                      <div className="col-span-3 text-right">
+                      <div className="col-span-2 min-[460px]:col-span-3 text-left min-[460px]:text-right">
                         <span className={`text-xs font-mono font-bold ${ch.highlight ? "text-[#FF004F]" : "text-slate-400"}`}>
                           {ch.skipRate}
                         </span>
@@ -619,7 +629,7 @@ export default function FullSitePreview({
 
             <Link
               href="/network-coverage"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/5 hover:bg-[#FF004F] border border-white/15 hover:border-[#FF004F] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all shadow-lg"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/5 hover:bg-[#FF004F] border border-white/15 hover:border-[#FF004F] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-colors shadow-lg"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Full Interactive Map</span>
@@ -659,7 +669,7 @@ export default function FullSitePreview({
 
             <Link
               href="/solutions"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-colors"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>View Technical Specifications</span>
@@ -675,12 +685,10 @@ export default function FullSitePreview({
                 <Link
                   key={sol.id}
                   href="/solutions"
-                  className="group relative p-7 rounded-3xl bg-[#0A0F1C] border border-white/10 hover:border-[#FF004F]/50 transition-all duration-300 flex flex-col justify-between space-y-6 overflow-hidden shadow-xl hover:-translate-y-1"
+                  className="group relative p-6 sm:p-7 rounded-3xl bg-[#0A0F1C] border border-white/10 hover:border-[#FF004F]/50 transition-[transform,border-color] duration-300 flex flex-col justify-between space-y-6 overflow-hidden shadow-xl hover:-translate-y-1"
                 >
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF004F]/5 rounded-full blur-2xl group-hover:bg-[#FF004F]/15 transition-all" />
-
                   <div className="space-y-4 relative z-10">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 flex items-center justify-center text-[#FF004F] group-hover:bg-[#FF004F] group-hover:text-white transition-all">
+                    <div className="w-12 h-12 rounded-2xl bg-[#FF004F]/10 border border-[#FF004F]/30 flex items-center justify-center text-[#FF004F] group-hover:bg-[#FF004F] group-hover:text-white transition-colors">
                       <Icon className="w-6 h-6" />
                     </div>
                     <div className="text-[10px] font-mono font-bold text-[#FF004F] uppercase tracking-widest">{sol.code}</div>
@@ -736,7 +744,7 @@ export default function FullSitePreview({
 
             <Link
               href="/audience-insights"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-colors"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>View Demographic Report</span>
@@ -772,7 +780,7 @@ export default function FullSitePreview({
 
             <Link
               href="/case-studies"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-colors"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Explore All Case Studies</span>
@@ -784,22 +792,23 @@ export default function FullSitePreview({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {CASE_STUDIES.map((study) => (
               <button
+                type="button"
                 key={study.id}
                 onClick={() => setSelectedStudy(study)}
-                className="group text-left relative rounded-3xl bg-[#0A0F1C] border border-white/10 hover:border-[#FF004F]/50 transition-all duration-300 overflow-hidden shadow-2xl hover:-translate-y-1"
+                className="group text-left relative rounded-3xl bg-[#0A0F1C] border border-white/10 hover:border-[#FF004F]/50 transition-[transform,border-color] duration-300 overflow-hidden shadow-2xl hover:-translate-y-1"
               >
                 {/* Visual Proof Header */}
-                <div className="relative h-56 bg-gradient-to-br from-[#1A0812] via-[#0A0F1C] to-black flex items-end p-7 overflow-hidden">
+                <div className="relative h-56 bg-gradient-to-br from-[#1A0812] via-[#0A0F1C] to-black flex items-end p-6 sm:p-7 overflow-hidden">
                   <Image
                     src="/bus-interior-screen.jpg"
                     alt={study.title}
                     fill
-                    className="object-cover opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"
+                    className="object-cover opacity-40 group-hover:opacity-60 group-hover:scale-105 transition-[transform,opacity] duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1C] via-[#0A0F1C]/40 to-transparent" />
                   
                   <div className="absolute top-5 right-5">
-                    <span className="px-3 py-1 rounded-full bg-[#FF004F]/30 border border-[#FF004F]/60 text-[#FF004F] text-[10px] font-black uppercase tracking-wider font-mono backdrop-blur-md">
+                    <span className="px-3 py-1 rounded-full bg-[#FF004F]/30 border border-[#FF004F]/60 text-[#FF004F] text-[10px] font-black uppercase tracking-wider font-mono">
                       {study.badge}
                     </span>
                   </div>
@@ -864,7 +873,7 @@ export default function FullSitePreview({
 
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:border-[#FF004F] hover:text-[#FF004F] transition-colors"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Explore Complete Gallery</span>
@@ -908,7 +917,7 @@ export default function FullSitePreview({
                 </div>
               </div>
 
-              <div className="absolute -bottom-6 -right-6 p-5 rounded-2xl bg-gradient-to-br from-[#FF004F] to-[#E60046] shadow-2xl shadow-[#FF004F]/40 border border-white/20">
+              <div className="absolute -bottom-4 right-3 sm:-bottom-6 sm:-right-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FF004F] to-[#E60046] shadow-2xl shadow-[#FF004F]/40 border border-white/20">
                 <div className="text-3xl font-black text-white text-center" style={{ fontFamily: "Montserrat, sans-serif" }}>2023</div>
                 <div className="text-[10px] text-white/90 text-center font-bold uppercase tracking-wider">Established in Kigali</div>
               </div>
@@ -950,7 +959,7 @@ export default function FullSitePreview({
 
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-[#FF004F] text-xs font-black uppercase tracking-wider hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 text-[#FF004F] text-xs font-black uppercase tracking-wider hover:gap-3 transition-colors"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <span>Read Full Company Profile</span>
@@ -965,7 +974,7 @@ export default function FullSitePreview({
           SECTION 10 — FINAL CINEMATIC CTA
           High-impact closing banner: "Let's Move Your Brand Forward"
       ═══════════════════════════════════════════════════════ */}
-      <section className="relative py-32 sm:py-44 overflow-hidden bg-[#050810]">
+      <section className="relative py-24 sm:py-44 overflow-hidden bg-[#050810]">
         
         <div className="absolute inset-0 z-0">
           <Image
@@ -977,19 +986,22 @@ export default function FullSitePreview({
         </div>
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#050810] via-[#050810]/90 to-[#050810]" />
         
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#FF004F]/10 rounded-full blur-[150px] pointer-events-none" />
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(255,0,79,0.1) 0%, transparent 70%)" }}
+        />
 
         <div className="relative z-20 max-w-5xl mx-auto px-4 sm:px-8 text-center space-y-8">
           
           <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#FF004F]/15 border border-[#FF004F]/40">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F] animate-ping" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF004F]" />
             <span className="text-xs font-black text-white uppercase tracking-widest" style={{ fontFamily: "Montserrat, sans-serif" }}>
               ENTERPRISE ADVERTISING FLIGHTING AVAILABLE
             </span>
           </div>
 
           <h2
-            className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-[0.92] uppercase tracking-tight"
+            className="text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black text-white leading-[0.92] uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Let&apos;s Move<br />Your Brand<br />
@@ -1004,16 +1016,18 @@ export default function FullSitePreview({
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <button
+              type="button"
               onClick={() => openModal("proposal")}
-              className="group w-full sm:w-auto px-10 py-5 bg-gradient-to-r from-[#FF004F] to-[#E60046] hover:from-[#E60046] hover:to-[#CC003E] text-white font-black rounded-xl shadow-2xl shadow-[#FF004F]/40 hover:shadow-[#FF004F]/70 transition-all text-xs uppercase tracking-wider flex items-center justify-center gap-3"
+              className="group w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-gradient-to-r from-[#FF004F] to-[#E60046] hover:from-[#E60046] hover:to-[#CC003E] text-white font-black rounded-xl shadow-2xl shadow-[#FF004F]/40 transition-colors text-xs uppercase tracking-wider flex items-center justify-center gap-3"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span>Request Proposal</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
             <button
+              type="button"
               onClick={() => openModal("consultation")}
-              className="w-full sm:w-auto px-10 py-5 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold rounded-xl backdrop-blur-md transition-all text-xs uppercase tracking-wider"
+              className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold rounded-xl transition-colors text-xs uppercase tracking-wider"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               Schedule Consultation

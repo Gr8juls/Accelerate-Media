@@ -2,29 +2,28 @@
 
 import React from "react";
 import Link from "next/link";
-import { 
-  Tv, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Clock, 
-  ShieldCheck, 
-  ArrowUpRight, 
-  FileText, 
-  CheckCircle2, 
-  Globe 
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  ShieldCheck,
+  ArrowUpRight,
+  FileText,
+  CheckCircle2,
+  Globe,
 } from "lucide-react";
 import { COMPANY_PROFILE } from "@/data/companyData";
 import BrandLogo from "./BrandLogo";
 import BrandWave from "./BrandWave";
 
 interface FooterProps {
-  onRequestProposal: (mode?: 'proposal' | 'planner' | 'consultation' | 'mediakit') => void;
+  onRequestProposal: (mode?: "proposal" | "planner" | "consultation" | "mediakit") => void;
 }
 
-export default function Footer({ onRequestProposal }: FooterProps) {
+function Footer({ onRequestProposal }: FooterProps) {
   return (
-    <footer className="bg-[#070A14] border-t border-[#1E273D] text-slate-400 text-sm">
+    <footer className="bg-[#070A14] border-t border-[#1E273D] text-slate-400 text-sm overflow-x-clip">
       {/* Upper High-Impact Corporate Banner */}
       <div className="border-b border-[#1E273D] bg-gradient-to-r from-[#0A0F1C] via-[#141A2A] to-[#0A0F1C] py-12 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -33,7 +32,7 @@ export default function Footer({ onRequestProposal }: FooterProps) {
               Accelerate Your Enterprise Share of Voice
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-heading tracking-tight">
-              Ready to Command Rwanda's Most Captive Commuter Audience?
+              Ready to Command Rwanda&apos;s Most Captive Commuter Audience?
             </h2>
             <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
               Connect with our corporate media planners to review route availability, audience projections, and receive a tailored flighting proposal in under 24 business hours.
@@ -41,15 +40,17 @@ export default function Footer({ onRequestProposal }: FooterProps) {
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <button
-              onClick={() => onRequestProposal('proposal')}
-              className="px-6 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-lg shadow-lg shadow-[#FF004F]/30 hover:shadow-[#FF004F]/50 transition-all flex items-center gap-2"
+              type="button"
+              onClick={() => onRequestProposal("proposal")}
+              className="px-6 py-3.5 bg-[#FF004F] hover:bg-[#E60046] text-white font-bold rounded-lg shadow-lg shadow-[#FF004F]/30 transition-colors flex items-center gap-2"
             >
               <span>Request a Proposal (RFP)</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
             <button
-              onClick={() => onRequestProposal('mediakit')}
-              className="px-6 py-3.5 bg-[#182032] hover:bg-[#202B44] text-white font-semibold rounded-lg border border-[#2A3750] transition-all flex items-center gap-2"
+              type="button"
+              onClick={() => onRequestProposal("mediakit")}
+              className="px-6 py-3.5 bg-[#182032] hover:bg-[#202B44] text-white font-semibold rounded-lg border border-[#2A3750] transition-colors flex items-center gap-2"
             >
               <FileText className="w-4 h-4 text-[#FF004F]" />
               <span>Download 2026 Media Kit</span>
@@ -65,8 +66,8 @@ export default function Footer({ onRequestProposal }: FooterProps) {
           <div className="lg:col-span-2 space-y-5">
             <BrandLogo size="lg" showTagline={true} />
 
-            <p className="text-sm text-slate-400 leading-relaxed pr-6">
-              Accelerate Media Rwanda operates Rwanda's premier digital transit media infrastructure, delivering high-definition synchronized commercials to over 850,000 daily commuters across 11 key commercial districts.
+            <p className="text-sm text-slate-400 leading-relaxed pr-0 sm:pr-6">
+              Accelerate Media Rwanda operates Rwanda&apos;s premier digital transit media infrastructure, delivering high-definition synchronized commercials to over 850,000 daily commuters across 11 key commercial districts.
             </p>
 
             <div className="pt-2 space-y-2 text-xs text-slate-400">
@@ -92,34 +93,34 @@ export default function Footer({ onRequestProposal }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <a href="/#solutions" className="hover:text-white transition-colors">
+                <Link href="/#solutions" className="hover:text-white transition-colors">
                   In-Bus Digital Screens
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#solutions" className="hover:text-white transition-colors">
-                  Video & Motion Campaigns
-                </a>
+                <Link href="/#solutions" className="hover:text-white transition-colors">
+                  Video &amp; Motion Campaigns
+                </Link>
               </li>
               <li>
-                <a href="/#solutions" className="hover:text-white transition-colors">
+                <Link href="/#solutions" className="hover:text-white transition-colors">
                   Brand Awareness Takeovers
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#solutions" className="hover:text-white transition-colors">
+                <Link href="/#solutions" className="hover:text-white transition-colors">
                   Product Launch Blitzes
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#solutions" className="hover:text-white transition-colors">
+                <Link href="/#solutions" className="hover:text-white transition-colors">
                   Event Promotions
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#solutions" className="hover:text-white transition-colors">
+                <Link href="/#solutions" className="hover:text-white transition-colors">
                   Public Awareness PSAs
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -131,34 +132,34 @@ export default function Footer({ onRequestProposal }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
               <li>
-                <a href="/#coverage" className="hover:text-white transition-colors">
+                <Link href="/#coverage" className="hover:text-white transition-colors">
                   Kigali Hub (460k Daily Commuters)
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#coverage" className="hover:text-white transition-colors">
+                <Link href="/#coverage" className="hover:text-white transition-colors">
                   Kigali – Musanze Expressway
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#coverage" className="hover:text-white transition-colors">
+                <Link href="/#coverage" className="hover:text-white transition-colors">
                   Kigali – Rubavu Link
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#coverage" className="hover:text-white transition-colors">
+                <Link href="/#coverage" className="hover:text-white transition-colors">
                   Kigali – Huye Academic Artery
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#coverage" className="hover:text-white transition-colors">
+                <Link href="/#coverage" className="hover:text-white transition-colors">
                   Kigali – Muhanga Industrial
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/#coverage" className="hover:text-white transition-colors">
-                  Eastern Trunk (Kayonza & Ngoma)
-                </a>
+                <Link href="/#coverage" className="hover:text-white transition-colors">
+                  Eastern Trunk (Kayonza &amp; Ngoma)
+                </Link>
               </li>
             </ul>
           </div>
@@ -213,8 +214,9 @@ export default function Footer({ onRequestProposal }: FooterProps) {
             <span>•</span>
             <span>Broadcast Verification Standards</span>
             <span>•</span>
-            <button 
-              onClick={() => onRequestProposal('consultation')}
+            <button
+              type="button"
+              onClick={() => onRequestProposal("consultation")}
               className="text-[#FF004F] hover:underline"
             >
               Book Corporate Briefing
@@ -225,3 +227,5 @@ export default function Footer({ onRequestProposal }: FooterProps) {
     </footer>
   );
 }
+
+export default React.memo(Footer);

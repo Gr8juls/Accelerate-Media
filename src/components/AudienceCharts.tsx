@@ -1,38 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
-import { 
-  AUDIENCE_OVERVIEW_METRICS, 
-  DEMOGRAPHICS_DATA, 
-  PEAK_VIEWING_TIMES, 
-  COMMUTER_ENGAGEMENT_METRICS, 
-  ROUTE_PERFORMANCE_METRICS 
+import React, { useState, useCallback } from "react";
+import {
+  AUDIENCE_OVERVIEW_METRICS,
+  DEMOGRAPHICS_DATA,
+  PEAK_VIEWING_TIMES,
+  COMMUTER_ENGAGEMENT_METRICS,
+  ROUTE_PERFORMANCE_METRICS,
 } from "@/data/audienceInsights";
-import { 
-  TrendingUp, 
-  Clock, 
-  Eye, 
-  Award, 
-  PieChart, 
-  BarChart, 
-  CheckCircle, 
-  Smartphone, 
-  Wallet, 
-  ArrowUpRight, 
-  Download,
-  Filter
-} from "lucide-react";
+import { TrendingUp, Clock, Download } from "lucide-react";
 
-export default function AudienceCharts() {
-  const [activeDemographicTab, setActiveDemographicTab] = useState<'age' | 'income' | 'sectors'>('age');
-  const [activePeakMetric, setActivePeakMetric] = useState<string>("all");
+function AudienceCharts() {
+  const [activeDemographicTab, setActiveDemographicTab] = useState<
+    "age" | "income" | "sectors"
+  >("age");
 
-  const handleExportCsv = () => {
-    const headers = ["Express Corridor,Daily Commuters,Active Screens,Avg Duration (mins),Peak Occupancy,Audience Composition"];
-    const rows = ROUTE_PERFORMANCE_METRICS.map(row => 
-      `"${row.route}",${row.dailyPassengers},${row.screensCount},${row.avgTransitMins},"${row.peakOccupancyRate}","${row.dominantClass}"`
+  const handleExportCsv = useCallback(() => {
+    const headers = [
+      "Express Corridor,Daily Commuters,Active Screens,Avg Duration (mins),Peak Occupancy,Audience Composition",
+    ];
+    const rows = ROUTE_PERFORMANCE_METRICS.map(
+      (row) =>
+        `"${row.route}",${row.dailyPassengers},${row.screensCount},${row.avgTransitMins},"${row.peakOccupancyRate}","${row.dominantClass}"`
     );
-    const csvContent = "data:text/csv;charset=utf-8," + [headers, ...rows].join("\n");
+    const csvContent =
+      "data:text/csv;charset=utf-8," + [headers, ...rows].join("\n");
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
@@ -40,16 +32,16 @@ export default function AudienceCharts() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
+  }, []);
 
   return (
     <div className="space-y-8">
       {/* Top 4 KPI Dashboard Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {AUDIENCE_OVERVIEW_METRICS.map((metric, idx) => (
-          <div 
+          <div
             key={idx}
-            className="p-5 rounded-xl bg-[#0D1424] border border-[#232F46] hover:border-[#384869] transition-all"
+            className="p-5 rounded-xl bg-[#0D1424] border border-[#232F46] hover:border-[#384869] transition-colors"
           >
             <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
               <span className="font-medium">{metric.label}</span>
@@ -71,7 +63,7 @@ export default function AudienceCharts() {
       {/* Main Analytics Visualizations Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Peak Viewing Times Commuter Curve Chart (7 Cols) */}
-        <div className="lg:col-span-7 p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
+        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF004F]/10 border border-[#FF004F]/30 text-[#FF004F] text-[11px] font-bold uppercase tracking-wider mb-1">
@@ -81,97 +73,128 @@ export default function AudienceCharts() {
                 Peak Commuter Viewing Hours & Cabin Density
               </h4>
             </div>
-            <span className="text-xs text-slate-400 flex items-center gap-1">
+            <span className="text-xs text-slate-400 flex items-center gap-1 shrink-0">
               <Clock className="w-3.5 h-3.5 text-[#FF004F]" />
               Audited 24-Hour Telemetry
             </span>
           </div>
 
           {/* Custom SVG Bar & Curve Graph */}
-          <div className="h-64 w-full flex items-end justify-between gap-1.5 pt-6 pb-2 border-b border-[#232F46] relative">
-            {/* Guide Lines */}
-            <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
-              <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">100% (Peak Rush)</div>
-              <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">75% (Core Transit)</div>
-              <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">50% (Inter-District)</div>
-              <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">25%</div>
-            </div>
-
-            {PEAK_VIEWING_TIMES.map((time, idx) => {
-              const isPeak = time.passengersIndex >= 90;
-              return (
-                <div 
-                  key={idx} 
-                  className="flex-1 flex flex-col items-center gap-2 group h-full justify-end z-10"
-                >
-                  {/* Tooltip on hover */}
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 bg-[#1B273E] text-white text-[10px] py-1 px-2 rounded border border-[#304163] shadow-lg pointer-events-none whitespace-nowrap">
-                    {time.hour}: {time.passengersIndex}% Capacity ({time.category})
-                  </div>
-
-                  {/* Bar */}
-                  <div 
-                    style={{ height: `${time.passengersIndex}%` }}
-                    className={`w-full max-w-[28px] rounded-t transition-all duration-300 ${
-                      isPeak 
-                        ? 'bg-gradient-to-t from-[#B80039] to-[#FF004F] group-hover:brightness-125 shadow-sm shadow-[#FF004F]/40' 
-                        : 'bg-[#1E2C44] group-hover:bg-[#2F4468]'
-                    }`}
-                  />
-                  <span className="text-[10px] font-mono text-slate-400 group-hover:text-white">
-                    {time.hour}
-                  </span>
+          <div className="overflow-x-auto pb-1">
+            <div className="h-64 min-w-[440px] sm:min-w-0 w-full flex items-end justify-between gap-1.5 pt-8 pb-2 border-b border-[#232F46] relative">
+              {/* Guide Lines */}
+              <div className="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-20">
+                <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">
+                  100% (Peak Rush)
                 </div>
-              );
-            })}
+                <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">
+                  75% (Core Transit)
+                </div>
+                <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">
+                  50% (Inter-District)
+                </div>
+                <div className="border-b border-dashed border-slate-400 w-full text-[10px] text-slate-400 pl-1">
+                  25%
+                </div>
+              </div>
+
+              {PEAK_VIEWING_TIMES.map((time, idx) => {
+                const isPeak = time.passengersIndex >= 90;
+                return (
+                  <div
+                    key={idx}
+                    className="flex-1 flex flex-col items-center gap-2 group h-full justify-end z-10 relative"
+                  >
+                    {/* Tooltip on hover */}
+                    <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-7 left-1/2 -translate-x-1/2 bg-[#1B273E] text-white text-[10px] py-1 px-2 rounded border border-[#304163] shadow-lg pointer-events-none whitespace-nowrap z-20">
+                      {time.hour}: {time.passengersIndex}% ({time.category})
+                    </div>
+
+                    {/* Bar */}
+                    <div
+                      style={{ height: `${time.passengersIndex}%` }}
+                      className={`w-full max-w-[28px] rounded-t transition-colors duration-300 ${
+                        isPeak
+                          ? "bg-gradient-to-t from-[#B80039] to-[#FF004F] group-hover:brightness-125 shadow-sm shadow-[#FF004F]/40"
+                          : "bg-[#1E2C44] group-hover:bg-[#2F4468]"
+                      }`}
+                    />
+                    <span className="text-[10px] font-mono text-slate-400 group-hover:text-white">
+                      {time.hour}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 text-xs">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-3 text-xs">
             <div className="p-3 rounded-lg bg-[#141C2E] border border-[#232F46]">
               <div className="text-slate-400 text-[11px]">Morning Prime</div>
-              <div className="text-sm font-bold text-white font-heading">06:30 – 09:30</div>
-              <div className="text-[10px] text-emerald-400">98% Avg Seating Index</div>
+              <div className="text-sm font-bold text-white font-heading">
+                06:30 – 09:30
+              </div>
+              <div className="text-[10px] text-emerald-400">
+                98% Avg Seating Index
+              </div>
             </div>
             <div className="p-3 rounded-lg bg-[#141C2E] border border-[#232F46]">
               <div className="text-slate-400 text-[11px]">Midday Business</div>
-              <div className="text-sm font-bold text-white font-heading">11:30 – 14:00</div>
-              <div className="text-[10px] text-slate-300">Regional Traders & Freight</div>
+              <div className="text-sm font-bold text-white font-heading">
+                11:30 – 14:00
+              </div>
+              <div className="text-[10px] text-slate-300">
+                Regional Traders & Freight
+              </div>
             </div>
             <div className="p-3 rounded-lg bg-[#141C2E] border border-[#232F46]">
               <div className="text-slate-400 text-[11px]">Evening Prime</div>
-              <div className="text-sm font-bold text-white font-heading">16:30 – 20:00</div>
-              <div className="text-[10px] text-[#FF004F] font-bold">100% Maximum Surge</div>
+              <div className="text-sm font-bold text-white font-heading">
+                16:30 – 20:00
+              </div>
+              <div className="text-[10px] text-[#FF004F] font-bold">
+                100% Maximum Surge
+              </div>
             </div>
           </div>
         </div>
 
         {/* Right: Demographics Interactive Visualizer (5 Cols) */}
-        <div className="lg:col-span-5 p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
-          <div className="flex items-center justify-between">
+        <div className="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#0D1424] border border-[#232F46] space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h4 className="text-lg font-bold text-white font-heading">
               Audience Demographics
             </h4>
             <div className="flex items-center gap-1 bg-[#141A2A] p-1 rounded-md border border-[#232F46]">
               <button
-                onClick={() => setActiveDemographicTab('age')}
-                className={`px-2 py-1 text-[11px] font-semibold rounded ${
-                  activeDemographicTab === 'age' ? 'bg-[#FF004F] text-white' : 'text-slate-400'
+                type="button"
+                onClick={() => setActiveDemographicTab("age")}
+                className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors ${
+                  activeDemographicTab === "age"
+                    ? "bg-[#FF004F] text-white"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 Age
               </button>
               <button
-                onClick={() => setActiveDemographicTab('income')}
-                className={`px-2 py-1 text-[11px] font-semibold rounded ${
-                  activeDemographicTab === 'income' ? 'bg-[#FF004F] text-white' : 'text-slate-400'
+                type="button"
+                onClick={() => setActiveDemographicTab("income")}
+                className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors ${
+                  activeDemographicTab === "income"
+                    ? "bg-[#FF004F] text-white"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 Income
               </button>
               <button
-                onClick={() => setActiveDemographicTab('sectors')}
-                className={`px-2 py-1 text-[11px] font-semibold rounded ${
-                  activeDemographicTab === 'sectors' ? 'bg-[#FF004F] text-white' : 'text-slate-400'
+                type="button"
+                onClick={() => setActiveDemographicTab("sectors")}
+                className={`px-2 py-1 text-[11px] font-semibold rounded transition-colors ${
+                  activeDemographicTab === "sectors"
+                    ? "bg-[#FF004F] text-white"
+                    : "text-slate-400 hover:text-white"
                 }`}
               >
                 Sectors
@@ -329,8 +352,9 @@ export default function AudienceCharts() {
             </p>
           </div>
           <button
+            type="button"
             onClick={handleExportCsv}
-            className="px-3.5 py-2 text-xs font-semibold text-slate-200 bg-[#141C2E] hover:bg-[#1E273D] border border-[#2A3750] rounded-lg transition-all flex items-center gap-1.5 self-start sm:self-auto"
+            className="px-3.5 py-2 text-xs font-semibold text-slate-200 bg-[#141C2E] hover:bg-[#1E273D] border border-[#2A3750] rounded-lg transition-colors flex items-center gap-1.5 self-start sm:self-auto"
           >
             <Download className="w-3.5 h-3.5 text-[#FF004F]" />
             Export Telemetry (CSV)
@@ -382,3 +406,5 @@ export default function AudienceCharts() {
     </div>
   );
 }
+
+export default React.memo(AudienceCharts);

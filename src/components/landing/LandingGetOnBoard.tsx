@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React, { useState, useCallback, memo } from "react";
 import {
   CheckCircle2,
   Loader2,
@@ -14,7 +13,10 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-export default function LandingGetOnBoard() {
+const FIELD_CLASS =
+  "w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-[border-color,background-color] duration-200 ease-in-out";
+
+const LandingGetOnBoard = memo(function LandingGetOnBoard() {
   const [form, setForm] = useState({
     firstName: "",
     surname: "",
@@ -32,14 +34,14 @@ export default function LandingGetOnBoard() {
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [optInNews, setOptInNews] = useState(false);
 
-  const handleChange = (
+  const handleChange = useCallback((
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-  };
+  }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
     if (!agreeTerms) {
       setError("Please check the box to agree to the Privacy Policy and Terms of Use.");
@@ -79,39 +81,39 @@ export default function LandingGetOnBoard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [agreeTerms, form]);
 
   return (
-    <section id="get-on-board" className="py-24 md:py-36 bg-[#0A0A0A] relative overflow-hidden">
+    <section id="get-on-board" className="py-16 sm:py-24 md:py-32 bg-[#0A0A0A] relative overflow-hidden">
       
       {/* ─── Global Media Signature: Ambient Gradient Mesh ─── */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] pointer-events-none z-0">
         <div className="absolute bottom-0 right-0 w-[520px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,122,0.11)_0%,transparent_70%)]" />
       </div>
 
-      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-16">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-12 sm:space-y-16">
 
         {/* ─── Header: "Every great campaign starts with a conversation" ─── */}
         <div id="inquiry-form-container" className="text-center space-y-4 max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] backdrop-blur-sm border border-white/15 shadow-sm text-white text-[11px] font-black uppercase tracking-[0.2em]">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/15 shadow-sm text-white text-[11px] font-black uppercase tracking-[0.2em]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#FF004F] shadow-[0_0_8px_#FF004F]" />
             <span>Get On Board</span>
           </div>
 
           <h2
-            className="text-4xl sm:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight leading-[1.02] drop-shadow-sm"
+            className="text-3xl sm:text-5xl lg:text-7xl font-black text-white uppercase tracking-tight leading-[1.02] drop-shadow-sm"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Every Great Campaign Starts With A Conversation
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="text-sm sm:text-lg text-slate-300 leading-relaxed font-normal">
             Send us a message and find out more about advertising with Accelerate Media across Kigali.
           </p>
         </div>
 
-        {/* ─── Global Media Contact Div: Clean, Curving Luxury Form Card (Image 2) ─── */}
-        <div className="rounded-3xl sm:rounded-[2.5rem] bg-gradient-to-b from-[#16161D]/95 to-[#0E0E13]/95 backdrop-blur-xl border border-white/12 p-8 sm:p-14 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-10">
+        {/* ─── Contact Card ─── */}
+        <div className="rounded-2xl sm:rounded-[2.5rem] bg-gradient-to-b from-[#16161D] to-[#0E0E13] border border-white/12 p-5 sm:p-10 lg:p-14 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-8 sm:space-y-10">
           
           {success ? (
             <div className="text-center py-16 space-y-6">
@@ -131,7 +133,7 @@ export default function LandingGetOnBoard() {
                 <button
                   type="button"
                   onClick={() => setSuccess(false)}
-                  className="px-8 py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider transition-all duration-300"
+                  className="px-8 py-3.5 rounded-full bg-white hover:bg-[#FF004F] text-black hover:text-white font-black text-xs uppercase tracking-wider transition-colors duration-300"
                 >
                   Send Another Message
                 </button>
@@ -160,7 +162,7 @@ export default function LandingGetOnBoard() {
                     value={form.firstName}
                     onChange={handleChange}
                     placeholder="e.g. Eric"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className={FIELD_CLASS}
                   />
                 </div>
 
@@ -176,7 +178,7 @@ export default function LandingGetOnBoard() {
                     value={form.surname}
                     onChange={handleChange}
                     placeholder="e.g. Mugisha"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className={FIELD_CLASS}
                   />
                 </div>
               </div>
@@ -195,7 +197,7 @@ export default function LandingGetOnBoard() {
                     value={form.companyName}
                     onChange={handleChange}
                     placeholder="e.g. Your Company / Brand Name"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className={FIELD_CLASS}
                   />
                 </div>
 
@@ -211,7 +213,7 @@ export default function LandingGetOnBoard() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="name@company.rw"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className={FIELD_CLASS}
                   />
                 </div>
               </div>
@@ -230,7 +232,7 @@ export default function LandingGetOnBoard() {
                     value={form.phone}
                     onChange={handleChange}
                     placeholder="+250 796 883 398"
-                    className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out"
+                    className={FIELD_CLASS}
                   />
                 </div>
 
@@ -244,7 +246,7 @@ export default function LandingGetOnBoard() {
                       name="fleetSize"
                       value={form.fleetSize}
                       onChange={handleChange}
-                      className="w-full px-5 py-4 pr-12 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out cursor-pointer appearance-none"
+                      className={`${FIELD_CLASS} pr-12 cursor-pointer appearance-none`}
                     >
                       <option value="10 Buses (Corridor Starter)">10 Buses (Corridor Starter)</option>
                       <option value="25 Buses (Core Corridors)">25 Buses (Core Corridors)</option>
@@ -270,7 +272,7 @@ export default function LandingGetOnBoard() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell us about your campaign goals, target flight dates, or preferred transit routes..."
-                  className="w-full px-5 py-4 rounded-xl sm:rounded-2xl bg-[#09090D]/90 hover:bg-[#0D0D13] border border-white/10 hover:border-white/20 text-white text-sm placeholder:text-slate-500 shadow-inner focus:outline-none focus:border-[#FF004F] focus:ring-2 focus:ring-[#FF004F]/20 transition-all duration-200 ease-in-out resize-none"
+                  className={`${FIELD_CLASS} resize-none`}
                 />
               </div>
 
@@ -316,7 +318,7 @@ export default function LandingGetOnBoard() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full sm:w-auto px-10 py-4 rounded-full bg-white hover:bg-[#FF004F] text-slate-950 hover:text-white font-black text-xs uppercase tracking-wider shadow-[0_10px_30px_-5px_rgba(255,255,255,0.2)] hover:shadow-[0_14px_35px_-5px_rgba(255,0,79,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 ease-in-out flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto px-10 py-4 rounded-full bg-white hover:bg-[#FF004F] text-slate-950 hover:text-white font-black text-xs uppercase tracking-wider shadow-[0_10px_30px_-5px_rgba(255,255,255,0.2)] hover:shadow-[0_14px_35px_-5px_rgba(255,0,79,0.55)] hover:-translate-y-0.5 active:translate-y-0 transition-[transform,background-color,color,box-shadow] duration-200 ease-in-out flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
                   style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
                   {loading ? (
@@ -344,11 +346,11 @@ export default function LandingGetOnBoard() {
           {/* Direct channels footer inside the card */}
           <div className="pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs text-slate-300">
             {/* Commercial Headquarters */}
-            <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/15 transition-all duration-200 ease-in-out">
+            <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/15 transition-[background-color,border-color] duration-200">
               <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 shadow-sm flex items-center justify-center text-[#FF004F] shrink-0 mt-0.5">
                 <MapPin className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[10px] text-slate-500 uppercase font-bold">HQ Address</div>
                 <div className="font-bold text-white leading-snug">P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda</div>
               </div>
@@ -356,27 +358,27 @@ export default function LandingGetOnBoard() {
 
             <a
               href="tel:+250796883398"
-              className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] hover:border-white/15 hover:text-white hover:-translate-y-0.5 transition-all duration-200 ease-in-out"
+              className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] hover:border-white/15 hover:text-white hover:-translate-y-0.5 transition-[transform,background-color,border-color,color] duration-200"
             >
               <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 shadow-sm flex items-center justify-center text-[#FF004F] shrink-0">
                 <Phone className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[10px] text-slate-500 uppercase font-bold">Call Us Direct</div>
-                <div className="font-bold text-white">+250 796 883 398</div>
+                <div className="font-bold text-white truncate">+250 796 883 398</div>
               </div>
             </a>
 
             <a
               href="mailto:info@acceleratemedia.rw"
-              className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] hover:border-white/15 hover:text-white hover:-translate-y-0.5 transition-all duration-200 ease-in-out"
+              className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.06] hover:border-white/15 hover:text-white hover:-translate-y-0.5 transition-[transform,background-color,border-color,color] duration-200"
             >
               <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 shadow-sm flex items-center justify-center text-[#FF004F] shrink-0">
                 <Mail className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[10px] text-slate-500 uppercase font-bold">Media Desk</div>
-                <div className="font-bold text-white">info@acceleratemedia.rw</div>
+                <div className="font-bold text-white truncate">info@acceleratemedia.rw</div>
               </div>
             </a>
 
@@ -384,14 +386,14 @@ export default function LandingGetOnBoard() {
               href="https://wa.me/250796883398"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-500/[0.04] hover:bg-emerald-500/[0.09] border border-emerald-500/15 hover:border-emerald-500/35 text-emerald-400 hover:text-emerald-300 hover:-translate-y-0.5 transition-all duration-200 ease-in-out"
+              className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-500/[0.04] hover:bg-emerald-500/[0.09] border border-emerald-500/15 hover:border-emerald-500/35 text-emerald-400 hover:text-emerald-300 hover:-translate-y-0.5 transition-[transform,background-color,border-color,color] duration-200"
             >
               <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 shadow-sm flex items-center justify-center shrink-0">
                 <MessageCircle className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-[10px] text-slate-500 uppercase font-bold">WhatsApp Quick Chat</div>
-                <div className="font-bold">+250 796 883 398</div>
+                <div className="font-bold truncate">+250 796 883 398</div>
               </div>
             </a>
           </div>
@@ -401,4 +403,6 @@ export default function LandingGetOnBoard() {
       </div>
     </section>
   );
-}
+});
+
+export default LandingGetOnBoard;

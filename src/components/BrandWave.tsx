@@ -40,39 +40,22 @@ export default function BrandWave({
             <stop offset="100%" stopColor="#FF004F" stopOpacity="0" />
           </linearGradient>
 
-          {/* Secondary Secondary Glow Gradient */}
+          {/* Secondary Glow Gradient */}
           <linearGradient id="brandWaveSecondary" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#E60046" stopOpacity="0" />
             <stop offset="30%" stopColor="#FF004F" stopOpacity="0.5" />
             <stop offset="70%" stopColor="#FF4D82" stopOpacity="0.5" />
             <stop offset="100%" stopColor="#E60046" stopOpacity="0" />
           </linearGradient>
-
-          {/* Glow Filters */}
-          <filter id="waveGlow" x="-20%" y="-50%" width="140%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <filter id="intenseGlow" x="-20%" y="-50%" width="140%" height="200%">
-            <feGaussianBlur stdDeviation="8" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
-        {/* Outer Glow Background Wave */}
+        {/* Outer Halo Background Wave */}
         <path
           d="M0,50 C180,10 360,90 540,45 C720,0 900,80 1080,40 C1260,0 1350,60 1440,45"
           stroke="url(#brandWaveSecondary)"
-          strokeWidth="6"
+          strokeWidth="8"
           fill="none"
-          filter="url(#intenseGlow)"
-          opacity="0.4"
+          opacity="0.35"
         />
 
         {/* Main Illuminated Route Wave */}
@@ -81,7 +64,6 @@ export default function BrandWave({
           stroke="url(#brandWaveRed)"
           strokeWidth="2.5"
           fill="none"
-          filter="url(#waveGlow)"
         />
 
         {/* Parallel Secondary Fiber */}
@@ -90,7 +72,6 @@ export default function BrandWave({
           stroke="url(#brandWaveRed)"
           strokeWidth="1.2"
           fill="none"
-          filter="url(#waveGlow)"
           opacity="0.6"
         />
 
@@ -103,17 +84,15 @@ export default function BrandWave({
               <circle
                 cx={x}
                 cy={y}
-                r="3.5"
-                fill="#FFFFFF"
-                filter="url(#waveGlow)"
+                r="6"
+                fill="#FF004F"
+                opacity="0.35"
               />
               <circle
                 cx={x}
                 cy={y}
-                r="6"
-                fill="#FF004F"
-                opacity="0.7"
-                filter="url(#intenseGlow)"
+                r="3.2"
+                fill="#FFFFFF"
               />
             </g>
           );

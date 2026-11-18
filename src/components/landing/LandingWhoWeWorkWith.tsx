@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import Image from "next/image";
 import { ArrowRight, Building2, Handshake } from "lucide-react";
 
@@ -42,13 +42,13 @@ const PARTNERS = [
   },
 ];
 
-export default function LandingWhoWeWorkWith() {
+const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
   return (
-    <section id="who-we-work-with" className="py-20 lg:py-28 bg-white text-slate-950 border-y border-slate-200/80 relative overflow-hidden">
+    <section id="who-we-work-with" className="py-16 sm:py-24 bg-white text-slate-950 border-y border-slate-200/80 relative overflow-hidden">
       {/* Ambient Glow */}
       <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,79,0.05)_0%,transparent_70%)] pointer-events-none" />
 
-      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-16">
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-12 sm:space-y-16">
 
         {/* ─── Header ─────────────────────────────────────────────────── */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
@@ -58,30 +58,33 @@ export default function LandingWhoWeWorkWith() {
           </div>
 
           <h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight"
+            className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Who We <span className="text-[#FF0055]">Work With</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
+          <p className="text-sm sm:text-lg text-slate-600 leading-relaxed font-normal">
             From leading HR &amp; recruitment consultancies to telecoms giants, banks, and consumer brands,
             Rwanda&apos;s leading organisations partner with Accelerate Media to move their message across Kigali.
           </p>
         </div>
 
-        {/* ─── Featured Partner: NFT Consult (From Client Image 3) ─── */}
-        <div className="relative overflow-hidden p-8 sm:p-12 rounded-3xl sm:rounded-[2.5rem] bg-[#0A0A0A] text-white border border-[#FF0055]/35 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.2)] space-y-6">
-          <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF0055]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
+        {/* ─── Featured Partner: NFT Consult ─── */}
+        <div className="relative overflow-hidden p-5 sm:p-10 lg:p-12 rounded-2xl sm:rounded-[2.5rem] bg-[#0A0A0A] text-white border border-[#FF0055]/35 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.2)] space-y-6">
+          <div
+            className="absolute -top-24 -right-24 w-80 h-80 pointer-events-none"
+            style={{ background: "radial-gradient(circle, rgba(255,0,85,0.14) 0%, transparent 70%)" }}
+          />
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 relative z-10">
             <div className="space-y-4 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FF0055]/15 border border-[#FF0055]/30 text-[#FF0055] text-[10px] font-black uppercase tracking-widest shadow-sm">
                 Official Network Partner
               </div>
 
               {/* NFT Consult Logo & Brand Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                <div className="relative w-36 h-20 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] border border-white/40 shrink-0 overflow-hidden">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+                <div className="relative w-32 sm:w-36 h-16 sm:h-20 rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-[0_10px_25px_-5px_rgba(0,0,0,0.5)] border border-white/40 shrink-0 overflow-hidden">
                   <Image
                     src="/media/nft-consult-transparent.png"
                     alt="NFT Consult Rwanda – HR & Recruitment Solutions"
@@ -94,7 +97,7 @@ export default function LandingWhoWeWorkWith() {
                 </div>
                 <div>
                   <h3
-                    className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight"
+                    className="text-xl sm:text-3xl font-black text-white uppercase tracking-tight"
                     style={{ fontFamily: "Montserrat, sans-serif" }}
                   >
                     NFT Consult
@@ -105,7 +108,7 @@ export default function LandingWhoWeWorkWith() {
                 </div>
               </div>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-slate-300 text-xs sm:text-base leading-relaxed">
                 NFT Consult is one of East Africa&apos;s foremost HR and staffing consultancies.
                 Working in partnership with Accelerate Media, NFT Consult leverages Kigali&apos;s in-bus
                 transit network to reach hundreds of thousands of daily working professionals with
@@ -116,7 +119,7 @@ export default function LandingWhoWeWorkWith() {
             <div className="shrink-0">
               <a
                 href="#get-on-board"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#FF0055] hover:bg-[#D10030] border border-white/15 text-white text-xs font-black uppercase tracking-wider shadow-[0_8px_24px_-4px_rgba(255,0,85,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] hover:shadow-[0_14px_32px_-4px_rgba(255,0,85,0.65)] transition-all duration-200 ease-in-out hover:-translate-y-0.5 active:translate-y-0 active:scale-95 whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#FF0055] hover:bg-[#D10030] border border-white/15 text-white text-xs font-black uppercase tracking-wider shadow-[0_8px_24px_-4px_rgba(255,0,85,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] hover:shadow-[0_14px_32px_-4px_rgba(255,0,85,0.65)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 whitespace-nowrap"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 <span>Partner With Us</span>
@@ -137,13 +140,13 @@ export default function LandingWhoWeWorkWith() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {PARTNERS.map((partner) => (
               <div
                 key={partner.id}
-                className="group p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 hover:border-[#FF0055]/45 transition-all duration-200 ease-in-out hover:-translate-y-1 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.14)] space-y-3.5"
+                className="group p-5 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 hover:border-[#FF0055]/45 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 shadow-[0_8px_28px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_40px_-10px_rgba(255,0,85,0.14)] space-y-3.5"
               >
-                <div className="w-11 h-11 rounded-2xl bg-[#FF0055]/10 border border-[#FF0055]/20 shadow-sm flex items-center justify-center group-hover:bg-[#FF0055] group-hover:border-[#FF0055] group-hover:shadow-[0_6px_16px_-3px_rgba(255,0,85,0.4)] transition-all duration-200 ease-in-out">
+                <div className="w-11 h-11 rounded-2xl bg-[#FF0055]/10 border border-[#FF0055]/20 shadow-sm flex items-center justify-center group-hover:bg-[#FF0055] group-hover:border-[#FF0055] group-hover:shadow-[0_6px_16px_-3px_rgba(255,0,85,0.4)] transition-[background-color,border-color,box-shadow] duration-200">
                   <Building2 className="w-5 h-5 text-[#FF0055] group-hover:text-white transition-colors duration-200" />
                 </div>
                 <div>
@@ -168,4 +171,6 @@ export default function LandingWhoWeWorkWith() {
       </div>
     </section>
   );
-}
+});
+
+export default LandingWhoWeWorkWith;
