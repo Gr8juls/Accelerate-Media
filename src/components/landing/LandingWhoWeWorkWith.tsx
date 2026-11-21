@@ -58,7 +58,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
           </div>
 
           <h2
-            className="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 uppercase tracking-tight"
+            className="text-[clamp(1.35rem,4.4vw,2rem)] sm:text-4xl lg:text-5xl xl:text-[3.35rem] font-black text-slate-950 uppercase tracking-tight"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Who We <span className="text-[#FF0055]">Work With</span>

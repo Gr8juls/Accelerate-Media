@@ -108,7 +108,7 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
         <div className="mb-10 sm:mb-16 text-center max-w-3xl mx-auto space-y-3.5">
           <div className="w-10 h-1 bg-[#FF0055] rounded-full shadow-[0_0_12px_#FF0055] mx-auto" />
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight drop-shadow-sm"
+            className="text-[clamp(1.35rem,4.3vw,1.95rem)] sm:text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-tight drop-shadow-sm"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Campaign <span className="text-[#FF0055]">Examples</span>

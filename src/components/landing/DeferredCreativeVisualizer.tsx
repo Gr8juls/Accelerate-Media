@@ -53,7 +53,7 @@ export default function DeferredCreativeVisualizer() {
             </p>
             <h2
               id="creative-visualizer-heading"
-              className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase leading-tight text-white"
+              className="text-[clamp(1.35rem,4.4vw,2rem)] sm:text-4xl lg:text-5xl xl:text-[3.35rem] font-black uppercase leading-[1.04] text-white"
             >
               See Your Brand Inside The Bus
             </h2>

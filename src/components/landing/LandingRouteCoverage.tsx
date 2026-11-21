@@ -195,7 +195,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             </span>
 
             <h2
-              className="text-3xl min-[380px]:text-4xl sm:text-[2.75rem] lg:text-[3.25rem] xl:text-[3.5rem] font-black uppercase tracking-tight leading-[1.02] text-white"
+              className="text-[clamp(1.35rem,4.4vw,1.9rem)] sm:text-[2.45rem] lg:text-[3rem] xl:text-[3.35rem] font-black uppercase tracking-tight leading-[1.04] text-white"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               CONNECTING
@@ -338,11 +338,11 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
           <div className="mt-4 sm:mt-8 max-w-4xl mx-auto">
             <a
               href="#creative-visualizer"
-              className="group w-full min-h-[56px] sm:min-h-[66px] px-5 sm:px-10 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#E60050] via-[#FF0A5C] to-[#D40049] hover:from-[#FF0A5C] hover:via-[#FF1E6E] hover:to-[#E60050] text-white flex items-center justify-center gap-3 sm:gap-4 shadow-[0_12px_36px_rgba(255,0,85,0.45)] hover:shadow-[0_16px_44px_rgba(255,0,85,0.65)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0"
+              className="group w-full min-h-[50px] sm:min-h-[60px] px-5 sm:px-10 py-3 sm:py-4 rounded-full bg-gradient-to-r from-[#E60050] via-[#FF0A5C] to-[#D40049] hover:from-[#FF0A5C] hover:via-[#FF1E6E] hover:to-[#E60050] text-white flex items-center justify-center gap-2.5 sm:gap-4 shadow-[0_12px_36px_rgba(255,0,85,0.45)] hover:shadow-[0_16px_44px_rgba(255,0,85,0.65)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <Monitor className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-white" aria-hidden="true" />
+              <Monitor className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-white" aria-hidden="true" />
               <span
-                className="text-xs min-[380px]:text-sm sm:text-base lg:text-lg font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.12em] text-center"
+                className="text-[11.5px] min-[460px]:text-xs sm:text-sm lg:text-base font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.12em] text-center"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 TRY THE CAMPAIGN VISUALISER

@@ -232,7 +232,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               </div>
 
               <h2
-                className="text-[clamp(1.5rem,6.4vw,2.25rem)] sm:text-4xl lg:text-[2.35rem] xl:text-[2.75rem] 2xl:text-[3.1rem] font-black uppercase leading-[1.03] tracking-tight"
+                className="text-[clamp(1.15rem,3.9vw,1.65rem)] sm:text-[2rem] lg:text-[2.35rem] xl:text-[2.75rem] 2xl:text-[3.1rem] font-black uppercase leading-[1.05] tracking-tight"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <span className="text-white block">A HIGH-IMPACT</span>
@@ -243,16 +243,16 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                 </span>
               </h2>
 
-              <div className="w-16 h-[3px] bg-[#FF0055]" />
+              <div className="w-12 sm:w-16 h-[3px] bg-[#FF0055]" />
 
               <div className="pt-1 flex flex-wrap items-center gap-3.5 sm:gap-4">
                 <a
                   href="#our-network"
-                  className="group inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-[10px] bg-[#FF0055] hover:bg-[#dc004a] text-white font-semibold text-sm shadow-[0_8px_24px_-4px_rgba(255,0,85,0.6)] hover:shadow-[0_12px_30px_-4px_rgba(255,0,85,0.75)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                  className="group inline-flex items-center justify-center gap-2 min-h-[38px] min-[460px]:min-h-[42px] sm:min-h-[46px] px-3.5 min-[460px]:px-5 sm:px-6 py-2 min-[460px]:py-2.5 sm:py-3 rounded-lg sm:rounded-[10px] bg-[#FF0055] hover:bg-[#dc004a] text-white font-semibold text-[11.5px] min-[460px]:text-[13.5px] sm:text-[15px] shadow-[0_8px_24px_-4px_rgba(255,0,85,0.6)] hover:shadow-[0_12px_30px_-4px_rgba(255,0,85,0.75)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
                   style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
                 >
                   <span>Explore the network</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-200" />
                 </a>
               </div>
             </div>
@@ -408,7 +408,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               </div>
 
               <h2
-                className="text-2xl sm:text-3xl xl:text-[2.15rem] 2xl:text-[2.45rem] font-black text-white uppercase leading-[1.06] tracking-tight"
+                className="text-[clamp(1.15rem,3.8vw,1.65rem)] sm:text-3xl xl:text-[2.15rem] 2xl:text-[2.45rem] font-black text-white uppercase leading-[1.06] tracking-tight"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 REACH A
@@ -471,7 +471,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           <div className="flex justify-center pt-2 pb-2 sm:pb-0">
             <a
               href="#get-on-board"
-              className="group inline-flex items-center justify-center gap-2 sm:gap-3 px-5 sm:px-12 py-3.5 sm:py-4 rounded-full bg-[#FF0055] hover:bg-[#dc004a] text-white font-extrabold text-[11px] sm:text-sm lg:text-base uppercase tracking-wide shadow-[0_12px_36px_-4px_rgba(255,0,85,0.65)] hover:shadow-[0_16px_44px_-4px_rgba(255,0,85,0.8)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center"
+              className="group w-full max-w-4xl sm:w-auto min-h-[50px] sm:min-h-[60px] inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-10 py-3 sm:py-4 rounded-full bg-[#FF0055] hover:bg-[#dc004a] text-white font-extrabold text-[11.5px] min-[460px]:text-xs sm:text-sm lg:text-base uppercase tracking-[0.06em] sm:tracking-[0.1em] shadow-[0_12px_36px_-4px_rgba(255,0,85,0.65)] hover:shadow-[0_16px_44px_-4px_rgba(255,0,85,0.8)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
               <span>TURN KIGALI&apos;S COMMUTE INTO YOUR BRAND ADVANTAGE</span>

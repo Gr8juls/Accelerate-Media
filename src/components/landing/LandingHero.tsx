@@ -68,7 +68,7 @@ const LandingHero = memo(function LandingHero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[380px] sm:min-h-[560px] lg:min-h-[775px] xl:min-h-[800px] flex flex-col justify-between bg-[#0A0A0A] overflow-hidden pt-8 sm:pt-11"
+      className="relative min-h-[400px] min-[460px]:min-h-[470px] sm:min-h-[580px] lg:min-h-[775px] xl:min-h-[800px] flex flex-col justify-between bg-[#0A0A0A] overflow-hidden pt-8 sm:pt-11"
     >
       {/* ─── Full-Bleed Bus Interior Background with Overhead Accelerate Media Screen & Commuters ─── */}
       <div className="absolute inset-x-0 top-8 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
@@ -102,19 +102,19 @@ const LandingHero = memo(function LandingHero() {
       </div>
 
       {/* ─── Upper/Middle Left Hero Typography & Actions ─── */}
-      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-14 sm:pt-24 lg:pt-32 xl:pt-36 pb-6 sm:pb-14 lg:pb-24">
-        <div className="max-w-[56%] min-[380px]:max-w-[54%] sm:max-w-[50%] lg:max-w-[540px] xl:max-w-[600px]">
+      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-3 min-[460px]:px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-16 min-[460px]:pt-20 sm:pt-24 lg:pt-32 xl:pt-36 pb-6 min-[460px]:pb-8 sm:pb-14 lg:pb-24">
+        <div className="max-w-[58%] min-[460px]:max-w-[56%] sm:max-w-[52%] lg:max-w-[560px] xl:max-w-[600px]">
           {/* 1. Eyebrow Banner: RWANDA'S [FIRST] */}
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-3.5 mb-1.5 sm:mb-3">
+          <div className="flex flex-wrap items-center gap-1.5 min-[460px]:gap-2.5 sm:gap-3.5 mb-1.5 min-[460px]:mb-2 sm:mb-3">
             <span
-              className="text-[12px] min-[375px]:text-[13px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold text-white tracking-wide uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] leading-none"
+              className="text-[12px] min-[375px]:text-[13.5px] min-[460px]:text-[16px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold text-white tracking-wide uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] leading-none"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               RWANDA’S
             </span>
-            <span className="inline-flex items-center justify-center -skew-x-12 px-2 sm:px-4 py-0.5 sm:py-1.5 rounded sm:rounded-lg bg-[#E60050] shadow-[0_6px_22px_rgba(230,0,80,0.5)]">
+            <span className="inline-flex items-center justify-center -skew-x-12 px-2 min-[460px]:px-3 sm:px-4 py-0.5 min-[460px]:py-1 sm:py-1.5 rounded sm:rounded-lg bg-[#E60050] shadow-[0_6px_22px_rgba(230,0,80,0.5)]">
               <span
-                className="inline-block skew-x-12 italic text-[12px] min-[375px]:text-[13px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-black text-white tracking-wide uppercase leading-none"
+                className="inline-block skew-x-12 italic text-[12px] min-[375px]:text-[13.5px] min-[460px]:text-[16px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-black text-white tracking-wide uppercase leading-none"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
               >
                 FIRST
@@ -125,7 +125,7 @@ const LandingHero = memo(function LandingHero() {
           {/* 2. Main Headline: IN-BUS DIGITAL / ADVERTISING / NETWORK. */}
           <div>
             <h1
-              className="text-[clamp(15px,4.6vw,21px)] sm:text-4xl lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
+              className="text-[clamp(18px,5vw,32px)] sm:text-[2.35rem] md:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span className="text-white block whitespace-nowrap">IN-BUS DIGITAL</span>
@@ -134,48 +134,48 @@ const LandingHero = memo(function LandingHero() {
             </h1>
 
             {/* Solid Pink Accent Bar below NETWORK. */}
-            <div className="w-8 sm:w-20 h-[2.5px] sm:h-1 bg-[#E60050] mt-2 sm:mt-4 mb-2 sm:mb-4" />
+            <div className="w-10 min-[460px]:w-14 sm:w-20 h-[2.5px] sm:h-1 bg-[#E60050] mt-2 min-[460px]:mt-3 sm:mt-4 mb-2 min-[460px]:mb-3 sm:mb-4" />
           </div>
 
           {/* 3. Sentence-case Tagline: Every journey is an opportunity. */}
           <p
-            className="text-[clamp(9.5px,2.85vw,11px)] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:whitespace-nowrap"
+            className="text-[clamp(10.5px,2.6vw,15px)] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3.5 min-[460px]:mb-5 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:whitespace-nowrap"
             style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
           >
             Every journey is an opportunity.
           </p>
 
-          {/* 4. CTA Row: Explore Our Network → */}
+          {/* 4. CTA Row: Explore Our Network → (Unified CTA sizing token across Hero & Sections) */}
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <a
               href="#our-network"
-              className="group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3.5 rounded-md sm:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-[10.5px] sm:text-[15px] shadow-[0_8px_24px_-4px_rgba(230,0,80,0.55)] hover:shadow-[0_12px_30px_-4px_rgba(230,0,80,0.75)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2 min-h-[38px] min-[460px]:min-h-[42px] sm:min-h-[46px] px-3.5 min-[460px]:px-5 sm:px-6 py-2 min-[460px]:py-2.5 sm:py-3 rounded-lg sm:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-[11.5px] min-[460px]:text-[13.5px] sm:text-[15px] shadow-[0_8px_24px_-4px_rgba(230,0,80,0.55)] hover:shadow-[0_12px_30px_-4px_rgba(230,0,80,0.75)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
               style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
             >
               <span>Explore Our Network</span>
-              <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-200" />
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </a>
           </div>
         </div>
       </div>
 
       {/* ─── Bottom 4-Column Statistics Strip (Aligned 4 Columns on Both Mobile & Desktop) ─── */}
-      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-2 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-3.5 sm:pb-8 pt-2 sm:pt-4">
+      <div className="relative z-10 w-full max-w-[1600px] mx-auto px-2 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-4 sm:pb-8 pt-2 sm:pt-4">
         <div className="grid grid-cols-4 divide-x divide-white/30 max-w-6xl mx-auto">
           {HERO_STATS.map(({ icon: Icon, value, label }) => (
             <div
               key={value}
               className="flex flex-col items-center justify-start text-center px-1 sm:px-6 pt-0.5"
             >
-              <Icon className="w-4 h-4 sm:w-9 sm:h-9 text-[#E60050] mb-0.5 sm:mb-1.5 shrink-0" />
+              <Icon className="w-4 h-4 min-[460px]:w-6 min-[460px]:h-6 sm:w-8 sm:h-8 lg:w-9 lg:h-9 text-[#E60050] mb-0.5 sm:mb-1.5 shrink-0" />
               <div
-                className="text-[11.5px] min-[375px]:text-[13px] sm:text-3xl lg:text-[2.15rem] font-black text-white tracking-tight leading-tight whitespace-nowrap"
+                className="text-[12px] min-[375px]:text-[13.5px] min-[460px]:text-lg sm:text-3xl lg:text-[2.15rem] font-black text-white tracking-tight leading-tight whitespace-nowrap"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 {value}
               </div>
               <div
-                className="text-[8px] min-[375px]:text-[8.5px] sm:text-[13.5px] text-white/95 font-normal mt-0.5 leading-tight"
+                className="text-[8.5px] min-[375px]:text-[9.5px] min-[460px]:text-[11px] sm:text-[13.5px] text-white/95 font-normal mt-0.5 leading-tight"
                 style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
               >
                 {label}

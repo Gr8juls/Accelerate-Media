@@ -148,7 +148,7 @@ const LandingNavbar = memo(function LandingNavbar() {
 
       {/* ─── Main Navigation Row (Overlays Hero Top Ceiling) ─── */}
       <div
-        className={`w-full px-2.5 sm:px-5 lg:px-6 xl:px-8 h-12 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-[background-color,border-color,box-shadow] duration-300 ${
+        className={`w-full px-2.5 min-[460px]:px-4 sm:px-5 lg:px-6 xl:px-8 h-13 min-[460px]:h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
             ? "bg-[#0A0A0A]/96 backdrop-blur-sm border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
@@ -202,19 +202,19 @@ const LandingNavbar = memo(function LandingNavbar() {
         </div>
 
         {/* ─── Mobile: CTA + Hamburger Toggle ─── */}
-        <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex lg:hidden items-center gap-1.5 min-[460px]:gap-2.5 shrink-0">
           <a
             href="#get-on-board"
-            className="px-2 min-[375px]:px-2.5 py-1.5 rounded-md bg-[#E60050] hover:bg-[#cc0046] text-white text-[10.5px] min-[375px]:text-[11px] font-bold flex items-center gap-1 shadow-[0_4px_14px_rgba(230,0,80,0.5)] whitespace-nowrap"
+            className="px-2.5 min-[375px]:px-3 min-[460px]:px-4 py-1.5 min-[460px]:py-2 rounded-lg min-[460px]:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-[10.5px] min-[375px]:text-[11px] min-[460px]:text-xs font-bold flex items-center gap-1.5 shadow-[0_4px_14px_rgba(230,0,80,0.5)] whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span>Get On Board</span>
-            <ArrowRight className="w-3 h-3 shrink-0" />
+            <ArrowRight className="w-3 h-3 min-[460px]:w-3.5 min-[460px]:h-3.5 shrink-0" />
           </a>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="h-8 w-8 p-1.5 text-white rounded-lg bg-black/50 hover:bg-black/70 border border-white/20 shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-[transform,background-color] duration-200"
+            className="h-8 w-8 min-[460px]:h-9 min-[460px]:w-9 p-1.5 text-white rounded-lg bg-black/50 hover:bg-black/70 border border-white/20 shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-[transform,background-color] duration-200"
             aria-label="Toggle mobile navigation"
             aria-expanded={mobileMenuOpen}
           >

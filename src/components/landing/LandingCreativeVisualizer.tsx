@@ -400,7 +400,7 @@ export default function LandingCreativeVisualizer() {
             In-Bus Screen Visualizer
           </div>
           <h2
-            className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.02] drop-shadow-sm"
+            className="text-[clamp(1.35rem,4.4vw,2rem)] sm:text-4xl lg:text-5xl xl:text-[3.35rem] font-black text-white uppercase tracking-tight leading-[1.04] drop-shadow-sm"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             See Your Brand Inside The Bus
