@@ -349,7 +349,7 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
                 alt="Interactive Kigali Network Coverage Map showing City Centre, Northern, Eastern, Western, Southern, and Airport Shuttle routes across all districts"
                 fill
                 loading="lazy"
-                quality={95}
+                quality={85}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 75vw, 900px"
                 className="object-contain object-center"
               />
@@ -387,7 +387,7 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
 
             {/* Dedicated Top-Right Legend Column + North Compass on sm+ screens (never overlaps map) */}
             <div className="hidden sm:flex flex-col items-end gap-4 pt-1">
-              <div className="w-full rounded-xl bg-[#0B090E]/92 backdrop-blur-sm border border-white/25 px-3 md:px-3.5 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.75)]">
+              <div className="w-full rounded-xl bg-[#0B090E]/96 border border-white/25 px-3 md:px-3.5 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.75)]">
                 <div
                   className="text-[11px] font-black uppercase tracking-[0.18em] text-white text-center pb-2 mb-2 border-b border-white/15"
                   style={{ fontFamily: "Montserrat, sans-serif" }}

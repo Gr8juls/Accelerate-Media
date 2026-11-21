@@ -101,7 +101,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
           </div>
 
           <h2
-            className="text-[clamp(1.35rem,4.4vw,2rem)] sm:text-4xl lg:text-5xl xl:text-[3.5rem] font-black text-white uppercase tracking-tight leading-[1.04] drop-shadow-sm"
+            className="text-[clamp(1.35rem,4.4vw,2rem)] sm:text-4xl lg:text-5xl xl:text-[3.5rem] font-black text-white uppercase tracking-tight leading-[1.04]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             Every Great Campaign Starts With A Conversation

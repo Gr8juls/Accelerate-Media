@@ -55,10 +55,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.png?v=2", type: "image/png", sizes: "512x512" },
-      { url: "/favicon.ico?v=2" }
+      { url: "/icon.png?v=3", type: "image/png", sizes: "512x512" },
+      { url: "/favicon.ico?v=3" }
     ],
-    apple: "/apple-touch-icon.png?v=2",
+    apple: "/apple-touch-icon.png?v=3",
   },
   openGraph: {
     title: "Accelerate Media Rwanda | In-Bus Digital Advertising Network",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-thumbnail.png?v=2",
+        url: "/og-thumbnail.png?v=3",
         width: 800,
         height: 800,
         alt: "Accelerate Media Rwanda - In-Bus Digital Advertising Network",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "Accelerate Media Rwanda | Rwanda's First In-Bus Digital Advertising Network",
     description: "Reach thousands of commuters daily through high-impact digital screens across Rwanda's leading transport routes.",
-    images: ["/og-thumbnail.png?v=2"],
+    images: ["/og-thumbnail.png?v=3"],
     creator: "@AccelerateMediaRW",
   },
   robots: {
@@ -112,7 +112,7 @@ export default function RootLayout({
         "@id": `${siteUrl}/#organization`,
         "name": "Accelerate Media Rwanda Ltd.",
         "url": siteUrl,
-        "logo": `${siteUrl}/logo.png?v=2`,
+        "logo": `${siteUrl}/logo.png?v=3`,
         "description": "Rwanda's first and largest in-bus digital advertising network operating across Kigali and 10 regional commercial capitals.",
         "foundingDate": "2023",
         "address": {
@@ -139,7 +139,7 @@ export default function RootLayout({
         "@type": "LocalBusiness",
         "@id": `${siteUrl}/#localbusiness`,
         "name": "Accelerate Media Rwanda",
-        "image": `${siteUrl}/og-thumbnail.png?v=2`,
+        "image": `${siteUrl}/og-thumbnail.png?v=3`,
         "priceRange": "$$",
         "telephone": "+250 796 883 398",
         "email": "hello@acceleratemedia.rw",

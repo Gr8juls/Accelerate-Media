@@ -67,7 +67,7 @@ const Navbar = memo(function Navbar({ onRequestProposal }: NavbarProps) {
     <header
       className={`fixed top-0 left-0 right-0 z-50 py-3 transition-[background-color,border-color,box-shadow] duration-300 ${
         isScrolled
-          ? "bg-[#050810]/96 backdrop-blur-sm border-b border-white/10 shadow-2xl shadow-black/80"
+          ? "bg-[#050810]/98 border-b border-white/10 shadow-2xl shadow-black/80"
           : "bg-gradient-to-b from-[#050810]/95 via-[#050810]/60 to-transparent"
       }`}
     >
@@ -151,7 +151,7 @@ const Navbar = memo(function Navbar({ onRequestProposal }: NavbarProps) {
 
       {/* Mobile Menu Panel */}
       {isMobileOpen && (
-        <div className="lg:hidden bg-[#050810]/98 backdrop-blur-sm border-t border-white/10 px-4 py-5 space-y-2 max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
+        <div className="lg:hidden bg-[#050810]/98 border-t border-white/10 px-4 py-5 space-y-2 max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
           {NAV_LINKS.map((link) => (
             <div key={link.name}>
               <Link

@@ -38,32 +38,42 @@ export async function processInquiry(lead: InquiryData): Promise<LeadProcessingR
     date: enrichedLead.submissionDate,
   });
 
-  // Step 1: Send to Google Sheets (Primary Phase 1 CRM)
-  const sheetsResult = await appendToGoogleSheets(enrichedLead);
+  // Dispatch Sheets CRM webhook, MongoDB backup, and email notifications in parallel
+  const persistBackup = async () => {
+    try {
+      const dbResult = await persistLead("general_inquiries", {
+        companyName: enrichedLead.companyName,
+        contactName: enrichedLead.fullName,
+        email: enrichedLead.email,
+        phone: enrichedLead.phone,
+        industry: enrichedLead.industry,
+        inquiryType: enrichedLead.service,
+        campaignStartDate: enrichedLead.campaignStartDate,
+        budget: enrichedLead.budget,
+        message: enrichedLead.message,
+        leadStatus: enrichedLead.leadStatus,
+        submissionDate: enrichedLead.submissionDate,
+      });
+      return Boolean(dbResult?.savedToDb);
+    } catch (err) {
+      console.warn("[Lead Service] Secondary DB backup error:", err);
+      return false;
+    }
+  };
 
-  // Step 2: Database backup persistence (MongoDB)
-  let dbSaved = false;
-  try {
-    const dbResult = await persistLead("general_inquiries", {
-      companyName: enrichedLead.companyName,
-      contactName: enrichedLead.fullName,
-      email: enrichedLead.email,
-      phone: enrichedLead.phone,
-      industry: enrichedLead.industry,
-      inquiryType: enrichedLead.service,
-      campaignStartDate: enrichedLead.campaignStartDate,
-      budget: enrichedLead.budget,
-      message: enrichedLead.message,
-      leadStatus: enrichedLead.leadStatus,
-      submissionDate: enrichedLead.submissionDate,
-    });
-    dbSaved = Boolean(dbResult?.savedToDb);
-  } catch (err) {
-    console.warn("[Lead Service] Secondary DB backup error:", err);
-  }
+  const [sheetsSettled, dbSettled, emailSettled] = await Promise.allSettled([
+    appendToGoogleSheets(enrichedLead),
+    persistBackup(),
+    sendInquiryEmails(enrichedLead),
+  ]);
 
-  // Step 3 & 4: Dispatch emails (Commercial team alert + Visitor acknowledgment)
-  const emailResult = await sendInquiryEmails(enrichedLead);
+  const sheetsResult =
+    sheetsSettled.status === "fulfilled" ? sheetsSettled.value : { success: false };
+  const dbSaved = dbSettled.status === "fulfilled" ? dbSettled.value : false;
+  const emailResult =
+    emailSettled.status === "fulfilled"
+      ? emailSettled.value
+      : { adminSent: false, visitorSent: false };
 
   return {
     success: true,

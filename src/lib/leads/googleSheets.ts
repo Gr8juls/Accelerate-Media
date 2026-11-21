@@ -49,7 +49,7 @@ export async function appendToGoogleSheets(
 
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 s timeout
+    const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 s timeout
 
     const response = await fetch(webhookUrl, {
       method: "POST",

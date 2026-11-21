@@ -33,7 +33,7 @@ export default function DeferredCreativeVisualizer() {
           fallback={
             <section
               id="creative-visualizer"
-              className="min-h-[680px] bg-[#0A0A0A]"
+              className="min-h-[760px] bg-[#FAFBFD]"
               aria-hidden="true"
             />
           }
@@ -43,22 +43,23 @@ export default function DeferredCreativeVisualizer() {
       ) : (
         <section
           id="creative-visualizer"
-          className="min-h-[680px] bg-[#0A0A0A] px-5 py-24 text-center md:py-32"
+          className="min-h-[760px] bg-[#FAFBFD] px-5 py-20 text-center border-b border-slate-200/80"
           aria-labelledby="creative-visualizer-heading"
           aria-busy="true"
         >
-          <div className="mx-auto max-w-3xl space-y-4">
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#FF004F]">
-              In-Bus Screen Visualizer
+          <div className="mx-auto max-w-3xl space-y-3">
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#E60050]">
+              Campaign Visualiser
             </p>
             <h2
               id="creative-visualizer-heading"
-              className="text-[clamp(1.35rem,4.4vw,2rem)] sm:text-4xl lg:text-5xl xl:text-[3.35rem] font-black uppercase leading-[1.04] text-white"
+              className="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.04] text-slate-950"
             >
-              See Your Brand Inside The Bus
+              Your brand. <span className="text-[#E60050]">Our screens.</span>
             </h2>
-            <p className="text-sm sm:text-lg leading-relaxed text-slate-300">
-              Rwanda&apos;s first in-bus digital screen network. Upload your ad creative, play a video commercial, or type your campaign message to see it live inside the Kigali commuter cabin.
+            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
+              Create a realistic in-bus mock-up, tailored to your campaign. Upload your creative,
+              preview it on our in-bus screens and download a high-quality visual for your team.
             </p>
           </div>
         </section>

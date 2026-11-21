@@ -89,7 +89,7 @@ const FloatingContactBar = memo(function FloatingContactBar() {
           : "translate-y-24 opacity-0 scale-95 pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/95 backdrop-blur-sm border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
+      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/98 border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
 
         {/* ─── Left: WhatsApp icon + "Get in Touch" label (hidden below sm to avoid duplicate icon next to middle WA button) ──────────── */}
         <a

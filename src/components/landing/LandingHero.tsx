@@ -77,7 +77,8 @@ const LandingHero = memo(function LandingHero() {
           alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Accelerate Media Rwanda and Your Brand On The Move Every Journey Every Day"
           fill
           preload
-          quality={95}
+          fetchPriority="high"
+          quality={85}
           sizes="100vw"
           className="object-cover object-[54%_38%] sm:object-[52%_36%]"
         />
@@ -107,7 +108,7 @@ const LandingHero = memo(function LandingHero() {
           {/* 1. Eyebrow Banner: RWANDA'S [FIRST] */}
           <div className="flex flex-wrap items-center gap-1.5 min-[460px]:gap-2.5 sm:gap-3.5 mb-1.5 min-[460px]:mb-2 sm:mb-3">
             <span
-              className="text-[12px] min-[375px]:text-[13.5px] min-[460px]:text-[16px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold text-white tracking-wide uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] leading-none"
+              className="text-[12px] min-[375px]:text-[13.5px] min-[460px]:text-[16px] sm:text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold text-white tracking-wide uppercase [text-shadow:0_4px_16px_rgba(0,0,0,0.85)] leading-none"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               RWANDA’S
@@ -125,7 +126,7 @@ const LandingHero = memo(function LandingHero() {
           {/* 2. Main Headline: IN-BUS DIGITAL / ADVERTISING / NETWORK. */}
           <div>
             <h1
-              className="text-[clamp(18px,5vw,32px)] sm:text-[2.35rem] md:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]"
+              className="text-[clamp(18px,5vw,32px)] sm:text-[2.35rem] md:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase [text-shadow:0_6px_24px_rgba(0,0,0,0.85)]"
               style={{ fontFamily: "Montserrat, sans-serif" }}
             >
               <span className="text-white block whitespace-nowrap">IN-BUS DIGITAL</span>
@@ -139,7 +140,7 @@ const LandingHero = memo(function LandingHero() {
 
           {/* 3. Sentence-case Tagline: Every journey is an opportunity. */}
           <p
-            className="text-[clamp(10.5px,2.6vw,15px)] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3.5 min-[460px]:mb-5 sm:mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:whitespace-nowrap"
+            className="text-[clamp(10.5px,2.6vw,15px)] sm:text-lg lg:text-xl xl:text-[1.35rem] font-normal text-white/95 leading-snug mb-3.5 min-[460px]:mb-5 sm:mb-7 [text-shadow:0_2px_10px_rgba(0,0,0,0.85)] sm:whitespace-nowrap"
             style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
           >
             Every journey is an opportunity.

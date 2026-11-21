@@ -45,6 +45,9 @@ export async function sendInquiryEmails(lead: InquiryData): Promise<{
       host: smtpHost,
       port: smtpPort,
       secure: smtpPort === 465,
+      connectionTimeout: 4500,
+      greetingTimeout: 4500,
+      socketTimeout: 6000,
       auth: {
         user: smtpUser,
         pass: smtpPass,
@@ -329,6 +332,7 @@ export async function sendWaitlistEmails(data: WaitlistEmailPayload): Promise<{
       
       const adminPromise = fetch("https://api.resend.com/emails", {
         method: "POST",
+        signal: AbortSignal.timeout(5000),
         headers: {
           Authorization: `Bearer ${resendApiKey}`,
           "Content-Type": "application/json",
@@ -344,6 +348,7 @@ export async function sendWaitlistEmails(data: WaitlistEmailPayload): Promise<{
 
       const visitorPromise = fetch("https://api.resend.com/emails", {
         method: "POST",
+        signal: AbortSignal.timeout(5000),
         headers: {
           Authorization: `Bearer ${resendApiKey}`,
           "Content-Type": "application/json",
@@ -379,6 +384,9 @@ export async function sendWaitlistEmails(data: WaitlistEmailPayload): Promise<{
         host: smtpHost,
         port: smtpPort,
         secure: smtpPort === 465,
+        connectionTimeout: 4500,
+        greetingTimeout: 4500,
+        socketTimeout: 6000,
         auth: { user: smtpUser, pass: smtpPass },
       });
 

@@ -150,11 +150,11 @@ const LandingNavbar = memo(function LandingNavbar() {
       <div
         className={`w-full px-2.5 min-[460px]:px-4 sm:px-5 lg:px-6 xl:px-8 h-13 min-[460px]:h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
-            ? "bg-[#0A0A0A]/96 backdrop-blur-sm border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+            ? "bg-[#0A0A0A]/98 border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >
-        {/* ─── Far-Left: Clickable Updated Folded 'A' Brand Logo + Vertical Divider ─── */}
+        {/* ─── Far-Left: Clickable Official Accelerate Media Brand Logo + Vertical Divider ─── */}
         <div className="flex items-center gap-2 sm:gap-5 shrink-0">
           <BrandLogo
             size="xs"
@@ -176,7 +176,7 @@ const LandingNavbar = memo(function LandingNavbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setActiveLink(link.href)}
-                className={`text-[13.5px] xl:text-[15px] py-1 transition-colors duration-200 whitespace-nowrap drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${
+                className={`text-[13.5px] xl:text-[15px] py-1 transition-colors duration-200 whitespace-nowrap [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] ${
                   isActive
                     ? "text-white font-semibold border-b-2 border-[#E60050]"
                     : "text-white/95 hover:text-white font-medium"
@@ -225,7 +225,7 @@ const LandingNavbar = memo(function LandingNavbar() {
 
       {/* ─── Mobile Dropdown Drawer ─── */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#080B14]/98 backdrop-blur-sm px-4 pb-6 pt-4 space-y-2 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/10 bg-[#080B14]/98 px-4 pb-6 pt-4 space-y-2 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {NAV_LINKS.map((link) => {
               const isActive = activeLink === link.href;

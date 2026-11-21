@@ -17,15 +17,26 @@ export default function DeferredFloatingBar() {
 
   useEffect(() => {
     if (activated) return;
+    let rafId = 0;
     const checkScroll = () => {
       if (window.scrollY > 40) {
         setActivated(true);
       }
     };
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        checkScroll();
+      });
+    };
 
     checkScroll();
-    window.addEventListener("scroll", checkScroll, { passive: true });
-    return () => window.removeEventListener("scroll", checkScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [activated]);
 
   return activated ? <FloatingContactBar /> : null;

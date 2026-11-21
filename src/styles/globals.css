@@ -76,19 +76,6 @@ h1, h2, h3, h4, h5, h6 {
   animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ─── Performance: skip layout/paint of below-fold sections until approached ─── */
-#creative-visualizer,
-#our-network,
-#built-for-brands,
-#how-it-works,
-#campaign-examples,
-#who-we-work-with,
-#get-on-board,
-footer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 720px;
-}
-
 /* ─── Performance: reduce motion for users who prefer it ─── */
 @media (prefers-reduced-motion: reduce) {
   .animate-ping,
@@ -108,6 +95,18 @@ footer {
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid #FF004F;
   outline-offset: 2px;
+}
+
+/* Ensure native select dropdown arrows stay hidden across WebKit/Chromium builds */
+select.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+}
+
+select.appearance-none::-ms-expand {
+  display: none;
 }
 
 /* Print styles for media kit / proposals */
