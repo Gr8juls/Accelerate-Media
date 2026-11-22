@@ -245,25 +245,29 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
     ctx.fillStyle = legGrad;
     ctx.fillRect(sx, sy, sw, sh);
 
-    // Optional top-left Accelerate Media bug (using official updated symbol)
+    // Optional top-left Accelerate Media bug (using official updated symbol & wordmark)
     if (params.showBrandBug) {
       ctx.save();
       try {
-        const symImg = await loadImg("/images/brand/accelerate-symbol.png");
-        ctx.drawImage(symImg, sx + 18, sy + 14, 18, 15.5);
+        const [symImg, wordImg] = await Promise.all([
+          loadImg("/images/brand/accelerate-symbol.png"),
+          loadImg("/images/brand/accelerate-wordmark-white.png"),
+        ]);
+        ctx.drawImage(symImg, sx + 18, sy + 14, 18.7, 14);
+        ctx.drawImage(wordImg, sx + 40, sy + 15, 44.1, 12);
       } catch {
         ctx.fillStyle = "#FF1E42";
         ctx.beginPath();
         ctx.arc(sx + 25, sy + 22, 6, 0, Math.PI * 2);
         ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 11px Montserrat, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("Accelerate", sx + 40, sy + 23);
+        ctx.fillStyle = "#F2082A";
+        ctx.font = "500 5.5px Montserrat, sans-serif";
+        ctx.fillText("M E D I A", sx + 40, sy + 31);
       }
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 11px Montserrat, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText("Accelerate", sx + 40, sy + 23);
-      ctx.fillStyle = "#FF4769";
-      ctx.font = "700 5.5px Montserrat, sans-serif";
-      ctx.fillText("M E D I A", sx + 40, sy + 31);
       ctx.restore();
     }
 

@@ -25,7 +25,7 @@ import {
   TrendingUp,
   Check,
 } from "lucide-react";
-import { BrandMarkSvg } from "@/components/common/BrandLogo";
+import { BrandMarkSvg, BrandWordmarkSvg } from "@/components/common/BrandLogo";
 import {
   ACCENT_SWATCHES,
   BUS_PHOTO_DIMENSIONS,
@@ -947,20 +947,7 @@ export default function LandingCreativeVisualizer() {
                     {showBrandBug && (
                       <div className="relative z-10 inline-flex items-center gap-1 sm:gap-1.5 w-fit drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)] pointer-events-none">
                         <BrandMarkSvg className="h-3 w-auto sm:h-4 xl:h-[18px]" />
-                        <div className="flex flex-col leading-none">
-                          <span
-                            className="text-[7px] sm:text-[9px] xl:text-[10px] font-bold text-white tracking-tight leading-none"
-                            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                          >
-                            Accelerate
-                          </span>
-                          <span
-                            className="text-[3.5px] sm:text-[4.5px] xl:text-[5px] font-bold text-[#FF4769] uppercase tracking-[0.34em] leading-none mt-[1px]"
-                            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                          >
-                            MEDIA
-                          </span>
-                        </div>
+                        <BrandWordmarkSvg theme="dark" className="h-[10.5px] sm:h-[14px] xl:h-[15.5px] w-auto" />
                       </div>
                     )}
 

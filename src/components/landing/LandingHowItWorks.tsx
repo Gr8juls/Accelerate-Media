@@ -17,7 +17,7 @@ import {
   Check,
   CheckCircle2,
 } from "lucide-react";
-import { BrandMarkSvg } from "@/components/common/BrandLogo";
+import { BrandMarkSvg, BrandWordmarkSvg } from "@/components/common/BrandLogo";
 
 const PROCESS_STEPS = [
   {
@@ -84,22 +84,7 @@ function SheetBrand({ theme }: { theme: "dark" | "light" }) {
   return (
     <div className="inline-flex items-center gap-1.5 select-none">
       <BrandMarkSvg className="h-3.5 sm:h-4 w-auto" />
-      <div className="flex flex-col leading-none">
-        <span
-          className={`text-[8.5px] sm:text-[10px] font-bold tracking-tight ${
-            theme === "dark" ? "text-white" : "text-slate-950"
-          }`}
-          style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-        >
-          Accelerate
-        </span>
-        <span
-          className="text-[4px] sm:text-[4.5px] font-bold uppercase tracking-[0.34em] text-[#FF0055] mt-[1px]"
-          style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-        >
-          MEDIA
-        </span>
-      </div>
+      <BrandWordmarkSvg theme={theme} className="h-[12.5px] sm:h-[14px] w-auto" />
     </div>
   );
 }
