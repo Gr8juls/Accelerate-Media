@@ -126,7 +126,7 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
             return (
               <div
                 key={item.id}
-                className="group rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#16161D] to-[#0E0E13] border border-white/10 hover:border-white/25 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] hover:shadow-[0_24px_60px_-12px_rgba(255,0,85,0.18),inset_0_1px_0_rgba(255,255,255,0.15)] transition-[transform,border-color,box-shadow] duration-200 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
+                className="group rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#16161D] to-[#0E0E13] border border-white/10 hover:border-white/25 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 flex flex-col justify-between overflow-hidden hover:-translate-y-1.5"
               >
                 {/* ── Top: High-Definition In-Bus Screen Mockup ── */}
                 <div
@@ -140,8 +140,9 @@ const LandingCampaignExamples = memo(function LandingCampaignExamples() {
                     width={1600}
                     height={800}
                     loading="lazy"
-                    sizes="(max-width: 767px) 95vw, (max-width: 1200px) 32vw, 480px"
-                    className="w-full h-full object-cover object-center select-none group-hover:scale-[1.03] transition-transform duration-500 rounded-t-2xl sm:rounded-t-3xl"
+                    decoding="async"
+                    sizes="(max-width: 767px) 92vw, (max-width: 1200px) 32vw, 420px"
+                    className="w-full h-full object-cover object-center select-none group-hover:scale-[1.03] transition-transform duration-300 rounded-t-2xl sm:rounded-t-3xl"
                     quality={82}
                   />
                 </div>

@@ -52,11 +52,11 @@ const PinIcon = ({ className }: { className?: string }) => (
 );
 
 const NAV_LINKS = [
-  { label: "Why In-Bus?",             href: "#why-in-bus"          },
-  { label: "Our Network",             href: "#our-network"         },
-  { label: "Campaign Visualiser",     href: "#creative-visualizer" },
-  { label: "From Brief to Broadcast", href: "#how-it-works"        },
-  { label: "Clients",                 href: "#who-we-work-with"    },
+  { label: "Why In-Bus?",         href: "#why-in-bus"          },
+  { label: "Our Network",         href: "#our-network"         },
+  { label: "Campaign Visualiser", href: "#creative-visualizer" },
+  { label: "How It Works",        href: "#how-it-works"        },
+  { label: "Our Clients",         href: "#who-we-work-with"    },
 ];
 
 const LandingNavbar = memo(function LandingNavbar() {
@@ -95,7 +95,7 @@ const LandingNavbar = memo(function LandingNavbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none transform-gpu will-change-transform">
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
       <div className="w-full bg-white text-black border-b border-slate-200/80 px-2 min-[360px]:px-3 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-1.5 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-2 min-w-0">

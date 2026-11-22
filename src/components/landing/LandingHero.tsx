@@ -78,8 +78,9 @@ const LandingHero = memo(function LandingHero() {
           fill
           preload
           fetchPriority="high"
+          decoding="sync"
           quality={85}
-          sizes="100vw"
+          sizes="(max-width: 768px) 100vw, 1440px"
           className="object-cover object-[54%_38%] sm:object-[52%_36%]"
         />
 

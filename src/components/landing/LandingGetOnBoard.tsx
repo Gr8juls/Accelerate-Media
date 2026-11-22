@@ -113,7 +113,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
         </div>
 
         {/* ─── Contact Card ─── */}
-        <div className="rounded-2xl sm:rounded-[2.5rem] bg-gradient-to-b from-[#16161D] to-[#0E0E13] border border-white/12 p-5 sm:p-10 lg:p-14 shadow-[0_28px_80px_-16px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.1)] space-y-8 sm:space-y-10">
+        <div className="rounded-2xl sm:rounded-[2.5rem] bg-gradient-to-b from-[#16161D] to-[#0E0E13] border border-white/12 p-5 sm:p-10 lg:p-14 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.85)] space-y-8 sm:space-y-10">
           
           {success ? (
             <div className="text-center py-16 space-y-6">

@@ -40,7 +40,7 @@ export function BrandMarkSvg({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className={`${className} shrink-0 select-none drop-shadow-[0_2px_10px_rgba(255,15,58,0.4)] transition-transform duration-300 group-hover:scale-105`}
+      className={`${className} shrink-0 select-none transition-transform duration-200 group-hover:scale-105`}
     >
       <defs>
         <linearGradient

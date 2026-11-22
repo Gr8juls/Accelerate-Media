@@ -260,16 +260,17 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               <div className="grid grid-cols-[1fr_1.34fr_1.06fr] items-center max-w-[670px] mx-auto lg:ml-auto lg:mr-0 px-1 min-[375px]:px-3 sm:px-6">
                 {/* Card 1: KIGALI10 Promo Card */}
                 <div className="mt-2 sm:mt-4 mr-1.5 sm:mr-3 z-10 group">
-                  <div className="relative aspect-[228/373] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
+                  <div className="relative aspect-[228/373] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-6px_rgba(0,0,0,0.8)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/images/why-in-bus/why-card-promo-kigali10-v4.webp"
                         alt="Commuter holding KIGALI10 10% off promotional code card inside a Kigali bus"
                         fill
                         loading="lazy"
-                        quality={85}
+                        decoding="async"
+                        quality={82}
                         sizes="(max-width: 768px) 32vw, 240px"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   </div>
@@ -277,16 +278,17 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                 {/* Card 2: Center Tall SCAN & WIN Phone Card */}
                 <div className="z-20 group">
-                  <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_24px_60px_-6px_rgba(0,0,0,0.95),0_12px_36px_-8px_rgba(255,0,85,0.3)] transition-[transform,border-color] duration-300 group-hover:-translate-y-2 bg-[#110D14]">
+                  <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_16px_32px_-6px_rgba(0,0,0,0.85)] transition-[transform,border-color] duration-200 group-hover:-translate-y-2 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/images/why-in-bus/why-card-scan-win-phone-v4.webp"
                         alt="Smartphone displaying Scan and Win QR code promo offer inside a Kigali bus"
                         fill
                         loading="lazy"
-                        quality={85}
+                        decoding="async"
+                        quality={82}
                         sizes="(max-width: 768px) 40vw, 310px"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   </div>
@@ -294,16 +296,17 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                 {/* Card 3: Smiling Commuter Using Smartphone */}
                 <div className="mt-6 sm:mt-10 ml-2 sm:ml-4 z-10 group">
-                  <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-8px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#110D14]">
+                  <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-6px_rgba(0,0,0,0.8)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[14%] sm:-inset-x-[19%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/images/why-in-bus/why-card-commuter-phone-v4.webp"
                         alt="Smiling Kigali commuter engaging with an in-bus offer on his smartphone"
                         fill
                         loading="lazy"
-                        quality={85}
+                        decoding="async"
+                        quality={82}
                         sizes="(max-width: 768px) 34vw, 260px"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   </div>
@@ -428,7 +431,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 md:gap-2.5 lg:gap-3 px-1 min-[375px]:px-2 sm:px-5">
                 {AUDIENCE_SEGMENTS.map(({ title, desc, image, alt, icon: Icon }) => (
                   <div key={title} className="group">
-                    <div className="relative aspect-[202/356] -skew-x-[6deg] md:-skew-x-[13.5deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.9)] transition-[transform,border-color] duration-300 group-hover:-translate-y-1.5 bg-[#08080D]">
+                    <div className="relative aspect-[202/356] -skew-x-[6deg] md:-skew-x-[13.5deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-8px_rgba(0,0,0,0.85)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#08080D]">
                       {/* Un-skewed Portrait Layer */}
                       <div className="absolute -inset-x-[11%] md:-inset-x-[21%] inset-y-0 skew-x-[6deg] md:skew-x-[13.5deg]">
                         <Image
@@ -436,9 +439,10 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                           alt={alt}
                           fill
                           loading="lazy"
-                          quality={85}
+                          decoding="async"
+                          quality={82}
                           sizes="(max-width: 768px) 46vw, 240px"
-                          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                          className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
 

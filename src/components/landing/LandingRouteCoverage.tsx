@@ -157,8 +157,9 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             alt="Accelerate Media Rwanda branded express transit bus travelling along Kigali avenue with Kigali Convention Centre behind it"
             fill
             loading="lazy"
+            decoding="async"
             quality={82}
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 1440px"
             className="object-cover object-[74%_42%] sm:object-[80%_46%] lg:object-right"
           />
           {/* Left-side deep obsidian fade ensuring crisp headline legibility */}
