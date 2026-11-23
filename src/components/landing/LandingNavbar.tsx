@@ -55,6 +55,7 @@ const NAV_LINKS = [
   { label: "Why In-Bus?",         href: "#why-in-bus"          },
   { label: "Our Network",         href: "#our-network"         },
   { label: "Campaign Visualiser", href: "#creative-visualizer" },
+  { label: "Built for Brands",    href: "#built-for-brands"    },
   { label: "How It Works",        href: "#how-it-works"        },
   { label: "Our Clients",         href: "#who-we-work-with"    },
 ];
@@ -168,7 +169,7 @@ const LandingNavbar = memo(function LandingNavbar() {
         </div>
 
         {/* ─── Center: Nav Links ─── */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-8 2xl:gap-11 shrink-0" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-9 shrink-0" aria-label="Primary navigation">
           {NAV_LINKS.map((link) => {
             const isActive = activeLink === link.href;
             return (

@@ -13,12 +13,9 @@ interface BrandLogoProps {
   onNavigateHome?: () => void;
 }
 
-const MARK_OUTLINE =
-  "M 203 18 C 94 18, 10 92, 10 185 C 10 278, 86 339, 174 339 C 228 339, 274 316, 305 276 L 325 338 L 430 338 C 402 250, 376 164, 345 104 C 314 44, 265 18, 203 18 Z M 185.5 111 C 228 111, 254 137, 266 178 C 264 222, 230 252, 185.5 252 C 141 252, 106 222, 106 181.5 C 106 141, 141 111, 185.5 111 Z";
-
 /**
- * Precision inline vector of the Accelerate Media 3D crimson looped 'a' emblem.
- * Uses unique per-instance gradient and clip-path IDs so multiple logos on a page never collide.
+ * Precision inline vector of the Accelerate Media folded crimson-magenta Möbius 'a' emblem.
+ * Uses unique per-instance gradient IDs so multiple logos on a page never collide.
  */
 export function BrandMarkSvg({
   className = "h-9 w-auto",
@@ -27,14 +24,15 @@ export function BrandMarkSvg({
 }) {
   const uid = useId().replace(/:/g, "");
   const gradWing = `${uid}-wing`;
-  const gradBase = `${uid}-base`;
-  const gradSpecular = `${uid}-spec`;
-  const gradFold = `${uid}-fold`;
-  const mainClip = `${uid}-clip`;
+  const gradBowl = `${uid}-bowl`;
+  const gradLoop = `${uid}-loop`;
+  const gradCurl = `${uid}-curl`;
+  const gradSwoosh = `${uid}-swoosh`;
+  const gradCrease = `${uid}-crease`;
 
   return (
     <svg
-      viewBox="0 0 465 348"
+      viewBox="0 0 274 208"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -43,133 +41,172 @@ export function BrandMarkSvg({
       <defs>
         <linearGradient
           id={gradWing}
-          x1="330"
-          y1="150"
-          x2="438"
-          y2="10"
+          x1="175"
+          y1="60"
+          x2="262"
+          y2="12"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#36000F" />
-          <stop offset="52%" stopColor="#78011E" />
-          <stop offset="100%" stopColor="#CC0230" />
+          <stop offset="0%" stopColor="#4A0230" />
+          <stop offset="55%" stopColor="#6E043E" />
+          <stop offset="100%" stopColor="#8C074B" />
         </linearGradient>
 
         <linearGradient
-          id={gradBase}
-          x1="120"
-          y1="30"
-          x2="395"
-          y2="338"
+          id={gradBowl}
+          x1="60"
+          y1="185"
+          x2="195"
+          y2="120"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#FA062B" />
-          <stop offset="55%" stopColor="#EE0329" />
-          <stop offset="100%" stopColor="#A80021" />
+          <stop offset="0%" stopColor="#A60548" />
+          <stop offset="48%" stopColor="#750442" />
+          <stop offset="100%" stopColor="#4B0232" />
         </linearGradient>
 
         <radialGradient
-          id={gradSpecular}
-          cx="38"
-          cy="204"
-          r="185"
-          fx="28"
-          fy="206"
-          gradientTransform="translate(38 204) scale(1 1.32) translate(-38 -204)"
+          id={gradLoop}
+          cx="28"
+          cy="112"
+          r="145"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#FF838E" stopOpacity="0.86" />
-          <stop offset="42%" stopColor="#FD5567" stopOpacity="0.46" />
-          <stop offset="78%" stopColor="#FA1436" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#FA062B" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FF0E4A" />
+          <stop offset="38%" stopColor="#EC0448" />
+          <stop offset="72%" stopColor="#BA0342" />
+          <stop offset="100%" stopColor="#9A023B" />
         </radialGradient>
 
         <linearGradient
-          id={gradFold}
-          x1="195"
-          y1="265"
-          x2="298"
-          y2="278"
+          id={gradCurl}
+          x1="88"
+          y1="168"
+          x2="144"
+          y2="122"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#29000B" stopOpacity="0" />
-          <stop offset="35%" stopColor="#560116" stopOpacity="0.34" />
-          <stop offset="72%" stopColor="#6B011B" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#26000A" stopOpacity="0.96" />
+          <stop offset="0%" stopColor="#C80444" stopOpacity="0" />
+          <stop offset="60%" stopColor="#F60A49" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#FF1E52" stopOpacity="1" />
         </linearGradient>
 
-        <clipPath id={mainClip}>
-          <path clipRule="evenodd" d={MARK_OUTLINE} />
-        </clipPath>
+        <linearGradient
+          id={gradSwoosh}
+          x1="88"
+          y1="12"
+          x2="256"
+          y2="194"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#FA1B4B" />
+          <stop offset="50%" stopColor="#FC234E" />
+          <stop offset="100%" stopColor="#FF2953" />
+        </linearGradient>
+
+        <linearGradient
+          id={gradCrease}
+          x1="56"
+          y1="22"
+          x2="146"
+          y2="75"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#B80340" stopOpacity="0.72" />
+          <stop offset="48%" stopColor="#FA1E4B" stopOpacity="0" />
+        </linearGradient>
       </defs>
 
-      {/* Upper-right ascending ribbon tail */}
-      <path d="M 353 10 L 456 10 L 368 172 L 285 118 Z" fill={`url(#${gradWing})`} />
+      {/* Back-right curved dark plum wing */}
+      <path
+        d="M 184 37 C 212 20, 238 11, 264 10 C 246 42, 232 76, 224 114 L 182 86 Z"
+        fill={`url(#${gradWing})`}
+      />
 
-      {/* Seamless sculpted foreground torus loop & descending diagonal leg */}
-      <g clipPath={`url(#${mainClip})`}>
-        <rect width="465" height="348" fill={`url(#${gradBase})`} />
-        <rect width="465" height="348" fill={`url(#${gradSpecular})`} />
-        <polygon
-          points="185,220 266,178 306,278 306,348 185,348"
-          fill={`url(#${gradFold})`}
-        />
-      </g>
+      {/* Lower & inner plum cradle tucked behind right inner rim & front ribbon */}
+      <path
+        d="M 32 146 C 55 182, 86 198, 120 198 C 166 198, 202 164, 212 106 L 154 92 C 148 134, 114 168, 32 146 Z"
+        fill={`url(#${gradBowl})`}
+      />
+
+      {/* Left outer loop sweeping down into pointed crimson inner flame curl */}
+      <path
+        d="M 58 22 C 25 38, 11 69, 11 105 C 11 151, 44 185, 86 185 C 114 185, 133 160, 144 124 C 131 139, 114 144, 96 144 C 74 144, 57 127, 57 105 C 57 83, 74 66, 96 66 C 114 66, 128 74, 138 92 L 154 66 C 132 30, 92 14, 58 22 Z"
+        fill={`url(#${gradLoop})`}
+      />
+      <path
+        d="M 58 22 C 25 38, 11 69, 11 105 C 11 151, 44 185, 86 185 C 114 185, 133 160, 144 124 C 131 139, 114 144, 96 144 C 74 144, 57 127, 57 105 C 57 83, 74 66, 96 66 C 114 66, 128 74, 138 92 L 154 66 C 132 30, 92 14, 58 22 Z"
+        fill={`url(#${gradCurl})`}
+      />
+
+      {/* Foreground sweeping coral-red S-ribbon overlapping the crest down to sharp tip */}
+      <path
+        d="M 56 22 C 75 13, 98 10, 122 10 C 184 10, 224 56, 236 124 C 242 154, 250 178, 264 197 C 222 197, 188 176, 160 138 C 142 114, 132 72, 102 42 C 86 27, 71 22, 56 22 Z"
+        fill={`url(#${gradSwoosh})`}
+      />
+      <path
+        d="M 56 22 C 75 13, 98 10, 122 10 C 184 10, 224 56, 236 124 C 242 154, 250 178, 264 197 C 222 197, 188 176, 160 138 C 142 114, 132 72, 102 42 C 86 27, 71 22, 56 22 Z"
+        fill={`url(#${gradCrease})`}
+      />
     </svg>
   );
 }
 
 /**
- * Exact geometric Accelerate / MEDIA vector wordmark matching the single-story 'a'
- * letterforms and slim wide-tracked crimson MEDIA subtitle across every OS and viewport.
+ * Exact geometric light-lowercase "accelerate" + bold tracked crimson "MEDIA"
+ * vector wordmark matching Screenshot 2 across every OS and viewport size.
  */
 export function BrandWordmarkSvg({
   className = "h-8 w-auto",
   theme = "dark",
+  strokeWidth = 5.4,
 }: {
   className?: string;
   theme?: "dark" | "light";
+  strokeWidth?: number;
 }) {
-  const titleFill = theme === "light" ? "#0F172A" : "#FFFFFF";
-  const mediaFill = theme === "light" ? "#D90024" : "#FF2448";
+  const titleStroke = theme === "light" ? "#0F172A" : "#FFFFFF";
+  const mediaFill = theme === "light" ? "#D90032" : "#FF1246";
 
   return (
     <svg
-      viewBox="0 0 680 185"
+      viewBox="0 0 640 190"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
       className={`${className} shrink-0 select-none`}
     >
-      <g fill={titleFill} fillRule="evenodd">
-        {/* A */}
-        <path d="M 47 7 L 63 7 L 99 94 L 80 94 L 71 71 L 37 71 L 28 94 L 9 94 Z M 43 55 L 65 55 L 54 25 Z" />
-        {/* c1 */}
-        <path d="M 141 28 C 156 28, 167 36, 171 48 L 155 54 C 152 46, 147 42, 139 42 C 128 42, 121 50, 121 62 C 121 74, 128 82, 139 82 C 147 82, 153 78, 156 70 L 172 76 C 167 89, 156 96, 141 96 C 119 96, 104 81, 104 62 C 104 43, 119 28, 141 28 Z" />
-        {/* c2 */}
-        <path d="M 212 28 C 227 28, 238 36, 241 48 L 226 54 C 223 46, 218 42, 210 42 C 199 42, 193 50, 193 62 C 193 74, 199 82, 210 82 C 218 82, 224 78, 227 70 L 242 76 C 238 89, 227 96, 212 96 C 190 96, 176 81, 176 62 C 176 43, 190 28, 212 28 Z" />
-        {/* e1 */}
-        <path d="M 279 28 C 301 28, 314 43, 314 63 C 314 65, 314 67, 313.5 69 L 260 69 C 262 77.5, 270 82.5, 280 82.5 C 289 82.5, 295 79, 300 74 L 310 84 C 303 91, 293 96, 280 96 C 259 96, 244 81, 244 62 C 244 43, 259 28, 279 28 Z M 260 56 L 298 56 C 296 46.5, 289 41.5, 279 41.5 C 270 41.5, 262 46.5, 260 56 Z" />
-        {/* l */}
-        <rect x="324" y="2" width="17" height="92" rx="1" />
-        {/* e2 */}
-        <path d="M 386 28 C 408 28, 421 43, 421 63 C 421 65, 421 67, 420.5 69 L 367 69 C 369 77.5, 377 82.5, 387 82.5 C 396 82.5, 402 79, 407 74 L 417 84 C 410 91, 400 96, 387 96 C 366 96, 351 81, 351 62 C 351 43, 366 28, 386 28 Z M 367 56 L 405 56 C 403 46.5, 396 41.5, 386 41.5 C 377 41.5, 369 46.5, 367 56 Z" />
-        {/* r */}
-        <path d="M 430 29 L 446 29 L 446 39 C 450 31, 458 28, 469 29 L 468 43 C 456 42, 447 48, 447 62 L 447 94 L 430 94 Z" />
-        {/* a (single-story geometric) */}
-        <path d="M 506 28 C 514 28, 520 31, 524 37 L 524 29 L 539 29 L 539 94 L 524 94 L 524 86 C 520 92, 514 96, 505 96 C 487 96, 475 81, 475 62 C 475 43, 487 28, 506 28 Z M 507 43 C 497 43, 491 51, 491 62 C 491 73, 497 81, 507 81 C 517 81, 523 73, 523 62 C 523 51, 517 43, 507 43 Z" />
-        {/* t */}
-        <path d="M 555 10 L 571 10 L 571 29 L 589 29 L 589 43 L 571 43 L 571 72 C 571 79, 574 82, 581 82 C 584 82, 587 81, 590 80 L 592 93 C 587 95, 581 96, 576 96 C 562 96, 555 88, 555 73 L 555 43 L 545 43 L 545 29 L 555 29 Z" />
-        {/* e3 */}
-        <path d="M 631 28 C 653 28, 666 43, 666 63 C 666 65, 666 67, 665.5 69 L 612 69 C 614 77.5, 622 82.5, 632 82.5 C 641 82.5, 647 79, 652 74 L 662 84 C 655 91, 645 96, 632 96 C 611 96, 596 81, 596 62 C 596 43, 611 28, 631 28 Z M 612 56 L 650 56 C 648 46.5, 641 41.5, 631 41.5 C 622 41.5, 614 46.5, 612 56 Z" />
+      {/* Thin geometric lowercase "accelerate" */}
+      <g
+        fill="none"
+        stroke={titleStroke}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="32" cy="65" r="22.5" />
+        <line x1="54.5" y1="42.5" x2="54.5" y2="87.5" />
+        <path d="M 122 52 A 23.5 23.5 0 1 0 122 78" />
+        <path d="M 192 52 A 23.5 23.5 0 1 0 192 78" />
+        <path d="M 264 78 A 23.5 23.5 0 1 1 267 64 L 220 64" />
+        <line x1="296" y1="11" x2="296" y2="87.5" />
+        <path d="M 371 78 A 23.5 23.5 0 1 1 374 64 L 327 64" />
+        <line x1="405" y1="42.5" x2="405" y2="87.5" />
+        <path d="M 405 56 C 409 45, 419 42.5, 431 44" />
+        <circle cx="474" cy="65" r="22.5" />
+        <line x1="496.5" y1="42.5" x2="496.5" y2="87.5" />
+        <path d="M 527 21 L 527 74 C 527 83, 531 87.5, 539 87.5 L 545 87.5" />
+        <line x1="517" y1="43" x2="544" y2="43" />
+        <path d="M 615 78 A 23.5 23.5 0 1 1 618 64 L 570 64" />
       </g>
 
-      {/* Slim wide-tracked crimson MEDIA centered underneath Accelerate */}
+      {/* Bold tracked crimson "M E D I A" left-aligned cleanly below "accelerate" */}
       <g fill={mediaFill} fillRule="evenodd">
-        <path d="M 165 139 L 174.5 139 L 193 163.5 L 211.5 139 L 221 139 L 221 178.5 L 212.5 178.5 L 212.5 152.5 L 195.5 175 L 190.5 175 L 173.5 152.5 L 173.5 178.5 L 165 178.5 Z" />
-        <path d="M 262.5 139 L 296.5 139 L 296.5 146.5 L 271.5 146.5 L 271.5 155 L 293 155 L 293 162.5 L 271.5 162.5 L 271.5 171 L 297.5 171 L 297.5 178.5 L 262.5 178.5 Z" />
-        <path d="M 336.5 139 L 356 139 C 370 139, 380 146.5, 380 158.75 C 380 171, 370 178.5, 356 178.5 L 336.5 178.5 Z M 345.5 146.5 L 345.5 171 L 356 171 C 364.8 171, 371 166, 371 158.75 C 371 151.5, 364.8 146.5, 356 146.5 Z" />
-        <rect x="416" y="139" width="8.5" height="39.5" />
-        <path d="M 480 139 L 489 139 L 510 178.5 L 500.5 178.5 L 494.5 167.5 L 474 167.5 L 468 178.5 L 459 178.5 Z M 477.5 160.5 L 491 160.5 L 484.25 147 Z" />
+        <path d="M 10 122 L 21 122 L 39 156 L 57 122 L 68 122 L 68 178 L 58 178 L 58 139 L 41 170 L 37 170 L 20 139 L 20 178 L 10 178 Z" />
+        <path d="M 102 122 L 141 122 L 141 131 L 112 131 L 112 145 L 137 145 L 137 154 L 112 154 L 112 169 L 141 169 L 141 178 L 102 178 Z" />
+        <path d="M 170 122 L 191 122 C 209 122, 220 132, 220 150 C 220 168, 209 178, 191 178 L 170 178 Z M 180 131 L 180 169 L 191 169 C 203 169, 209 162, 209 150 C 209 138, 203 131, 191 131 Z" />
+        <rect x="248" y="122" width="10" height="56" />
+        <path d="M 304 122 L 315 122 L 337 178 L 326 178 L 320 162 L 299 162 L 293 178 L 282 178 Z M 302 153 L 317 153 L 309.5 133 Z" />
       </g>
     </svg>
   );
@@ -179,22 +216,22 @@ export function BrandWordmarkSvg({
 const horizontalSizeMap = {
   xs: {
     markH: "h-6 min-[375px]:h-7 sm:h-9",
-    wordH: "h-[22px] min-[375px]:h-[25px] sm:h-[31px]",
+    wordH: "h-[24px] min-[375px]:h-[27px] sm:h-[34px]",
     gap: "gap-2 min-[375px]:gap-2.5 sm:gap-3",
   },
   sm: {
     markH: "h-7 sm:h-9 lg:h-10",
-    wordH: "h-[25px] sm:h-[31px] lg:h-[35px]",
+    wordH: "h-[27px] sm:h-[34px] lg:h-[38px]",
     gap: "gap-2 sm:gap-3",
   },
   md: {
-    markH: "h-8 sm:h-10 md:h-11",
-    wordH: "h-[28px] sm:h-[35px] md:h-[38px]",
+    markH: "h-9 sm:h-11 md:h-12",
+    wordH: "h-[33px] sm:h-[40px] md:h-[44px]",
     gap: "gap-2.5 sm:gap-3.5",
   },
   lg: {
-    markH: "h-11 sm:h-13",
-    wordH: "h-[38px] sm:h-[45px]",
+    markH: "h-12 sm:h-14",
+    wordH: "h-[44px] sm:h-[52px]",
     gap: "gap-3.5",
   },
 };
@@ -221,7 +258,8 @@ const stackedSizeMap = {
 
 /**
  * Official Accelerate Media Brand Logo Component.
- * Pairs the crimson looped 'a' emblem with the matching geometric Accelerate / MEDIA wordmark.
+ * Pairs the crimson-magenta folded Möbius 'a' emblem with the matching
+ * lightweight lowercase "accelerate" and bold crimson "MEDIA" wordmark.
  */
 export default function BrandLogo({
   size = "md",
@@ -252,7 +290,7 @@ export default function BrandLogo({
   const content =
     variant === "emblem" ? (
       <div
-        className={`relative inline-flex flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_42%,#140409_0%,#060307_68%,#020204_100%)] border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.65)] overflow-hidden p-5 group ${className}`}
+        className={`relative inline-flex flex-col items-center justify-center rounded-full bg-[radial-gradient(circle_at_50%_42%,#17030F_0%,#060308_68%,#020204_100%)] border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.65)] overflow-hidden p-5 group ${className}`}
       >
         <span className="sr-only">Accelerate Media</span>
         <svg
@@ -263,14 +301,14 @@ export default function BrandLogo({
         >
           <defs>
             <linearGradient id={`${waveId}-w`} x1="0%" y1="70%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6E0014" stopOpacity="0.08" />
-              <stop offset="52%" stopColor="#EA042C" stopOpacity="0.82" />
-              <stop offset="100%" stopColor="#FF3D58" stopOpacity="0.95" />
+              <stop offset="0%" stopColor="#6E0034" stopOpacity="0.08" />
+              <stop offset="52%" stopColor="#F5054A" stopOpacity="0.82" />
+              <stop offset="100%" stopColor="#FF3D72" stopOpacity="0.95" />
             </linearGradient>
           </defs>
           <path
             d="M0 36 C 64 42, 114 66, 178 44 C 208 34, 226 16, 240 2 L 240 72 L 0 72 Z"
-            fill="rgba(165, 0, 28, 0.32)"
+            fill="rgba(165, 0, 62, 0.28)"
           />
           <path
             d="M0 40 C 66 46, 116 68, 180 46 C 210 36, 228 18, 240 4"
@@ -304,7 +342,6 @@ export default function BrandLogo({
         <BrandMarkSvg className={horizontalSizeMap[size].markH} />
         <BrandWordmarkSvg theme={theme} className={horizontalSizeMap[size].wordH} />
 
-        {/* Optional Tagline Separator */}
         {showTagline && (
           <div
             className={`hidden xl:block border-l pl-3.5 leading-tight ${
@@ -318,7 +355,7 @@ export default function BrandLogo({
             >
               In-Bus Digital Network
             </span>
-            <span className="block text-[9px] text-[#FF123B] font-extrabold tracking-widest uppercase mt-0.5">
+            <span className="block text-[9px] text-[#FF1246] font-extrabold tracking-widest uppercase mt-0.5">
               Rwanda • East Africa
             </span>
           </div>

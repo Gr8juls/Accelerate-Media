@@ -95,7 +95,7 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
           </div>
 
           <h2
-            className="text-[clamp(1.75rem,4.8vw,3.35rem)] font-black tracking-tight leading-[1.06]"
+            className="text-[clamp(2.05rem,5.2vw,3.85rem)] font-black tracking-tight leading-[1.03]"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             <span className="text-white block">Your Industry. Your Audience.</span>
@@ -120,12 +120,12 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
             {BRAND_SECTORS.map(({ icon: SectorIcon, label, image, alt, objectPos }) => (
               <div
                 key={label}
-                className="group relative h-[176px] sm:h-[188px] xl:h-[200px] rounded-2xl overflow-hidden bg-[#06070A] shadow-[0_10px_22px_-8px_rgba(15,23,42,0.18)] hover:-translate-y-1 transition-transform duration-200 border border-slate-900/15"
+                className="group relative h-[188px] sm:h-[208px] xl:h-[224px] rounded-2xl overflow-hidden bg-[#06070A] shadow-[0_10px_22px_-8px_rgba(15,23,42,0.18)] hover:-translate-y-1 transition-transform duration-200 border border-slate-900/15"
               >
                 {/* Left: Crisp Photograph clipped at sleek diagonal angle */}
                 <div
-                  className="absolute inset-y-0 left-0 w-[59%] overflow-hidden bg-slate-900"
-                  style={{ clipPath: "polygon(0 0, 100% 0, 80% 100%, 0 100%)" }}
+                  className="absolute inset-y-0 left-0 w-[56%] overflow-hidden bg-slate-900"
+                  style={{ clipPath: "polygon(0 0, 100% 0, 78% 100%, 0 100%)" }}
                 >
                   <Image
                     src={image}
@@ -133,27 +133,27 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
                     fill
                     loading="lazy"
                     decoding="async"
-                    quality={85}
-                    sizes="(max-width: 640px) 62vw, (max-width: 1024px) 34vw, 280px"
+                    quality={88}
+                    sizes="(max-width: 640px) 56vw, (max-width: 1024px) 32vw, 280px"
                     className={`object-cover ${objectPos} group-hover:scale-105 transition-transform duration-300`}
                   />
                 </div>
 
-                {/* Right: Solid Jet-Black Icon, Title & Signature Pink Bar */}
-                <div className="relative z-10 ml-auto w-[48%] h-full flex flex-col items-center justify-center text-center px-3 py-4">
-                  <div className="w-11 h-11 rounded-xl border border-[#FF0055]/65 bg-[#15070D] group-hover:bg-[#FF0055] group-hover:border-[#FF0055] flex items-center justify-center text-white mb-2.5 transition-colors duration-200">
-                    <SectorIcon className="w-5 h-5" />
+                {/* Right: Solid Jet-Black Icon, Larger Bold Title & Signature Pink Bar */}
+                <div className="relative z-10 ml-auto w-[52%] h-full flex flex-col items-center justify-center text-center px-3 sm:px-4 py-4">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl border border-[#FF0055]/65 bg-[#15070D] group-hover:bg-[#FF0055] group-hover:border-[#FF0055] flex items-center justify-center text-white mb-2.5 sm:mb-3 transition-colors duration-200">
+                    <SectorIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
 
                   <h3
-                    className="text-sm sm:text-[15px] font-black text-white leading-tight whitespace-pre-line"
+                    className="text-lg sm:text-[20px] lg:text-[21px] xl:text-[24px] font-black text-white leading-[1.12] tracking-tight whitespace-pre-line"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     {label}
                   </h3>
 
                   <span
-                    className="w-9 h-[3.5px] rounded-full bg-[#FF0055] mt-2.5"
+                    className="w-11 sm:w-12 h-[4px] rounded-full bg-[#FF0055] mt-2.5 sm:mt-3"
                     aria-hidden="true"
                   />
                 </div>

@@ -19,7 +19,7 @@ export default function DeferredCreativeVisualizer() {
           observer.disconnect();
         }
       },
-      { rootMargin: "450px 0px" },
+      { rootMargin: "1000px 0px" },
     );
 
     observer.observe(section);
@@ -33,7 +33,7 @@ export default function DeferredCreativeVisualizer() {
           fallback={
             <section
               id="creative-visualizer"
-              className="min-h-[760px] bg-[#FAFBFD]"
+              className="min-h-[706px] bg-[#060308]"
               aria-hidden="true"
             />
           }
@@ -43,23 +43,22 @@ export default function DeferredCreativeVisualizer() {
       ) : (
         <section
           id="creative-visualizer"
-          className="min-h-[760px] bg-[#FAFBFD] px-5 py-20 text-center border-b border-slate-200/80"
+          className="min-h-[706px] bg-[#060308] text-white px-5 py-20 border-b border-white/10 flex items-center"
           aria-labelledby="creative-visualizer-heading"
           aria-busy="true"
         >
-          <div className="mx-auto max-w-3xl space-y-3">
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#E60050]">
+          <div className="mx-auto max-w-4xl text-center space-y-3">
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#FF0055]">
               Campaign Visualiser
             </p>
             <h2
               id="creative-visualizer-heading"
-              className="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.04] text-slate-950"
+              className="text-3xl sm:text-5xl font-black uppercase leading-[1.04] text-white"
             >
-              Your brand. <span className="text-[#E60050]">Our screens.</span>
+              YOUR BRAND <span className="block text-[#FF0055]">OUR SCREENS.</span>
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-              Create a realistic in-bus mock-up, tailored to your campaign. Upload your creative,
-              preview it on our in-bus screens and download a high-quality visual for your team.
+            <p className="text-sm sm:text-base leading-relaxed text-slate-300">
+              See your campaign come to life on Kigali&apos;s in-bus digital network.
             </p>
           </div>
         </section>

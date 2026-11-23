@@ -5,7 +5,7 @@ import ViewportDeferred from "@/components/common/ViewportDeferred";
 
 const MAP_PLACEHOLDER = (
   <div
-    className="min-h-[540px] rounded-2xl sm:rounded-[2.25rem] bg-[#121218] border border-white/12 p-6 sm:p-10 flex items-center justify-center text-xs font-mono text-slate-500"
+    className="min-h-[640px] rounded-2xl sm:rounded-[2.25rem] bg-[#121218] border border-white/12 p-6 sm:p-10 flex items-center justify-center text-xs font-mono text-slate-500"
     aria-busy="true"
   >
     Loading Kigali Route Network Map…
@@ -22,7 +22,7 @@ const KigaliRouteMap = dynamic(
 
 export default function DeferredKigaliRouteMap() {
   return (
-    <ViewportDeferred rootMargin="850px 0px" fallback={MAP_PLACEHOLDER}>
+    <ViewportDeferred rootMargin="1200px 0px" fallback={MAP_PLACEHOLDER}>
       <KigaliRouteMap />
     </ViewportDeferred>
   );

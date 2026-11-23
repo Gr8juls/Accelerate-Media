@@ -73,14 +73,14 @@ const LandingHero = memo(function LandingHero() {
       {/* ─── Full-Bleed Bus Interior Background with Overhead Accelerate Media Screen & Commuters ─── */}
       <div className="absolute inset-x-0 top-8 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
         <Image
-          src="/images/hero/hero-bus-brand-right-hd.webp"
-          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Accelerate Media Rwanda and Your Brand On The Move Every Journey Every Day"
+          src="/images/hero/hero-bus-advertise-hd.webp"
+          alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Accelerate Media Advertise Here"
           fill
           preload
           fetchPriority="high"
           decoding="sync"
-          quality={85}
-          sizes="(max-width: 768px) 100vw, 1440px"
+          quality={92}
+          sizes="100vw"
           className="object-cover object-[54%_38%] sm:object-[52%_36%]"
         />
 

@@ -16,34 +16,14 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
     >
       <div id="our-clients" className="scroll-mt-[84px] sm:scroll-mt-[124px] absolute top-0 left-0 pointer-events-none" />
 
-      {/* Sweeping neon-magenta ambient rails behind displays */}
+      {/* Ambient crimson glow strictly behind right-column 3D display stage */}
       <div
-        className="absolute top-12 right-8 w-[640px] h-[380px] pointer-events-none"
+        className="hidden sm:block absolute top-12 right-8 w-[640px] h-[360px] pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(255,0,90,0.3) 0%, rgba(180,0,70,0.08) 52%, transparent 74%)",
+            "radial-gradient(ellipse at center, rgba(255,0,90,0.26) 0%, rgba(180,0,70,0.07) 52%, transparent 74%)",
         }}
       />
-      <svg
-        viewBox="0 0 1440 420"
-        fill="none"
-        preserveAspectRatio="none"
-        className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
-        aria-hidden="true"
-      >
-        <path
-          d="M 520 320 C 780 60, 1140 -10, 1450 85"
-          stroke="#FF0055"
-          strokeWidth="2.5"
-          strokeOpacity="0.55"
-        />
-        <path
-          d="M 0 365 C 420 330, 1020 390, 1440 315"
-          stroke="#FF0055"
-          strokeWidth="2"
-          strokeOpacity="0.45"
-        />
-      </svg>
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-8 sm:space-y-10">
         {/* ─── UPPER HERO SPLIT: Left Copy + Right Crisp Bent 3D Neon Displays ─── */}
@@ -116,10 +96,10 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 style={{ perspective: "920px" }}
               >
                 {/* Left Bent Display Wing (Purple Sunset Horizon) */}
-                <div className="hidden sm:flex flex-col items-center w-[34%] -mr-10 z-10 mb-1">
+                <div className="hidden sm:flex flex-col items-center w-[31%] -mr-8 z-10 mb-1">
                   <div
                     className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-[0_0_24px_rgba(255,0,105,0.5)] bg-[#0C0814]"
-                    style={{ transform: "rotateY(-22deg) rotateX(2deg) skewY(-2deg) scale(0.9)" }}
+                    style={{ transform: "rotateY(-22deg) rotateX(2deg) skewY(-2deg)" }}
                   >
                     <Image
                       src="/images/hero/kigali-skyline-aerial.jpg"
@@ -127,7 +107,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={82}
+                      quality={88}
                       sizes="240px"
                       className="object-cover object-center saturate-125"
                     />
@@ -139,7 +119,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 {/* Center Primary Bent 3D Display (Illuminated Kigali Convention Centre) */}
                 <div className="relative flex flex-col items-center w-full sm:w-[58%] z-30">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/95 border-r-[6px] border-r-[#FF5EA4] ring-1 ring-[#FF007A]/70 shadow-[0_0_32px_rgba(255,0,110,0.68)] bg-[#0A0812]"
+                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/95 border-r-[6px] border-r-[#FF5EA4] ring-1 ring-[#FF007A]/70 shadow-[0_0_24px_rgba(255,0,110,0.6)] bg-[#0A0812]"
                     style={{ transform: "rotateY(-16deg) rotateX(2deg) skewY(-1.5deg)" }}
                   >
                     <Image
@@ -148,7 +128,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={85}
+                      quality={88}
                       sizes="(max-width: 640px) 92vw, 440px"
                       className="object-cover object-center contrast-105 saturate-110"
                     />
@@ -182,10 +162,10 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 </div>
 
                 {/* Right Bent Display Wing (Evening Commercial Skyline) */}
-                <div className="hidden sm:flex flex-col items-center w-[34%] -ml-10 z-20 mb-1">
+                <div className="hidden sm:flex flex-col items-center w-[31%] -ml-8 z-20 mb-1">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-[0_0_24px_rgba(255,0,105,0.5)] bg-[#0C0814]"
-                    style={{ transform: "rotateY(-12deg) rotateX(2deg) skewY(-1deg) scale(0.92)" }}
+                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-[0_0_20px_rgba(255,0,105,0.45)] bg-[#0C0814]"
+                    style={{ transform: "rotateY(-12deg) rotateX(2deg) skewY(-1deg)" }}
                   >
                     <Image
                       src="/images/routes/area-commercial-districts.jpg"
@@ -193,7 +173,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={82}
+                      quality={88}
                       sizes="240px"
                       className="object-cover object-center saturate-125"
                     />
@@ -207,7 +187,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
         </div>
 
         {/* ─── CONFIRMED CLIENT FEATURE CARD (White Full-Width Pill Card) ─── */}
-        <div className="rounded-2xl sm:rounded-3xl bg-white text-slate-950 px-5 py-6 sm:px-8 sm:py-7 lg:px-10 shadow-[0_18px_36px_-12px_rgba(0,0,0,0.65)] flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="rounded-2xl sm:rounded-3xl bg-white text-slate-950 px-5 py-6 sm:px-8 sm:py-7 lg:px-10 shadow-[0_14px_28px_-10px_rgba(0,0,0,0.55)] flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center gap-2.5 shrink-0 lg:pr-8 lg:border-r lg:border-slate-200">
             <span
               className="inline-flex items-center px-4 py-1 rounded-full bg-[#E60050] text-white text-[10px] font-black uppercase tracking-widest"
@@ -222,8 +202,8 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 fill
                 loading="lazy"
                 decoding="async"
-                sizes="144px"
-                quality={85}
+                sizes="160px"
+                quality={88}
                 className="object-contain"
               />
             </div>
@@ -265,30 +245,28 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
         </div>
 
         {/* ─── BOTTOM DARK TRUST METRICS + GET ON BOARD CTA ─── */}
-        <div className="pt-1 flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-5 sm:gap-7">
-            {CLIENT_HIGHLIGHTS.map(({ icon: HighlightIcon, top, bottom }, idx) => (
-              <React.Fragment key={top}>
-                <div className="flex items-center gap-3">
-                  <HighlightIcon className="w-7 h-7 sm:w-8 sm:h-8 text-[#FF0055] stroke-[1.75] shrink-0" />
-                  <div
-                    className="leading-tight text-xs sm:text-sm font-bold text-slate-200"
-                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                  >
-                    <div>{top}</div>
-                    <div>{bottom}</div>
-                  </div>
+        <div className="pt-2 flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+          <div className="w-full lg:flex-1 grid grid-cols-1 min-[440px]:grid-cols-3 min-[440px]:divide-x min-[440px]:divide-white/15 items-center gap-4 min-[440px]:gap-0">
+            {CLIENT_HIGHLIGHTS.map(({ icon: HighlightIcon, top, bottom }) => (
+              <div
+                key={top}
+                className="flex items-center justify-center gap-3.5 px-3 sm:px-6 py-1"
+              >
+                <HighlightIcon className="w-7 h-7 sm:w-8 sm:h-8 text-[#FF0055] stroke-[1.75] shrink-0" />
+                <div
+                  className="leading-tight text-xs sm:text-sm font-bold text-slate-200 whitespace-nowrap"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  <div>{top}</div>
+                  <div>{bottom}</div>
                 </div>
-                {idx < CLIENT_HIGHLIGHTS.length - 1 && (
-                  <span className="hidden sm:block h-8 w-px bg-white/15" aria-hidden="true" />
-                )}
-              </React.Fragment>
+              </div>
             ))}
           </div>
 
           <a
             href="#get-on-board"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#E60050] to-[#D10046] hover:from-[#CC0046] hover:to-[#B8003C] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_8px_20px_-6px_rgba(230,0,80,0.5)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#E60050] to-[#D10046] hover:from-[#CC0046] hover:to-[#B8003C] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_8px_20px_-6px_rgba(230,0,80,0.5)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             <span>GET ON BOARD</span>

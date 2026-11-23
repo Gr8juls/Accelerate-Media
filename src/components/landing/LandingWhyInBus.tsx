@@ -174,13 +174,13 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           }}
         />
 
-        {/* Sweeping Hot-Pink Neon Wave Ribbons across the bottom/right (layered stroke glow avoids expensive SVG feGaussianBlur filter) */}
+        {/* Sweeping Hot-Pink Neon Wave Ribbon strictly hugging bottom floor below text/cards */}
         <svg
-          viewBox="0 0 1440 240"
+          viewBox="0 0 1440 120"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 w-full h-36 sm:h-48 lg:h-56 pointer-events-none z-0"
+          className="absolute inset-x-0 bottom-0 w-full h-14 sm:h-20 lg:h-24 pointer-events-none z-0"
           aria-hidden="true"
         >
           <defs>
@@ -197,24 +197,18 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
             </linearGradient>
           </defs>
           <path
-            d="M0,190 C280,145 520,210 820,175 C1090,144 1280,78 1440,32 L1440,240 L0,240 Z"
+            d="M0,96 C280,68 520,104 820,82 C1090,62 1280,26 1440,8 L1440,120 L0,120 Z"
             fill="rgba(255, 0, 85, 0.14)"
           />
           <path
-            d="M-40,186 C260,148 510,214 820,174 C1090,139 1275,72 1460,24"
+            d="M-40,94 C260,70 510,106 820,82 C1090,60 1275,24 1460,6"
             stroke="url(#whyWaveGrad1)"
-            strokeWidth="12"
-            strokeOpacity="0.25"
+            strokeWidth="3.5"
           />
           <path
-            d="M-40,186 C260,148 510,214 820,174 C1090,139 1275,72 1460,24"
-            stroke="url(#whyWaveGrad1)"
-            strokeWidth="4"
-          />
-          <path
-            d="M-40,208 C310,175 560,224 890,185 C1150,154 1310,98 1460,64"
+            d="M-40,106 C310,86 560,112 890,88 C1150,70 1310,40 1460,24"
             stroke="url(#whyWaveGrad2)"
-            strokeWidth="2.2"
+            strokeWidth="2"
           />
         </svg>
 
@@ -268,8 +262,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         fill
                         loading="lazy"
                         decoding="async"
-                        quality={82}
-                        sizes="(max-width: 768px) 32vw, 240px"
+                        quality={88}
+                        sizes="(max-width: 768px) 36vw, 240px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
@@ -278,7 +272,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                 {/* Card 2: Center Tall SCAN & WIN Phone Card */}
                 <div className="z-20 group">
-                  <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_16px_32px_-6px_rgba(0,0,0,0.85)] transition-[transform,border-color] duration-200 group-hover:-translate-y-2 bg-[#110D14]">
+                  <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_14px_28px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 group-hover:-translate-y-2 bg-[#110D14]">
                     <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/images/why-in-bus/why-card-scan-win-phone-v4.webp"
@@ -286,8 +280,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         fill
                         loading="lazy"
                         decoding="async"
-                        quality={82}
-                        sizes="(max-width: 768px) 40vw, 310px"
+                        quality={88}
+                        sizes="(max-width: 768px) 44vw, 300px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
@@ -296,7 +290,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                 {/* Card 3: Smiling Commuter Using Smartphone */}
                 <div className="mt-6 sm:mt-10 ml-2 sm:ml-4 z-10 group">
-                  <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-6px_rgba(0,0,0,0.8)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#110D14]">
+                  <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#110D14]">
                     <div className="absolute -inset-x-[14%] sm:-inset-x-[19%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
                       <Image
                         src="/images/why-in-bus/why-card-commuter-phone-v4.webp"
@@ -304,8 +298,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         fill
                         loading="lazy"
                         decoding="async"
-                        quality={82}
-                        sizes="(max-width: 768px) 34vw, 260px"
+                        quality={88}
+                        sizes="(max-width: 768px) 38vw, 250px"
                         className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
@@ -370,30 +364,20 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           }}
         />
 
-        {/* Sweeping Bottom Pink Neon Wave Ribbon behind Wide Pill CTA */}
+        {/* Subtle bottom-edge neon hairline strictly below the CTA button */}
         <svg
-          viewBox="0 0 1440 160"
+          viewBox="0 0 1440 36"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 w-full h-16 sm:h-28 pointer-events-none z-0"
+          className="absolute inset-x-0 bottom-0 w-full h-7 sm:h-9 pointer-events-none z-0 opacity-70"
           aria-hidden="true"
         >
           <path
-            d="M-30,72 C260,30 560,130 920,104 C1180,86 1340,66 1470,42 L1470,160 L-30,160 Z"
-            fill="rgba(255, 0, 85, 0.14)"
-          />
-          <path
-            d="M-30,76 C240,34 540,134 910,108 C1175,89 1345,70 1470,46"
+            d="M0,26 C380,6 960,34 1440,12"
             stroke="#FF0055"
-            strokeWidth="12"
-            strokeOpacity="0.9"
-          />
-          <path
-            d="M-30,98 C300,68 620,145 990,126 C1220,114 1365,98 1470,82"
-            stroke="#FF0055"
-            strokeWidth="3.5"
-            strokeOpacity="0.55"
+            strokeWidth="2"
+            strokeOpacity="0.65"
           />
         </svg>
 
@@ -440,8 +424,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                           fill
                           loading="lazy"
                           decoding="async"
-                          quality={82}
-                          sizes="(max-width: 768px) 46vw, 240px"
+                          quality={88}
+                          sizes="(max-width: 768px) 48vw, 260px"
                           className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>

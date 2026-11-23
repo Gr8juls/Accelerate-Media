@@ -160,6 +160,7 @@ function drawMediaFitted(
 export async function exportBusMockupPng(params: ExportMockupParams): Promise<void> {
   const { width, height, screenCanvas } = BUS_PHOTO_DIMENSIONS;
   const { x: sx, y: sy, w: sw, h: sh } = screenCanvas;
+  const k = width / 1248;
 
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -167,13 +168,17 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  // 1. Base cleaned Kigali bus photo
-  const baseImg = await loadImg("/images/visualizer/bus-interior-your-brand-clean.jpg");
+  // 1. Base cleaned Kigali close-up bus photo
+  const baseImg = await loadImg("/images/visualizer/bus-closeup-clean.webp");
   ctx.drawImage(baseImg, 0, 0, width, height);
 
   ctx.save();
   ctx.beginPath();
-  ctx.rect(sx, sy, sw, sh);
+  ctx.moveTo(sx, sy + 16 * k);
+  ctx.lineTo(sx + sw, sy);
+  ctx.lineTo(sx + sw, sy + sh - 3 * k);
+  ctx.lineTo(sx, sy + sh);
+  ctx.closePath();
   ctx.clip();
 
   // 2. Screen content
@@ -253,20 +258,20 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
           loadImg("/images/brand/accelerate-symbol.png"),
           loadImg("/images/brand/accelerate-wordmark-white.png"),
         ]);
-        ctx.drawImage(symImg, sx + 18, sy + 14, 18.7, 14);
-        ctx.drawImage(wordImg, sx + 40, sy + 15, 44.1, 12);
+        ctx.drawImage(symImg, sx + 18 * k, sy + 14 * k, 18.7 * k, 14.2 * k);
+        ctx.drawImage(wordImg, sx + 40 * k, sy + 14.5 * k, 48 * k, 14.2 * k);
       } catch {
         ctx.fillStyle = "#FF1E42";
         ctx.beginPath();
-        ctx.arc(sx + 25, sy + 22, 6, 0, Math.PI * 2);
+        ctx.arc(sx + 25 * k, sy + 22 * k, 6 * k, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "700 11px Montserrat, sans-serif";
+        ctx.font = `700 ${Math.round(11 * k)}px Montserrat, sans-serif`;
         ctx.textAlign = "left";
-        ctx.fillText("Accelerate", sx + 40, sy + 23);
+        ctx.fillText("Accelerate", sx + 40 * k, sy + 23 * k);
         ctx.fillStyle = "#F2082A";
-        ctx.font = "500 5.5px Montserrat, sans-serif";
-        ctx.fillText("M E D I A", sx + 40, sy + 31);
+        ctx.font = `500 ${Math.round(5.5 * k)}px Montserrat, sans-serif`;
+        ctx.fillText("M E D I A", sx + 40 * k, sy + 31 * k);
       }
       ctx.restore();
     }
@@ -275,14 +280,14 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
     if (params.showGrowthChart) {
       ctx.save();
       ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3 * k;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.moveTo(sx + 22, sy + sh - 30);
-      ctx.lineTo(sx + 44, sy + sh - 46);
-      ctx.lineTo(sx + 58, sy + sh - 38);
-      ctx.lineTo(sx + 84, sy + sh - 62);
+      ctx.moveTo(sx + 22 * k, sy + sh - 30 * k);
+      ctx.lineTo(sx + 44 * k, sy + sh - 46 * k);
+      ctx.lineTo(sx + 58 * k, sy + sh - 38 * k);
+      ctx.lineTo(sx + 84 * k, sy + sh - 62 * k);
       ctx.stroke();
       ctx.restore();
     }
@@ -293,22 +298,22 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
       ctx.save();
       ctx.textAlign = "left";
       ctx.shadowColor = "rgba(0,0,0,0.65)";
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 8 * k;
       if (params.headlineTop) {
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = "800 20px Montserrat, sans-serif";
-        ctx.fillText(params.headlineTop, sx + 20, sy + sh * 0.54, maxTextW);
+        ctx.font = `800 ${Math.round(20 * k)}px Montserrat, sans-serif`;
+        ctx.fillText(params.headlineTop, sx + 20 * k, sy + sh * 0.54, maxTextW);
       }
       if (params.headlineBottom) {
         ctx.fillStyle = params.accentHex === "#E60050" ? "#FFD6E5" : params.accentHex;
-        ctx.font = "800 18px Montserrat, sans-serif";
-        ctx.fillText(params.headlineBottom, sx + 20, sy + sh * 0.69, maxTextW);
+        ctx.font = `800 ${Math.round(18 * k)}px Montserrat, sans-serif`;
+        ctx.fillText(params.headlineBottom, sx + 20 * k, sy + sh * 0.69, maxTextW);
       }
       ctx.restore();
     }
 
     if (params.showQr) {
-      drawStylizedQr(ctx, sx + sw - 80, sy + sh - 92, 62, params.qrCaption);
+      drawStylizedQr(ctx, sx + sw - 80 * k, sy + sh - 92 * k, 62 * k, params.qrCaption);
     }
   }
 
@@ -325,12 +330,12 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
   // 3. Subtle branded presentation badge in bottom-right corner
   ctx.save();
   ctx.fillStyle = "rgba(8, 10, 18, 0.82)";
-  drawRoundedRect(ctx, width - 388, height - 46, 368, 30, 15);
+  drawRoundedRect(ctx, width - 388 * k, height - 46 * k, 368 * k, 30 * k, 15 * k);
   ctx.fill();
   ctx.fillStyle = "#FF294B";
-  ctx.font = "700 11px Montserrat, sans-serif";
+  ctx.font = `700 ${Math.round(11 * k)}px Montserrat, sans-serif`;
   ctx.textAlign = "right";
-  ctx.fillText("ACCELERATE MEDIA RWANDA  •  +250 796 883 398", width - 34, height - 27);
+  ctx.fillText("ACCELERATE MEDIA RWANDA  •  +250 796 883 398", width - 34 * k, height - 27 * k);
   ctx.restore();
 
   const slug = (params.brandLabel || "campaign")

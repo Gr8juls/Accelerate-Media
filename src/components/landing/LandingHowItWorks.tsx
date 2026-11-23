@@ -82,9 +82,13 @@ const SUMMARY_METRICS = [
 
 function SheetBrand({ theme }: { theme: "dark" | "light" }) {
   return (
-    <div className="inline-flex items-center gap-1.5 select-none">
-      <BrandMarkSvg className="h-3.5 sm:h-4 w-auto" />
-      <BrandWordmarkSvg theme={theme} className="h-[12.5px] sm:h-[14px] w-auto" />
+    <div className="inline-flex items-center gap-2 select-none">
+      <BrandMarkSvg className="h-[18px] sm:h-[20px] w-auto" />
+      <BrandWordmarkSvg
+        theme={theme}
+        strokeWidth={theme === "dark" ? 8.2 : 7.6}
+        className="h-[16px] sm:h-[18px] w-auto"
+      />
     </div>
   );
 }
@@ -101,29 +105,9 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
           className="absolute -top-24 -right-24 w-[520px] h-[360px] pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse at center, rgba(230,0,80,0.3) 0%, rgba(160,0,65,0.1) 48%, transparent 72%)",
+              "radial-gradient(ellipse at center, rgba(230,0,80,0.28) 0%, rgba(160,0,65,0.09) 48%, transparent 72%)",
           }}
         />
-        <svg
-          viewBox="0 0 1200 220"
-          fill="none"
-          preserveAspectRatio="none"
-          className="absolute top-0 right-0 w-[75%] h-full pointer-events-none opacity-65"
-          aria-hidden="true"
-        >
-          <path
-            d="M 540 0 C 760 40, 960 110, 1200 72"
-            stroke="#FF0055"
-            strokeWidth="2.5"
-            strokeOpacity="0.65"
-          />
-          <path
-            d="M 650 0 C 860 55, 1020 140, 1200 120"
-            stroke="#E60050"
-            strokeWidth="1.5"
-            strokeOpacity="0.4"
-          />
-        </svg>
 
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-3.5 sm:space-y-4">
           <div className="flex items-center gap-3">
@@ -190,7 +174,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                   </div>
 
                   <h3
-                    className={`text-sm sm:text-[15px] font-black tracking-tight mb-1.5 leading-snug ${
+                    className={`text-[15px] sm:text-base font-black tracking-tight mb-1.5 leading-snug ${
                       isFeatured ? "text-white" : "text-slate-950"
                     }`}
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -208,7 +192,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
                 {idx < PROCESS_STEPS.length - 1 && (
                   <ChevronRight
-                    className="hidden lg:block absolute -right-3 xl:-right-3.5 top-1/2 -translate-y-1/2 z-20 w-4 h-4 text-[#E60050] pointer-events-none"
+                    className="hidden lg:block absolute -right-3 xl:-right-3.5 top-1/2 -translate-y-1/2 z-20 w-5 h-5 stroke-[2.6] text-[#E60050] pointer-events-none"
                     aria-hidden="true"
                   />
                 )}
@@ -268,72 +252,50 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
               >
                 {/* Sheet 1 (Front Tall Cover Card — Tilted + Curved Pink Wave Artwork) */}
                 <div
-                  className="relative w-full md:w-[39%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-[0_18px_36px_rgba(0,0,0,0.85)] flex flex-col justify-between min-h-[340px] sm:min-h-[370px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)]"
+                  className="relative w-full md:w-[39%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-[0_18px_36px_rgba(0,0,0,0.85)] flex flex-col justify-between min-h-[348px] sm:min-h-[378px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)]"
                 >
                   {/* Top Crimson Wave Backdrop */}
                   <div
-                    className="relative px-4 pt-4 pb-6 overflow-hidden"
+                    className="relative z-20 px-4 pt-3.5 pb-6 overflow-visible"
                     style={{
                       background:
-                        "radial-gradient(circle at 80% 0%, rgba(255,0,90,0.55) 0%, rgba(88,4,36,0.45) 55%, #0B060D 100%)",
+                        "radial-gradient(circle at 82% 8%, rgba(255,0,90,0.58) 0%, rgba(92,5,38,0.48) 54%, #0B060D 100%)",
                     }}
                   >
                     <SheetBrand theme="dark" />
                     <svg
-                      viewBox="0 0 320 40"
+                      viewBox="0 0 320 26"
                       preserveAspectRatio="none"
-                      className="absolute inset-x-0 bottom-0 w-full h-5 pointer-events-none"
+                      className="absolute inset-x-0 -bottom-4 w-full h-5 pointer-events-none"
                       aria-hidden="true"
                     >
-                      <path d="M0 32 Q 160 -8 320 28 L 320 40 L 0 40 Z" fill="#0B060D" />
-                      <path
-                        d="M0 30 Q 160 -8 320 26"
-                        stroke="#FF0055"
-                        strokeWidth="3"
-                        fill="none"
-                      />
+                      <path d="M0 0 L320 0 L320 12 Q 165 -2 0 22 Z" fill="#180510" />
                     </svg>
                   </div>
 
-                  {/* Crisp High-Res Bus Screen Photo + Pink Viewfinder "Advertise Here" */}
-                  <div className="relative mx-2.5 my-1 rounded-xl overflow-hidden border border-white/20 aspect-[4/3] bg-slate-900">
+                  {/* Full-Bleed Close-Up In-Bus Campaign Visualiser Photo ("Advertise Here") */}
+                  <div className="relative w-full aspect-[4/3] -my-3 bg-slate-900">
                     <Image
-                      src="/images/visualizer/bus-interior-your-brand-clean.jpg"
-                      alt="In-bus Proof of Play screen verification snapshot"
+                      src="/images/how-it-works/pop-bus-evidence.webp"
+                      alt="Close-up in-bus Proof of Play screen verification showing Advertise Here"
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={82}
-                      sizes="340px"
+                      quality={92}
+                      sizes="(max-width: 768px) 92vw, 320px"
                       className="object-cover object-center"
                     />
-                    <div
-                      className="absolute left-[31.8%] right-[32.8%] top-[5.2%] bottom-[69.2%] bg-gradient-to-br from-[#FF0066] via-[#D1004B] to-[#6E002B] flex items-center justify-center p-1"
-                      aria-hidden="true"
-                    >
-                      <div className="relative w-full h-full flex items-center justify-center">
-                        <span className="absolute top-0.5 left-0.5 w-2 h-2 border-t-2 border-l-2 border-white/90" />
-                        <span className="absolute top-0.5 right-0.5 w-2 h-2 border-t-2 border-r-2 border-white/90" />
-                        <span className="absolute bottom-0.5 left-0.5 w-2 h-2 border-b-2 border-l-2 border-white/90" />
-                        <span className="absolute bottom-0.5 right-0.5 w-2 h-2 border-b-2 border-r-2 border-white/90" />
-                        <span className="text-[8px] sm:text-[9px] font-extrabold text-white leading-[1.08] text-center">
-                          Advertise
-                          <br />
-                          Here
-                        </span>
-                      </div>
-                    </div>
                   </div>
 
                   {/* Bottom Swooping Crimson Report Title Block */}
-                  <div className="relative px-4 pt-5 pb-4 mt-1 bg-gradient-to-tr from-[#3C0018] via-[#B80042] to-[#FF0062] text-white">
+                  <div className="relative z-20 px-4 pt-4 pb-4 bg-gradient-to-tr from-[#3C0018] via-[#B80042] to-[#FF0062] text-white">
                     <svg
-                      viewBox="0 0 320 34"
+                      viewBox="0 0 320 32"
                       preserveAspectRatio="none"
                       className="absolute inset-x-0 -top-4 w-full h-5 pointer-events-none"
                       aria-hidden="true"
                     >
-                      <path d="M0 16 Q 115 0 320 26 L 320 34 L 0 34 Z" fill="#C80046" />
+                      <path d="M0 14 Q 112 0 320 24 L 320 32 L 0 32 Z" fill="#C80046" />
                     </svg>
                     <div
                       className="relative z-10 text-xs sm:text-[13.5px] font-black leading-snug tracking-tight"
@@ -350,7 +312,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
                 {/* Sheet 2 (Middle Overlapping White Schedule & Evidence Sheet) */}
                 <div
-                  className="relative w-full md:w-[34%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-[0_14px_30px_rgba(0,0,0,0.65)] p-3.5 pb-5 flex flex-col justify-between min-h-[325px] sm:min-h-[348px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)_scale(0.95)] overflow-hidden"
+                  className="relative w-full md:w-[33%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-[0_14px_30px_rgba(0,0,0,0.65)] p-3.5 pb-5 flex flex-col justify-between min-h-[322px] sm:min-h-[344px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)] overflow-hidden"
                 >
                   <div className="space-y-2">
                     <SheetBrand theme="light" />
@@ -385,7 +347,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                     </div>
                   </div>
 
-                  {/* Crisp 2x2 On-Bus Evidence Snapshots */}
+                  {/* Crisp 2x2 On-Bus Evidence Snapshots (Matching Campaign Visualiser) */}
                   <div className="pt-2 space-y-1.5">
                     <div
                       className="text-[10px] font-black text-slate-950"
@@ -400,22 +362,15 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                           className="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900 border border-slate-200"
                         >
                           <Image
-                            src="/images/visualizer/bus-interior-your-brand-clean.jpg"
-                            alt={`On-bus campaign check ${slot}`}
+                            src="/images/how-it-works/pop-bus-evidence.webp"
+                            alt={`On-bus campaign spot-check ${slot} showing Advertise Here`}
                             fill
                             loading="lazy"
                             decoding="async"
-                            quality={75}
-                            sizes="120px"
+                            quality={88}
+                            sizes="150px"
                             className="object-cover object-center"
                           />
-                          <div className="absolute left-[31.8%] right-[32.8%] top-[5.2%] bottom-[69.2%] bg-gradient-to-br from-[#FF0066] to-[#B0003A] flex items-center justify-center">
-                            <span className="text-[4.5px] font-extrabold text-white leading-none text-center">
-                              Advertise
-                              <br />
-                              Here
-                            </span>
-                          </div>
                         </div>
                       ))}
                     </div>
@@ -430,7 +385,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
                 {/* Sheet 3 (Right Overlapping White Campaign Summary Sheet) */}
                 <div
-                  className="relative w-full md:w-[32%] z-10 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-[0_14px_28px_rgba(0,0,0,0.5)] p-3.5 pb-5 flex flex-col justify-between min-h-[310px] sm:min-h-[330px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)_scale(0.9)] overflow-hidden"
+                  className="relative w-full md:w-[31%] z-10 md:-ml-2 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-[0_14px_28px_rgba(0,0,0,0.5)] p-3.5 md:pl-5 pb-5 flex flex-col justify-between min-h-[296px] sm:min-h-[314px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)] overflow-hidden"
                 >
                   <div className="space-y-2">
                     <SheetBrand theme="light" />

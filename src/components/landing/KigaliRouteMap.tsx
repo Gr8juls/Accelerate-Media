@@ -349,8 +349,9 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
                 alt="Interactive Kigali Network Coverage Map showing City Centre, Northern, Eastern, Western, Southern, and Airport Shuttle routes across all districts"
                 fill
                 loading="lazy"
-                quality={85}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 75vw, 900px"
+                decoding="async"
+                quality={88}
+                sizes="(max-width: 640px) 96vw, (max-width: 1024px) 78vw, 900px"
                 className="object-contain object-center"
               />
 

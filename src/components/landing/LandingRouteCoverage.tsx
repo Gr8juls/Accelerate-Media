@@ -44,7 +44,7 @@ function TargetedRoutesIcon() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className="w-16 h-12 sm:w-20 sm:h-14 shrink-0 drop-shadow-[0_0_12px_rgba(255,0,85,0.45)]"
+      className="w-16 h-12 sm:w-20 sm:h-14 shrink-0"
     >
       {/* Dashed curved journey line */}
       <path
@@ -78,7 +78,7 @@ function FlexibleBudgetsIcon() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className="w-16 h-12 sm:w-20 sm:h-14 shrink-0 drop-shadow-[0_0_12px_rgba(255,0,85,0.45)]"
+      className="w-16 h-12 sm:w-20 sm:h-14 shrink-0"
     >
       {/* Taller back coin stack (right) */}
       <ellipse cx="52" cy="14" rx="18" ry="6.5" stroke="#FF0055" strokeWidth="3.2" fill="#0A060D" />
@@ -158,8 +158,8 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             fill
             loading="lazy"
             decoding="async"
-            quality={82}
-            sizes="(max-width: 768px) 100vw, 1440px"
+            quality={88}
+            sizes="100vw"
             className="object-cover object-[74%_42%] sm:object-[80%_46%] lg:object-right"
           />
           {/* Left-side deep obsidian fade ensuring crisp headline legibility */}
@@ -221,14 +221,9 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
       </div>
 
       {/* ─── BAND 2: KIGALI NETWORK COVERAGE INTERACTIVE MAP ─── */}
-      <div className="relative bg-[#050507] pt-8 sm:pt-12 lg:pt-14 pb-4 sm:pb-8">
+      <div className="relative bg-[#050507] pt-8 sm:pt-12 lg:pt-14 pb-8 sm:pb-12 border-b border-white/10">
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 min-h-[380px] sm:min-h-[500px]">
           <DeferredKigaliRouteMap />
-        </div>
-
-        {/* Sweeping Pink Neon Wave at Bottom of Band 2 */}
-        <div className="mt-4 sm:mt-8 -mb-4 sm:-mb-8">
-          <PinkNeonWaveDivider flip />
         </div>
       </div>
 
@@ -276,7 +271,9 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
                         alt={dest.alt}
                         fill
                         loading="lazy"
-                        sizes="(max-width: 420px) 100vw, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                        decoding="async"
+                        quality={88}
+                        sizes="(max-width: 420px) 100vw, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
                         className={`object-cover ${dest.imgPosition} transition-transform duration-500 group-hover:scale-105`}
                       />
                     </div>

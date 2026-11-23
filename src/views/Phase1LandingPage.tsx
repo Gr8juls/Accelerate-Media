@@ -5,7 +5,6 @@ import LandingRouteCoverage from "@/components/landing/LandingRouteCoverage";
 import DeferredCreativeVisualizer from "@/components/landing/DeferredCreativeVisualizer";
 import LandingBuiltForBrands from "@/components/landing/LandingBuiltForBrands";
 import LandingHowItWorks from "@/components/landing/LandingHowItWorks";
-import LandingCampaignExamples from "@/components/landing/LandingCampaignExamples";
 import LandingWhoWeWorkWith from "@/components/landing/LandingWhoWeWorkWith";
 import LandingGetOnBoard from "@/components/landing/LandingGetOnBoard";
 import LandingFooter from "@/components/landing/LandingFooter";
@@ -38,10 +37,7 @@ export default function Phase1LandingPage() {
         {/* ─── 5. How It Works (3-Step Workflow) ───────────── */}
         <LandingHowItWorks />
 
-        {/* ─── 6. Campaign Examples (3 In-Bus Concepts) ─────── */}
-        <LandingCampaignExamples />
-
-        {/* ─── 7. Who We Work With ────────────────────────── */}
+        {/* ─── 6. Who We Work With ────────────────────────── */}
         <LandingWhoWeWorkWith />
 
         {/* ─── 8. Get On Board & Proposal Form ────────────── */}

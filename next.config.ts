@@ -8,9 +8,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 365, // 1 year immutable cache for optimized images
-    qualities: [75, 82, 85, 90, 95],
+    qualities: [75, 82, 88, 92],
     deviceSizes: [375, 640, 750, 828, 1080, 1200, 1440, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    imageSizes: [32, 64, 96, 128, 256, 384, 512],
     dangerouslyAllowSVG: false,
   },
 

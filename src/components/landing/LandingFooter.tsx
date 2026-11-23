@@ -1,18 +1,10 @@
-import React, { memo } from "react";
+"use client";
+
+import React, { memo, useState } from "react";
 import BrandLogo from "@/components/common/BrandLogo";
-import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
+import { MapPin, Building2, ArrowRight, X } from "lucide-react";
 
-const FOOTER_NAV = [
-  { label: "Home",              href: "/#"                 },
-  { label: "Why In-Bus",        href: "/#why-in-bus"       },
-  { label: "Our Network",       href: "/#our-network"      },
-  { label: "How It Works",      href: "/#how-it-works"     },
-  { label: "Campaigns",         href: "/#campaign-examples"},
-  { label: "About",             href: "/#who-we-work-with" },
-  { label: "Contact",           href: "/#get-on-board"     },
-];
-
-const SOCIAL_LINKS = [
+const FOOTER_SOCIALS = [
   {
     label: "Instagram",
     href: "https://instagram.com/acceleratemedia.rw",
@@ -23,122 +15,231 @@ const SOCIAL_LINKS = [
     href: "https://linkedin.com/company/accelerate-media-rwanda",
     path: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z",
   },
-  {
-    label: "YouTube",
-    href: "https://youtube.com/@acceleratemedia-rw",
-    path: "M19.59 6.69a4.83 4.83 0 0 1-3.77-2.7A56.07 56.07 0 0 0 12 4a56.07 56.07 0 0 0-3.82.03 4.83 4.83 0 0 1-3.77 2.7A5.6 5.6 0 0 0 4 12a5.6 5.6 0 0 0 .41 5.27 4.83 4.83 0 0 1 3.77 2.7A56.07 56.07 0 0 0 12 20a56.07 56.07 0 0 0 3.82-.03 4.83 4.83 0 0 1 3.77-2.7A5.6 5.6 0 0 0 20 12a5.6 5.6 0 0 0-.41-5.31zM9.75 15.02V8.98L15.5 12z",
-  },
 ];
 
 const LandingFooter = memo(function LandingFooter() {
+  const [legalDoc, setLegalDoc] = useState<"privacy" | "terms" | null>(null);
+
   return (
-    <footer className="relative bg-[#070709] border-t border-white/10 text-slate-400 overflow-hidden">
-      {/* Subtle atmospheric glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[radial-gradient(ellipse_at_center,rgba(255,0,85,0.06)_0%,transparent_70%)] pointer-events-none" />
+    <footer className="relative bg-[#040206] text-white overflow-hidden">
+      {/* Top Glowing Neon Pink Wave Horizon */}
+      <svg
+        viewBox="0 0 1440 80"
+        fill="none"
+        preserveAspectRatio="none"
+        className="w-full h-10 sm:h-14 pointer-events-none block"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="ftTopWave" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#8A0036" stopOpacity="0.2" />
+            <stop offset="48%" stopColor="#FF0066" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#8A0036" stopOpacity="0.3" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 0 16 C 360 72, 920 -10, 1440 36"
+          stroke="url(#ftTopWave)"
+          strokeWidth="3"
+        />
+        <path
+          d="M 0 32 C 420 78, 980 8, 1440 48"
+          stroke="#FF0055"
+          strokeWidth="1.2"
+          strokeOpacity="0.45"
+        />
+      </svg>
 
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-14 sm:py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 pb-10 sm:pb-12 border-b border-white/10">
-
-          {/* Brand column */}
-          <div className="md:col-span-5 space-y-5">
+      {/* Main 3-Column Footer Grid */}
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-2 pb-10 sm:pb-12 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 md:divide-x divide-white/25 gap-8 md:gap-0 items-center">
+          {/* Column 1: Official Screenshot 2 Logo + Tagline + Social Boxes */}
+          <div className="md:col-span-4 md:pr-8 space-y-4">
             <BrandLogo size="md" variant="horizontal" href="/" />
-            <p className="text-sm text-slate-300 max-w-sm leading-relaxed">
-              Rwanda&apos;s first in-bus digital advertising network. Connecting brands with
-              commuters across Kigali&apos;s public transport corridors through high-impact,
-              non-skippable digital screens.
-            </p>
 
-            {/* Social links */}
+            <div className="flex items-stretch gap-2.5 max-w-xs">
+              <span className="w-1 shrink-0 rounded-full bg-[#FF0055]" aria-hidden="true" />
+              <p className="text-sm font-bold text-white leading-snug">
+                Rwanda&apos;s FIRST in-bus
+                <br />
+                digital advertising network.
+              </p>
+            </div>
+
             <div className="flex items-center gap-2.5 pt-1">
-              {SOCIAL_LINKS.map((social) => (
+              {FOOTER_SOCIALS.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Accelerate Media on ${social.label}`}
-                  className="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#FF0055] hover:text-[#FF0055] text-slate-300 flex items-center justify-center shadow-sm hover:shadow-[0_6px_16px_-3px_rgba(255,0,85,0.35)] hover:-translate-y-0.5 transition-[transform,background-color,border-color,color] duration-200 group"
+                  className="w-10 h-10 rounded-xl bg-[#0C050B] hover:bg-[#FF0055] border border-[#FF0055]/70 text-white flex items-center justify-center transition-colors duration-200"
                 >
-                  <svg className="w-4 h-4 fill-current transition-colors" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={social.path} />
                   </svg>
                 </a>
               ))}
+            </div>
+          </div>
 
-              {/* WhatsApp Quick Link */}
-              <a
-                href="https://wa.me/250796883398?text=Hello%20Accelerate%20Media%2C%20I%20would%20like%20to%20enquire%20about%20in-bus%20advertising%20in%20Kigali."
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="w-9 h-9 rounded-xl bg-white/[0.04] hover:bg-emerald-500/10 border border-white/10 hover:border-emerald-500 hover:text-emerald-400 text-slate-300 flex items-center justify-center shadow-sm hover:shadow-[0_6px_16px_-3px_rgba(16,185,129,0.35)] hover:-translate-y-0.5 transition-[transform,background-color,border-color,color] duration-200"
+          {/* Column 2: Head Office */}
+          <div className="md:col-span-4 md:px-10 space-y-3.5">
+            <div className="flex items-center gap-3">
+              <MapPin className="w-7 h-7 text-[#FF0055] shrink-0" strokeWidth={2} />
+              <div>
+                <h3
+                  className="text-lg sm:text-xl font-black text-white leading-none"
+                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                >
+                  Head Office
+                </h3>
+                <span className="block w-16 h-1 rounded-full bg-[#FF0055] mt-2" />
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 text-slate-200 pt-1">
+              <Building2 className="w-7 h-7 text-white/85 shrink-0 mt-0.5" strokeWidth={1.6} />
+              <div className="text-sm font-bold leading-snug">
+                <div>P.O Box 5595, KG9, Ave House No.11</div>
+                <div className="text-slate-300 font-semibold">(near RDB offices)</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Column 3: Ready to Advertise? */}
+          <div className="md:col-span-4 md:pl-10 space-y-3.5">
+            <div>
+              <h3
+                className="text-lg sm:text-xl font-black text-white leading-none"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
-                <MessageCircle className="w-4 h-4" />
+                Ready to Advertise?
+              </h3>
+              <span className="block w-16 h-1 rounded-full bg-[#FF0055] mt-2" />
+            </div>
+
+            <p className="text-sm font-bold text-slate-200 leading-snug max-w-sm">
+              Turn everyday journeys into measurable brand impact across Kigali.
+            </p>
+
+            <div>
+              <a
+                href="#get-on-board"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] hover:from-[#E60050] hover:to-[#B8003C] text-white font-black text-sm shadow-[0_8px_22px_-4px_rgba(255,0,85,0.5)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                <span>Get On Board</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
             </div>
           </div>
-
-          {/* Quick links */}
-          <div className="md:col-span-3 space-y-4">
-            <h4
-              className="text-xs font-black text-white uppercase tracking-widest"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Platform Navigation
-            </h4>
-            <ul className="space-y-2.5">
-              {FOOTER_NAV.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-xs text-slate-400 hover:text-white hover:translate-x-0.5 inline-block transition-[transform,color] duration-200"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact info */}
-          <div className="md:col-span-4 space-y-4">
-            <h4
-              className="text-xs font-black text-white uppercase tracking-widest"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
-              Commercial Headquarters
-            </h4>
-            <div className="space-y-3 text-xs text-slate-300">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#FF0055] shrink-0 mt-0.5" />
-                <span>P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#FF0055] shrink-0" />
-                <a href="tel:+250796883398" className="hover:text-white transition-colors">+250 796 883 398</a>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#FF0055] shrink-0" />
-                <a href="mailto:info@acceleratemedia.rw" className="hover:text-white transition-colors">info@acceleratemedia.rw</a>
-              </div>
-            </div>
-          </div>
-
         </div>
-
-        {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div>
-            &copy; {new Date().getFullYear()} Accelerate Media Rwanda Ltd. All rights reserved.
-          </div>
-          <div className="flex items-center gap-6">
-            <a href="#hero" className="hover:text-slate-300 transition-colors">
-              Back to Top ↑
-            </a>
-          </div>
-        </div>
-
       </div>
+
+      {/* Bottom Glowing Neon Wave Separator */}
+      <svg
+        viewBox="0 0 1440 48"
+        fill="none"
+        preserveAspectRatio="none"
+        className="w-full h-8 sm:h-10 pointer-events-none block"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="ftBotWave" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#8A0036" stopOpacity="0.3" />
+            <stop offset="45%" stopColor="#FF0066" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#FF0055" stopOpacity="0.65" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 0 14 C 340 44, 960 6, 1440 30"
+          stroke="url(#ftBotWave)"
+          strokeWidth="2.8"
+        />
+      </svg>
+
+      {/* Bottom Copyright & Legal Bar */}
+      <div className="bg-[#020104] py-4 px-4 sm:px-8 border-t border-white/10">
+        <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-300">
+          <span>
+            &copy; 2026 <strong className="text-white font-bold">Accelerate Media LTD.</strong> All
+            rights reserved.
+          </span>
+          <span className="hidden sm:inline text-white/30" aria-hidden="true">
+            |
+          </span>
+          <span>
+            Company Code: <strong className="text-white font-bold">136662184</strong>
+          </span>
+          <span className="hidden sm:inline text-white/30" aria-hidden="true">
+            |
+          </span>
+          <button
+            type="button"
+            onClick={() => setLegalDoc("privacy")}
+            className="hover:text-[#FF0055] transition-colors cursor-pointer"
+          >
+            Privacy Policy
+          </button>
+          <span className="hidden sm:inline text-white/30" aria-hidden="true">
+            |
+          </span>
+          <button
+            type="button"
+            onClick={() => setLegalDoc("terms")}
+            className="hover:text-[#FF0055] transition-colors cursor-pointer"
+          >
+            Terms of Use
+          </button>
+        </div>
+      </div>
+
+      {/* Lightweight Legal Info Modal */}
+      {legalDoc && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onClick={() => setLegalDoc(null)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl bg-[#0E0A12] border border-white/15 p-6 text-slate-200 space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <h4
+                className="text-lg font-black text-white"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                {legalDoc === "privacy" ? "Privacy Policy" : "Terms of Use"}
+              </h4>
+              <button
+                type="button"
+                onClick={() => setLegalDoc(null)}
+                aria-label="Close modal"
+                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {legalDoc === "privacy" ? (
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Accelerate Media LTD (Company Code: 136662184) respects your privacy. Campaign
+                enquiries submitted through this site are used solely by our media planning desk at
+                KG 9 Ave, House No. 11, Kigali to prepare tailored advertising proposals and
+                respond to your request.
+              </p>
+            ) : (
+              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                All in-bus campaign reach and impression figures represent planning estimates based
+                on daily commuter passenger volumes and fleet coverage across Kigali. Formal
+                advertising placements are governed by signed insertion orders with Accelerate Media
+                LTD.
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </footer>
   );
 });
