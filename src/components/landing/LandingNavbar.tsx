@@ -96,7 +96,7 @@ const LandingNavbar = memo(function LandingNavbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none transform-gpu will-change-transform">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none">
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
       <div className="w-full bg-white text-black border-b border-slate-200/80 px-2 min-[360px]:px-3 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-1.5 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-2 min-w-0">
@@ -149,9 +149,9 @@ const LandingNavbar = memo(function LandingNavbar() {
 
       {/* ─── Main Navigation Row (Overlays Hero Top Ceiling) ─── */}
       <div
-        className={`w-full px-2.5 min-[460px]:px-4 sm:px-5 lg:px-6 xl:px-8 h-13 min-[460px]:h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-[background-color,border-color,box-shadow] duration-300 ${
+        className={`w-full px-2.5 min-[460px]:px-4 sm:px-5 lg:px-6 xl:px-8 h-13 min-[460px]:h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-colors duration-150 ${
           scrolled
-            ? "bg-[#0A0A0A]/98 border-b border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+            ? "bg-[#0A0A0A]/98 border-b border-white/10 shadow-lg"
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >

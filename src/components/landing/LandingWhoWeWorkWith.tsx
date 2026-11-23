@@ -13,17 +13,12 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
     <section
       id="who-we-work-with"
       className="relative py-12 sm:py-18 lg:py-20 bg-[#050408] text-white border-y border-white/10 overflow-hidden scroll-mt-[84px] sm:scroll-mt-[124px]"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 42% 45% at 76% 24%, rgba(255,0,90,0.22) 0%, rgba(180,0,70,0.06) 54%, transparent 76%)",
+      }}
     >
       <div id="our-clients" className="scroll-mt-[84px] sm:scroll-mt-[124px] absolute top-0 left-0 pointer-events-none" />
-
-      {/* Ambient crimson glow strictly behind right-column 3D display stage */}
-      <div
-        className="hidden sm:block absolute top-12 right-8 w-[640px] h-[360px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(255,0,90,0.26) 0%, rgba(180,0,70,0.07) 52%, transparent 74%)",
-        }}
-      />
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-8 sm:space-y-10">
         {/* ─── UPPER HERO SPLIT: Left Copy + Right Crisp Bent 3D Neon Displays ─── */}
@@ -90,16 +85,12 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 }}
               />
 
-              {/* 3D Perspective Container */}
-              <div
-                className="relative w-full max-w-[680px] flex items-end justify-center"
-                style={{ perspective: "920px" }}
-              >
+              {/* Display Trio Container */}
+              <div className="relative w-full max-w-[680px] flex items-end justify-center">
                 {/* Left Bent Display Wing (Purple Sunset Horizon) */}
                 <div className="hidden sm:flex flex-col items-center w-[31%] -mr-8 z-10 mb-1">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-[0_0_24px_rgba(255,0,105,0.5)] bg-[#0C0814]"
-                    style={{ transform: "rotateY(-22deg) rotateX(2deg) skewY(-2deg)" }}
+                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-lg sm:-skew-y-[1.6deg] bg-[#0C0814]"
                   >
                     <Image
                       src="/images/hero/kigali-skyline-aerial.jpg"
@@ -116,11 +107,10 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                   <div className="w-2/3 h-2.5 mt-1 rounded-b bg-gradient-to-b from-[#2A1020] to-[#050408]" />
                 </div>
 
-                {/* Center Primary Bent 3D Display (Illuminated Kigali Convention Centre) */}
+                {/* Center Primary Display (Illuminated Kigali Convention Centre) */}
                 <div className="relative flex flex-col items-center w-full sm:w-[58%] z-30">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/95 border-r-[6px] border-r-[#FF5EA4] ring-1 ring-[#FF007A]/70 shadow-[0_0_24px_rgba(255,0,110,0.6)] bg-[#0A0812]"
-                    style={{ transform: "rotateY(-16deg) rotateX(2deg) skewY(-1.5deg)" }}
+                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/95 border-r-[5px] border-r-[#FF5EA4] shadow-2xl sm:-skew-y-[1.2deg] bg-[#0A0812]"
                   >
                     <Image
                       src="/images/clients/kigali-convention-showcase.webp"
@@ -164,8 +154,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 {/* Right Bent Display Wing (Evening Commercial Skyline) */}
                 <div className="hidden sm:flex flex-col items-center w-[31%] -ml-8 z-20 mb-1">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-[0_0_20px_rgba(255,0,105,0.45)] bg-[#0C0814]"
-                    style={{ transform: "rotateY(-12deg) rotateX(2deg) skewY(-1deg)" }}
+                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-lg sm:-skew-y-[1deg] bg-[#0C0814]"
                   >
                     <Image
                       src="/images/routes/area-commercial-districts.jpg"

@@ -23,12 +23,8 @@ export function BrandMarkSvg({
   className?: string;
 }) {
   const uid = useId().replace(/:/g, "");
-  const gradWing = `${uid}-wing`;
-  const gradBowl = `${uid}-bowl`;
   const gradLoop = `${uid}-loop`;
-  const gradCurl = `${uid}-curl`;
   const gradSwoosh = `${uid}-swoosh`;
-  const gradCrease = `${uid}-crease`;
 
   return (
     <svg
@@ -36,118 +32,23 @@ export function BrandMarkSvg({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className={`${className} shrink-0 select-none transition-transform duration-200 group-hover:scale-105`}
+      className={`${className} shrink-0 select-none`}
     >
       <defs>
-        <linearGradient
-          id={gradWing}
-          x1="175"
-          y1="60"
-          x2="262"
-          y2="12"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#4A0230" />
-          <stop offset="55%" stopColor="#6E043E" />
-          <stop offset="100%" stopColor="#8C074B" />
-        </linearGradient>
-
-        <linearGradient
-          id={gradBowl}
-          x1="60"
-          y1="185"
-          x2="195"
-          y2="120"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#A60548" />
-          <stop offset="48%" stopColor="#750442" />
-          <stop offset="100%" stopColor="#4B0232" />
-        </linearGradient>
-
-        <radialGradient
-          id={gradLoop}
-          cx="28"
-          cy="112"
-          r="145"
-          gradientUnits="userSpaceOnUse"
-        >
+        <radialGradient id={gradLoop} cx="28" cy="112" r="145" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FF0E4A" />
-          <stop offset="38%" stopColor="#EC0448" />
-          <stop offset="72%" stopColor="#BA0342" />
+          <stop offset="55%" stopColor="#D60445" />
           <stop offset="100%" stopColor="#9A023B" />
         </radialGradient>
-
-        <linearGradient
-          id={gradCurl}
-          x1="88"
-          y1="168"
-          x2="144"
-          y2="122"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#C80444" stopOpacity="0" />
-          <stop offset="60%" stopColor="#F60A49" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#FF1E52" stopOpacity="1" />
-        </linearGradient>
-
-        <linearGradient
-          id={gradSwoosh}
-          x1="88"
-          y1="12"
-          x2="256"
-          y2="194"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#FA1B4B" />
-          <stop offset="50%" stopColor="#FC234E" />
+        <linearGradient id={gradSwoosh} x1="88" y1="12" x2="256" y2="194" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#F51247" />
           <stop offset="100%" stopColor="#FF2953" />
         </linearGradient>
-
-        <linearGradient
-          id={gradCrease}
-          x1="56"
-          y1="22"
-          x2="146"
-          y2="75"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#B80340" stopOpacity="0.72" />
-          <stop offset="48%" stopColor="#FA1E4B" stopOpacity="0" />
-        </linearGradient>
       </defs>
-
-      {/* Back-right curved dark plum wing */}
-      <path
-        d="M 184 37 C 212 20, 238 11, 264 10 C 246 42, 232 76, 224 114 L 182 86 Z"
-        fill={`url(#${gradWing})`}
-      />
-
-      {/* Lower & inner plum cradle tucked behind right inner rim & front ribbon */}
-      <path
-        d="M 32 146 C 55 182, 86 198, 120 198 C 166 198, 202 164, 212 106 L 154 92 C 148 134, 114 168, 32 146 Z"
-        fill={`url(#${gradBowl})`}
-      />
-
-      {/* Left outer loop sweeping down into pointed crimson inner flame curl */}
-      <path
-        d="M 58 22 C 25 38, 11 69, 11 105 C 11 151, 44 185, 86 185 C 114 185, 133 160, 144 124 C 131 139, 114 144, 96 144 C 74 144, 57 127, 57 105 C 57 83, 74 66, 96 66 C 114 66, 128 74, 138 92 L 154 66 C 132 30, 92 14, 58 22 Z"
-        fill={`url(#${gradLoop})`}
-      />
-      <path
-        d="M 58 22 C 25 38, 11 69, 11 105 C 11 151, 44 185, 86 185 C 114 185, 133 160, 144 124 C 131 139, 114 144, 96 144 C 74 144, 57 127, 57 105 C 57 83, 74 66, 96 66 C 114 66, 128 74, 138 92 L 154 66 C 132 30, 92 14, 58 22 Z"
-        fill={`url(#${gradCurl})`}
-      />
-
-      {/* Foreground sweeping coral-red S-ribbon overlapping the crest down to sharp tip */}
-      <path
-        d="M 56 22 C 75 13, 98 10, 122 10 C 184 10, 224 56, 236 124 C 242 154, 250 178, 264 197 C 222 197, 188 176, 160 138 C 142 114, 132 72, 102 42 C 86 27, 71 22, 56 22 Z"
-        fill={`url(#${gradSwoosh})`}
-      />
-      <path
-        d="M 56 22 C 75 13, 98 10, 122 10 C 184 10, 224 56, 236 124 C 242 154, 250 178, 264 197 C 222 197, 188 176, 160 138 C 142 114, 132 72, 102 42 C 86 27, 71 22, 56 22 Z"
-        fill={`url(#${gradCrease})`}
-      />
+      <path d="M 184 37 C 212 20, 238 11, 264 10 C 246 42, 232 76, 224 114 L 182 86 Z" fill="#6E043E" />
+      <path d="M 32 146 C 55 182, 86 198, 120 198 C 166 198, 202 164, 212 106 L 154 92 C 148 134, 114 168, 32 146 Z" fill="#750442" />
+      <path d="M 58 22 C 25 38, 11 69, 11 105 C 11 151, 44 185, 86 185 C 114 185, 133 160, 144 124 C 131 139, 114 144, 96 144 C 74 144, 57 127, 57 105 C 57 83, 74 66, 96 66 C 114 66, 128 74, 138 92 L 154 66 C 132 30, 92 14, 58 22 Z" fill={`url(#${gradLoop})`} />
+      <path d="M 56 22 C 75 13, 98 10, 122 10 C 184 10, 224 56, 236 124 C 242 154, 250 178, 264 197 C 222 197, 188 176, 160 138 C 142 114, 132 72, 102 42 C 86 27, 71 22, 56 22 Z" fill={`url(#${gradSwoosh})`} />
     </svg>
   );
 }

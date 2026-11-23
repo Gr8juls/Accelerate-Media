@@ -261,11 +261,11 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
               {KEY_DESTINATIONS.map((dest) => (
                 <div
                   key={dest.title}
-                  className="group relative sm:[clip-path:polygon(8%_0%,100%_0%,92%_100%,0%_100%)] rounded-2xl sm:rounded-none p-[1.5px] bg-gradient-to-b from-white/75 via-white/40 to-[#FF0055]/85 shadow-[0_14px_30px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:-translate-y-1"
+                  className="group relative flex flex-col h-full rounded-2xl sm:rounded-xl sm:-skew-x-[5deg] overflow-hidden border border-white/30 border-b-[2.5px] border-b-[#FF0055] bg-[#0D0B10] shadow-lg transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className="flex flex-col h-full bg-[#0D0B10] rounded-[14px] sm:rounded-none sm:[clip-path:polygon(8%_0%,100%_0%,92%_100%,0%_100%)] overflow-hidden">
-                    {/* Top Real Location Photo */}
-                    <div className="relative h-44 min-[420px]:h-36 sm:h-40 md:h-44 lg:h-40 xl:h-48 w-full overflow-hidden bg-slate-900">
+                  {/* Top Real Location Photo (un-skewed slightly on sm+ to keep subjects upright) */}
+                  <div className="relative h-44 min-[420px]:h-36 sm:h-40 md:h-44 lg:h-40 xl:h-48 w-full overflow-hidden bg-slate-900">
+                    <div className="absolute inset-0 sm:-inset-x-[8%] sm:skew-x-[5deg]">
                       <Image
                         src={dest.image}
                         alt={dest.alt}
@@ -274,16 +274,16 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
                         decoding="async"
                         quality={88}
                         sizes="(max-width: 420px) 100vw, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
-                        className={`object-cover ${dest.imgPosition} transition-transform duration-500 group-hover:scale-105`}
+                        className={`object-cover ${dest.imgPosition}`}
                       />
                     </div>
+                  </div>
 
-                    {/* Bottom Bright Magenta Label Trapezoid */}
-                    <div className="flex-1 min-h-[62px] sm:min-h-[68px] xl:min-h-[74px] bg-gradient-to-b from-[#FF0055] to-[#D90049] px-4 sm:px-5 py-2.5 flex items-center justify-center text-center">
-                      <span className="text-[12.5px] xl:text-[13.5px] font-bold text-white leading-snug whitespace-pre-line">
-                        {dest.title}
-                      </span>
-                    </div>
+                  {/* Bottom Bright Magenta Label Trapezoid */}
+                  <div className="flex-1 min-h-[62px] sm:min-h-[68px] xl:min-h-[74px] bg-gradient-to-b from-[#FF0055] to-[#D90049] px-4 sm:px-5 py-2.5 flex items-center justify-center text-center">
+                    <span className="sm:skew-x-[5deg] text-[12.5px] xl:text-[13.5px] font-bold text-white leading-snug whitespace-pre-line">
+                      {dest.title}
+                    </span>
                   </div>
                 </div>
               ))}

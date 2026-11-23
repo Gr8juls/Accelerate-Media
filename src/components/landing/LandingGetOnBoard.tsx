@@ -152,15 +152,12 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
     <section
       id="get-on-board"
       className="relative py-12 sm:py-16 lg:py-20 bg-[#060308] text-white overflow-hidden scroll-mt-[84px] sm:scroll-mt-[124px]"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 44% 48% at 76% 24%, rgba(255,0,90,0.18) 0%, rgba(160,0,60,0.06) 54%, transparent 76%)",
+      }}
     >
-      {/* Ambient crimson glow + non-intrusive bottom border wave (never crosses text or stats) */}
-      <div
-        className="hidden sm:block absolute top-6 right-0 w-[620px] h-[340px] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(255,0,90,0.2) 0%, rgba(160,0,60,0.07) 52%, transparent 74%)",
-        }}
-      />
+      {/* Clean bottom horizon accent strictly below cards */}
       <svg
         viewBox="0 0 1440 36"
         fill="none"

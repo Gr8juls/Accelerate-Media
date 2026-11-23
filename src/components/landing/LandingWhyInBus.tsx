@@ -157,22 +157,13 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
       {/* ════════════════════════════════════════════════════════════════════
           BAND 1: WHY IN-BUS ADVERTISING — Dark Showcase & 3 Slanted Cards
       ════════════════════════════════════════════════════════════════════ */}
-      <section className="relative pt-12 sm:pt-20 pb-12 sm:pb-24 bg-[#070509] text-white overflow-hidden">
-        {/* Ambient Hot-Pink Lighting */}
-        <div
-          className="absolute -top-24 right-1/4 w-[680px] h-[520px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(255,0,85,0.28) 0%, rgba(160,0,70,0.10) 45%, transparent 72%)",
-          }}
-        />
-        <div
-          className="absolute top-1/3 -left-24 w-[420px] h-[420px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,0,85,0.16) 0%, transparent 70%)",
-          }}
-        />
+      <section
+        className="relative pt-12 sm:pt-20 pb-12 sm:pb-24 bg-[#070509] text-white overflow-hidden"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 48% 60% at 56% 18%, rgba(255,0,85,0.20) 0%, rgba(160,0,70,0.06) 52%, transparent 76%)",
+        }}
+      >
 
         {/* Sweeping Hot-Pink Neon Wave Ribbon strictly hugging bottom floor below text/cards */}
         <svg
@@ -347,22 +338,11 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
       <section
         id="our-audience"
         className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 bg-[#070509] text-white overflow-hidden scroll-mt-20 sm:scroll-mt-[124px]"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 38% 58% at 14% 28%, rgba(255,0,85,0.22) 0%, rgba(150,0,65,0.06) 52%, transparent 76%)",
+        }}
       >
-        {/* Top-left atmospheric magenta glow behind OUR AUDIENCE copy */}
-        <div
-          className="absolute -top-12 -left-16 w-[520px] h-[480px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(255,0,85,0.28) 0%, rgba(150,0,65,0.08) 48%, transparent 72%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 right-1/4 w-[640px] h-[340px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(255,0,85,0.18) 0%, transparent 72%)",
-          }}
-        />
 
         {/* Subtle bottom-edge neon hairline strictly below the CTA button */}
         <svg

@@ -4,13 +4,9 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
 
-  // ─── Image Optimization (Fast WebP Pipeline) ───────────────────────────
+  // ─── Image Delivery (Pre-optimized Static WebP via Direct Global CDN) ───
   images: {
-    formats: ["image/webp"],
-    minimumCacheTTL: 60 * 60 * 24 * 365, // 1 year immutable cache for optimized images
-    qualities: [75, 82, 88, 92],
-    deviceSizes: [375, 640, 750, 828, 1080, 1200, 1440, 1920],
-    imageSizes: [32, 64, 96, 128, 256, 384, 512],
+    unoptimized: true,
     dangerouslyAllowSVG: false,
   },
 

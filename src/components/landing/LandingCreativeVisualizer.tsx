@@ -525,23 +525,11 @@ export default function LandingCreativeVisualizer() {
       ref={sectionRef}
       id="creative-visualizer"
       className="relative bg-[#060308] text-white border-b border-white/10 overflow-hidden scroll-mt-[84px] sm:scroll-mt-[124px]"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 42% 65% at 14% 20%, rgba(230,0,80,0.22) 0%, rgba(120,0,48,0.08) 52%, transparent 76%)",
+      }}
     >
-      {/* Ambient crimson-magenta stage glow matching Image 2 */}
-      <div
-        className="hidden sm:block absolute -top-24 -left-24 w-[560px] h-[560px] pointer-events-none z-10"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(230,0,80,0.24) 0%, rgba(120,0,48,0.09) 48%, transparent 72%)",
-        }}
-      />
-      <div
-        className="hidden sm:block absolute -bottom-24 left-12 w-[480px] h-[260px] pointer-events-none z-10"
-        style={{
-          background:
-            "radial-gradient(ellipse at center, rgba(255,0,90,0.22) 0%, transparent 70%)",
-        }}
-      />
-
       <div className="relative flex flex-col lg:block lg:min-h-[580px] xl:min-h-[650px]">
         {/* ─── LEFT OVERLAY COLUMN (Positioned over dark curve on desktop) ─── */}
         <div className="relative lg:absolute lg:inset-y-0 lg:left-0 w-full z-20 flex items-center lg:pointer-events-none">

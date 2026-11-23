@@ -100,15 +100,13 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
       className="relative bg-white text-slate-950 border-b border-slate-200/80 overflow-x-clip scroll-mt-[84px] sm:scroll-mt-[124px]"
     >
       {/* ─── TOP DARK HERO BAND ─── */}
-      <div className="relative bg-[#060508] text-white pt-12 sm:pt-16 pb-20 sm:pb-24 overflow-hidden">
-        <div
-          className="absolute -top-24 -right-24 w-[520px] h-[360px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(230,0,80,0.28) 0%, rgba(160,0,65,0.09) 48%, transparent 72%)",
-          }}
-        />
-
+      <div
+        className="relative bg-[#060508] text-white pt-12 sm:pt-16 pb-20 sm:pb-24 overflow-hidden"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 46% 85% at 88% 12%, rgba(230,0,80,0.22) 0%, rgba(160,0,65,0.06) 52%, transparent 76%)",
+        }}
+      >
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-3.5 sm:space-y-4">
           <div className="flex items-center gap-3">
             <span
@@ -201,15 +199,14 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
           })}
         </div>
 
-        {/* ─── 2. DARK PROOF OF PLAY (POP) REPORTING SHOWCASE (Razor-Sharp Fanned 3D Cards) ─── */}
-        <div className="relative rounded-2xl sm:rounded-3xl bg-[#070609] text-white border border-white/10 p-6 sm:p-8 lg:p-10 shadow-[0_18px_36px_-12px_rgba(15,23,42,0.35)] overflow-hidden">
-          <div
-            className="absolute inset-y-0 right-0 w-[68%] pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse at 65% 50%, rgba(230,0,80,0.34) 0%, rgba(120,0,48,0.12) 48%, transparent 74%)",
-            }}
-          />
+        {/* ─── 2. DARK PROOF OF PLAY (POP) REPORTING SHOWCASE (Razor-Sharp Fanned Deck) ─── */}
+        <div
+          className="relative rounded-2xl sm:rounded-3xl bg-[#070609] text-white border border-white/10 p-6 sm:p-8 lg:p-10 shadow-xl overflow-hidden"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 52% 88% at 72% 50%, rgba(230,0,80,0.28) 0%, rgba(120,0,48,0.10) 50%, transparent 76%)",
+          }}
+        >
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center relative z-10">
             {/* Left Copy & 5 Bullet Highlights */}
@@ -246,13 +243,10 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
             {/* Right: Crisp Vector/HTML 3-Sheet Tilted Overlapping Fanned Report Deck */}
             <div className="lg:col-span-8 flex items-center justify-center lg:justify-end">
-              <div
-                className="w-full max-w-[820px] grid grid-cols-1 md:flex md:items-center md:justify-end gap-4 md:gap-0 py-2"
-                style={{ perspective: "1200px" }}
-              >
+              <div className="w-full max-w-[820px] grid grid-cols-1 md:flex md:items-center md:justify-end gap-4 md:gap-0 py-2">
                 {/* Sheet 1 (Front Tall Cover Card — Tilted + Curved Pink Wave Artwork) */}
                 <div
-                  className="relative w-full md:w-[39%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-[0_18px_36px_rgba(0,0,0,0.85)] flex flex-col justify-between min-h-[348px] sm:min-h-[378px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)]"
+                  className="relative w-full md:w-[39%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-2xl flex flex-col justify-between min-h-[348px] sm:min-h-[378px] md:-skew-y-[1.6deg]"
                 >
                   {/* Top Crimson Wave Backdrop */}
                   <div
@@ -312,7 +306,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
                 {/* Sheet 2 (Middle Overlapping White Schedule & Evidence Sheet) */}
                 <div
-                  className="relative w-full md:w-[33%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-[0_14px_30px_rgba(0,0,0,0.65)] p-3.5 pb-5 flex flex-col justify-between min-h-[322px] sm:min-h-[344px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)] overflow-hidden"
+                  className="relative w-full md:w-[33%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-xl p-3.5 pb-5 flex flex-col justify-between min-h-[322px] sm:min-h-[344px] md:-skew-y-[1.6deg] overflow-hidden"
                 >
                   <div className="space-y-2">
                     <SheetBrand theme="light" />
@@ -385,7 +379,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
                 {/* Sheet 3 (Right Overlapping White Campaign Summary Sheet) */}
                 <div
-                  className="relative w-full md:w-[31%] z-10 md:-ml-2 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-[0_14px_28px_rgba(0,0,0,0.5)] p-3.5 md:pl-5 pb-5 flex flex-col justify-between min-h-[296px] sm:min-h-[314px] md:[transform:rotateY(-10deg)_rotateX(2deg)_skewY(-1.8deg)] overflow-hidden"
+                  className="relative w-full md:w-[31%] z-10 md:-ml-2 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-xl p-3.5 md:pl-5 pb-5 flex flex-col justify-between min-h-[296px] sm:min-h-[314px] md:-skew-y-[1.6deg] overflow-hidden"
                 >
                   <div className="space-y-2">
                     <SheetBrand theme="light" />

@@ -73,14 +73,13 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
       className="relative bg-white text-slate-950 border-b border-slate-200/80 overflow-hidden scroll-mt-[84px] sm:scroll-mt-[124px]"
     >
       {/* ─── TOP DARK HERO HEADER BAND ─── */}
-      <div className="relative bg-[#050507] text-white py-11 sm:py-14 lg:py-16 overflow-hidden">
-        <div
-          className="hidden sm:block absolute top-0 right-1/4 w-[480px] h-[260px] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(230,0,80,0.16) 0%, transparent 72%)",
-          }}
-        />
+      <div
+        className="relative bg-[#050507] text-white py-11 sm:py-14 lg:py-16 overflow-hidden"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 40% 90% at 62% 28%, rgba(230,0,80,0.16) 0%, transparent 72%)",
+        }}
+      >
 
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-3.5 sm:space-y-4">
           {/* Eyebrow + inline pink horizontal line */}

@@ -83,13 +83,13 @@ const FloatingContactBar = memo(function FloatingContactBar() {
   return (
     <aside
       aria-label="Quick contact floating bar"
-      className={`fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 transition-[transform,opacity] duration-300 ease-out select-none max-w-[calc(100vw-1rem)] sm:max-w-none will-change-transform ${
+      className={`fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 transition-[transform,opacity] duration-200 ease-out select-none max-w-[calc(100vw-1rem)] sm:max-w-none ${
         visible
-          ? "translate-y-0 opacity-100 scale-100 pointer-events-auto"
-          : "translate-y-24 opacity-0 scale-95 pointer-events-none"
+          ? "translate-y-0 opacity-100 pointer-events-auto"
+          : "translate-y-20 opacity-0 pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/98 border border-white/15 shadow-[0_14px_40px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] text-white flex-nowrap">
+      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/98 border border-white/15 shadow-2xl text-white flex-nowrap">
 
         {/* ─── Left: WhatsApp icon + "Get in Touch" label (hidden below sm to avoid duplicate icon next to middle WA button) ──────────── */}
         <a
