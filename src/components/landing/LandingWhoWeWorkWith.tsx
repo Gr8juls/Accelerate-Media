@@ -97,6 +97,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                       alt="Kigali sunset hills previewed on side digital display"
                       fill
                       loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
                       sizes="240px"
                       className="object-cover object-center"
@@ -116,6 +117,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                       alt="Aerial dusk view of illuminated Kigali Convention Centre previewed on 3D in-bus digital screen"
                       fill
                       loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
                       sizes="(max-width: 640px) 92vw, 440px"
                       className="object-cover object-center"
@@ -159,6 +161,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                       alt="Kigali commercial district evening skyline on secondary angled screen"
                       fill
                       loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
                       sizes="240px"
                       className="object-cover object-center"
@@ -183,10 +186,11 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
             </span>
             <div className="relative w-36 h-16 flex items-center justify-center">
               <Image
-                src="/images/brand/nft-consult-transparent.png"
+                src="/images/brand/nft-consult-transparent.webp"
                 alt="NFT Consult Rwanda — Official Client"
                 fill
                 loading="lazy"
+                fetchPriority="low"
                 decoding="async"
                 sizes="160px"
                 quality={88}

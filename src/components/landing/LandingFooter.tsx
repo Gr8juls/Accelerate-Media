@@ -1,8 +1,7 @@
-"use client";
-
-import React, { memo, useState } from "react";
+import React, { memo } from "react";
 import BrandLogo from "@/components/common/BrandLogo";
-import { Mail, ArrowRight, X } from "lucide-react";
+import LandingFooterLegalLinks from "./LandingFooterLegalLinks";
+import { Mail, ArrowRight } from "lucide-react";
 
 const FOOTER_SOCIALS = [
   {
@@ -18,8 +17,6 @@ const FOOTER_SOCIALS = [
 ];
 
 const LandingFooter = memo(function LandingFooter() {
-  const [legalDoc, setLegalDoc] = useState<"privacy" | "terms" | null>(null);
-
   return (
     <footer className="relative bg-[#040206] text-white overflow-hidden">
       {/* Top Glowing Neon Pink Wave Horizon */}
@@ -53,7 +50,7 @@ const LandingFooter = memo(function LandingFooter() {
       {/* Main 3-Column Footer Grid */}
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-2 pb-10 sm:pb-12 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:divide-x divide-white/25 gap-8 lg:gap-0 items-center">
-          {/* Column 1: Official Screenshot 2 Logo + Tagline + Social Boxes */}
+          {/* Column 1: Brand Logo + Tagline + Socials */}
           <div className="lg:col-span-4 lg:pr-6 xl:pr-8 space-y-4">
             <BrandLogo size="md" variant="horizontal" href="/" />
 
@@ -87,10 +84,7 @@ const LandingFooter = memo(function LandingFooter() {
           {/* Column 2: Head Office */}
           <div className="lg:col-span-4 lg:px-6 xl:px-9 min-w-0 space-y-3.5">
             <div>
-              <h3
-                className="text-lg sm:text-xl font-black text-white leading-none"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
+              <h3 className="text-lg sm:text-xl font-black text-white leading-none font-heading">
                 Head Office
               </h3>
               <span className="block w-16 h-1 rounded-full bg-[#FF0055] mt-2" />
@@ -115,10 +109,7 @@ const LandingFooter = memo(function LandingFooter() {
           {/* Column 3: Your Brand. Our Network. */}
           <div className="md:col-span-2 lg:col-span-4 lg:pl-7 xl:pl-10 space-y-3.5">
             <div>
-              <h3
-                className="text-lg sm:text-xl font-black leading-none"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
+              <h3 className="text-lg sm:text-xl font-black leading-none font-heading">
                 <span className="text-white">Your Brand. </span>
                 <span className="text-[#FF0055]">Our Network.</span>
               </h3>
@@ -132,8 +123,7 @@ const LandingFooter = memo(function LandingFooter() {
             <div>
               <a
                 href="#get-on-board"
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] hover:from-[#E60050] hover:to-[#B8003C] text-white font-black text-sm shadow-[0_8px_22px_-4px_rgba(255,0,85,0.5)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] hover:from-[#E60050] hover:to-[#B8003C] text-white font-black text-sm shadow-[0_6px_16px_-4px_rgba(255,0,85,0.45)] hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap font-heading"
               >
                 <span>Get On Board</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -144,10 +134,7 @@ const LandingFooter = memo(function LandingFooter() {
 
         {/* Centered Brand Statement Above Footer Copyright */}
         <div className="mt-8 pt-6 border-t border-white/15 text-center">
-          <p
-            className="text-base sm:text-xl font-black tracking-tight"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
+          <p className="text-base sm:text-xl font-black tracking-tight font-heading">
             <span className="text-white">Redefining </span>
             <span className="text-[#FF0055]">Out-of-Home Advertising.</span>
           </p>
@@ -192,70 +179,9 @@ const LandingFooter = memo(function LandingFooter() {
           <span className="hidden sm:inline text-white/30" aria-hidden="true">
             |
           </span>
-          <button
-            type="button"
-            onClick={() => setLegalDoc("privacy")}
-            className="hover:text-[#FF0055] transition-colors cursor-pointer"
-          >
-            Privacy Policy
-          </button>
-          <span className="hidden sm:inline text-white/30" aria-hidden="true">
-            |
-          </span>
-          <button
-            type="button"
-            onClick={() => setLegalDoc("terms")}
-            className="hover:text-[#FF0055] transition-colors cursor-pointer"
-          >
-            Terms of Use
-          </button>
+          <LandingFooterLegalLinks />
         </div>
       </div>
-
-      {/* Lightweight Legal Info Modal */}
-      {legalDoc && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
-          onClick={() => setLegalDoc(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-2xl bg-[#0E0A12] border border-white/15 p-6 text-slate-200 space-y-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between">
-              <h4
-                className="text-lg font-black text-white"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                {legalDoc === "privacy" ? "Privacy Policy" : "Terms of Use"}
-              </h4>
-              <button
-                type="button"
-                onClick={() => setLegalDoc(null)}
-                aria-label="Close modal"
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            {legalDoc === "privacy" ? (
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Accelerate Media LTD (Company Code: 136662184) respects your privacy. Campaign
-                enquiries submitted through this site are used solely by our media planning desk at
-                KG 9 Ave, House No. 11, Kigali to prepare tailored advertising proposals and
-                respond to your request.
-              </p>
-            ) : (
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                All in-bus campaign reach and impression figures represent planning estimates based
-                on daily commuter passenger volumes and fleet coverage across Kigali. Formal
-                advertising placements are governed by signed insertion orders with Accelerate Media
-                LTD.
-              </p>
-            )}
-          </div>
-        </div>
-      )}
     </footer>
   );
 });

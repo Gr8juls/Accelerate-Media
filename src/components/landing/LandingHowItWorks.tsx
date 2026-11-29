@@ -15,7 +15,7 @@ import {
   ArrowRight,
   Check,
 } from "lucide-react";
-import { BrandMarkSvg, BrandWordmarkSvg } from "@/components/common/BrandLogo";
+import { BrandMarkSvg, BrandWordmarkSvg } from "@/components/common/BrandSvg";
 
 const PROCESS_STEPS = [
   {
@@ -77,11 +77,11 @@ const SUMMARY_METRICS = [
 
 const EVIDENCE_THUMBNAILS = [
   {
-    src: "/images/hero/hero-bus-amamaza-hd.webp",
+    src: "/images/how-it-works/pop-amamaza-thumb.webp",
     alt: "On-bus campaign spot-check showing Amamaza Hano on overhead bus screen",
   },
   {
-    src: "/images/how-it-works/pop-your-brand-here.webp",
+    src: "/images/how-it-works/pop-your-brand-here-thumb.webp",
     alt: "On-bus campaign spot-check showing Your Brand Here on overhead bus screen",
   },
 ];
@@ -114,6 +114,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
             alt="Accelerate Media bus commuters looking at overhead digital display reading Amamaza Hano"
             fill
             loading="lazy"
+            fetchPriority="low"
             decoding="async"
             quality={88}
             sizes="55vw"
@@ -303,6 +304,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                       alt="Close-up in-bus Proof of Play screen verification showing Your Brand Here"
                       fill
                       loading="lazy"
+                      fetchPriority="low"
                       decoding="async"
                       quality={90}
                       sizes="(max-width: 768px) 92vw, 320px"
@@ -379,6 +381,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                             alt={thumb.alt}
                             fill
                             loading="lazy"
+                            fetchPriority="low"
                             decoding="async"
                             quality={85}
                             sizes="150px"

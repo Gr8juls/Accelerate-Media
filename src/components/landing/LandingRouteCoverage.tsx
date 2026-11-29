@@ -157,6 +157,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             alt="Accelerate Media Rwanda branded express transit bus travelling along Kigali avenue with Kigali Convention Centre behind it"
             fill
             loading="lazy"
+            fetchPriority="low"
             decoding="async"
             quality={88}
             sizes="100vw"
@@ -188,17 +189,11 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
 
         <div className="relative z-10 w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-20 sm:pb-10 lg:pb-12">
           <div className="max-w-lg lg:max-w-[560px] space-y-3 sm:space-y-4">
-            <span
-              className="block text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[#FF0055]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
+            <span className="block text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-[#FF0055] font-heading">
               OUR NETWORK
             </span>
 
-            <h2
-              className="text-[clamp(1.35rem,4.4vw,1.9rem)] sm:text-[2.45rem] lg:text-[3rem] xl:text-[3.35rem] font-black uppercase tracking-tight leading-[1.04] text-white"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
+            <h2 className="text-[clamp(1.35rem,4.4vw,1.9rem)] sm:text-[2.45rem] lg:text-[3rem] xl:text-[3.35rem] font-black uppercase tracking-tight leading-[1.04] text-white font-heading">
               CONNECTING
               <br />
               YOUR BRAND
@@ -234,21 +229,15 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             {/* Left Intro (explicit width ensures "DESTINATIONS" never clips behind Card 1) */}
             <div className="lg:w-[235px] xl:w-[255px] shrink-0 space-y-3">
               <div>
-                <span
-                  className="block text-sm sm:text-base font-extrabold uppercase tracking-[0.14em] text-[#FF0055]"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <span className="block text-sm sm:text-base font-extrabold uppercase tracking-[0.14em] text-[#FF0055] font-heading">
                   KEY
                 </span>
-                <h3
-                  className="text-2xl sm:text-[1.6rem] lg:text-[1.5rem] xl:text-[1.7rem] font-black uppercase tracking-tight leading-[1.06] text-white"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <h3 className="text-2xl sm:text-[1.6rem] lg:text-[1.5rem] xl:text-[1.7rem] font-black uppercase tracking-tight leading-[1.06] text-white font-heading">
                   DESTINATIONS
                 </h3>
               </div>
 
-              <div className="w-16 h-1.5 rounded-full bg-[#FF0055] shadow-[0_0_16px_rgba(255,0,85,0.6)]" />
+              <div className="w-16 h-1.5 rounded-full bg-[#FF0055] shadow-[0_0_12px_rgba(255,0,85,0.55)]" />
 
               <p className="text-xs sm:text-[13.5px] text-slate-300 leading-relaxed max-w-[260px]">
                 From business districts to transport hubs, our network reaches
@@ -273,6 +262,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
                         alt={dest.alt}
                         fill
                         loading="lazy"
+                        fetchPriority="low"
                         decoding="async"
                         quality={88}
                         sizes="(max-width: 420px) 100vw, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
@@ -303,10 +293,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             <div className="flex items-start sm:items-center gap-4 sm:gap-6 md:pr-10 lg:pr-14">
               <TargetedRoutesIcon />
               <div className="space-y-1.5">
-                <h3
-                  className="text-lg sm:text-xl lg:text-[1.35rem] font-black uppercase tracking-wide text-white"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <h3 className="text-lg sm:text-xl lg:text-[1.35rem] font-black uppercase tracking-wide text-white font-heading">
                   TARGETED ROUTES
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-sm">
@@ -320,10 +307,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             <div className="flex items-start sm:items-center gap-4 sm:gap-6 md:pl-10 lg:pl-14">
               <FlexibleBudgetsIcon />
               <div className="space-y-1.5">
-                <h3
-                  className="text-lg sm:text-xl lg:text-[1.35rem] font-black uppercase tracking-wide text-white"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <h3 className="text-lg sm:text-xl lg:text-[1.35rem] font-black uppercase tracking-wide text-white font-heading">
                   FLEXIBLE BUDGETS
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-sm">
@@ -341,10 +325,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
               className="group w-full min-h-[50px] sm:min-h-[60px] px-5 sm:px-10 py-3 sm:py-4 rounded-full bg-gradient-to-r from-[#E60050] via-[#FF0A5C] to-[#D40049] hover:from-[#FF0A5C] hover:via-[#FF1E6E] hover:to-[#E60050] text-white flex items-center justify-center gap-2.5 sm:gap-4 shadow-lg transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
             >
               <Monitor className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-white" aria-hidden="true" />
-              <span
-                className="text-[11.5px] min-[460px]:text-xs sm:text-sm lg:text-base font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.12em] text-center"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
+              <span className="text-[11.5px] min-[460px]:text-xs sm:text-sm lg:text-base font-extrabold uppercase tracking-[0.06em] sm:tracking-[0.12em] text-center font-heading">
                 TRY THE CAMPAIGN VISUALISER
               </span>
               <ArrowRight

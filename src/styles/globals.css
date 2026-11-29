@@ -76,15 +76,18 @@ h1, h2, h3, h4, h5, h6 {
   animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ─── Performance: isolate layout & style recalculation cleanly without scroll-boundary wake-up stutters ─── */
+/* ─── Performance: isolate layout, style & paint cleanly across sections ─── */
 #hero,
 #why-in-bus,
 #our-network,
 #creative-visualizer,
 #built-for-brands,
-#how-it-works,
 #who-we-work-with,
 #get-on-board {
+  contain: layout style paint;
+}
+
+#how-it-works {
   contain: layout style;
 }
 

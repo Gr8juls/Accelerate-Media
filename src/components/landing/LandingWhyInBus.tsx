@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-import Image from "next/image";
 import {
   ArrowRight,
   Clock,
@@ -177,17 +176,11 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-10 items-center">
             {/* Left Copy & CTA */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-5">
-              <div
-                className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.08em]"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
+              <div className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.08em] font-heading">
                 WHY IN-BUS ADVERTISING
               </div>
 
-              <h2
-                className="text-[clamp(1.25rem,4vw,1.75rem)] sm:text-[2rem] lg:text-[2.2rem] xl:text-[2.65rem] 2xl:text-[2.95rem] font-black uppercase leading-[1.06] tracking-tight"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
+              <h2 className="text-[clamp(1.25rem,4vw,1.75rem)] sm:text-[2rem] lg:text-[2.2rem] xl:text-[2.65rem] 2xl:text-[2.95rem] font-black uppercase leading-[1.06] tracking-tight font-heading">
                 <span className="text-white block">A HIGH-IMPACT</span>
                 <span className="text-white block">CHANNEL TO</span>
                 <span className="text-white block">REACH, ENGAGE</span>
@@ -199,8 +192,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               <div className="pt-1">
                 <a
                   href="#our-network"
-                  className="inline-flex items-center justify-center min-h-[40px] sm:min-h-[44px] px-5 sm:px-6 py-2.5 rounded-lg bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-xs sm:text-sm shadow-[0_8px_22px_-4px_rgba(230,0,80,0.6)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
-                  style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
+                  className="inline-flex items-center justify-center min-h-[40px] sm:min-h-[44px] px-5 sm:px-6 py-2.5 rounded-lg bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-xs sm:text-sm shadow-[0_6px_16px_-4px_rgba(230,0,80,0.5)] hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap"
                 >
                   Explore the network
                 </a>
@@ -211,45 +203,51 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
             <div className="lg:col-span-7">
               <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-center gap-y-3 sm:gap-y-0 px-0 sm:px-3 md:px-5 py-2 sm:py-4">
                 {/* Card 1 (Left, tucked slightly behind center): KIGALI10 10% OFF */}
-                <div className="group relative z-10 w-[calc(50%-6px)] sm:w-[32%] shrink-0 sm:-mr-5 lg:-mr-6 sm:translate-y-2">
-                  <div className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-[0_14px_34px_-6px_rgba(0,0,0,0.7)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F3EB]">
+                <div className="group relative z-10 w-[calc(50%-6px)] sm:w-[32%] shrink-0 sm:-mr-5 lg:-mr-6 sm:translate-y-2 transform-gpu">
+                  <div className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-[0_10px_22px_-6px_rgba(0,0,0,0.72)] transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#F7F3EB]">
                     <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
-                      <Image
-                        src="/images/why-in-bus/why-panel-kigali10-v6.webp"
-                        alt="KIGALI10 10% OFF promo voucher with hands applying promo code on smartphone"
-                        fill
-                        quality={95}
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 640px) 50vw, 320px"
-                        className="object-contain object-center"
-                      />
+                      <picture className="block w-full h-full">
+                        <source media="(max-width: 640px)" srcSet="/images/why-in-bus/why-panel-kigali10-mobile.webp" />
+                        <img
+                          src="/images/why-in-bus/why-panel-kigali10-v6.webp"
+                          alt="KIGALI10 10% OFF promo voucher with hands applying promo code on smartphone"
+                          width={836}
+                          height={1120}
+                          loading="lazy"
+                          fetchPriority="low"
+                          decoding="async"
+                          className="w-full h-full object-contain object-center"
+                        />
+                      </picture>
                     </div>
                   </div>
                 </div>
 
                 {/* Card 2 (Center Tall Foreground Hero): SCAN & WIN */}
-                <div className="group relative z-20 w-[calc(50%-6px)] sm:w-[39%] shrink-0">
-                  <div className="relative aspect-[3/4] sm:aspect-[230/340] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/95 group-hover:border-[#FF0055] shadow-[0_24px_60px_-8px_rgba(0,0,0,0.92)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#F8F3E9]">
+                <div className="group relative z-20 w-[calc(50%-6px)] sm:w-[39%] shrink-0 transform-gpu">
+                  <div className="relative aspect-[3/4] sm:aspect-[230/340] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/95 group-hover:border-[#FF0055] shadow-[0_16px_32px_-8px_rgba(0,0,0,0.88)] transition-[transform,border-color] duration-150 group-hover:-translate-y-1.5 bg-[#F8F3E9]">
                     <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
-                      <Image
-                        src="/images/why-in-bus/why-panel-scan-win-v6.webp"
-                        alt="Commuter hand with watch scanning Scan and Win tabletop QR stand on smartphone"
-                        fill
-                        quality={95}
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 640px) 50vw, 360px"
-                        className="object-contain object-center"
-                      />
+                      <picture className="block w-full h-full">
+                        <source media="(max-width: 640px)" srcSet="/images/why-in-bus/why-panel-scan-win-mobile.webp" />
+                        <img
+                          src="/images/why-in-bus/why-panel-scan-win-v6.webp"
+                          alt="Commuter hand with watch scanning Scan and Win tabletop QR stand on smartphone"
+                          width={836}
+                          height={1120}
+                          loading="lazy"
+                          fetchPriority="low"
+                          decoding="async"
+                          className="w-full h-full object-contain object-center"
+                        />
+                      </picture>
                     </div>
                   </div>
                 </div>
 
                 {/* Card 3 (Right, tucked slightly behind center): Campaign Results */}
-                <div className="group relative z-10 w-[calc(50%-6px)] mx-auto sm:mx-0 sm:w-[33%] shrink-0 sm:-ml-5 lg:-ml-6 sm:translate-y-3">
+                <div className="group relative z-10 w-[calc(50%-6px)] mx-auto sm:mx-0 sm:w-[33%] shrink-0 sm:-ml-5 lg:-ml-6 sm:translate-y-3 transform-gpu">
                   <div
-                    className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_14px_34px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#050207]"
+                    className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_10px_22px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#050207]"
                     style={{
                       backgroundImage:
                         "radial-gradient(ellipse 85% 48% at 50% 88%, rgba(255,0,90,0.38) 0%, rgba(110,0,38,0.14) 55%, transparent 82%)",
@@ -257,10 +255,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                   >
                     <div className="absolute inset-y-2.5 inset-x-3 sm:inset-y-2.5 sm:pl-6 sm:pr-3 md:pl-7 lg:pl-8 md:pr-3.5 sm:skew-x-[9deg] flex flex-col justify-between text-center select-none">
                       <div>
-                        <div
-                          className="text-[13.5px] sm:text-[11.5px] md:text-[12.5px] xl:text-[14px] font-black text-white leading-tight"
-                          style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                        >
+                        <div className="text-[13.5px] sm:text-[11.5px] md:text-[12.5px] xl:text-[14px] font-black text-white leading-tight font-heading">
                           Campaign
                           <br />
                           results
@@ -276,30 +271,23 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                           {RESULTS_BARS.map((bar) => (
                             <div
                               key={bar.count}
-                              className={`relative w-full ${bar.heightClass} rounded-t-[4px] overflow-hidden border border-[#FF5C9C]/75 shadow-[0_0_22px_rgba(255,0,90,0.52),inset_0_-10px_18px_rgba(255,0,85,0.28)] flex items-end justify-center pb-1.5`}
+                              className={`relative w-full ${bar.heightClass} rounded-t-[4px] overflow-hidden border border-[#FF5C9C]/75 shadow-[0_0_12px_rgba(255,0,90,0.45)] flex items-end justify-center pb-1.5`}
                               style={{
                                 background:
                                   "linear-gradient(155deg, rgba(255,44,116,0.74) 0%, rgba(164,0,58,0.56) 44%, rgba(36,0,15,0.88) 100%)",
                               }}
                             >
-                              {/* Top glossy crystal bevel plane & specular hot-spot */}
                               <div className="absolute inset-x-0 top-0 h-[5px] bg-gradient-to-r from-[#FFE5F1] via-[#FF3883] to-[#8E0038] opacity-95" />
-                              {/* Left sharp crystal rim reflection */}
                               <div className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-[#FFE8F3] via-[#FF2E7E]/85 to-[#FF0055]/30" />
-                              {/* Right darker 3D crystal side facet */}
                               <div className="absolute inset-y-0 right-0 w-[5px] bg-gradient-to-l from-black/45 to-transparent" />
-                              <span
-                                className="relative z-10 text-[11px] sm:text-[10.5px] md:text-[11px] xl:text-[12.5px] font-black text-white leading-none tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]"
-                                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                              >
+                              <span className="relative z-10 text-[11px] sm:text-[10.5px] md:text-[11px] xl:text-[12.5px] font-black text-white leading-none tabular-nums font-heading">
                                 {bar.count}
                               </span>
                             </div>
                           ))}
                         </div>
 
-                        {/* Dark Glass Plinth Shelf + Crimson Reflection */}
-                        <div className="relative h-[4px] w-full rounded-full bg-[#14020B] border-t border-[#FF4F8E]/80 shadow-[0_6px_16px_rgba(255,0,85,0.65)] my-1.5" />
+                        <div className="relative h-[4px] w-full rounded-full bg-[#14020B] border-t border-[#FF4F8E]/80 shadow-[0_4px_10px_rgba(255,0,85,0.55)] my-1.5" />
 
                         <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7px] min-[375px]:text-[7px] sm:text-[6px] md:text-[6.8px] xl:text-[7.8px] text-white/95 font-semibold leading-[1.15] whitespace-pre-line">
                           {RESULTS_BARS.map((bar) => (
@@ -323,16 +311,10 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 space-y-8 sm:space-y-10">
           {/* Header */}
           <div className="space-y-2 sm:space-y-2.5 max-w-3xl">
-            <div
-              className="text-xs sm:text-sm font-extrabold text-[#E60050] uppercase tracking-[0.06em]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
+            <div className="text-xs sm:text-sm font-extrabold text-[#E60050] uppercase tracking-[0.06em] font-heading">
               WHY IN-BUS DIGITAL ADVERTISING
             </div>
-            <h2
-              className="text-[clamp(1.65rem,4vw,2.85rem)] font-black text-slate-950 tracking-tight leading-[1.08]"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
+            <h2 className="text-[clamp(1.65rem,4vw,2.85rem)] font-black text-slate-950 tracking-tight leading-[1.08] font-heading">
               Reach Kigali, ride after ride.
             </h2>
             <p className="text-sm sm:text-base text-slate-700 font-normal leading-relaxed">
@@ -347,24 +329,17 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                 key={title}
                 className="bg-white p-5 sm:p-6 lg:p-7 flex items-start gap-4 group"
               >
-                <Icon className="w-9 h-9 sm:w-10 sm:h-10 text-[#E60050] shrink-0 mt-0.5 group-hover:scale-105 transition-transform duration-200" />
+                <Icon className="w-9 h-9 sm:w-10 sm:h-10 text-[#E60050] shrink-0 mt-0.5 group-hover:scale-105 transition-transform duration-150" />
                 <div className="space-y-1">
-                  <h3
-                    className="text-base sm:text-[17px] font-black text-slate-950 leading-snug tracking-tight"
-                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                  >
+                  <h3 className="text-base sm:text-[17px] font-black text-slate-950 leading-snug tracking-tight font-heading">
                     {title}
                   </h3>
-                  <p
-                    className="text-xs sm:text-[13px] text-slate-600 leading-relaxed"
-                    style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
-                  >
+                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
                     {desc}
                   </p>
                 </div>
               </div>
             ))}
-            {/* Fill empty 10th slot on 2-col tablet breakpoints so no hairline background shows */}
             <div className="hidden sm:block lg:hidden bg-white" aria-hidden="true" />
           </div>
 
@@ -372,11 +347,10 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
           <div className="flex justify-center pt-1">
             <a
               href="#get-on-board"
-              className="group inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 rounded-xl bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm sm:text-[15px] shadow-md hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              className="group inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 rounded-xl bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm sm:text-[15px] shadow-md hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap font-heading"
             >
               <span>Explore campaign packages</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150 shrink-0" />
             </a>
           </div>
         </div>

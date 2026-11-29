@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useRef, memo } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import BrandLogo from "@/components/common/BrandLogo";
 
-/** Official WhatsApp brand icon (SVG path) */
 const WhatsAppIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
@@ -14,24 +13,8 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 const InstagramIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
     <rect width="24" height="24" rx="6" fill="#E60050" />
-    <rect
-      x="4.5"
-      y="4.5"
-      width="15"
-      height="15"
-      rx="4.2"
-      fill="none"
-      stroke="#ffffff"
-      strokeWidth="1.8"
-    />
-    <circle
-      cx="12"
-      cy="12"
-      r="3.5"
-      fill="none"
-      stroke="#ffffff"
-      strokeWidth="1.8"
-    />
+    <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#ffffff" strokeWidth="1.8" />
+    <circle cx="12" cy="12" r="3.5" fill="none" stroke="#ffffff" strokeWidth="1.8" />
     <circle cx="16.4" cy="7.6" r="1.05" fill="#ffffff" />
   </svg>
 );
@@ -52,58 +35,48 @@ const PinIcon = ({ className }: { className?: string }) => (
 );
 
 const NAV_LINKS = [
-  { label: "Why It Works",        href: "#why-in-bus"          },
-  { label: "Our Network",         href: "#our-network"         },
+  { label: "Why It Works", href: "#why-in-bus" },
+  { label: "Our Network", href: "#our-network" },
   { label: "Campaign Visualiser", href: "#creative-visualizer" },
-  { label: "How It Works",        href: "#how-it-works"        },
-  { label: "Clients",             href: "#who-we-work-with"    },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Clients", href: "#who-we-work-with" },
 ];
 
 const LandingNavbar = memo(function LandingNavbar() {
-  const [scrolled, setScrolled]             = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeLink, setActiveLink]         = useState("");
-  const scrolledRef = useRef(false);
+  const [activeLink, setActiveLink] = useState("");
 
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const isScrolled = window.scrollY > 10;
-          if (isScrolled !== scrolledRef.current) {
-            scrolledRef.current = isScrolled;
-            setScrolled(isScrolled);
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
+    const sentinel = document.getElementById("nav-scroll-sentinel");
+    let observer: IntersectionObserver | null = null;
+    if (sentinel && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setScrolled(!entry.isIntersecting);
+        },
+        { threshold: 0 }
+      );
+      observer.observe(sentinel);
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileMenuOpen(false);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("keydown", handleKeyDown);
-    handleScroll();
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      observer?.disconnect();
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none transform-gpu">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none transform-gpu [contain:layout_style]">
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
       <div className="w-full bg-white text-black border-b border-slate-200/80 px-2 min-[360px]:px-3 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-1.5 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-2 min-w-0">
           <PinIcon className="w-3 h-3 min-[360px]:w-3.5 min-[360px]:h-3.5 sm:w-[18px] sm:h-[18px] text-[#E60050] shrink-0" />
-          <span
-            className="truncate text-[9px] min-[360px]:text-[10px] sm:text-[13px] font-bold text-black tracking-tight"
-            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-          >
+          <span className="truncate text-[9px] min-[360px]:text-[10px] sm:text-[13px] font-bold text-black tracking-tight font-heading">
             KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda
           </span>
         </div>
@@ -117,7 +90,7 @@ const LandingNavbar = memo(function LandingNavbar() {
             rel="noopener noreferrer"
             aria-label="Accelerate Media on WhatsApp"
             title="WhatsApp"
-            className="text-[#25D366] hover:opacity-85 transition-[transform,opacity] duration-200 hover:scale-110"
+            className="text-[#25D366] hover:opacity-85 transition-[transform,opacity] duration-150 hover:scale-110"
           >
             <WhatsAppIcon className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 sm:w-[21px] sm:h-[21px]" />
           </a>
@@ -128,7 +101,7 @@ const LandingNavbar = memo(function LandingNavbar() {
             rel="noopener noreferrer"
             aria-label="Accelerate Media on Instagram"
             title="Instagram"
-            className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-200 hover:scale-110"
+            className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-150 hover:scale-110"
           >
             <InstagramIcon className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 sm:w-[20px] sm:h-[20px]" />
           </a>
@@ -139,14 +112,14 @@ const LandingNavbar = memo(function LandingNavbar() {
             rel="noopener noreferrer"
             aria-label="Accelerate Media on LinkedIn"
             title="LinkedIn"
-            className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-200 hover:scale-110"
+            className="inline-flex items-center justify-center hover:opacity-90 transition-[transform,opacity] duration-150 hover:scale-110"
           >
             <LinkedInIcon className="w-3.5 h-3.5 min-[360px]:w-4 min-[360px]:h-4 sm:w-[20px] sm:h-[20px]" />
           </a>
         </div>
       </div>
 
-      {/* ─── Main Navigation Row (Overlays Hero Top Ceiling) ─── */}
+      {/* ─── Main Navigation Row ─── */}
       <div
         className={`w-full px-2.5 min-[460px]:px-4 sm:px-5 lg:px-6 xl:px-8 h-13 min-[460px]:h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-colors duration-150 ${
           scrolled
@@ -154,7 +127,6 @@ const LandingNavbar = memo(function LandingNavbar() {
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >
-        {/* ─── Far-Left: Clickable Official Accelerate Media Brand Logo + Vertical Divider ─── */}
         <div className="flex items-center gap-2 sm:gap-5 shrink-0">
           <BrandLogo
             size="xs"
@@ -167,7 +139,6 @@ const LandingNavbar = memo(function LandingNavbar() {
           <span className="hidden lg:block h-8 w-px bg-white/40" />
         </div>
 
-        {/* ─── Center: Nav Links ─── */}
         <nav className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-9 shrink-0" aria-label="Primary navigation">
           {NAV_LINKS.map((link) => {
             const isActive = activeLink === link.href;
@@ -176,12 +147,13 @@ const LandingNavbar = memo(function LandingNavbar() {
                 key={link.label}
                 href={link.href}
                 onClick={() => setActiveLink(link.href)}
-                className={`text-[13.5px] xl:text-[15px] py-1 transition-colors duration-200 whitespace-nowrap [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] ${
+                className={`text-[13.5px] xl:text-[15px] py-1 transition-colors duration-150 whitespace-nowrap ${
+                  scrolled ? "" : "[text-shadow:0_1px_6px_rgba(0,0,0,0.8)]"
+                } ${
                   isActive
                     ? "text-white font-semibold border-b-2 border-[#E60050]"
                     : "text-white/95 hover:text-white font-medium"
                 }`}
-                style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
               >
                 {link.label}
               </a>
@@ -189,24 +161,20 @@ const LandingNavbar = memo(function LandingNavbar() {
           })}
         </nav>
 
-        {/* ─── Top-Right: Get On Board → Rounded Rectangle CTA Button ─── */}
         <div className="hidden lg:flex items-center shrink-0">
           <a
             href="#get-on-board"
-            className="px-5 py-2.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-sm font-bold flex items-center gap-2 transition-[transform,background-color] duration-150 shadow-md hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            className="px-5 py-2.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-sm font-bold flex items-center gap-2 transition-[transform,background-color] duration-150 shadow-md hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap font-heading"
           >
             <span>Get On Board</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </a>
         </div>
 
-        {/* ─── Mobile: CTA + Hamburger Toggle ─── */}
         <div className="flex lg:hidden items-center gap-1.5 min-[460px]:gap-2.5 shrink-0">
           <a
             href="#get-on-board"
-            className="px-2.5 min-[375px]:px-3 min-[460px]:px-4 py-1.5 min-[460px]:py-2 rounded-lg min-[460px]:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-[10.5px] min-[375px]:text-[11px] min-[460px]:text-xs font-bold flex items-center gap-1.5 shadow-[0_4px_14px_rgba(230,0,80,0.5)] whitespace-nowrap"
-            style={{ fontFamily: "Montserrat, sans-serif" }}
+            className="px-2.5 min-[375px]:px-3 min-[460px]:px-4 py-1.5 min-[460px]:py-2 rounded-lg min-[460px]:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-[10.5px] min-[375px]:text-[11px] min-[460px]:text-xs font-bold flex items-center gap-1.5 shadow-[0_4px_12px_rgba(230,0,80,0.45)] whitespace-nowrap font-heading"
           >
             <span>Get On Board</span>
             <ArrowRight className="w-3 h-3 min-[460px]:w-3.5 min-[460px]:h-3.5 shrink-0" />
@@ -214,7 +182,7 @@ const LandingNavbar = memo(function LandingNavbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="h-8 w-8 min-[460px]:h-9 min-[460px]:w-9 p-1.5 text-white rounded-lg bg-black/50 hover:bg-black/70 border border-white/20 shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-[transform,background-color] duration-200"
+            className="h-8 w-8 min-[460px]:h-9 min-[460px]:w-9 p-1.5 text-white rounded-lg bg-black/50 hover:bg-black/70 border border-white/20 shadow-sm flex items-center justify-center cursor-pointer active:scale-95 transition-[transform,background-color] duration-150"
             aria-label="Toggle mobile navigation"
             aria-expanded={mobileMenuOpen}
           >
@@ -223,7 +191,6 @@ const LandingNavbar = memo(function LandingNavbar() {
         </div>
       </div>
 
-      {/* ─── Mobile Dropdown Drawer ─── */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-white/10 bg-[#080B14]/98 px-4 pb-6 pt-4 space-y-2 shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
@@ -237,12 +204,11 @@ const LandingNavbar = memo(function LandingNavbar() {
                     setActiveLink(link.href);
                     setMobileMenuOpen(false);
                   }}
-                  className={`text-sm font-bold px-4 py-3 min-h-[44px] flex items-center rounded-xl transition-colors ${
+                  className={`text-sm font-bold px-4 py-3 min-h-[44px] flex items-center rounded-xl transition-colors font-heading ${
                     isActive
                       ? "text-[#E60050] bg-white/5"
                       : "text-slate-200 hover:text-white hover:bg-white/5"
                   }`}
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
                 >
                   {link.label}
                 </a>
@@ -254,8 +220,7 @@ const LandingNavbar = memo(function LandingNavbar() {
             <a
               href="#get-on-board"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-center gap-2 py-3.5 min-h-[44px] rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm transition-[transform,background-color] shadow-lg shadow-[#E60050]/30 active:scale-95"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
+              className="flex items-center justify-center gap-2 py-3.5 min-h-[44px] rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm transition-[transform,background-color] shadow-lg shadow-[#E60050]/30 active:scale-95 font-heading"
             >
               <span>Get On Board</span>
               <ArrowRight className="w-4 h-4" />

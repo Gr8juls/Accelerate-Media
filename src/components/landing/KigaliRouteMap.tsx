@@ -1,5 +1,4 @@
 import React, { memo } from "react";
-import Image from "next/image";
 import { MapPin, Navigation } from "lucide-react";
 
 export const KEY_ROUTE_LEGEND = [
@@ -19,23 +18,17 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
         {/* ─── Left Column: KIGALI NETWORK COVERAGE ─── */}
         <div className="lg:col-span-3 space-y-3 sm:space-y-4 z-10 text-left">
           <div className="space-y-0.5">
-            <span
-              className="block text-sm sm:text-base font-extrabold uppercase tracking-[0.14em] text-[#FF0055]"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
+            <span className="block text-sm sm:text-base font-extrabold uppercase tracking-[0.14em] text-[#FF0055] font-heading">
               KIGALI
             </span>
-            <h3
-              className="text-2xl sm:text-3xl lg:text-[2.1rem] xl:text-[2.3rem] font-black uppercase leading-[1.04] tracking-tight text-white"
-              style={{ fontFamily: "Montserrat, sans-serif" }}
-            >
+            <h3 className="text-2xl sm:text-3xl lg:text-[2.1rem] xl:text-[2.3rem] font-black uppercase leading-[1.04] tracking-tight text-white font-heading">
               NETWORK
               <br />
               COVERAGE
             </h3>
           </div>
 
-          <div className="w-16 h-1.5 rounded-full bg-[#FF0055] shadow-[0_0_16px_rgba(255,0,85,0.65)]" />
+          <div className="w-16 h-1.5 rounded-full bg-[#FF0055] shadow-[0_0_12px_rgba(255,0,85,0.55)]" />
 
           <p className="text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-[280px]">
             Strategic coverage across all major routes, key districts and
@@ -46,27 +39,27 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
         {/* ─── Right Column: Exact Client Map Artwork + Clean KEY ROUTES Legend ─── */}
         <div className="lg:col-span-9 flex flex-col">
           <div className="sm:grid sm:grid-cols-[minmax(0,1fr)_184px] md:grid-cols-[minmax(0,1fr)_206px] xl:grid-cols-[minmax(0,1fr)_218px] sm:items-start sm:gap-3 lg:gap-4">
-            {/* Exact Client Map Artwork (1392x912 aspect ~ 1.526:1) */}
+            {/* Exact Client Map Artwork (1200x786 aspect ~ 1.526:1) */}
             <div className="relative w-full aspect-[1392/912] max-w-[920px] mx-auto select-none overflow-hidden rounded-xl">
-              <Image
-                src="/images/routes/kigali-exact-map.webp"
-                alt="Kigali Network Coverage Map showing City Centre, Northern, Eastern, Western, Southern, and Airport Shuttle routes"
-                fill
-                loading="lazy"
-                decoding="async"
-                quality={88}
-                sizes="(max-width: 640px) 96vw, (max-width: 1024px) 78vw, 900px"
-                className="object-contain object-center"
-              />
+              <picture className="block w-full h-full">
+                <source media="(max-width: 640px)" srcSet="/images/routes/kigali-exact-map-mobile.webp" />
+                <img
+                  src="/images/routes/kigali-exact-map.webp"
+                  alt="Kigali Network Coverage Map showing City Centre, Northern, Eastern, Western, Southern, and Airport Shuttle routes"
+                  width={1200}
+                  height={786}
+                  loading="lazy"
+                  fetchPriority="low"
+                  decoding="async"
+                  className="w-full h-full object-contain object-center"
+                />
+              </picture>
             </div>
 
             {/* Dedicated Top-Right KEY ROUTES Legend + North Compass on sm+ screens */}
             <div className="hidden sm:flex flex-col items-end gap-4 pt-1">
-              <div className="w-full rounded-xl bg-[#0B090E]/96 border border-white/25 px-3 md:px-3.5 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.75)]">
-                <div
-                  className="text-[11px] font-black uppercase tracking-[0.18em] text-white text-center pb-2 mb-2 border-b border-white/15"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+              <div className="w-full rounded-xl bg-[#0B090E]/96 border border-white/25 px-3 md:px-3.5 py-3 shadow-lg">
+                <div className="text-[11px] font-black uppercase tracking-[0.18em] text-white text-center pb-2 mb-2 border-b border-white/15 font-heading">
                   KEY ROUTES
                 </div>
                 <ul className="space-y-1.5">
@@ -100,10 +93,7 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
                 className="flex flex-col items-center gap-0.5 pr-4 select-none pointer-events-none"
                 aria-hidden="true"
               >
-                <span
-                  className="text-xs font-extrabold text-white/85 tracking-widest"
-                  style={{ fontFamily: "Montserrat, sans-serif" }}
-                >
+                <span className="text-xs font-extrabold text-white/85 tracking-widest font-heading">
                   N
                 </span>
                 <Navigation className="w-3.5 h-3.5 text-white fill-white -rotate-45" />
@@ -114,10 +104,7 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
           {/* ─── Mobile KEY ROUTES Legend (< 640px) ─── */}
           <div className="sm:hidden mt-3">
             <div className="rounded-xl bg-[#0D0A10]/90 border border-white/15 p-3">
-              <div
-                className="text-[11px] font-black uppercase tracking-[0.16em] text-white mb-2"
-                style={{ fontFamily: "Montserrat, sans-serif" }}
-              >
+              <div className="text-[11px] font-black uppercase tracking-[0.16em] text-white mb-2 font-heading">
                 KEY ROUTES
               </div>
               <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-1.5">

@@ -257,6 +257,7 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
                     alt={alt}
                     fill
                     loading="lazy"
+                    fetchPriority="low"
                     decoding="async"
                     sizes="(max-width: 768px) 52vw, (max-width: 1280px) 28vw, 260px"
                     className={`object-cover ${objectPos}`}
