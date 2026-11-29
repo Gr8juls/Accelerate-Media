@@ -222,7 +222,7 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
 
     if (params.showSkyline) {
       try {
-        const skyImg = await loadImg("/images/routes/dest-convention-area.jpg");
+        const skyImg = await loadImg("/images/routes/dest-convention-area.webp");
         ctx.save();
         ctx.globalAlpha = params.headlineTop || params.headlineBottom ? 0.65 : 0.85;
         drawMediaFitted(

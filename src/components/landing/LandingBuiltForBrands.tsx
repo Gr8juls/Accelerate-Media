@@ -287,7 +287,7 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
         <div className="flex justify-center pt-1">
           <a
             href="#get-on-board"
-            className="inline-flex items-center justify-center gap-3 px-9 sm:px-12 py-3 sm:py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#E6004E] hover:from-[#FF1464] hover:to-[#CC0044] text-white font-extrabold text-sm sm:text-base tracking-tight shadow-[0_8px_24px_-4px_rgba(255,0,85,0.55)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-3 px-9 sm:px-12 py-3 sm:py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#E6004E] hover:from-[#FF1464] hover:to-[#CC0044] text-white font-extrabold text-sm sm:text-base tracking-tight shadow-lg hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             <span>Plan Your Campaign</span>

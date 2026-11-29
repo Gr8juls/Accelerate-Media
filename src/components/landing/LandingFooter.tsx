@@ -2,7 +2,7 @@
 
 import React, { memo, useState } from "react";
 import BrandLogo from "@/components/common/BrandLogo";
-import { MapPin, Building2, ArrowRight, X } from "lucide-react";
+import { MapPin, Building2, Mail, ArrowRight, X } from "lucide-react";
 
 const FOOTER_SOCIALS = [
   {
@@ -106,16 +106,27 @@ const LandingFooter = memo(function LandingFooter() {
                 <div className="text-slate-300 font-semibold">(near RDB offices)</div>
               </div>
             </div>
+
+            <div className="flex items-center gap-3 pt-1">
+              <Mail className="w-5 h-5 text-[#FF0055] shrink-0" strokeWidth={2} />
+              <a
+                href="mailto:hello@acceleratemedia.rw"
+                className="text-sm font-bold text-white underline underline-offset-4 decoration-white/60 hover:text-[#FF0055] hover:decoration-[#FF0055] transition-colors"
+              >
+                hello@acceleratemedia.rw
+              </a>
+            </div>
           </div>
 
-          {/* Column 3: Ready to Advertise? */}
+          {/* Column 3: Your Brand. Our Network. */}
           <div className="md:col-span-4 md:pl-10 space-y-3.5">
             <div>
               <h3
-                className="text-lg sm:text-xl font-black text-white leading-none"
+                className="text-lg sm:text-xl font-black leading-none"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
-                Ready to Advertise?
+                <span className="text-white">Your Brand. </span>
+                <span className="text-[#FF0055]">Our Network.</span>
               </h3>
               <span className="block w-16 h-1 rounded-full bg-[#FF0055] mt-2" />
             </div>
@@ -135,6 +146,17 @@ const LandingFooter = memo(function LandingFooter() {
               </a>
             </div>
           </div>
+        </div>
+
+        {/* Centered Brand Statement Above Footer Copyright */}
+        <div className="mt-8 pt-6 border-t border-white/15 text-center">
+          <p
+            className="text-base sm:text-xl font-black tracking-tight"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            <span className="text-white">Redefining </span>
+            <span className="text-[#FF0055]">Out-of-Home Advertising.</span>
+          </p>
         </div>
       </div>
 

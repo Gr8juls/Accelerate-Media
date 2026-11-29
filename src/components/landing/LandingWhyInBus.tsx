@@ -1,9 +1,15 @@
 import React, { memo } from "react";
 import Image from "next/image";
-import { ArrowRight, Clock, QrCode, Tag } from "lucide-react";
+import {
+  ArrowRight,
+  Clock,
+  RefreshCw,
+  Scan,
+  PlaySquare,
+  MessagesSquare,
+} from "lucide-react";
 
-/** Custom crisp outline icons matching the second-page visual system */
-const PeopleOutlineIcon = ({ className }: { className?: string }) => (
+const DiverseAudienceIcon = ({ className }: { className?: string }) => (
   <svg
     viewBox="0 0 28 24"
     fill="none"
@@ -23,188 +29,152 @@ const PeopleOutlineIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const AscendingBarsIcon = ({ className }: { className?: string }) => (
+const TargetedRoutesIcon = ({ className }: { className?: string }) => (
   <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-    aria-hidden="true"
-  >
-    <rect x="3" y="15" width="3.2" height="6" rx="1" />
-    <rect x="8.3" y="11" width="3.2" height="10" rx="1" />
-    <rect x="13.6" y="7" width="3.2" height="14" rx="1" />
-    <rect x="18.9" y="3" width="3.2" height="18" rx="1" />
-  </svg>
-);
-
-const StudentCapIcon = ({ className }: { className?: string }) => (
-  <svg
-    viewBox="0 0 24 24"
+    viewBox="0 0 28 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.9"
+    strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
     aria-hidden="true"
   >
-    <path d="M22 10L12 5 2 10l10 5 10-5z" />
-    <path d="M6 12v4.5c0 1.8 2.7 3 6 3s6-1.2 6-3V12" />
-    <path d="M22 10v6" />
+    <path d="M7 14c-2.2-2.4-3.5-4.3-3.5-6.2a3.5 3.5 0 1 1 7 0C10.5 9.7 9.2 11.6 7 14z" />
+    <circle cx="7" cy="7.8" r="1.2" fill="currentColor" />
+    <path d="M21 18c-2.2-2.4-3.5-4.3-3.5-6.2a3.5 3.5 0 1 1 7 0c0 1.9-1.3 3.8-3.5 6.2z" />
+    <circle cx="21" cy="11.8" r="1.2" fill="currentColor" />
+    <path d="M7 17c1.5 2.5 5.5 3 8 1.2s4.5 1 6 1.8" strokeDasharray="2.2 2.4" />
   </svg>
 );
 
-const BriefcaseOutlineIcon = ({ className }: { className?: string }) => (
+const FlexibleFleetIcon = ({ className }: { className?: string }) => (
   <svg
-    viewBox="0 0 24 24"
+    viewBox="0 0 28 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.9"
+    strokeWidth="1.75"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
     aria-hidden="true"
   >
-    <rect x="3" y="7" width="18" height="13" rx="2.5" />
-    <path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2" />
-    <path d="M3 12.5h18" />
-    <circle cx="12" cy="12.5" r="0.8" fill="currentColor" />
+    <rect x="2.5" y="7" width="11.5" height="11" rx="2" />
+    <path d="M2.5 13h11.5" />
+    <path d="M4.5 18v1.5M12 18v1.5" />
+    <circle cx="5.2" cy="15.5" r="0.7" fill="currentColor" />
+    <circle cx="11.2" cy="15.5" r="0.7" fill="currentColor" />
+    <path d="M14 5.5h5a2 2 0 0 1 2 2v8a1.5 1.5 0 0 1-1.5 1.5H14" />
+    <path d="M21 4h2.8a1.7 1.7 0 0 1 1.7 1.7V13a1.5 1.5 0 0 1-1.5 1.5H21" />
   </svg>
 );
 
-const BusOutlineIcon = ({ className }: { className?: string }) => (
+const ReportingCameraIcon = ({ className }: { className?: string }) => (
   <svg
-    viewBox="0 0 24 24"
+    viewBox="0 0 28 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.9"
+    strokeWidth="1.8"
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
     aria-hidden="true"
   >
-    <rect x="4" y="3" width="16" height="15" rx="2.8" />
-    <path d="M4 11h16" />
-    <circle cx="7.8" cy="14.5" r="0.9" fill="currentColor" />
-    <circle cx="16.2" cy="14.5" r="0.9" fill="currentColor" />
-    <path d="M6.5 18v2" />
-    <path d="M17.5 18v2" />
+    <path d="M12 20H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9l3 3v4" />
+    <path d="M6.5 8h5.5M6.5 11.5h4.5M6.5 15h3.5" />
+    <rect x="13" y="12.5" width="12" height="8.5" rx="1.8" />
+    <path d="M16.5 12.5l1-1.8h3l1 1.8" />
+    <circle cx="19" cy="16.8" r="2" />
   </svg>
 );
 
-const PILLAR_FEATURES = [
-  {
-    icon: PeopleOutlineIcon,
-    title: "Large, Diverse Audience",
-    desc: "Reach hundreds of thousands of commuters across Kigali.",
-  },
+/** Clean Why In-Bus 4-panel showcase with client note photography & crisp 3x3 feature grid */
+
+const FEATURE_GRID = [
   {
     icon: Clock,
-    title: "High Dwell Time",
-    desc: "A focused, distraction-free environment for stronger brand recall.",
+    title: "Longer dwell time",
+    desc: "Use the time between stops to show a product in action or explain an offer.",
   },
   {
-    icon: QrCode,
-    title: "QR Codes",
-    desc: "Drive instant action with sign-ups, offers and downloads.",
+    icon: RefreshCw,
+    title: "Repeated exposure",
+    desc: "Reach regular commuters again as they make the same journey throughout the week.",
   },
   {
-    icon: Tag,
-    title: "Promo Codes",
-    desc: "Create exclusive offers and track campaign performance.",
+    icon: DiverseAudienceIcon,
+    title: "A diverse audience",
+    desc: "Speak to students, workers and shoppers as they travel across Kigali.",
   },
   {
-    icon: AscendingBarsIcon,
-    title: "Measurable Results",
-    desc: "Track engagement, redemptions and campaign impact.",
+    icon: TargetedRoutesIcon,
+    title: "Targeted routes",
+    desc: "Request the areas that matter to your brand. Route coverage is confirmed at booking.",
+  },
+  {
+    icon: FlexibleFleetIcon,
+    title: "Flexible packages",
+    desc: "Choose 10, 25 or 50 buses to match your budget and campaign goals.",
+  },
+  {
+    icon: Scan,
+    title: "Measurable response",
+    desc: "Track QR scans and promo code redemptions linked to your campaign.",
+  },
+  {
+    icon: PlaySquare,
+    title: "Image and video ads",
+    desc: "Show a product in motion or give a single offer the whole screen.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Local-language messaging",
+    desc: "Speak to passengers in Kinyarwanda with a message written for Kigali.",
+  },
+  {
+    icon: ReportingCameraIcon,
+    title: "Campaign reporting",
+    desc: "See how your ad appeared on board with photos from campaign spot checks.",
   },
 ];
 
-const AUDIENCE_SEGMENTS = [
-  {
-    title: "Students",
-    desc: "A young, connected audience",
-    image: "/images/why-in-bus/audience-students-v4.webp",
-    alt: "University student with white headphones riding a Kigali bus",
-    icon: StudentCapIcon,
-  },
-  {
-    title: "Professionals",
-    desc: "High-value, working audience",
-    image: "/images/why-in-bus/audience-professionals-v4.webp",
-    alt: "Young Kigali professional commuting by bus",
-    icon: BriefcaseOutlineIcon,
-  },
-  {
-    title: "Families",
-    desc: "Broad, everyday appeal",
-    image: "/images/why-in-bus/audience-families-v4.webp",
-    alt: "Mother and young child smiling together on a Kigali bus",
-    icon: PeopleOutlineIcon,
-  },
-  {
-    title: "Everyday Commuters",
-    desc: "A large and consistent audience",
-    image: "/images/why-in-bus/audience-commuters-v4.webp",
-    alt: "Everyday commuter smiling inside a Kigali public bus",
-    icon: BusOutlineIcon,
-  },
+const RESULTS_BARS = [
+  { count: "240", label: "QR scans", heightClass: "h-[58%]" },
+  { count: "68", label: "Sign-ups", heightClass: "h-[33%]" },
+  { count: "32", label: "Offer\nredemptions", heightClass: "h-[22%]" },
 ];
 
 const LandingWhyInBus = memo(function LandingWhyInBus() {
   return (
-    <div id="why-in-bus" className="relative overflow-hidden bg-[#08060A] scroll-mt-20 sm:scroll-mt-[124px]">
+    <div id="why-in-bus" className="relative overflow-hidden bg-[#070509] scroll-mt-20 sm:scroll-mt-[124px]">
       {/* ════════════════════════════════════════════════════════════════════
-          BAND 1: WHY IN-BUS ADVERTISING — Dark Showcase & 3 Slanted Cards
+          BAND 1: WHY IN-BUS ADVERTISING — Dark Showcase & 4 Slanted Panels
       ════════════════════════════════════════════════════════════════════ */}
       <section
-        className="relative pt-12 sm:pt-20 pb-12 sm:pb-24 bg-[#070509] text-white overflow-hidden"
+        className="relative pt-10 sm:pt-14 pb-12 sm:pb-16 bg-[#070509] text-white overflow-hidden"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 48% 60% at 56% 18%, rgba(255,0,85,0.20) 0%, rgba(160,0,70,0.06) 52%, transparent 76%)",
+            "radial-gradient(ellipse 52% 65% at 54% 20%, rgba(255,0,85,0.22) 0%, rgba(160,0,70,0.06) 52%, transparent 76%)",
         }}
       >
-
-        {/* Sweeping Hot-Pink Neon Wave Ribbon strictly hugging bottom floor below text/cards */}
+        {/* Subtle Glowing Floor Wave */}
         <svg
-          viewBox="0 0 1440 120"
+          viewBox="0 0 1440 72"
           fill="none"
-          xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 w-full h-14 sm:h-20 lg:h-24 pointer-events-none z-0"
+          className="absolute inset-x-0 bottom-0 w-full h-10 sm:h-14 pointer-events-none z-0"
           aria-hidden="true"
         >
-          <defs>
-            <linearGradient id="whyWaveGrad1" x1="0%" y1="50%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF0055" stopOpacity="0" />
-              <stop offset="32%" stopColor="#FF0055" stopOpacity="0.45" />
-              <stop offset="72%" stopColor="#FF2E79" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#FF0055" stopOpacity="0.65" />
-            </linearGradient>
-            <linearGradient id="whyWaveGrad2" x1="0%" y1="80%" x2="100%" y2="20%">
-              <stop offset="0%" stopColor="#990038" stopOpacity="0" />
-              <stop offset="45%" stopColor="#FF0055" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#FF5599" stopOpacity="0.9" />
-            </linearGradient>
-          </defs>
           <path
-            d="M0,96 C280,68 520,104 820,82 C1090,62 1280,26 1440,8 L1440,120 L0,120 Z"
-            fill="rgba(255, 0, 85, 0.14)"
-          />
-          <path
-            d="M-40,94 C260,70 510,106 820,82 C1090,60 1275,24 1460,6"
-            stroke="url(#whyWaveGrad1)"
-            strokeWidth="3.5"
-          />
-          <path
-            d="M-40,106 C310,86 560,112 890,88 C1150,70 1310,40 1460,24"
-            stroke="url(#whyWaveGrad2)"
-            strokeWidth="2"
+            d="M-20,38 C360,72 920,24 1460,54"
+            stroke="#FF0055"
+            strokeWidth="2.5"
+            strokeOpacity="0.85"
           />
         </svg>
 
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 xl:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-10 items-center">
             {/* Left Copy & CTA */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-5">
               <div
@@ -215,7 +185,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               </div>
 
               <h2
-                className="text-[clamp(1.15rem,3.9vw,1.65rem)] sm:text-[2rem] lg:text-[2.35rem] xl:text-[2.75rem] 2xl:text-[3.1rem] font-black uppercase leading-[1.05] tracking-tight"
+                className="text-[clamp(1.25rem,4vw,1.75rem)] sm:text-[2rem] lg:text-[2.2rem] xl:text-[2.65rem] 2xl:text-[2.95rem] font-black uppercase leading-[1.06] tracking-tight"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
               >
                 <span className="text-white block">A HIGH-IMPACT</span>
@@ -226,222 +196,192 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                 </span>
               </h2>
 
-              <div className="w-12 sm:w-16 h-[3px] bg-[#FF0055]" />
-
-              <div className="pt-1 flex flex-wrap items-center gap-3.5 sm:gap-4">
+              <div className="pt-1">
                 <a
                   href="#our-network"
-                  className="group inline-flex items-center justify-center gap-2 min-h-[38px] min-[460px]:min-h-[42px] sm:min-h-[46px] px-3.5 min-[460px]:px-5 sm:px-6 py-2 min-[460px]:py-2.5 sm:py-3 rounded-lg sm:rounded-[10px] bg-[#FF0055] hover:bg-[#dc004a] text-white font-semibold text-[11.5px] min-[460px]:text-[13.5px] sm:text-[15px] shadow-[0_8px_24px_-4px_rgba(255,0,85,0.6)] hover:shadow-[0_12px_30px_-4px_rgba(255,0,85,0.75)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+                  className="inline-flex items-center justify-center min-h-[40px] sm:min-h-[44px] px-5 sm:px-6 py-2.5 rounded-lg bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-xs sm:text-sm shadow-[0_8px_22px_-4px_rgba(230,0,80,0.6)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
                   style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
                 >
-                  <span>Explore the network</span>
-                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                  Explore the network
                 </a>
               </div>
             </div>
 
-            {/* Right Column: 3 Staggered Slanted Engagement Cards */}
+            {/* Right Column: 4 Crisp Slanted Showcase Panels */}
             <div className="lg:col-span-7">
-              <div className="grid grid-cols-[1fr_1.34fr_1.06fr] items-center max-w-[670px] mx-auto lg:ml-auto lg:mr-0 px-1 min-[375px]:px-3 sm:px-6">
-                {/* Card 1: KIGALI10 Promo Card */}
-                <div className="mt-2 sm:mt-4 mr-1.5 sm:mr-3 z-10 group">
-                  <div className="relative aspect-[228/373] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-6px_rgba(0,0,0,0.8)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#110D14]">
-                    <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-2.5 lg:gap-3 px-1 sm:px-3">
+                {/* Panel 1: Bus Interior ("Kigali ikubone!") */}
+                <div className="group">
+                  <div className="relative aspect-[215/360] sm:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#110D14]">
+                    <div className="absolute inset-0 sm:-inset-x-[11%] sm:skew-x-[6deg]">
                       <Image
-                        src="/images/why-in-bus/why-card-promo-kigali10-v4.webp"
-                        alt="Commuter holding KIGALI10 10% off promotional code card inside a Kigali bus"
+                        src="/images/why-in-bus/why-panel-ikubone-v5.webp"
+                        alt="Kigali ikubone displayed on overhead digital bus screen for passengers"
                         fill
                         loading="lazy"
                         decoding="async"
-                        quality={88}
-                        sizes="(max-width: 768px) 36vw, 240px"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 640px) 46vw, 220px"
+                        className="object-cover object-center"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* Card 2: Center Tall SCAN & WIN Phone Card */}
-                <div className="z-20 group">
-                  <div className="relative aspect-[316/497] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/90 group-hover:border-[#FF0055] shadow-[0_14px_28px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 group-hover:-translate-y-2 bg-[#110D14]">
-                    <div className="absolute -inset-x-[15%] sm:-inset-x-[21%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
+                {/* Panel 2: Exact Client SCAN & WIN QR Tent + Hand Scanning Photo */}
+                <div className="group">
+                  <div className="relative aspect-[215/360] sm:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F4F2]">
+                    <div className="absolute inset-0 sm:-inset-x-[10%] sm:skew-x-[6deg]">
                       <Image
-                        src="/images/why-in-bus/why-card-scan-win-phone-v4.webp"
-                        alt="Smartphone displaying Scan and Win QR code promo offer inside a Kigali bus"
+                        src="/images/why-in-bus/why-panel-scan-win-v5.webp"
+                        alt="Commuter hand with watch scanning Scan and Win tabletop QR stand on smartphone"
                         fill
                         loading="lazy"
                         decoding="async"
-                        quality={88}
-                        sizes="(max-width: 768px) 44vw, 300px"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 640px) 46vw, 220px"
+                        className="object-cover object-center"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* Card 3: Smiling Commuter Using Smartphone */}
-                <div className="mt-6 sm:mt-10 ml-2 sm:ml-4 z-10 group">
-                  <div className="relative aspect-[248/363] -skew-x-[10deg] sm:-skew-x-[14deg] rounded-xl sm:rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#110D14]">
-                    <div className="absolute -inset-x-[14%] sm:-inset-x-[19%] inset-y-0 skew-x-[10deg] sm:skew-x-[14deg]">
+                {/* Panel 3: Exact Client KIGALI10 10% OFF Voucher + Hands Promo Entry Photo */}
+                <div className="group">
+                  <div className="relative aspect-[215/360] sm:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F4F2]">
+                    <div className="absolute inset-0 sm:-inset-x-[10%] sm:skew-x-[6deg]">
                       <Image
-                        src="/images/why-in-bus/why-card-commuter-phone-v4.webp"
-                        alt="Smiling Kigali commuter engaging with an in-bus offer on his smartphone"
+                        src="/images/why-in-bus/why-panel-kigali10-v5.webp"
+                        alt="KIGALI10 10% OFF promo voucher with hands applying promo code on smartphone"
                         fill
                         loading="lazy"
                         decoding="async"
-                        quality={88}
-                        sizes="(max-width: 768px) 38vw, 250px"
-                        className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        sizes="(max-width: 640px) 46vw, 220px"
+                        className="object-cover object-center"
                       />
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ════════════════════════════════════════════════════════════════════
-          BAND 2: CRISP WHITE 5-COLUMN FEATURE STRIP
-      ════════════════════════════════════════════════════════════════════ */}
-      <section className="relative bg-white text-slate-950 py-8 sm:py-12 border-y border-slate-200/90">
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:gap-y-6 lg:gap-y-0 lg:divide-x lg:divide-slate-300/80">
-            {PILLAR_FEATURES.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="flex flex-col items-center text-center px-4 sm:px-6 py-4 sm:py-2 group"
-              >
-                <Icon className="w-7 h-7 sm:w-9 sm:h-9 text-[#FF0055] mb-2.5 sm:mb-3 shrink-0 group-hover:scale-110 transition-transform duration-200" />
-                <h3
-                  className="text-sm sm:text-[15px] font-extrabold text-slate-950 leading-snug mb-1.5"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  {title}
-                </h3>
-                <p
-                  className="text-xs sm:text-[13px] text-slate-600 leading-relaxed max-w-[230px]"
-                  style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
-                >
-                  {desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════════════════════
-          BAND 3: OUR AUDIENCE — 4 Slanted Portraits & Wide Pill CTA
-      ════════════════════════════════════════════════════════════════════ */}
-      <section
-        id="our-audience"
-        className="relative pt-12 sm:pt-20 pb-16 sm:pb-24 bg-[#070509] text-white overflow-hidden scroll-mt-20 sm:scroll-mt-[124px]"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 38% 58% at 14% 28%, rgba(255,0,85,0.22) 0%, rgba(150,0,65,0.06) 52%, transparent 76%)",
-        }}
-      >
-
-        {/* Subtle bottom-edge neon hairline strictly below the CTA button */}
-        <svg
-          viewBox="0 0 1440 36"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 w-full h-7 sm:h-9 pointer-events-none z-0 opacity-70"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,26 C380,6 960,34 1440,12"
-            stroke="#FF0055"
-            strokeWidth="2"
-            strokeOpacity="0.65"
-          />
-        </svg>
-
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10 space-y-8 sm:space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
-            {/* Left Heading & Audience Narrative */}
-            <div className="lg:col-span-3 space-y-4">
-              <div
-                className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.08em]"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                OUR AUDIENCE
-              </div>
-
-              <h2
-                className="text-[clamp(1.15rem,3.8vw,1.65rem)] sm:text-3xl xl:text-[2.15rem] 2xl:text-[2.45rem] font-black text-white uppercase leading-[1.06] tracking-tight"
-                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-              >
-                REACH A
-                <br />
-                DIVERSE,
-                <br />
-                ACTIVE
-                <br />
-                AUDIENCE
-                <br />
-                ACROSS KIGALI.
-              </h2>
-
-              <div className="w-14 h-[3px] bg-[#FF0055]" />
-            </div>
-
-            {/* Right: 4 Slanted Audience Cards */}
-            <div className="lg:col-span-9">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 md:gap-2.5 lg:gap-3 px-1 min-[375px]:px-2 sm:px-5">
-                {AUDIENCE_SEGMENTS.map(({ title, desc, image, alt, icon: Icon }) => (
-                  <div key={title} className="group">
-                    <div className="relative aspect-[202/356] -skew-x-[6deg] md:-skew-x-[13.5deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_12px_24px_-8px_rgba(0,0,0,0.85)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#08080D]">
-                      {/* Un-skewed Portrait Layer */}
-                      <div className="absolute -inset-x-[11%] md:-inset-x-[21%] inset-y-0 skew-x-[6deg] md:skew-x-[13.5deg]">
-                        <Image
-                          src={image}
-                          alt={alt}
-                          fill
-                          loading="lazy"
-                          decoding="async"
-                          quality={88}
-                          sizes="(max-width: 768px) 48vw, 260px"
-                          className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                        />
-                      </div>
-
-                      {/* Fixed-top Un-skewed Caption Content so all 4 icons & titles share an exact baseline */}
-                      <div className="absolute inset-x-0 top-[53%] sm:top-[56%] bottom-0 px-1.5 sm:px-3 pt-1.5 sm:pt-2 flex flex-col items-center justify-start text-center skew-x-[6deg] md:skew-x-[13.5deg] z-10">
-                        <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-[#FF0055] mb-1 sm:mb-1.5 shrink-0" />
-                        <h3
-                          className="text-[11px] min-[375px]:text-xs sm:text-sm xl:text-[15px] font-black text-white leading-tight"
+                {/* Panel 4: Dark Campaign Results Bar Chart ("240", "68", "32") */}
+                <div className="group">
+                  <div
+                    className="relative aspect-[215/360] sm:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/75 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#08040B]"
+                    style={{
+                      backgroundImage:
+                        "radial-gradient(ellipse 80% 55% at 50% 92%, rgba(255,0,85,0.34) 0%, rgba(120,0,42,0.12) 55%, transparent 80%)",
+                    }}
+                  >
+                    <div className="absolute inset-y-3 inset-x-2.5 sm:inset-x-4 sm:skew-x-[6deg] flex flex-col justify-between text-center select-none">
+                      <div>
+                        <div
+                          className="text-[11.5px] sm:text-[12.5px] font-black text-white leading-tight"
                           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                         >
-                          {title}
-                        </h3>
-                        <p
-                          className="text-[9.5px] min-[375px]:text-[10px] sm:text-xs text-white/85 leading-snug mt-0.5 sm:mt-1 max-w-[165px]"
-                          style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
-                        >
-                          {desc}
-                        </p>
+                          Campaign
+                          <br />
+                          results
+                        </div>
+                        <div className="text-[7.5px] sm:text-[8.5px] text-white/75 font-medium mt-1">
+                          Illustrative example
+                        </div>
+                      </div>
+
+                      {/* Three Glowing Crimson-Magenta 3D Glass Bars */}
+                      <div className="flex-1 flex flex-col justify-end pt-3">
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-1.5 items-end h-[132px] sm:h-[140px]">
+                          {RESULTS_BARS.map((bar) => (
+                            <div
+                              key={bar.count}
+                              className={`relative w-full ${bar.heightClass} rounded-t-sm bg-gradient-to-b from-[#FF2A70] via-[#C80046] to-[#4A001C] border border-white/35 shadow-[0_0_16px_rgba(255,0,85,0.45)] flex items-end justify-center pb-1.5`}
+                            >
+                              <div className="absolute inset-x-0 top-0 h-1 bg-white/40" />
+                              <span
+                                className="text-[10.5px] sm:text-[11.5px] font-black text-white leading-none tabular-nums"
+                                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                              >
+                                {bar.count}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#FF0055] to-transparent my-1.5" />
+
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[6.5px] sm:text-[7px] text-white/90 font-semibold leading-[1.15] whitespace-pre-line">
+                          {RESULTS_BARS.map((bar) => (
+                            <span key={bar.label}>{bar.label}</span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                ))}
+                </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Wide Centered Pink Pill CTA */}
-          <div className="flex justify-center pt-2 pb-2 sm:pb-0">
-            <a
-              href="#get-on-board"
-              className="group w-full max-w-4xl sm:w-auto min-h-[50px] sm:min-h-[60px] inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-10 py-3 sm:py-4 rounded-full bg-[#FF0055] hover:bg-[#dc004a] text-white font-extrabold text-[11.5px] min-[460px]:text-xs sm:text-sm lg:text-base uppercase tracking-[0.06em] sm:tracking-[0.1em] shadow-[0_12px_36px_-4px_rgba(255,0,85,0.65)] hover:shadow-[0_16px_44px_-4px_rgba(255,0,85,0.8)] transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 text-center"
+      {/* ════════════════════════════════════════════════════════════════════
+          BAND 2: CRISP WHITE 3x3 FEATURE GRID ("Reach Kigali, ride after ride.")
+      ════════════════════════════════════════════════════════════════════ */}
+      <section className="relative bg-white text-slate-950 py-12 sm:py-16 lg:py-18 border-t border-slate-200">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 space-y-8 sm:space-y-10">
+          {/* Header */}
+          <div className="space-y-2 sm:space-y-2.5 max-w-3xl">
+            <div
+              className="text-xs sm:text-sm font-extrabold text-[#E60050] uppercase tracking-[0.06em]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              <span>TURN KIGALI&apos;S COMMUTE INTO YOUR BRAND ADVANTAGE</span>
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 group-hover:translate-x-1 transition-transform duration-200" />
+              WHY IN-BUS DIGITAL ADVERTISING
+            </div>
+            <h2
+              className="text-[clamp(1.65rem,4vw,2.85rem)] font-black text-slate-950 tracking-tight leading-[1.08]"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              Reach Kigali, ride after ride.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 font-normal leading-relaxed">
+              A billboard catches your eye. An in-bus screen travels with you.
+            </p>
+          </div>
+
+          {/* 3x3 Feature Grid with Clean Interior Hairline Dividers */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200/80">
+            {FEATURE_GRID.map(({ icon: Icon, title, desc }) => (
+              <div
+                key={title}
+                className="bg-white p-5 sm:p-6 lg:p-7 flex items-start gap-4 group"
+              >
+                <Icon className="w-9 h-9 sm:w-10 sm:h-10 text-[#E60050] shrink-0 mt-0.5 group-hover:scale-105 transition-transform duration-200" />
+                <div className="space-y-1">
+                  <h3
+                    className="text-base sm:text-[17px] font-black text-slate-950 leading-snug tracking-tight"
+                    style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                  >
+                    {title}
+                  </h3>
+                  <p
+                    className="text-xs sm:text-[13px] text-slate-600 leading-relaxed"
+                    style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
+                  >
+                    {desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+            {/* Fill empty 10th slot on 2-col tablet breakpoints so no hairline background shows */}
+            <div className="hidden sm:block lg:hidden bg-white" aria-hidden="true" />
+          </div>
+
+          {/* Bottom Centered Magenta CTA Button */}
+          <div className="flex justify-center pt-1">
+            <a
+              href="#get-on-board"
+              className="group inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-3.5 rounded-xl bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm sm:text-[15px] shadow-md hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap"
+              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+            >
+              <span>Explore campaign packages</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
             </a>
           </div>
         </div>

@@ -52,12 +52,11 @@ const PinIcon = ({ className }: { className?: string }) => (
 );
 
 const NAV_LINKS = [
-  { label: "Why In-Bus?",         href: "#why-in-bus"          },
+  { label: "Why It Works",        href: "#why-in-bus"          },
   { label: "Our Network",         href: "#our-network"         },
   { label: "Campaign Visualiser", href: "#creative-visualizer" },
-  { label: "Built for Brands",    href: "#built-for-brands"    },
   { label: "How It Works",        href: "#how-it-works"        },
-  { label: "Our Clients",         href: "#who-we-work-with"    },
+  { label: "Clients",             href: "#who-we-work-with"    },
 ];
 
 const LandingNavbar = memo(function LandingNavbar() {
@@ -96,7 +95,7 @@ const LandingNavbar = memo(function LandingNavbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full select-none transform-gpu">
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
       <div className="w-full bg-white text-black border-b border-slate-200/80 px-2 min-[360px]:px-3 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-1.5 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-2 min-w-0">
@@ -151,7 +150,7 @@ const LandingNavbar = memo(function LandingNavbar() {
       <div
         className={`w-full px-2.5 min-[460px]:px-4 sm:px-5 lg:px-6 xl:px-8 h-13 min-[460px]:h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-5 transition-colors duration-150 ${
           scrolled
-            ? "bg-[#0A0A0A]/98 border-b border-white/10 shadow-lg"
+            ? "bg-[#0A0A0A] border-b border-white/10 shadow-md"
             : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
         }`}
       >
@@ -194,7 +193,7 @@ const LandingNavbar = memo(function LandingNavbar() {
         <div className="hidden lg:flex items-center shrink-0">
           <a
             href="#get-on-board"
-            className="px-5 py-2.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-sm font-bold flex items-center gap-2 transition-[transform,background-color,box-shadow] duration-200 shadow-[0_6px_20px_-2px_rgba(230,0,80,0.5)] hover:shadow-[0_10px_26px_-2px_rgba(230,0,80,0.7)] hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
+            className="px-5 py-2.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-sm font-bold flex items-center gap-2 transition-[transform,background-color] duration-150 shadow-md hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
             style={{ fontFamily: "Montserrat, sans-serif" }}
           >
             <span>Get On Board</span>

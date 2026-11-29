@@ -90,17 +90,16 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 {/* Left Bent Display Wing (Purple Sunset Horizon) */}
                 <div className="hidden sm:flex flex-col items-center w-[31%] -mr-8 z-10 mb-1">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-lg sm:-skew-y-[1.6deg] bg-[#0C0814]"
+                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-md sm:-skew-y-[1.6deg] bg-[#0C0814]"
                   >
                     <Image
-                      src="/images/hero/kigali-skyline-aerial.jpg"
+                      src="/images/hero/kigali-skyline-aerial.webp"
                       alt="Kigali sunset hills previewed on side digital display"
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={88}
                       sizes="240px"
-                      className="object-cover object-center saturate-125"
+                      className="object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-gradient-to-tr from-[#FF0066]/35 via-purple-600/20 to-transparent" />
                   </div>
@@ -110,7 +109,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 {/* Center Primary Display (Illuminated Kigali Convention Centre) */}
                 <div className="relative flex flex-col items-center w-full sm:w-[58%] z-30">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/95 border-r-[5px] border-r-[#FF5EA4] shadow-2xl sm:-skew-y-[1.2deg] bg-[#0A0812]"
+                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/95 border-r-[5px] border-r-[#FF5EA4] shadow-lg sm:-skew-y-[1.2deg] bg-[#0A0812]"
                   >
                     <Image
                       src="/images/clients/kigali-convention-showcase.webp"
@@ -118,9 +117,8 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={88}
                       sizes="(max-width: 640px) 92vw, 440px"
-                      className="object-cover object-center contrast-105 saturate-110"
+                      className="object-cover object-center"
                     />
                     <div
                       className="absolute inset-0 pointer-events-none"
@@ -154,17 +152,16 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                 {/* Right Bent Display Wing (Evening Commercial Skyline) */}
                 <div className="hidden sm:flex flex-col items-center w-[31%] -ml-8 z-20 mb-1">
                   <div
-                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-lg sm:-skew-y-[1deg] bg-[#0C0814]"
+                    className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-md sm:-skew-y-[1deg] bg-[#0C0814]"
                   >
                     <Image
-                      src="/images/routes/area-commercial-districts.jpg"
+                      src="/images/routes/area-commercial-districts.webp"
                       alt="Kigali commercial district evening skyline on secondary angled screen"
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={88}
                       sizes="240px"
-                      className="object-cover object-center saturate-125"
+                      className="object-cover object-center"
                     />
                     <div className="absolute inset-0 bg-gradient-to-tl from-[#FF0066]/35 via-indigo-900/20 to-transparent" />
                   </div>
@@ -176,7 +173,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
         </div>
 
         {/* ─── CONFIRMED CLIENT FEATURE CARD (White Full-Width Pill Card) ─── */}
-        <div className="rounded-2xl sm:rounded-3xl bg-white text-slate-950 px-5 py-6 sm:px-8 sm:py-7 lg:px-10 shadow-[0_14px_28px_-10px_rgba(0,0,0,0.55)] flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div className="rounded-2xl sm:rounded-3xl bg-white text-slate-950 px-5 py-6 sm:px-8 sm:py-7 lg:px-10 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-col items-center gap-2.5 shrink-0 lg:pr-8 lg:border-r lg:border-slate-200">
             <span
               className="inline-flex items-center px-4 py-1 rounded-full bg-[#E60050] text-white text-[10px] font-black uppercase tracking-widest"

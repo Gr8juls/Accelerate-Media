@@ -233,7 +233,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
         {/* ─── MAIN SPLIT: Left White 2-Column Campaign Form + Right 3 Info Cards ─── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* LEFT WHITE CARD (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl sm:rounded-3xl bg-white text-slate-900 p-5 sm:p-7 lg:p-8 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.8)] border border-white">
+          <div className="lg:col-span-8 rounded-2xl sm:rounded-3xl bg-white text-slate-900 p-5 sm:p-7 lg:p-8 shadow-lg border border-white">
             {success ? (
               <div className="text-center py-14 space-y-5">
                 <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto">
@@ -528,7 +528,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
           {/* RIGHT SIDEBAR (4 cols): 3 Dark Stacked Cards */}
           <div className="lg:col-span-4 flex flex-col justify-between gap-4">
             {/* Card 1: What Happens Next? */}
-            <div className="rounded-2xl bg-[#0D080F]/95 border border-[#FF0055]/35 p-5 shadow-[0_12px_30px_rgba(0,0,0,0.65)] space-y-4">
+            <div className="rounded-2xl bg-[#0D080F] border border-[#FF0055]/35 p-5 shadow-md space-y-4">
               <h3
                 className="text-base sm:text-lg font-black text-white"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -561,7 +561,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
             </div>
 
             {/* Card 2: Prefer to Speak With Us? */}
-            <div className="rounded-2xl bg-[#0D080F]/95 border border-white/20 p-5 shadow-[0_12px_28px_rgba(0,0,0,0.65)] space-y-3.5">
+            <div className="rounded-2xl bg-[#0D080F] border border-white/20 p-5 shadow-md space-y-3.5">
               <div className="flex items-center justify-center gap-2.5">
                 <Headphones className="w-5 h-5 text-[#FF0055]" />
                 <h3
@@ -593,7 +593,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
             </div>
 
             {/* Card 3: Follow Our Journey */}
-            <div className="rounded-2xl bg-[#0D080F]/95 border border-white/20 p-5 shadow-[0_12px_28px_rgba(0,0,0,0.65)] flex items-center justify-between gap-4">
+            <div className="rounded-2xl bg-[#0D080F] border border-white/20 p-5 shadow-md flex items-center justify-between gap-4">
               <div className="flex items-stretch gap-2.5 min-w-0">
                 <span className="w-1 shrink-0 rounded-full bg-[#FF0055]" aria-hidden="true" />
                 <div>

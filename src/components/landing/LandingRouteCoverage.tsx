@@ -6,31 +6,31 @@ import DeferredKigaliRouteMap from "./DeferredKigaliRouteMap";
 const KEY_DESTINATIONS = [
   {
     title: "Kigali CBD &\nBusiness Districts",
-    image: "/images/routes/area-commercial-districts.jpg",
+    image: "/images/routes/area-commercial-districts.webp",
     imgPosition: "object-[55%_center]",
     alt: "Real skyline photograph of Kigali Central Business District and commercial towers",
   },
   {
     title: "Convention\nArea",
-    image: "/images/routes/dest-convention-area.jpg",
+    image: "/images/routes/dest-convention-area.webp",
     imgPosition: "object-[38%_54%]",
     alt: "Real twilight photograph of the illuminated Kigali Convention Centre dome, fountain plaza, and Radisson Blu",
   },
   {
     title: "Shopping &\nRetail Hubs",
-    image: "/images/routes/dest-shopping-retail-hubs.jpg",
+    image: "/images/routes/dest-shopping-retail-hubs.webp",
     imgPosition: "object-[52%_center]",
     alt: "Real photograph of Kigali Business Centre (KBC) shopping and retail complex in Kimihurura",
   },
   {
     title: "Universities\n& Colleges",
-    image: "/images/routes/area-universities-schools.jpg",
+    image: "/images/routes/area-universities-schools.webp",
     imgPosition: "object-[58%_35%]",
     alt: "Real photograph of University of Rwanda campus building and students in Kigali",
   },
   {
     title: "Airport\nShuttle Route",
-    image: "/images/routes/dest-airport-shuttle.jpg",
+    image: "/images/routes/dest-airport-shuttle.webp",
     imgPosition: "object-[34%_42%]",
     alt: "Real exterior photograph of Kigali International Airport main terminal and landmark entrance sign",
   },
@@ -336,7 +336,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
           <div className="mt-4 sm:mt-8 max-w-4xl mx-auto">
             <a
               href="#creative-visualizer"
-              className="group w-full min-h-[50px] sm:min-h-[60px] px-5 sm:px-10 py-3 sm:py-4 rounded-full bg-gradient-to-r from-[#E60050] via-[#FF0A5C] to-[#D40049] hover:from-[#FF0A5C] hover:via-[#FF1E6E] hover:to-[#E60050] text-white flex items-center justify-center gap-2.5 sm:gap-4 shadow-[0_12px_36px_rgba(255,0,85,0.45)] hover:shadow-[0_16px_44px_rgba(255,0,85,0.65)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0"
+              className="group w-full min-h-[50px] sm:min-h-[60px] px-5 sm:px-10 py-3 sm:py-4 rounded-full bg-gradient-to-r from-[#E60050] via-[#FF0A5C] to-[#D40049] hover:from-[#FF0A5C] hover:via-[#FF1E6E] hover:to-[#E60050] text-white flex items-center justify-center gap-2.5 sm:gap-4 shadow-lg transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
             >
               <Monitor className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-white" aria-hidden="true" />
               <span

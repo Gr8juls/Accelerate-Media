@@ -933,7 +933,7 @@ export default function FullSitePreview({
             <div className="lg:col-span-5 relative min-w-0">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/15 group">
                 <Image
-                  src="/images/hero/kigali-skyline-aerial.jpg"
+                  src="/images/hero/kigali-skyline-aerial.webp"
                   alt="Kigali Rwanda — Accelerate Media Network"
                   width={600}
                   height={450}

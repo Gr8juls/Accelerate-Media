@@ -6,78 +6,84 @@ import {
   ImageIcon,
   MonitorPlay,
   BarChart3,
-  Camera,
-  CalendarCheck,
+  CheckSquare,
+  CheckCircle2,
   Users,
-  FileText,
+  MapPin,
+  CalendarCheck,
   ChevronRight,
   ArrowRight,
-  MapPin,
-  Calendar,
   Check,
-  CheckCircle2,
 } from "lucide-react";
 import { BrandMarkSvg, BrandWordmarkSvg } from "@/components/common/BrandLogo";
 
 const PROCESS_STEPS = [
   {
-    num: "1",
+    num: "01",
     icon: FilePenLine,
-    title: "Submit Your Brief",
+    title: "Submit\nYour Brief",
     desc: "Tell us your objectives, audience and campaign details.",
     featured: false,
   },
   {
-    num: "2",
+    num: "02",
     icon: BusFront,
-    title: "Plan Your Campaign",
+    title: "Plan Your\nCampaign",
     desc: "Choose your bus coverage (10, 25 or 50+), key routes and campaign duration.",
     featured: false,
   },
   {
-    num: "3",
+    num: "03",
     icon: ImageIcon,
-    title: "Prepare Your Creative",
+    title: "Prepare\nYour Creative",
     desc: "Share your artwork or video, and we'll format it for in-bus screens.",
     featured: false,
   },
   {
-    num: "4",
+    num: "04",
     icon: MonitorPlay,
     title: "Go Live",
-    desc: "Your campaign is uploaded across the bus network and starts as scheduled, reaching thousands of daily commuters.",
+    desc: "Your campaign is uploaded across the bus network and starts as scheduled, reaching thousands daily.",
     featured: false,
   },
   {
-    num: "5",
+    num: "05",
     icon: BarChart3,
-    title: "Reporting & Results",
-    desc: "Receive a Proof of Play (POP) Report with campaign evidence, impression insights and passenger data.",
+    title: "Reporting\n& Results",
+    desc: "Receive a Proof of Play (POP) report with campaign evidence, impression insights and passenger data.",
     featured: true,
   },
 ];
 
 const POP_HIGHLIGHTS = [
-  { icon: Camera, text: "On-bus photo & video evidence" },
-  { icon: CalendarCheck, text: "Campaign schedule and coverage" },
-  { icon: BarChart3, text: "Impression insights* (e.g. estimated views)" },
-  { icon: Users, text: "Passenger data* (e.g. reach and audience profile)" },
-  { icon: FileText, text: "Final campaign summary and key results" },
+  "On-bus photo & video evidence",
+  "Campaign schedule and coverage",
+  "Impression insights (estimated views)",
+  "Passenger data (reach and audience profile)",
+  "Final campaign summary and key results",
 ];
 
-const SCHEDULE_ROWS = [
-  { slot: "06:00–09:00", plays: "2 plays" },
-  { slot: "09:00–12:00", plays: "2 plays" },
-  { slot: "12:00–15:00", plays: "2 plays" },
-  { slot: "15:00–18:00", plays: "2 plays" },
-  { slot: "18:00–22:00", plays: "2 plays" },
+const DELIVERY_ITEMS = [
+  { label: "Campaign Period", value: "01 Oct - 31 Oct 2026" },
+  { label: "Buses in Campaign", value: "25" },
+  { label: "Scheduled Plays", value: "2 plays per time slot" },
+  { label: "Delivery Rate", value: "100%" },
 ];
 
 const SUMMARY_METRICS = [
-  { icon: Users, label: "Estimated Impressions*", value: "500,000+" },
-  { icon: Users, label: "Daily Passenger Reach*", value: "~500,000" },
-  { icon: MapPin, label: "Campaign Coverage", value: "25 Buses | Kigali Routes" },
-  { icon: Calendar, label: "Campaign Period", value: "01 Oct – 31 Oct 2026" },
+  { label: "Impressions*", value: "500,000+" },
+  { label: "Passenger Reach*", value: "~300,000" },
+];
+
+const EVIDENCE_THUMBNAILS = [
+  {
+    src: "/images/hero/hero-bus-amamaza-hd.webp",
+    alt: "On-bus campaign spot-check showing Amamaza Hano on overhead bus screen",
+  },
+  {
+    src: "/images/how-it-works/pop-your-brand-here.webp",
+    alt: "On-bus campaign spot-check showing Your Brand Here on overhead bus screen",
+  },
 ];
 
 function SheetBrand({ theme }: { theme: "dark" | "light" }) {
@@ -97,17 +103,41 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative bg-white text-slate-950 border-b border-slate-200/80 overflow-x-clip scroll-mt-[84px] sm:scroll-mt-[124px]"
+      className="relative bg-[#060508] text-white border-b border-white/10 overflow-x-clip scroll-mt-[84px] sm:scroll-mt-[124px]"
     >
-      {/* ─── TOP DARK HERO BAND ─── */}
-      <div
-        className="relative bg-[#060508] text-white pt-12 sm:pt-16 pb-20 sm:pb-24 overflow-hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 46% 85% at 88% 12%, rgba(230,0,80,0.22) 0%, rgba(160,0,65,0.06) 52%, transparent 76%)",
-        }}
-      >
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-3.5 sm:space-y-4">
+      {/* ─── TOP DARK HERO BAND WITH RIGHT BUS INTERIOR PHOTO ("AMAMAZA HANO") ─── */}
+      <div className="relative bg-[#060508] text-white pt-10 sm:pt-14 pb-10 sm:pb-14 overflow-hidden">
+        {/* Right-side fade-in Bus Interior Photo */}
+        <div className="hidden md:block absolute inset-y-0 right-0 w-[56%] lg:w-[54%] z-0 select-none pointer-events-none">
+          <Image
+            src="/images/hero/hero-bus-amamaza-hd.webp"
+            alt="Accelerate Media bus commuters looking at overhead digital display reading Amamaza Hano"
+            fill
+            loading="lazy"
+            decoding="async"
+            quality={88}
+            sizes="55vw"
+            className="object-cover object-[56%_36%]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, #060508 0%, rgba(6,5,8,0.88) 24%, rgba(6,5,8,0.22) 60%, rgba(6,5,8,0.18) 100%), linear-gradient(180deg, rgba(6,5,8,0.45) 0%, transparent 25%, transparent 68%, #060508 100%)",
+            }}
+          />
+        </div>
+
+        {/* Top-right Magenta Aura Edge Accent */}
+        <div
+          className="absolute inset-0 pointer-events-none z-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 38% 58% at 96% 8%, rgba(255,0,85,0.34) 0%, rgba(160,0,65,0.08) 54%, transparent 78%)",
+          }}
+        />
+
+        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10 space-y-4">
           <div className="flex items-center gap-3">
             <span
               className="text-xs sm:text-sm font-black uppercase tracking-[0.14em] text-[#FF0055]"
@@ -115,20 +145,20 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
             >
               HOW IT WORKS
             </span>
-            <span className="w-20 sm:w-28 h-[2px] rounded-full bg-[#FF0055]" />
+            <span className="w-20 sm:w-28 h-[2.5px] rounded-full bg-[#FF0055]" />
           </div>
 
           <h2
-            className="text-[clamp(1.75rem,4.8vw,3.35rem)] font-black tracking-tight leading-[1.05]"
+            className="text-[clamp(1.75rem,4.5vw,3.35rem)] font-black tracking-tight leading-[1.04] max-w-xl"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
-            <span className="text-white">From Brief to </span>
-            <span className="text-[#FF0055]">Broadcast</span>
+            <span className="text-white block">From Brief to</span>
+            <span className="text-[#FF0055] block">Broadcast</span>
           </h2>
 
-          <div className="flex items-stretch gap-3 max-w-2xl pt-0.5">
+          <div className="flex items-stretch gap-3 max-w-md pt-0.5">
             <span className="w-[4.5px] shrink-0 rounded-full bg-[#FF0055]" aria-hidden="true" />
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-[14.5px] text-slate-300 leading-relaxed font-normal">
               A simple, end-to-end process to get your brand on Rwanda&apos;s first
               in-bus digital advertising network.
             </p>
@@ -136,52 +166,50 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
         </div>
       </div>
 
-      {/* ─── MAIN LIGHT BODY ─── */}
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-12 sm:pb-16 relative z-20">
-        {/* ─── 1. 5-STEP PROCESS STRIP ─── */}
-        <div className="-mt-11 sm:-mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4 items-stretch mb-8 sm:mb-10">
+      {/* ─── MAIN DARK CONTENT BODY ─── */}
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pb-12 sm:pb-16 relative z-20 space-y-8 sm:space-y-10">
+        {/* ─── 1. 5-STEP PROCESS STRIP (Dark Obsidian Cards + Pink Highlight Card 05) ─── */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4 items-stretch">
           {PROCESS_STEPS.map((step, idx) => {
             const Icon = step.icon;
             const isFeatured = step.featured;
             return (
               <div key={step.num} className="relative flex items-stretch">
                 <div
-                  className={`group relative w-full rounded-2xl p-5 pt-7 flex flex-col items-start text-left transition-[transform,border-color] duration-200 hover:-translate-y-1 ${
+                  className={`group relative w-full rounded-2xl p-5 pt-9 flex flex-col items-start text-left transition-[transform,border-color] duration-150 hover:-translate-y-0.5 ${
                     isFeatured
-                      ? "bg-gradient-to-br from-[#B8003C] via-[#8F002F] to-[#3B0015] border border-[#FF3377]/50 text-white shadow-[0_14px_28px_-8px_rgba(230,0,80,0.4)]"
-                      : "bg-gradient-to-b from-[#FFF9FB] to-white border border-[#F3D7E2] hover:border-[#E60050]/50 text-slate-950 shadow-[0_10px_22px_-8px_rgba(15,23,42,0.1)]"
+                      ? "bg-gradient-to-br from-[#FF0A5C] via-[#BA0040] to-[#3B0015] border border-[#FF4D88]/60 text-white shadow-lg"
+                      : "bg-[#0B070E] border border-[#FF0055]/45 hover:border-[#FF0055] text-white shadow-md"
                   }`}
                 >
                   <span
-                    className="absolute top-0 left-0 px-2.5 py-1 rounded-tl-2xl rounded-br-xl text-xs font-black tracking-tight bg-[#E60050] text-white"
+                    className="absolute top-0 left-0 px-3 py-1 rounded-tl-2xl rounded-br-xl text-xs font-black tracking-tight bg-[#FF0055] text-white"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     {step.num}
                   </span>
 
-                  <div className="w-full flex justify-center mt-1 mb-3.5">
+                  <div className="w-full flex justify-center mt-0.5 mb-3.5">
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${
                         isFeatured
-                          ? "bg-white/12 text-white border border-white/20"
-                          : "bg-[#FFF0F5] text-[#E60050] border border-[#E60050]/20"
+                          ? "bg-white/15 text-white border border-white/25"
+                          : "bg-[#1A0812] text-[#FF1F6E] border border-[#FF0055]/45"
                       }`}
                     >
-                      <Icon className="w-6 h-6 stroke-[2]" />
+                      <Icon className="w-6 h-6 stroke-[1.9]" />
                     </div>
                   </div>
 
                   <h3
-                    className={`text-[15px] sm:text-base font-black tracking-tight mb-1.5 leading-snug ${
-                      isFeatured ? "text-white" : "text-slate-950"
-                    }`}
+                    className="text-[15.5px] sm:text-base font-black text-white tracking-tight mb-2 leading-tight whitespace-pre-line"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     {step.title}
                   </h3>
                   <p
                     className={`text-xs leading-relaxed ${
-                      isFeatured ? "text-white/90" : "text-slate-600"
+                      isFeatured ? "text-white/95" : "text-slate-300"
                     }`}
                   >
                     {step.desc}
@@ -190,7 +218,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
                 {idx < PROCESS_STEPS.length - 1 && (
                   <ChevronRight
-                    className="hidden lg:block absolute -right-3 xl:-right-3.5 top-1/2 -translate-y-1/2 z-20 w-5 h-5 stroke-[2.6] text-[#E60050] pointer-events-none"
+                    className="hidden lg:block absolute -right-3 xl:-right-3.5 top-1/2 -translate-y-1/2 z-20 w-5 h-5 stroke-[2.6] text-[#FF0055] pointer-events-none"
                     aria-hidden="true"
                   />
                 )}
@@ -199,17 +227,16 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
           })}
         </div>
 
-        {/* ─── 2. DARK PROOF OF PLAY (POP) REPORTING SHOWCASE (Razor-Sharp Fanned Deck) ─── */}
+        {/* ─── 2. DARK PROOF OF PLAY (POP) REPORTING SHOWCASE ─── */}
         <div
-          className="relative rounded-2xl sm:rounded-3xl bg-[#070609] text-white border border-white/10 p-6 sm:p-8 lg:p-10 shadow-xl overflow-hidden"
+          className="relative rounded-2xl sm:rounded-3xl bg-[#070609] text-white border border-[#FF0055]/45 p-6 sm:p-8 lg:p-10 shadow-xl overflow-hidden"
           style={{
             backgroundImage:
               "radial-gradient(ellipse 52% 88% at 72% 50%, rgba(230,0,80,0.28) 0%, rgba(120,0,48,0.10) 50%, transparent 76%)",
           }}
         >
-
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center relative z-10">
-            {/* Left Copy & 5 Bullet Highlights */}
+            {/* Left Copy & 5 Checkbox Highlights */}
             <div className="lg:col-span-4 space-y-5">
               <div className="space-y-3">
                 <h3
@@ -220,18 +247,17 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                   <br />
                   (POP) Reporting
                 </h3>
-                <div className="w-14 h-[4px] rounded-full bg-[#FF0055]" />
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
-                  Transparent, credible and campaign-focused reporting that shows your
-                  campaign was delivered and the audience it reached.
+                  Transparent, credible reporting that shows your campaign was delivered and the
+                  audience it reached.
                 </p>
               </div>
 
               <ul className="space-y-2.5">
-                {POP_HIGHLIGHTS.map(({ icon: ItemIcon, text }) => (
+                {POP_HIGHLIGHTS.map((text) => (
                   <li key={text} className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#18070E] border border-[#FF0055]/60 flex items-center justify-center text-white shrink-0">
-                      <ItemIcon className="w-4 h-4 text-[#FF2E79]" />
+                    <span className="w-7 h-7 rounded-md bg-[#18070E] border border-[#FF0055]/70 flex items-center justify-center shrink-0">
+                      <CheckSquare className="w-4 h-4 text-[#FF2E79]" />
                     </span>
                     <span className="text-xs sm:text-[13px] font-medium text-slate-200">
                       {text}
@@ -244,10 +270,8 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
             {/* Right: Crisp Vector/HTML 3-Sheet Tilted Overlapping Fanned Report Deck */}
             <div className="lg:col-span-8 flex items-center justify-center lg:justify-end">
               <div className="w-full max-w-[820px] grid grid-cols-1 md:flex md:items-center md:justify-end gap-4 md:gap-0 py-2">
-                {/* Sheet 1 (Front Tall Cover Card — Tilted + Curved Pink Wave Artwork) */}
-                <div
-                  className="relative w-full md:w-[39%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-2xl flex flex-col justify-between min-h-[348px] sm:min-h-[378px] md:-skew-y-[1.6deg]"
-                >
+                {/* Sheet 1 (Front Tall Cover Card — "YOUR BRAND HERE") */}
+                <div className="relative w-full md:w-[38%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-lg flex flex-col justify-between min-h-[348px] sm:min-h-[374px] md:-skew-y-[1.6deg]">
                   {/* Top Crimson Wave Backdrop */}
                   <div
                     className="relative z-20 px-4 pt-3.5 pb-6 overflow-visible"
@@ -267,15 +291,15 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                     </svg>
                   </div>
 
-                  {/* Full-Bleed Close-Up In-Bus Campaign Visualiser Photo ("Advertise Here") */}
+                  {/* Full-Bleed Close-Up In-Bus Photo ("YOUR BRAND HERE") */}
                   <div className="relative w-full aspect-[4/3] -my-3 bg-slate-900">
                     <Image
-                      src="/images/how-it-works/pop-bus-evidence.webp"
-                      alt="Close-up in-bus Proof of Play screen verification showing Advertise Here"
+                      src="/images/how-it-works/pop-your-brand-here.webp"
+                      alt="Close-up in-bus Proof of Play screen verification showing Your Brand Here"
                       fill
                       loading="lazy"
                       decoding="async"
-                      quality={92}
+                      quality={90}
                       sizes="(max-width: 768px) 92vw, 320px"
                       className="object-cover object-center"
                     />
@@ -304,64 +328,54 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                   </div>
                 </div>
 
-                {/* Sheet 2 (Middle Overlapping White Schedule & Evidence Sheet) */}
-                <div
-                  className="relative w-full md:w-[33%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-xl p-3.5 pb-5 flex flex-col justify-between min-h-[322px] sm:min-h-[344px] md:-skew-y-[1.6deg] overflow-hidden"
-                >
-                  <div className="space-y-2">
-                    <SheetBrand theme="light" />
+                {/* Sheet 2 (Middle Overlapping White "Campaign Delivery" & "On-Bus Evidence" Sheet) */}
+                <div className="relative w-full md:w-[34%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-lg p-3.5 md:pl-7 pb-5 flex flex-col justify-between min-h-[322px] sm:min-h-[344px] md:-skew-y-[1.6deg] overflow-hidden">
+                  <div className="space-y-2.5">
                     <div
-                      className="text-[11px] sm:text-xs font-black text-slate-950"
+                      className="text-xs sm:text-[13px] font-black text-slate-950"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
-                      Placement Schedule
+                      Campaign Delivery
                     </div>
 
-                    <div className="rounded-lg overflow-hidden border border-slate-200 text-[8.5px]">
-                      <div className="grid grid-cols-[1.2fr_0.75fr_1fr] bg-[#E60050] text-white font-bold px-2 py-1">
-                        <span>Time Slot</span>
-                        <span>Freq.</span>
-                        <span>Status</span>
-                      </div>
-                      <div className="divide-y divide-slate-100 bg-white">
-                        {SCHEDULE_ROWS.map((row) => (
-                          <div
-                            key={row.slot}
-                            className="grid grid-cols-[1.2fr_0.75fr_1fr] items-center px-2 py-[3px] text-slate-800"
-                          >
-                            <span className="font-semibold tabular-nums">{row.slot}</span>
-                            <span>{row.plays}</span>
-                            <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
-                              <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
-                              Delivered
-                            </span>
+                    <div className="space-y-2">
+                      {DELIVERY_ITEMS.map((item) => (
+                        <div key={item.label} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                          <div className="leading-tight min-w-0">
+                            <div className="text-[9px] font-semibold text-slate-500">
+                              {item.label}
+                            </div>
+                            <div className="text-[10.5px] font-black text-slate-950">
+                              {item.value}
+                            </div>
                           </div>
-                        ))}
-                      </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
-                  {/* Crisp 2x2 On-Bus Evidence Snapshots (Matching Campaign Visualiser) */}
-                  <div className="pt-2 space-y-1.5">
+                  {/* Side-by-Side 2x1 On-Bus Evidence Snapshots */}
+                  <div className="pt-2.5 space-y-1.5">
                     <div
-                      className="text-[10px] font-black text-slate-950"
+                      className="text-[10.5px] font-black text-slate-950"
                       style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                     >
                       On-Bus Evidence
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
-                      {[1, 2, 3, 4].map((slot) => (
+                      {EVIDENCE_THUMBNAILS.map((thumb) => (
                         <div
-                          key={slot}
+                          key={thumb.src}
                           className="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900 border border-slate-200"
                         >
                           <Image
-                            src="/images/how-it-works/pop-bus-evidence.webp"
-                            alt={`On-bus campaign spot-check ${slot} showing Advertise Here`}
+                            src={thumb.src}
+                            alt={thumb.alt}
                             fill
                             loading="lazy"
                             decoding="async"
-                            quality={88}
+                            quality={85}
                             sizes="150px"
                             className="object-cover object-center"
                           />
@@ -370,42 +384,44 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                     </div>
                   </div>
 
-                  {/* Bottom Pink Accent Swoosh */}
                   <div
                     className="absolute inset-x-0 bottom-0 h-2.5 bg-gradient-to-r from-[#FF0055] via-[#C80046] to-[#FF337A]"
                     aria-hidden="true"
                   />
                 </div>
 
-                {/* Sheet 3 (Right Overlapping White Campaign Summary Sheet) */}
-                <div
-                  className="relative w-full md:w-[31%] z-10 md:-ml-2 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-xl p-3.5 md:pl-5 pb-5 flex flex-col justify-between min-h-[296px] sm:min-h-[314px] md:-skew-y-[1.6deg] overflow-hidden"
-                >
-                  <div className="space-y-2">
-                    <SheetBrand theme="light" />
-                    <div
-                      className="text-[11px] sm:text-xs font-black text-slate-950"
-                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                    >
-                      Campaign Summary
+                {/* Sheet 3 (Right Overlapping White "Illustrative Sample Report" / "Campaign Results") */}
+                <div className="relative w-full md:w-[32%] z-10 md:-ml-2 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-lg p-3.5 md:pl-5 pb-5 flex flex-col justify-between min-h-[296px] sm:min-h-[314px] md:-skew-y-[1.6deg] overflow-hidden">
+                  <div className="space-y-2.5">
+                    <div className="flex justify-center">
+                      <span className="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] text-white text-[8.5px] font-bold tracking-wide shadow-sm">
+                        Illustrative Sample Report
+                      </span>
                     </div>
 
-                    <div className="space-y-1.5">
-                      {SUMMARY_METRICS.map(({ icon: MetricIcon, label, value }) => (
+                    <div
+                      className="text-xs sm:text-[13px] font-black text-slate-950"
+                      style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+                    >
+                      Campaign Results
+                    </div>
+
+                    <div className="space-y-2">
+                      {SUMMARY_METRICS.map(({ label, value }) => (
                         <div key={label} className="flex items-start gap-2">
                           <span className="w-6 h-6 rounded-md bg-[#FFF0F5] border border-[#E60050]/20 flex items-center justify-center text-[#E60050] shrink-0 mt-0.5">
-                            <MetricIcon className="w-3.5 h-3.5" />
+                            <Users className="w-3.5 h-3.5" />
                           </span>
                           <div className="min-w-0 leading-tight">
-                            <div className="text-[8.5px] text-slate-500 font-medium">{label}</div>
-                            <div className="text-[10.5px] font-black text-slate-950">{value}</div>
+                            <div className="text-[9px] text-slate-500 font-semibold">{label}</div>
+                            <div className="text-[12px] font-black text-slate-950">{value}</div>
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="mt-2.5 rounded-xl bg-[#FFF1F6] border border-[#FF0055]/15 p-2.5 space-y-1 text-[8.5px] font-semibold text-slate-800">
+                  <div className="mt-2.5 rounded-xl bg-[#FFF1F6] border border-[#FF0055]/15 p-2.5 space-y-1.5 text-[9px] font-semibold text-slate-800">
                     <div className="flex items-center gap-1.5">
                       <Check className="w-3 h-3 text-[#E60050] shrink-0 stroke-[2.6]" />
                       <span>Campaign delivered as scheduled</span>
@@ -430,36 +446,57 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
           </div>
         </div>
 
-        {/* ─── 3. BOTTOM CTA STRIP ─── */}
-        <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* ─── 3. WHITE FULL-WIDTH CTA BANNER ("Your Brand. Our Network.") ─── */}
+        <div className="rounded-2xl lg:rounded-full bg-white text-slate-950 px-5 sm:px-8 py-4 sm:py-3.5 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-[#FFF0F5] border border-[#E60050]/20 flex items-center justify-center text-[#E60050] shrink-0">
-              <BusFront className="w-7 h-7 stroke-[1.9]" />
+            <div className="w-11 h-11 rounded-xl bg-[#FFF0F5] border border-[#E60050]/20 flex items-center justify-center text-[#E60050] shrink-0">
+              <BusFront className="w-6 h-6 stroke-[2]" />
             </div>
-            <h3
-              className="text-lg sm:text-xl font-black text-slate-950 tracking-tight leading-snug"
+            <div
+              className="text-lg sm:text-xl font-black tracking-tight leading-tight"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              Ready to Advertise on Kigali&apos;s In-Bus Network?
-            </h3>
+              <span className="text-slate-950 block sm:inline">Your Brand. </span>
+              <span className="text-[#FF0055] block sm:inline">Our Network.</span>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:items-end gap-2 shrink-0">
-            <a
-              href="#get-on-board"
-              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#E60050] to-[#D10046] hover:from-[#CC0046] hover:to-[#B8003C] text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_8px_20px_-6px_rgba(230,0,80,0.45)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap"
-              style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-            >
-              <span>PLAN YOUR CAMPAIGN</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </a>
+          <div className="grid grid-cols-3 divide-x divide-slate-200 items-center text-center">
+            <div className="px-3 sm:px-5 flex flex-col items-center gap-1">
+              <Users className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055]" />
+              <span className="text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
+                High
+                <br />
+                Daily Reach
+              </span>
+            </div>
+            <div className="px-3 sm:px-5 flex flex-col items-center gap-1">
+              <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055]" />
+              <span className="text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
+                Key
+                <br />
+                City Routes
+              </span>
+            </div>
+            <div className="px-3 sm:px-5 flex flex-col items-center gap-1">
+              <CalendarCheck className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055]" />
+              <span className="text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
+                Flexible
+                <br />
+                Campaigns
+              </span>
+            </div>
           </div>
+
+          <a
+            href="#get-on-board"
+            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] hover:from-[#E60050] hover:to-[#B8003C] text-white font-extrabold text-xs sm:text-sm shadow-[0_8px_20px_-4px_rgba(255,0,85,0.45)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap shrink-0"
+            style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+          >
+            <span>Plan Your Campaign</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </a>
         </div>
-
-        <p className="mt-3 text-[11px] text-slate-500 italic sm:text-right">
-          *Impressions and passenger data are estimates based on average bus passenger volumes and
-          campaign coverage.
-        </p>
       </div>
     </section>
   );

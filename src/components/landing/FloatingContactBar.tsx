@@ -83,13 +83,13 @@ const FloatingContactBar = memo(function FloatingContactBar() {
   return (
     <aside
       aria-label="Quick contact floating bar"
-      className={`fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 transition-[transform,opacity] duration-200 ease-out select-none max-w-[calc(100vw-1rem)] sm:max-w-none ${
+      className={`fixed bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 transition-[transform,opacity] duration-200 ease-out select-none transform-gpu max-w-[calc(100vw-1rem)] sm:max-w-none ${
         visible
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-20 opacity-0 pointer-events-none"
       }`}
     >
-      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B]/98 border border-white/15 shadow-2xl text-white flex-nowrap">
+      <div className="flex items-center gap-0 px-1.5 sm:px-2.5 py-1.5 sm:py-2 rounded-full bg-[#0A0E1B] border border-white/15 shadow-lg text-white flex-nowrap">
 
         {/* ─── Left: WhatsApp icon + "Get in Touch" label (hidden below sm to avoid duplicate icon next to middle WA button) ──────────── */}
         <a
@@ -149,7 +149,7 @@ const FloatingContactBar = memo(function FloatingContactBar() {
           href="#get-on-board"
           onClick={handleSmoothScroll}
           aria-label="Plan your campaign"
-          className="ml-1 sm:ml-3 px-2.5 min-[380px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] border border-white/15 text-white text-[11px] min-[380px]:text-xs sm:text-sm font-black flex items-center gap-1 min-[380px]:gap-1.5 sm:gap-2 transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-[0_6px_18px_-3px_rgba(255,0,79,0.45)] hover:shadow-[0_10px_24px_-3px_rgba(255,0,79,0.65)] whitespace-nowrap active:scale-95"
+          className="ml-1 sm:ml-3 px-2.5 min-[380px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#FF004F] hover:bg-[#D10030] border border-white/15 text-white text-[11px] min-[380px]:text-xs sm:text-sm font-black flex items-center gap-1 min-[380px]:gap-1.5 sm:gap-2 transition-[transform,background-color] duration-150 hover:-translate-y-0.5 active:translate-y-0 shadow-md whitespace-nowrap active:scale-95"
           style={{ fontFamily: "Montserrat, sans-serif" }}
         >
           <span className="hidden min-[380px]:inline">Plan Your Campaign</span>
