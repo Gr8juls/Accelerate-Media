@@ -41,7 +41,7 @@ export default function VisualizerSpecsModal({
 • Durations: 10s or 15s commercial loops
 • Audio: Stereo, 48 kHz, Normalized to -14 LUFS
 • Over-The-Air Turnaround: 24 to 48 Hours
-• Contact: +250 796 883 398 | info@acceleratemedia.rw`;
+• Contact: +250 796 883 398 | hello@acceleratemedia.rw`;
     navigator.clipboard.writeText(text);
     setCopiedSpecs(true);
     if (copyTimerRef.current !== null) {

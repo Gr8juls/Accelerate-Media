@@ -2,7 +2,7 @@
 
 import React, { memo, useState } from "react";
 import BrandLogo from "@/components/common/BrandLogo";
-import { MapPin, Building2, Mail, ArrowRight, X } from "lucide-react";
+import { MapPin, Mail, ArrowRight, X } from "lucide-react";
 
 const FOOTER_SOCIALS = [
   {
@@ -86,21 +86,18 @@ const LandingFooter = memo(function LandingFooter() {
 
           {/* Column 2: Head Office */}
           <div className="md:col-span-4 md:px-10 space-y-3.5">
-            <div className="flex items-center gap-3">
-              <MapPin className="w-7 h-7 text-[#FF0055] shrink-0" strokeWidth={2} />
-              <div>
-                <h3
-                  className="text-lg sm:text-xl font-black text-white leading-none"
-                  style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
-                >
-                  Head Office
-                </h3>
-                <span className="block w-16 h-1 rounded-full bg-[#FF0055] mt-2" />
-              </div>
+            <div>
+              <h3
+                className="text-lg sm:text-xl font-black text-white leading-none"
+                style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
+              >
+                Head Office
+              </h3>
+              <span className="block w-16 h-1 rounded-full bg-[#FF0055] mt-2" />
             </div>
 
             <div className="flex items-start gap-3 text-slate-200 pt-1">
-              <Building2 className="w-7 h-7 text-white/85 shrink-0 mt-0.5" strokeWidth={1.6} />
+              <MapPin className="w-5 h-5 text-[#FF0055] shrink-0 mt-0.5" strokeWidth={2} />
               <div className="text-sm font-bold leading-snug">
                 <div>P.O Box 5595, KG9, Ave House No.11</div>
                 <div className="text-slate-300 font-semibold">(near RDB offices)</div>

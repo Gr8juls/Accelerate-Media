@@ -212,7 +212,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-2.5 lg:gap-3 px-0 sm:px-1 md:px-3">
                 {/* Panel 1: Bus Interior ("Kigali ikubone!") */}
                 <div className="group">
-                  <div className="relative aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#110D14]">
+                  <div className="relative aspect-[3/4] md:aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#110D14]">
                     <div className="absolute inset-0 md:-inset-x-[11%] md:skew-x-[6deg]">
                       <Image
                         src="/images/why-in-bus/why-panel-ikubone-v5.webp"
@@ -221,7 +221,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         loading="lazy"
                         decoding="async"
                         sizes="(max-width: 640px) 46vw, 220px"
-                        className="object-cover object-center"
+                        className="object-cover object-top"
                       />
                     </div>
                   </div>
@@ -229,7 +229,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                 {/* Panel 2: Exact Client SCAN & WIN QR Tent + Hand Scanning Photo */}
                 <div className="group">
-                  <div className="relative aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F4F2]">
+                  <div className="relative aspect-[3/4] md:aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F9F2F2]">
                     <div className="absolute inset-0 md:-inset-x-[10%] md:skew-x-[6deg]">
                       <Image
                         src="/images/why-in-bus/why-panel-scan-win-v5.webp"
@@ -246,7 +246,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                 {/* Panel 3: Exact Client KIGALI10 10% OFF Voucher + Hands Promo Entry Photo */}
                 <div className="group">
-                  <div className="relative aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F4F2]">
+                  <div className="relative aspect-[3/4] md:aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F1EE]">
                     <div className="absolute inset-0 md:-inset-x-[10%] md:skew-x-[6deg]">
                       <Image
                         src="/images/why-in-bus/why-panel-kigali10-v5.webp"
@@ -264,30 +264,30 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                 {/* Panel 4: Dark Campaign Results Bar Chart ("240", "68", "32") */}
                 <div className="group">
                   <div
-                    className="relative aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/75 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#08040B]"
+                    className="relative aspect-[3/4] md:aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/75 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#08040B]"
                     style={{
                       backgroundImage:
                         "radial-gradient(ellipse 80% 55% at 50% 92%, rgba(255,0,85,0.34) 0%, rgba(120,0,42,0.12) 55%, transparent 80%)",
                     }}
                   >
-                    <div className="absolute inset-y-2.5 inset-x-2 md:inset-x-3 xl:inset-x-4 md:skew-x-[6deg] flex flex-col justify-between text-center select-none">
+                    <div className="absolute inset-y-3 inset-x-3 md:inset-y-2.5 md:inset-x-3 xl:inset-x-4 md:skew-x-[6deg] flex flex-col justify-between text-center select-none">
                       <div>
                         <div
-                          className="text-[11px] min-[375px]:text-[11.5px] xl:text-[12.5px] font-black text-white leading-tight"
+                          className="text-[13px] min-[375px]:text-[14px] md:text-[11.5px] xl:text-[12.5px] font-black text-white leading-tight"
                           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                         >
                           Campaign
                           <br />
                           results
                         </div>
-                        <div className="text-[7.5px] sm:text-[8.5px] text-white/75 font-medium mt-1">
+                        <div className="text-[8.5px] md:text-[8px] text-white/75 font-medium mt-1">
                           Illustrative example
                         </div>
                       </div>
 
                       {/* Three Glowing Crimson-Magenta 3D Glass Bars */}
                       <div className="flex-1 flex flex-col justify-end pt-2 sm:pt-3">
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-1 sm:gap-1.5 items-end h-[118px] min-[375px]:h-[132px] md:h-[124px] xl:h-[140px]">
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-1.5 md:gap-1 xl:gap-1.5 items-end h-[116px] min-[375px]:h-[126px] md:h-[124px] xl:h-[140px]">
                           {RESULTS_BARS.map((bar) => (
                             <div
                               key={bar.count}
@@ -295,7 +295,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                             >
                               <div className="absolute inset-x-0 top-0 h-1 bg-white/40" />
                               <span
-                                className="text-[10.5px] sm:text-[11.5px] font-black text-white leading-none tabular-nums"
+                                className="text-[11px] sm:text-[11.5px] font-black text-white leading-none tabular-nums"
                                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                               >
                                 {bar.count}
@@ -306,7 +306,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                         <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#FF0055] to-transparent my-1.5" />
 
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[6px] min-[375px]:text-[6.5px] xl:text-[7px] text-white/90 font-semibold leading-[1.15] whitespace-pre-line">
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7.5px] min-[375px]:text-[8px] md:text-[6.5px] xl:text-[7px] text-white/90 font-semibold leading-[1.15] whitespace-pre-line">
                           {RESULTS_BARS.map((bar) => (
                             <span key={bar.label}>{bar.label}</span>
                           ))}

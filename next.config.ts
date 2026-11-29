@@ -41,9 +41,10 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  // ─── Compiler: Drop console.logs in production ────────────────────────────
+  // ─── Compiler: Preserve errors & warnings for production CRM observability ─
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    removeConsole:
+      process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
   },
 
   // ─── Tree-shaking: Lucide icon package import optimization ────────────────

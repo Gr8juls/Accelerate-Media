@@ -49,7 +49,7 @@ export async function appendToGoogleSheets(
 
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 s timeout
+    const timeoutId = setTimeout(() => controller.abort(), 12000); // 12 s timeout for Apps Script cold starts
 
     const response = await fetch(webhookUrl, {
       method: "POST",
@@ -61,17 +61,38 @@ export async function appendToGoogleSheets(
 
     clearTimeout(timeoutId);
 
+    const text = await response.text().catch(() => "");
     if (!response.ok) {
-      const errorText = await response.text().catch(() => "Unknown response");
       console.error(
         "[Google Sheets CRM] Error response from webhook:",
         response.status,
-        errorText
+        text.slice(0, 200)
       );
       return {
         success: false,
         error: `Webhook responded with status ${response.status}`,
       };
+    }
+
+    if (response.url.includes("accounts.google.com") || text.trimStart().startsWith("<")) {
+      console.error(
+        "[Google Sheets CRM] Webhook returned HTML/auth redirect instead of Apps Script JSON:",
+        response.url
+      );
+      return {
+        success: false,
+        error: "Google Sheets Web App is not publicly accessible ('Anyone').",
+      };
+    }
+
+    try {
+      const parsed = JSON.parse(text) as { status?: string; message?: string };
+      if (parsed.status === "error") {
+        console.error("[Google Sheets CRM] Apps Script reported error:", parsed.message);
+        return { success: false, error: parsed.message || "Apps Script execution failed." };
+      }
+    } catch {
+      // Non-JSON 2xx plain text from custom webhook is acceptable
     }
 
     console.log(

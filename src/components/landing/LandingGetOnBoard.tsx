@@ -31,7 +31,7 @@ const DURATION_OPTIONS = ["1 Month", "3 Months", "6 Months", "Not sure"];
 
 const HEADER_STATS = [
   { icon: BusFront, top: "200+", bottom: "Buses" },
-  { icon: Users, top: "500,000+", bottom: "Daily Reach" },
+  { icon: Users, top: "300,000+", bottom: "Daily Reach" },
   { icon: MapPin, top: "Across", bottom: "Kigali" },
   { icon: CalendarDays, top: "7 Days", bottom: "Per Week" },
 ];
@@ -88,6 +88,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
+      if (loading) return;
       if (!form.firstName.trim() || !form.lastName.trim()) {
         setError("Please enter your first and last name.");
         return;
@@ -145,7 +146,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
         setLoading(false);
       }
     },
-    [form]
+    [form, loading]
   );
 
   return (
@@ -583,7 +584,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
                   <span>WhatsApp Us</span>
                 </a>
                 <a
-                  href="mailto:info@acceleratemedia.rw"
+                  href="mailto:hello@acceleratemedia.rw"
                   className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#14070D] hover:bg-[#220916] border border-[#FF0055]/60 text-white font-bold text-xs transition-colors"
                 >
                   <Mail className="w-4 h-4 text-[#FF0055]" />
