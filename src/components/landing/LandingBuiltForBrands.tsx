@@ -193,10 +193,10 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
             </div>
 
             <h2
-              className="text-[clamp(1.75rem,3.6vw,3.15rem)] font-black tracking-tight leading-[1.05]"
+              className="text-[clamp(1.65rem,3.6vw,3.15rem)] font-black tracking-tight leading-[1.05]"
               style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
             >
-              <span className="text-white block sm:whitespace-nowrap">
+              <span className="text-white block lg:whitespace-nowrap">
                 Your Industry. Your Audience.
               </span>
               <span className="text-[#FF0055] block">Your Opportunity.</span>
@@ -223,14 +223,14 @@ const LandingBuiltForBrands = memo(function LandingBuiltForBrands() {
             <a
               key={title}
               href="#get-on-board"
-              className="group relative h-[182px] sm:h-[172px] rounded-2xl overflow-hidden bg-[#08070B] border border-white/25 hover:border-[#FF0055] shadow-lg transition-colors duration-200 flex items-stretch"
+              className="group relative min-h-[184px] sm:h-[172px] rounded-2xl overflow-hidden bg-[#08070B] border border-white/25 hover:border-[#FF0055] shadow-lg transition-colors duration-200 flex items-stretch"
             >
               {/* Left Text Column */}
-              <div className="relative z-10 w-[52%] sm:w-[49%] p-3.5 sm:px-4 sm:py-3.5 flex flex-col justify-between min-w-0">
+              <div className="relative z-10 w-[50%] sm:w-[49%] p-3 min-[375px]:p-3.5 sm:px-4 sm:py-3.5 flex flex-col justify-between min-w-0">
                 <div className="space-y-1">
                   <Icon />
                   <h3
-                    className="text-[16px] sm:text-[17.5px] xl:text-[18.5px] font-black text-white leading-[1.12] tracking-tight whitespace-pre-line pt-0.5"
+                    className="text-[14.5px] min-[375px]:text-[16px] sm:text-[17.5px] xl:text-[18.5px] font-black text-white leading-[1.12] tracking-tight whitespace-pre-line pt-0.5"
                     style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                   >
                     {title}

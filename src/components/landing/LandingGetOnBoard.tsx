@@ -208,7 +208,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 min-[460px]:grid-cols-4 divide-x divide-white/25 py-1">
+            <div className="grid grid-cols-2 min-[460px]:grid-cols-4 min-[460px]:divide-x divide-white/25 gap-y-3 py-1">
               {HEADER_STATS.map(({ icon: StatIcon, top, bottom }) => (
                 <div
                   key={top}
@@ -351,12 +351,12 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
                       <label htmlFor="gob-phone" className="block text-xs font-bold text-slate-800">
                         Phone / WhatsApp <span className="text-[#E60050]">*</span>
                       </label>
-                      <div className="grid grid-cols-[auto_1fr] gap-2">
+                      <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
                         <select
                           aria-label="Country code"
                           value={form.dialCode}
                           onChange={(e) => updateField("dialCode", e.target.value)}
-                          className="px-2.5 py-2.5 rounded-lg bg-[#F1F5F9] border border-slate-200 text-slate-900 text-xs font-bold focus:outline-none focus:border-[#E60050]"
+                          className="px-1.5 min-[375px]:px-2.5 py-2.5 rounded-lg bg-[#F1F5F9] border border-slate-200 text-slate-900 text-[11px] min-[375px]:text-xs font-bold focus:outline-none focus:border-[#E60050]"
                         >
                           <option value="+250">🇷🇼 +250</option>
                           <option value="+254">🇰🇪 +254</option>
@@ -373,7 +373,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
                           placeholder="e.g. 796 883 398"
                           value={form.phone}
                           onChange={(e) => updateField("phone", e.target.value)}
-                          className={FIELD_INPUT_CLASS}
+                          className={`${FIELD_INPUT_CLASS} min-w-0`}
                         />
                       </div>
                     </div>

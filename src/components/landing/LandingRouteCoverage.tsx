@@ -144,7 +144,7 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
   return (
     <section
       id="our-network"
-      className="bg-[#050507] text-white relative overflow-hidden scroll-mt-16 sm:scroll-mt-24"
+      className="bg-[#050507] text-white relative overflow-hidden scroll-mt-[84px] sm:scroll-mt-[124px]"
     >
       <div id="route-coverage" className="absolute -top-20 left-0 pointer-events-none" />
 
@@ -257,14 +257,16 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
             </div>
 
             {/* Right 5 Slanted Destination Photo Cards */}
-            <div className="flex-1 min-w-0 grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-2.5 xl:gap-3.5">
-              {KEY_DESTINATIONS.map((dest) => (
+            <div className="flex-1 min-w-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 min-[420px]:gap-3 sm:gap-2.5 xl:gap-3.5">
+              {KEY_DESTINATIONS.map((dest, idx) => (
                 <div
                   key={dest.title}
-                  className="group relative flex flex-col h-full rounded-2xl sm:rounded-xl sm:-skew-x-[5deg] overflow-hidden border border-white/30 border-b-[2.5px] border-b-[#FF0055] bg-[#0D0B10] shadow-lg transition-transform duration-200 hover:-translate-y-1"
+                  className={`group relative flex flex-col h-full rounded-xl sm:-skew-x-[5deg] overflow-hidden border border-white/30 border-b-[2.5px] border-b-[#FF0055] bg-[#0D0B10] shadow-lg transition-transform duration-200 hover:-translate-y-1 ${
+                    idx === KEY_DESTINATIONS.length - 1 ? "col-span-2 sm:col-span-1" : ""
+                  }`}
                 >
                   {/* Top Real Location Photo (un-skewed slightly on sm+ to keep subjects upright) */}
-                  <div className="relative h-44 min-[420px]:h-36 sm:h-40 md:h-44 lg:h-40 xl:h-48 w-full overflow-hidden bg-slate-900">
+                  <div className="relative h-28 min-[420px]:h-36 sm:h-40 md:h-44 lg:h-40 xl:h-48 w-full overflow-hidden bg-slate-900">
                     <div className="absolute inset-0 sm:-inset-x-[8%] sm:skew-x-[5deg]">
                       <Image
                         src={dest.image}

@@ -68,7 +68,7 @@ const LandingHero = memo(function LandingHero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[420px] min-[460px]:min-h-[490px] sm:min-h-[600px] lg:min-h-[785px] xl:min-h-[820px] flex flex-col justify-between bg-[#0A0A0A] overflow-hidden pt-8 sm:pt-11"
+      className="relative min-h-[430px] min-[460px]:min-h-[500px] sm:min-h-[620px] md:min-h-[660px] lg:min-h-[785px] xl:min-h-[820px] flex flex-col justify-between bg-[#0A0A0A] overflow-hidden pt-8 sm:pt-11"
     >
       {/* ─── Full-Bleed Bus Interior Background with Overhead AMAMAZA HANO Screen & Commuters ─── */}
       <div className="absolute inset-x-0 top-8 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
@@ -139,15 +139,15 @@ const LandingHero = memo(function LandingHero() {
             <div className="w-12 min-[460px]:w-16 sm:w-22 h-[3px] sm:h-1 rounded-full bg-[#FF0055] mt-2 min-[460px]:mt-3 sm:mt-4 mb-2 min-[460px]:mb-3 sm:mb-4" />
           </div>
 
-          {/* 3. Sentence-case Tagline: 3 balanced lines */}
+          {/* 3. Sentence-case Tagline: natural flow on mobile, crisp 3 lines on sm+ */}
           <p
-            className="text-[clamp(10.5px,2.5vw,14.5px)] sm:text-lg lg:text-xl xl:text-[1.28rem] font-normal text-white/95 leading-snug mb-3.5 min-[460px]:mb-5 sm:mb-7 [text-shadow:0_1px_6px_rgba(0,0,0,0.7)]"
+            className="text-[clamp(11px,2.7vw,14.5px)] sm:text-lg lg:text-xl xl:text-[1.28rem] font-normal text-white/95 leading-snug mb-3.5 min-[460px]:mb-5 sm:mb-7 [text-shadow:0_1px_6px_rgba(0,0,0,0.7)] max-w-[230px] sm:max-w-none"
             style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
           >
-            Every journey is an opportunity
-            <br />
-            to reach, engage and grow
-            <br />
+            Every journey is an opportunity{" "}
+            <br className="hidden sm:inline" />
+            to reach, engage and grow{" "}
+            <br className="hidden sm:inline" />
             your brand.
           </p>
 
@@ -176,13 +176,13 @@ const LandingHero = memo(function LandingHero() {
               >
                 <Icon className="w-4 h-4 min-[460px]:w-6 min-[460px]:h-6 sm:w-8 sm:h-8 lg:w-9 lg:h-9 text-[#E60050] mb-0.5 sm:mb-1.5 shrink-0" />
                 <div
-                  className="text-[12px] min-[375px]:text-[13.5px] min-[460px]:text-lg sm:text-3xl lg:text-[2.15rem] font-black text-white tracking-tight leading-tight whitespace-nowrap"
+                  className="text-[11px] min-[360px]:text-[12.5px] min-[460px]:text-lg sm:text-3xl lg:text-[2.15rem] font-black text-white tracking-tight leading-tight whitespace-nowrap"
                   style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                 >
                   {value}
                 </div>
                 <div
-                  className="text-[8.5px] min-[375px]:text-[9.5px] min-[460px]:text-[11px] sm:text-[13.5px] text-white/95 font-normal mt-0.5 leading-tight"
+                  className="text-[8px] min-[360px]:text-[9.5px] min-[460px]:text-[11px] sm:text-[13.5px] text-white/95 font-normal mt-0.5 leading-[1.15]"
                   style={{ fontFamily: "var(--font-inter), Inter, sans-serif" }}
                 >
                   {label}

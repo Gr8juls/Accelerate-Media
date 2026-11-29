@@ -174,7 +174,12 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
             const Icon = step.icon;
             const isFeatured = step.featured;
             return (
-              <div key={step.num} className="relative flex items-stretch">
+              <div
+                key={step.num}
+                className={`relative flex items-stretch ${
+                  isFeatured ? "sm:col-span-2 lg:col-span-1" : ""
+                }`}
+              >
                 <div
                   className={`group relative w-full rounded-2xl p-5 pt-9 flex flex-col items-start text-left transition-[transform,border-color] duration-150 hover:-translate-y-0.5 ${
                     isFeatured
@@ -235,9 +240,9 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
               "radial-gradient(ellipse 52% 88% at 72% 50%, rgba(230,0,80,0.28) 0%, rgba(120,0,48,0.10) 50%, transparent 76%)",
           }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center relative z-10">
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-4 items-center relative z-10">
             {/* Left Copy & 5 Checkbox Highlights */}
-            <div className="lg:col-span-4 space-y-5">
+            <div className="xl:col-span-4 space-y-5">
               <div className="space-y-3">
                 <h3
                   className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight"
@@ -268,10 +273,10 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
             </div>
 
             {/* Right: Crisp Vector/HTML 3-Sheet Tilted Overlapping Fanned Report Deck */}
-            <div className="lg:col-span-8 flex items-center justify-center lg:justify-end">
-              <div className="w-full max-w-[820px] grid grid-cols-1 md:flex md:items-center md:justify-end gap-4 md:gap-0 py-2">
+            <div className="xl:col-span-8 flex items-center justify-center xl:justify-end">
+              <div className="w-full max-w-[820px] grid grid-cols-1 md:flex md:items-center md:justify-center xl:justify-end gap-4 md:gap-0 py-2">
                 {/* Sheet 1 (Front Tall Cover Card — "YOUR BRAND HERE") */}
-                <div className="relative w-full md:w-[38%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-lg flex flex-col justify-between min-h-[348px] sm:min-h-[374px] md:-skew-y-[1.6deg]">
+                <div className="relative w-full md:w-[38%] z-30 rounded-2xl bg-[#0B060D] border border-white/30 overflow-hidden shadow-lg flex flex-col justify-between min-h-[348px] sm:min-h-[374px] lg:-skew-y-[1.6deg]">
                   {/* Top Crimson Wave Backdrop */}
                   <div
                     className="relative z-20 px-4 pt-3.5 pb-6 overflow-visible"
@@ -329,7 +334,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                 </div>
 
                 {/* Sheet 2 (Middle Overlapping White "Campaign Delivery" & "On-Bus Evidence" Sheet) */}
-                <div className="relative w-full md:w-[34%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-lg p-3.5 md:pl-7 pb-5 flex flex-col justify-between min-h-[322px] sm:min-h-[344px] md:-skew-y-[1.6deg] overflow-hidden">
+                <div className="relative w-full md:w-[34%] z-20 md:-ml-4 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-lg p-3.5 md:pl-7 pb-5 flex flex-col justify-between min-h-[322px] sm:min-h-[344px] lg:-skew-y-[1.6deg] overflow-hidden">
                   <div className="space-y-2.5">
                     <div
                       className="text-xs sm:text-[13px] font-black text-slate-950"
@@ -391,7 +396,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                 </div>
 
                 {/* Sheet 3 (Right Overlapping White "Illustrative Sample Report" / "Campaign Results") */}
-                <div className="relative w-full md:w-[32%] z-10 md:-ml-2 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-lg p-3.5 md:pl-5 pb-5 flex flex-col justify-between min-h-[296px] sm:min-h-[314px] md:-skew-y-[1.6deg] overflow-hidden">
+                <div className="relative w-full md:w-[32%] z-10 md:-ml-2 rounded-2xl bg-white text-slate-950 border border-slate-200 shadow-lg p-3.5 md:pl-5 pb-5 flex flex-col justify-between min-h-[296px] sm:min-h-[314px] lg:-skew-y-[1.6deg] overflow-hidden">
                   <div className="space-y-2.5">
                     <div className="flex justify-center">
                       <span className="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] text-white text-[8.5px] font-bold tracking-wide shadow-sm">
@@ -461,26 +466,26 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 divide-x divide-slate-200 items-center text-center">
-            <div className="px-3 sm:px-5 flex flex-col items-center gap-1">
+          <div className="w-full lg:w-auto grid grid-cols-3 divide-x divide-slate-200 items-center text-center">
+            <div className="px-1.5 min-[375px]:px-3 sm:px-5 flex flex-col items-center gap-1">
               <Users className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055]" />
-              <span className="text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
+              <span className="text-[9px] min-[375px]:text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
                 High
                 <br />
                 Daily Reach
               </span>
             </div>
-            <div className="px-3 sm:px-5 flex flex-col items-center gap-1">
+            <div className="px-1.5 min-[375px]:px-3 sm:px-5 flex flex-col items-center gap-1">
               <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055]" />
-              <span className="text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
+              <span className="text-[9px] min-[375px]:text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
                 Key
                 <br />
                 City Routes
               </span>
             </div>
-            <div className="px-3 sm:px-5 flex flex-col items-center gap-1">
+            <div className="px-1.5 min-[375px]:px-3 sm:px-5 flex flex-col items-center gap-1">
               <CalendarCheck className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF0055]" />
-              <span className="text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
+              <span className="text-[9px] min-[375px]:text-[10px] sm:text-xs font-extrabold text-slate-900 leading-tight">
                 Flexible
                 <br />
                 Campaigns
@@ -490,7 +495,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
 
           <a
             href="#get-on-board"
-            className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] hover:from-[#E60050] hover:to-[#B8003C] text-white font-extrabold text-xs sm:text-sm shadow-[0_8px_20px_-4px_rgba(255,0,85,0.45)] hover:-translate-y-0.5 transition-[transform,background-color] duration-200 whitespace-nowrap shrink-0"
+            className="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-gradient-to-r from-[#FF0055] to-[#D6004B] hover:from-[#E60050] hover:to-[#B8003C] text-white font-extrabold text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap shrink-0"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             <span>Plan Your Campaign</span>
