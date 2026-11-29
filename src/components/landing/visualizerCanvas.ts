@@ -174,9 +174,9 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
 
   ctx.save();
   ctx.beginPath();
-  ctx.moveTo(sx, sy + 16 * k);
+  ctx.moveTo(sx, sy + 24 * k);
   ctx.lineTo(sx + sw, sy);
-  ctx.lineTo(sx + sw, sy + sh - 3 * k);
+  ctx.lineTo(sx + sw, sy + sh - 9 * k);
   ctx.lineTo(sx, sy + sh);
   ctx.closePath();
   ctx.clip();

@@ -109,22 +109,22 @@ export const ACCENT_SWATCHES = [
   "#FFFFFF",
 ];
 
-/** Exact screen coordinates on the 1248x1008 close-up Kigali bus photo */
+/** Exact screen coordinates covering the 1248x1008 close-up Kigali bus monitor bezel */
 export const BUS_PHOTO_DIMENSIONS = {
   width: 1248,
   height: 1008,
   screenCss: {
-    left: "33.17%",
-    top: "20.44%",
-    width: "48.88%",
-    height: "34.33%",
-    clipPath: "polygon(0% 4.5%, 100% 0%, 100% 99%, 0% 100%)",
+    left: "32.61%",
+    top: "19.15%",
+    width: "49.92%",
+    height: "36.41%",
+    clipPath: "polygon(0% 6.54%, 100% 0%, 100% 97.55%, 0% 100%)",
   },
   screenCanvas: {
-    x: 414,
-    y: 206,
-    w: 610,
-    h: 346,
+    x: 407,
+    y: 193,
+    w: 623,
+    h: 367,
   },
 };
 

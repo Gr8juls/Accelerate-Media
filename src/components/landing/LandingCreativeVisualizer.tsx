@@ -1177,11 +1177,13 @@ export default function LandingCreativeVisualizer() {
                 }
               }}
               aria-label="In-bus screen preview — click to customize or upload your creative"
-              className="group/screen absolute z-20 overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF0055]"
+              className={`group/screen absolute z-20 overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF0055] ${
+                showCustomMonitorPreview ? "bg-[#050508]" : ""
+              }`}
               style={BUS_PHOTO_DIMENSIONS.screenCss}
             >
               {showCustomMonitorPreview && (isVideoMode || hasUploadedVideo) ? (
-                <div className="relative w-full h-full bg-black">
+                <div className="relative w-full h-full bg-[#050508] overflow-hidden">
                   <video
                     ref={videoRef}
                     src={
@@ -1195,23 +1197,25 @@ export default function LandingCreativeVisualizer() {
                     loop
                     muted={isAudioMuted}
                     playsInline
-                    className={`w-full h-full ${
+                    className={`w-full h-full -skew-y-[1.45deg] scale-[1.045] ${
                       fitMode === "contain" ? "object-contain" : "object-cover"
                     }`}
                   />
                 </div>
               ) : showCustomMonitorPreview && hasUploadedImage && uploadedMedia ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={uploadedMedia.url}
-                  alt="Uploaded campaign preview inside bus"
-                  className={`w-full h-full bg-black ${
-                    fitMode === "contain" ? "object-contain" : "object-cover"
-                  }`}
-                />
+                <div className="relative w-full h-full bg-[#050508] overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={uploadedMedia.url}
+                    alt="Uploaded campaign preview inside bus"
+                    className={`w-full h-full -skew-y-[1.45deg] scale-[1.045] ${
+                      fitMode === "contain" ? "object-contain" : "object-cover"
+                    }`}
+                  />
+                </div>
               ) : showCustomMonitorPreview ? (
                 <div
-                  className="relative w-full h-full flex flex-col justify-between p-3 sm:p-5 text-white overflow-hidden"
+                  className="relative w-full h-full -skew-y-[1.45deg] scale-[1.04] flex flex-col justify-between p-3 sm:p-5 text-white overflow-hidden"
                   style={{
                     background:
                       "linear-gradient(135deg, #0F0618 0%, #5B0436 52%, #C9004E 100%)",

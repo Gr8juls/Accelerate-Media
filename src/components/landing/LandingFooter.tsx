@@ -2,7 +2,7 @@
 
 import React, { memo, useState } from "react";
 import BrandLogo from "@/components/common/BrandLogo";
-import { MapPin, Mail, ArrowRight, X } from "lucide-react";
+import { Mail, ArrowRight, X } from "lucide-react";
 
 const FOOTER_SOCIALS = [
   {
@@ -52,9 +52,9 @@ const LandingFooter = memo(function LandingFooter() {
 
       {/* Main 3-Column Footer Grid */}
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-2 pb-10 sm:pb-12 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 md:divide-x divide-white/25 gap-8 md:gap-0 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:divide-x divide-white/25 gap-8 lg:gap-0 items-center">
           {/* Column 1: Official Screenshot 2 Logo + Tagline + Social Boxes */}
-          <div className="md:col-span-4 md:pr-8 space-y-4">
+          <div className="lg:col-span-4 lg:pr-6 xl:pr-8 space-y-4">
             <BrandLogo size="md" variant="horizontal" href="/" />
 
             <div className="flex items-stretch gap-2.5 max-w-xs">
@@ -85,7 +85,7 @@ const LandingFooter = memo(function LandingFooter() {
           </div>
 
           {/* Column 2: Head Office */}
-          <div className="md:col-span-4 md:px-10 space-y-3.5">
+          <div className="lg:col-span-4 lg:px-6 xl:px-9 min-w-0 space-y-3.5">
             <div>
               <h3
                 className="text-lg sm:text-xl font-black text-white leading-none"
@@ -96,19 +96,16 @@ const LandingFooter = memo(function LandingFooter() {
               <span className="block w-16 h-1 rounded-full bg-[#FF0055] mt-2" />
             </div>
 
-            <div className="flex items-start gap-3 text-slate-200 pt-1">
-              <MapPin className="w-5 h-5 text-[#FF0055] shrink-0 mt-0.5" strokeWidth={2} />
-              <div className="text-sm font-bold leading-snug">
-                <div>P.O Box 5595, KG9, Ave House No.11</div>
-                <div className="text-slate-300 font-semibold">(near RDB offices)</div>
-              </div>
+            <div className="text-sm font-bold leading-snug text-slate-200 pt-1">
+              <div>P.O Box 5595, KG9, Ave House No.11</div>
+              <div className="text-slate-300 font-semibold">(near RDB offices)</div>
             </div>
 
-            <div className="flex items-center gap-3 pt-1">
-              <Mail className="w-5 h-5 text-[#FF0055] shrink-0" strokeWidth={2} />
+            <div className="flex items-center gap-2.5 pt-1 min-w-0">
+              <Mail className="w-4 h-4 xl:w-5 xl:h-5 text-[#FF0055] shrink-0" strokeWidth={2} />
               <a
                 href="mailto:hello@acceleratemedia.rw"
-                className="text-sm font-bold text-white underline underline-offset-4 decoration-white/60 hover:text-[#FF0055] hover:decoration-[#FF0055] transition-colors"
+                className="text-xs sm:text-[13px] lg:text-[12.5px] xl:text-sm font-bold text-white underline underline-offset-4 decoration-white/60 hover:text-[#FF0055] hover:decoration-[#FF0055] transition-colors whitespace-nowrap truncate"
               >
                 hello@acceleratemedia.rw
               </a>
@@ -116,7 +113,7 @@ const LandingFooter = memo(function LandingFooter() {
           </div>
 
           {/* Column 3: Your Brand. Our Network. */}
-          <div className="md:col-span-4 md:pl-10 space-y-3.5">
+          <div className="md:col-span-2 lg:col-span-4 lg:pl-7 xl:pl-10 space-y-3.5">
             <div>
               <h3
                 className="text-lg sm:text-xl font-black leading-none"
