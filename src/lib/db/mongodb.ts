@@ -35,6 +35,10 @@ export async function getDatabase(): Promise<Db | null> {
     const connectedClient = await clientPromise;
     return connectedClient.db();
   } catch (error) {
+    clientPromise = null;
+    if (process.env.NODE_ENV === "development") {
+      global._mongoClientPromise = undefined;
+    }
     console.warn("[MongoDB] Database connection currently unavailable:", error instanceof Error ? error.message : error);
     return null;
   }

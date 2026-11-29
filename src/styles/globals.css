@@ -121,6 +121,23 @@ select.appearance-none::-ms-expand {
   display: none;
 }
 
+/* Ensure light-card inputs keep crisp light backgrounds on mobile/desktop autofill */
+.light-form-surface {
+  color-scheme: light;
+}
+
+.light-form-surface input:-webkit-autofill,
+.light-form-surface input:-webkit-autofill:hover,
+.light-form-surface input:-webkit-autofill:focus,
+.light-form-surface textarea:-webkit-autofill,
+.light-form-surface select:-webkit-autofill {
+  -webkit-text-fill-color: #0F172A;
+  caret-color: #0F172A;
+  -webkit-box-shadow: 0 0 0 1000px #F8FAFC inset;
+  box-shadow: 0 0 0 1000px #F8FAFC inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Print styles for media kit / proposals */
 @media print {
   body {

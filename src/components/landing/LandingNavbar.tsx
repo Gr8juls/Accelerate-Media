@@ -99,9 +99,9 @@ const LandingNavbar = memo(function LandingNavbar() {
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
       <div className="w-full bg-white text-black border-b border-slate-200/80 px-2 min-[360px]:px-3 sm:px-5 lg:px-6 xl:px-8 h-8 sm:h-11 flex items-center justify-between gap-1.5 sm:gap-4">
         <div className="flex items-center gap-1 sm:gap-2 min-w-0">
-          <PinIcon className="w-3 h-3 min-[360px]:w-3.5 min-[360px]:h-3.5 sm:w-[18px] sm:h-[18px] text-black shrink-0" />
+          <PinIcon className="w-3 h-3 min-[360px]:w-3.5 min-[360px]:h-3.5 sm:w-[18px] sm:h-[18px] text-[#E60050] shrink-0" />
           <span
-            className="truncate text-[9px] min-[360px]:text-[10px] sm:text-[13px] font-bold text-[#E60050] tracking-tight"
+            className="truncate text-[9px] min-[360px]:text-[10px] sm:text-[13px] font-bold text-black tracking-tight"
             style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
           >
             KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda

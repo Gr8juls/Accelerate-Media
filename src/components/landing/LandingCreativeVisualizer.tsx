@@ -215,6 +215,8 @@ export default function LandingCreativeVisualizer() {
 
   const [isSubmittingLead, setIsSubmittingLead] = useState(false);
   const [formError, setFormError] = useState("");
+  const [uploadError, setUploadError] = useState("");
+  const [exportError, setExportError] = useState("");
 
   const [tab, setTab] = useState<VisualizerTab>("upload");
   const [studioStep, setStudioStep] = useState<2 | 3>(2);
@@ -226,17 +228,17 @@ export default function LandingCreativeVisualizer() {
   const [showBrandBug, setShowBrandBug] = useState(true);
   const [fitMode, setFitMode] = useState<MediaFitMode>("cover");
 
-  const [uploadedMedia, setUploadedMedia] = useState<{ url: string; isVideo: boolean } | null>(null);
+  const [uploadedMedia, setUploadedMedia] = useState<{ url: string; isVideo: boolean; name: string } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isAudioMuted, setIsAudioMuted] = useState(true);
   const [showSpecsModal, setShowSpecsModal] = useState(false);
   const [isGeneratingMockup, setIsGeneratingMockup] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const previewContainerRef = useRef<HTMLDivElement>(null);
   const firstNameInputRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const uploadedVideoRef = useRef<HTMLVideoElement>(null);
   const prevUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
@@ -250,12 +252,10 @@ export default function LandingCreativeVisualizer() {
     if (!videoActive) return;
 
     const syncPlayback = (visible: boolean) => {
-      const shouldPlay = visible && !document.hidden;
-      for (const vid of [videoRef.current, uploadedVideoRef.current]) {
-        if (!vid) continue;
-        if (shouldPlay) vid.play().catch(() => {});
-        else vid.pause();
-      }
+      const vid = videoRef.current;
+      if (!vid) return;
+      if (visible && !document.hidden) vid.play().catch(() => {});
+      else vid.pause();
     };
 
     const el = sectionRef.current;
@@ -290,6 +290,7 @@ export default function LandingCreativeVisualizer() {
       prevUrlRef.current = null;
     }
     setUploadedMedia(null);
+    setUploadError("");
   }, []);
 
   const processFile = useCallback(
@@ -298,14 +299,23 @@ export default function LandingCreativeVisualizer() {
         setHasStarted(true);
         return;
       }
-      const isVideo = file.type.startsWith("video/");
-      const isImage = file.type.startsWith("image/");
-      if (!isImage && !isVideo) return;
+      const isVideo = file.type.startsWith("video/") || /\.(mp4|webm|mov)$/i.test(file.name);
+      const isImage = file.type.startsWith("image/") || /\.(png|jpe?g|webp|gif)$/i.test(file.name);
+      if (!isImage && !isVideo) {
+        setUploadError("Unsupported file format. Please choose a PNG, JPG, WebP image or MP4 video.");
+        return;
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        setUploadError("File exceeds 25 MB. Please upload a smaller image or compressed MP4 clip.");
+        return;
+      }
 
       if (prevUrlRef.current) URL.revokeObjectURL(prevUrlRef.current);
       const url = URL.createObjectURL(file);
       prevUrlRef.current = url;
-      setUploadedMedia({ url, isVideo });
+      setUploadError("");
+      setExportError("");
+      setUploadedMedia({ url, isVideo, name: file.name });
       setStudioStep(3);
       setTab("upload");
     },
@@ -357,6 +367,7 @@ export default function LandingCreativeVisualizer() {
   const handleUnlockSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
+      if (isSubmittingLead) return;
       const fn = lead.firstName.trim();
       const ln = lead.lastName.trim();
       const comp = lead.companyName.trim();
@@ -388,24 +399,41 @@ export default function LandingCreativeVisualizer() {
       setIsSubmittingLead(true);
       setFormError("");
 
-      try {
-        const res = await fetch("/api/inquiries", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            fullName: `${fn} ${ln}`,
-            companyName: comp,
-            email: mail,
-            phone: `${lead.dialCode} ${wa}`,
-            industry: "Campaign Visualiser Lead",
-            service: obj,
-            message: `Unlocked In-Bus Campaign Visualiser for ${comp} (${obj}).`,
-          }),
-        });
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 4500);
 
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || "Unable to unlock visualiser. Please check your details.");
+      try {
+        try {
+          const res = await fetch("/api/inquiries", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify({
+              fullName: `${fn} ${ln}`,
+              companyName: comp,
+              email: mail,
+              phone: `${lead.dialCode} ${wa}`,
+              industry: "Campaign Visualiser Lead",
+              service: obj,
+              message: `Unlocked In-Bus Campaign Visualiser for ${comp} (${obj}).`,
+            }),
+          });
+
+          if (res.status >= 400 && res.status < 500) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.error || "Please check your details and try again.");
+          }
+        } catch (fetchErr: unknown) {
+          // Only block on explicit 4xx validation errors; network/timeout blips still unlock the interactive studio
+          if (
+            fetchErr instanceof Error &&
+            fetchErr.name !== "AbortError" &&
+            !fetchErr.message.toLowerCase().includes("fetch") &&
+            !fetchErr.message.toLowerCase().includes("network") &&
+            !fetchErr.message.toLowerCase().includes("load failed")
+          ) {
+            throw fetchErr;
+          }
         }
 
         const cleanLead: VisualizerLead = {
@@ -435,28 +463,35 @@ export default function LandingCreativeVisualizer() {
         setFormError(
           err instanceof Error
             ? err.message
-            : "Something went wrong. Please try again or reach us on WhatsApp."
+            : "Please check your details and try again."
         );
       } finally {
+        window.clearTimeout(timeoutId);
         setIsSubmittingLead(false);
       }
     },
-    [lead]
+    [lead, isSubmittingLead]
   );
-
-  const dispTop = customTop.trim() || activeTemplate.headlineTop;
-  const dispBottom = customBottom.trim() || activeTemplate.headlineBottom;
-  const isVideoMode = isUnlocked && tab === "video";
-  const hasUploadedImage = isUnlocked && Boolean(uploadedMedia && !uploadedMedia.isVideo);
-  const hasUploadedVideo = isUnlocked && Boolean(uploadedMedia && uploadedMedia.isVideo);
-  const showCustomMonitorPreview =
-    isUnlocked && (hasUploadedImage || hasUploadedVideo || isVideoMode || studioStep === 3 || Boolean(customTop.trim()) || Boolean(customBottom.trim()));
 
   const activeBrandLabel = useMemo(() => {
     if (lead.companyName.trim()) return lead.companyName.trim();
     if (customTop.trim()) return customTop.trim();
     return activeTemplate.label;
   }, [lead.companyName, customTop, activeTemplate.label]);
+
+  const dispTop =
+    customTop.trim() ||
+    activeTemplate.headlineTop ||
+    (activeTemplate.id === "kigali-skyline" ? activeBrandLabel.toUpperCase() : "");
+  const dispBottom =
+    customBottom.trim() ||
+    activeTemplate.headlineBottom ||
+    (activeTemplate.id === "kigali-skyline" ? "Kigali In-Bus Network" : "");
+  const isVideoMode = isUnlocked && tab === "video";
+  const hasUploadedImage = isUnlocked && Boolean(uploadedMedia && !uploadedMedia.isVideo);
+  const hasUploadedVideo = isUnlocked && Boolean(uploadedMedia && uploadedMedia.isVideo);
+  const showCustomMonitorPreview =
+    isUnlocked && (hasUploadedImage || hasUploadedVideo || isVideoMode || studioStep === 3 || Boolean(customTop.trim()) || Boolean(customBottom.trim()));
 
   const waLink = useMemo(
     () =>
@@ -475,10 +510,11 @@ export default function LandingCreativeVisualizer() {
     }
     try {
       setIsGeneratingMockup(true);
+      setExportError("");
       const { exportBusMockupPng } = await import("./visualizerCanvas");
       await exportBusMockupPng({
         brandLabel: activeBrandLabel,
-        headlineTop: dispTop || "Advertise Here",
+        headlineTop: dispTop || activeBrandLabel.toUpperCase() || "YOUR BRAND IN KIGALI",
         headlineBottom: dispBottom || "",
         accentHex,
         showSkyline: Boolean(activeTemplate.showSkyline),
@@ -493,6 +529,7 @@ export default function LandingCreativeVisualizer() {
       });
     } catch (err) {
       console.error("Failed to generate mockup:", err);
+      setExportError("Could not export PNG from browser canvas. Please try uploading a standard JPG/PNG image.");
     } finally {
       setIsGeneratingMockup(false);
     }
@@ -530,7 +567,7 @@ export default function LandingCreativeVisualizer() {
           "radial-gradient(ellipse 42% 65% at 14% 20%, rgba(230,0,80,0.22) 0%, rgba(120,0,48,0.08) 52%, transparent 76%)",
       }}
     >
-      <div className="relative flex flex-col lg:block lg:min-h-[580px] xl:min-h-[650px]">
+      <div className="relative flex flex-col lg:block lg:min-h-[700px] xl:min-h-[760px]">
         {/* ─── LEFT OVERLAY COLUMN (Positioned over dark curve on desktop) ─── */}
         <div className="relative lg:absolute lg:inset-y-0 lg:left-0 w-full z-20 flex items-center lg:pointer-events-none">
           <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-10 pb-6 lg:py-10">
@@ -563,7 +600,7 @@ export default function LandingCreativeVisualizer() {
             </div>
 
             {/* White 3-Step Launcher & Interactive Studio Card */}
-            <div className="rounded-2xl sm:rounded-3xl bg-white text-slate-900 p-5 sm:p-7 shadow-[0_22px_48px_-12px_rgba(0,0,0,0.7)] border border-white/80 space-y-5">
+            <div className="light-form-surface rounded-2xl sm:rounded-3xl bg-white text-slate-900 p-5 sm:p-7 shadow-[0_22px_48px_-12px_rgba(0,0,0,0.7)] border border-white/80 space-y-5">
               {/* 3-Step Horizontal Rail */}
               <div className="relative grid grid-cols-3 gap-2 items-start">
                 <div
@@ -573,10 +610,27 @@ export default function LandingCreativeVisualizer() {
                 {STEPPER_ITEMS.map(({ num, title }) => {
                   const isActive = activeStepperNumber === num;
                   const isCompleted = isUnlocked && num < activeStepperNumber;
+                  const canJump = isUnlocked;
                   return (
-                    <div
+                    <button
                       key={num}
-                      className="relative z-10 flex flex-col items-center text-center"
+                      type="button"
+                      disabled={!canJump}
+                      onClick={() => {
+                        if (!isUnlocked) return;
+                        if (num === 1) {
+                          setLeadDraft(lead);
+                          setEditingBrief(true);
+                        } else if (num === 2) {
+                          setTab("upload");
+                        } else {
+                          setStudioStep(3);
+                          if (tab === "upload" && !uploadedMedia) setTab("templates");
+                        }
+                      }}
+                      className={`relative z-10 flex flex-col items-center text-center bg-transparent border-0 p-0 ${
+                        canJump ? "cursor-pointer" : "cursor-default"
+                      }`}
                     >
                       <span
                         className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition-colors ${
@@ -595,7 +649,7 @@ export default function LandingCreativeVisualizer() {
                       >
                         {title}
                       </span>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -802,7 +856,13 @@ export default function LandingCreativeVisualizer() {
                       <button
                         key={id}
                         type="button"
-                        onClick={() => setTab(id)}
+                        onClick={() => {
+                          setTab(id);
+                          setExportError("");
+                          if (id !== "upload" || uploadedMedia) {
+                            setStudioStep(3);
+                          }
+                        }}
                         className={`py-2 px-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
                           tab === id
                             ? "bg-white text-[#E60050] shadow-sm font-extrabold"
@@ -814,6 +874,15 @@ export default function LandingCreativeVisualizer() {
                       </button>
                     ))}
                   </div>
+
+                  {uploadError && (
+                    <div
+                      role="alert"
+                      className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"
+                    >
+                      {uploadError}
+                    </div>
+                  )}
 
                   {tab === "upload" && (
                     <div
@@ -831,6 +900,9 @@ export default function LandingCreativeVisualizer() {
                     >
                       {uploadedMedia ? (
                         <div className="space-y-2.5">
+                          <div className="text-[11px] font-bold text-slate-800 truncate px-2">
+                            Loaded: <span className="text-[#E60050]">{uploadedMedia.name}</span>
+                          </div>
                           <div className="flex items-center justify-center gap-1.5 text-[11px]">
                             <span className="text-slate-500 font-semibold">Framing:</span>
                             {(["cover", "contain"] as const).map((m) => (
@@ -981,6 +1053,15 @@ export default function LandingCreativeVisualizer() {
                     </div>
                   )}
 
+                  {exportError && (
+                    <div
+                      role="alert"
+                      className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs font-semibold text-red-700"
+                    >
+                      {exportError}
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     <button
                       type="button"
@@ -1001,6 +1082,14 @@ export default function LandingCreativeVisualizer() {
                       <span>Send via WhatsApp</span>
                     </a>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => previewContainerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                    className="lg:hidden w-full py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+                  >
+                    <span>View Live Preview on Bus Screen ↓</span>
+                  </button>
                 </div>
               )}
             </div>
@@ -1009,7 +1098,11 @@ export default function LandingCreativeVisualizer() {
         </div>
 
         {/* ─── RIGHT BUS VISUAL LAYER (Image 2 close-up passenger perspective) ─── */}
-        <div className="w-full lg:w-[63%] xl:w-[61%] lg:ml-auto px-4 pb-10 lg:p-0 relative">
+        <div
+          id="visualizer-screen-preview"
+          ref={previewContainerRef}
+          className="w-full lg:w-[63%] xl:w-[61%] lg:ml-auto px-4 pb-10 lg:p-0 relative"
+        >
           <div
             className={`relative w-full rounded-2xl lg:rounded-none overflow-hidden bg-[#060308] border lg:border-0 transition-[border-color,box-shadow] duration-200 select-none ${
               isDragging
@@ -1124,19 +1217,36 @@ export default function LandingCreativeVisualizer() {
                       "linear-gradient(135deg, #0F0618 0%, #5B0436 52%, #C9004E 100%)",
                   }}
                 >
+                  {activeTemplate.showSkyline && (
+                    <Image
+                      src="/images/routes/dest-convention-area.webp"
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 55vw, 30vw"
+                      className="object-cover opacity-55 pointer-events-none"
+                    />
+                  )}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        "linear-gradient(125deg, rgba(14,7,22,0.82) 0%, rgba(88,4,46,0.52) 58%, rgba(212,0,75,0.28) 100%)",
+                    }}
+                    aria-hidden="true"
+                  />
                   {showBrandBug && (
-                    <div className="inline-flex items-center gap-1.5 w-fit">
+                    <div className="relative z-10 inline-flex items-center gap-1.5 w-fit">
                       <BrandMarkSvg className="h-3.5 w-auto sm:h-5" />
                       <BrandWordmarkSvg theme="dark" className="h-3 sm:h-4 w-auto" />
                     </div>
                   )}
                   {activeTemplate.showGrowthChart && (
-                    <TrendingUp className="absolute top-3 right-3 w-4 h-4 text-white/90" />
+                    <TrendingUp className="absolute top-3 right-3 z-10 w-4 h-4 text-white/90" />
                   )}
-                  <div className="mt-auto">
+                  <div className="relative z-10 mt-auto">
                     {dispTop && (
                       <div
-                        className="font-extrabold leading-tight"
+                        className="font-extrabold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
                         style={{
                           fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
                           fontSize: "clamp(10px, 1.45vw, 20px)",
@@ -1147,7 +1257,7 @@ export default function LandingCreativeVisualizer() {
                     )}
                     {dispBottom && (
                       <div
-                        className="font-black leading-tight uppercase"
+                        className="font-black leading-tight uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
                         style={{
                           color: accentHex,
                           fontFamily: "var(--font-montserrat), Montserrat, sans-serif",

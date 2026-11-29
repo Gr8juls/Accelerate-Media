@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { processInquiry } from "@/lib/leads/leadService";
 import { InquiryData } from "@/types/lead";
 
@@ -76,19 +76,20 @@ export async function POST(request: Request) {
       leadStatus: "New",
     };
 
-    // ── Process through full lead pipeline ─────────────────────────────────
-    const result = await processInquiry(sanitizedData);
+    // ── Flush CRM, DB, and email notifications asynchronously after response ──
+    after(async () => {
+      try {
+        await processInquiry(sanitizedData);
+      } catch (bgError) {
+        console.error("[API Inquiries Background Error]", bgError);
+      }
+    });
 
     return NextResponse.json(
       {
         success: true,
-        message: result.message,
-        details: {
-          sheetsSaved: result.sheetsSaved,
-          dbSaved: result.dbSaved,
-          adminEmailSent: result.adminEmailSent,
-          visitorEmailSent: result.visitorEmailSent,
-        },
+        message:
+          "Your consultation request has been received. Our team will contact you within 24 business hours.",
       },
       { status: 200 }
     );

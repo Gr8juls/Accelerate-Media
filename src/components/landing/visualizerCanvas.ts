@@ -338,12 +338,36 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
   ctx.fillText("ACCELERATE MEDIA RWANDA  •  +250 796 883 398", width - 34 * k, height - 27 * k);
   ctx.restore();
 
+  if (typeof document !== "undefined" && "fonts" in document) {
+    await document.fonts.ready.catch(() => {});
+  }
+
   const slug = (params.brandLabel || "campaign")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+  const fileName = `accelerate-media-mockup-${slug || "campaign"}.png`;
+
+  const blob = await new Promise<Blob | null>((resolve) => {
+    canvas.toBlob((result) => resolve(result), "image/png");
+  });
+
+  if (blob) {
+    const objectUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.download = fileName;
+    link.href = objectUrl;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+    return;
+  }
+
   const link = document.createElement("a");
-  link.download = `accelerate-media-mockup-${slug || "campaign"}.png`;
+  link.download = fileName;
   link.href = canvas.toDataURL("image/png");
+  document.body.appendChild(link);
   link.click();
+  link.remove();
 }

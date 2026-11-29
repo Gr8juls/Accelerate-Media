@@ -233,7 +233,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
         {/* ─── MAIN SPLIT: Left White 2-Column Campaign Form + Right 3 Info Cards ─── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* LEFT WHITE CARD (8 cols) */}
-          <div className="lg:col-span-8 rounded-2xl sm:rounded-3xl bg-white text-slate-900 p-5 sm:p-7 lg:p-8 shadow-lg border border-white">
+          <div className="lg:col-span-8 light-form-surface rounded-2xl sm:rounded-3xl bg-white text-slate-900 p-5 sm:p-7 lg:p-8 shadow-lg border border-white">
             {success ? (
               <div className="text-center py-14 space-y-5">
                 <div className="w-16 h-16 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-600 flex items-center justify-center mx-auto">
