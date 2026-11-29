@@ -27,6 +27,8 @@ export const COMPANY_PROFILE = {
     email: "hello@acceleratemedia.rw",
     rfpEmail: "hello@acceleratemedia.rw",
     whatsapp: "+250796883398",
+    instagram: "https://instagram.com/acceleratemediarw",
+    linkedin: "https://linkedin.com/company/accelerate-media-rwanda",
     workingHours: "Monday – Friday: 08:00 – 18:00 CAT | Sat: 09:00 – 13:00 CAT"
   },
   story: {
@@ -94,28 +96,28 @@ export const COMPANY_PROFILE = {
       role: "Managing Director & Co-Founder",
       bio: "15+ years executive experience across East African telecommunications, digital infrastructure, and commercial outdoor media.",
       credentials: "MBA, University of Cape Town | B.Sc. Electrical Engineering",
-      linkedInUrl: "https://linkedin.com"
+      linkedInUrl: "https://linkedin.com/company/accelerate-media-rwanda"
     },
     {
       name: "Sonia Uwitonze",
       role: "Chief Commercial Officer",
       bio: "Former Head of Corporate Partnerships at leading regional financial institutions, specializing in institutional brand strategy and media acquisition.",
       credentials: "M.Sc. Strategic Marketing, University of Manchester",
-      linkedInUrl: "https://linkedin.com"
+      linkedInUrl: "https://linkedin.com/company/accelerate-media-rwanda"
     },
     {
       name: "Patrick Ndayisaba",
       role: "Chief Technology & Operations Officer",
       bio: "Hardware systems architect with expertise in vehicular IoT telematics, low-latency cloud synchronization, and fleet media hardware integration.",
       credentials: "B.Sc. Computer Engineering, University of Rwanda",
-      linkedInUrl: "https://linkedin.com"
+      linkedInUrl: "https://linkedin.com/company/accelerate-media-rwanda"
     },
     {
       name: "Diane Karangwa",
       role: "Director of Research & Media Analytics",
       bio: "Specialist in econometric modeling, audience tracking, and consumer mobility behavioral research across East and Central Africa.",
       credentials: "M.Sc. Data Science & Applied Statistics",
-      linkedInUrl: "https://linkedin.com"
+      linkedInUrl: "https://linkedin.com/company/accelerate-media-rwanda"
     }
   ],
   featuredPartners: [

@@ -1,35 +1,38 @@
-# Google Sheets Lead CRM Setup Guide (Phase 1)
+# Google Sheets Lead CRM & Option A Email Notification Setup
 **Accelerate Media Rwanda — Lead Generation Portal**
 
-This guide provides the 2-minute setup to connect your Phase 1 Landing Page inquiries directly into a Google Sheet spreadsheet that acts as your live CRM.
+This guide sets up **Option A**: every enquiry submitted on the site automatically appends a row to your Google Sheet **and** dispatches an instant email alert to **`hello@acceleratemedia.rw`** plus an automatic confirmation email to the prospective client — with zero external SMTP credentials required on Vercel.
 
 ---
 
 ## 1. Create Your Google Spreadsheet
 
 1. Go to [Google Sheets](https://sheets.new) and create a new blank spreadsheet.
-2. Name the spreadsheet: **Accelerate Media — Client Inquiries (Phase 1 CRM)**.
-3. In **Row 1** of **Sheet1**, enter the following column headers:
+2. Name the spreadsheet: **Accelerate Media — Client Inquiries CRM**.
+3. In **Row 1** of **Sheet1**, enter the following 12 column headers:
 
-| A | B | C | D | E | F | G | H | I | J | K |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Submission Date** | **Full Name** | **Company Name** | **Email Address** | **Phone Number** | **Industry** | **Campaign Objective** | **Start Date** | **Monthly Budget** | **Additional Notes** | **Lead Status** |
-
-> [!TIP]
-> You can style the header row with a dark background, bold white text, and freeze row 1 (`View` > `Freeze` > `1 row`).
+| A | B | C | D | E | F | G | H | I | J | K | L |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Submission Date** | **Full Name** | **Company Name** | **Email Address** | **Phone Number** | **Industry** | **Campaign Objective** | **Start Date** | **Monthly Budget** | **Additional Notes** | **Lead Status** | **Source / Ref** |
 
 ---
 
-## 2. Add the Google Apps Script Webhook
+## 2. Add the Option A Google Apps Script Webhook (Sheet + Instant Emails)
 
-1. In your Google Sheet, click **Extensions** > **Apps Script**.
-2. Delete any existing code in the script editor and paste the following:
+1. In your Google Sheet, click **Extensions** → **Apps Script**.
+2. Delete any placeholder code and paste this script:
 
 ```javascript
 /**
- * Accelerate Media Rwanda — Phase 1 Lead Capture Webhook
- * Receives POST inquiries from the website and appends a row automatically.
+ * Accelerate Media Rwanda — Option A Lead CRM + Email Notifier
+ * 1) Appends enquiry row to Google Sheets
+ * 2) Emails instant team alert to hello@acceleratemedia.rw (Reply-To: visitor email)
+ * 3) Sends customer confirmation email (Reply-To: hello@acceleratemedia.rw)
  */
+var TEAM_NOTIFY_EMAIL = "hello@acceleratemedia.rw";
+var BRAND_NAME = "Accelerate Media Rwanda";
+var WHATSAPP_DISPLAY = "+250 796 883 398";
+
 function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
@@ -38,15 +41,17 @@ function doPost(e) {
     var submissionDate = data.submissionDate || new Date().toLocaleString();
     var fullName = data.fullName || "";
     var companyName = data.companyName || "";
-    var email = data.email || "";
+    var email = (data.email || "").trim();
     var phone = data.phone || "";
     var industry = data.industry || "";
-    var service = data.service || "";               // Campaign Objective
+    var service = data.service || "General Enquiry";
     var campaignStartDate = data.campaignStartDate || "";
     var budget = data.budget || "";
     var message = data.message || "";
     var leadStatus = data.leadStatus || "New";
+    var sourceRef = [data.type || "Inquiry", data.referenceNumber || ""].filter(Boolean).join(" | ");
 
+    // 1. Append lead row to Google Sheet
     sheet.appendRow([
       submissionDate,
       fullName,
@@ -58,72 +63,114 @@ function doPost(e) {
       campaignStartDate,
       budget,
       message,
-      leadStatus
+      leadStatus,
+      sourceRef
     ]);
 
-    return ContentService.createTextOutput(JSON.stringify({ 
-      status: "success", 
-      message: "Lead row appended successfully" 
-    })).setMimeType(ContentService.MimeType.JSON);
+    // 2. Send instant alert email to hello@acceleratemedia.rw (Reply goes straight to customer)
+    var teamTo = data.notifyEmail || TEAM_NOTIFY_EMAIL;
+    var teamSubject = "[New Website Enquiry] " + fullName + " (" + companyName + ") — " + service;
+    var teamBody =
+      "New Campaign Enquiry on Accelerate Media Rwanda\n" +
+      "==============================================\n\n" +
+      "Date:      " + submissionDate + "\n" +
+      "Name:      " + fullName + "\n" +
+      "Company:   " + companyName + "\n" +
+      "Email:     " + email + "\n" +
+      "Phone/WA:  " + phone + "\n" +
+      "Source:    " + industry + " (" + sourceRef + ")\n" +
+      "Package:   " + service + "\n" +
+      (budget ? "Budget:    " + budget + "\n" : "") +
+      (campaignStartDate ? "Start:     " + campaignStartDate + "\n" : "") +
+      "\nMessage:\n" + (message || "No extra notes provided.") + "\n\n" +
+      "Tip: Click Reply in Gmail to reply directly to " + email;
 
+    try {
+      MailApp.sendEmail({
+        to: teamTo,
+        subject: teamSubject,
+        body: teamBody,
+        name: BRAND_NAME,
+        replyTo: email || TEAM_NOTIFY_EMAIL
+      });
+    } catch (mailErr) {
+      Logger.log("Team alert email failed: " + mailErr);
+    }
+
+    // 3. Send automatic confirmation email to customer
+    if (email && email.indexOf("@") !== -1) {
+      try {
+        var replyTo = data.replyToEmail || TEAM_NOTIFY_EMAIL;
+        var clientSubject = "We received your Accelerate Media enquiry — " + companyName;
+        var clientBody =
+          "Hello " + (fullName || "there") + ",\n\n" +
+          "Thank you for contacting Accelerate Media Rwanda regarding " + service + " for " + companyName + ".\n\n" +
+          "Our commercial team is reviewing your enquiry and will respond within 24 hours.\n\n" +
+          "Need an immediate response?\n" +
+          "• WhatsApp / Call: " + WHATSAPP_DISPLAY + " (https://wa.me/250796883398)\n" +
+          "• Email: " + TEAM_NOTIFY_EMAIL + "\n\n" +
+          "Best regards,\n" +
+          "Accelerate Media Rwanda Ltd.\n" +
+          "P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda\n" +
+          "https://acceleratemedia.rw";
+
+        MailApp.sendEmail({
+          to: email,
+          subject: clientSubject,
+          body: clientBody,
+          name: BRAND_NAME,
+          replyTo: replyTo
+        });
+      } catch (clientMailErr) {
+        Logger.log("Visitor confirmation email failed: " + clientMailErr);
+      }
+    }
+
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: "success", message: "Lead logged and emails dispatched" })
+    ).setMimeType(ContentService.MimeType.JSON);
   } catch (error) {
-    return ContentService.createTextOutput(JSON.stringify({ 
-      status: "error", 
-      message: error.toString() 
-    })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(
+      JSON.stringify({ status: "error", message: error.toString() })
+    ).setMimeType(ContentService.MimeType.JSON);
   }
 }
 ```
 
-3. Click the **Save** icon (diskette) or press `Ctrl + S`. Name the script project `Accelerate Media Lead Webhook`.
+3. Click **Save** (`Ctrl+S` / `Cmd+S`).
 
 ---
 
-## 3. Deploy the Web App
+## 3. Deploy the Web App & Authorize Email Permissions
 
-1. In the top-right corner of Apps Script, click the blue **Deploy** button > **New deployment**.
-2. Click the gear icon next to "Select type" and choose **Web app**.
-3. Fill in the deployment details:
-   - **Description**: `Accelerate Media Lead Webhook v1`
-   - **Execute as**: `Me (your-email@gmail.com)`
-   - **Who has access**: **`Anyone`** *(Crucial so the Next.js server can transmit leads securely without OAuth prompts)*
-4. Click **Deploy**.
-5. Grant access permissions when prompted by Google.
-6. Copy the resulting **Web App URL** (it looks like: `https://script.google.com/macros/s/AKfycbx.../exec`).
+> [!IMPORTANT]
+> Make sure you sign into Google Sheets / Apps Script with the Gmail/Google Workspace account you want emails delivered from (ideally **`hello@acceleratemedia.rw`** on Google Workspace, or your business Gmail that forwards/monitors leads). Apps Script's `MailApp` sends from that authorized Google account and sets **`Reply-To: hello@acceleratemedia.rw`**.
+
+1. Click **Deploy** → **New deployment** (top right of Apps Script editor).
+2. Click the gear icon next to **Select type** and pick **Web app**.
+3. Configure:
+   - **Description**: `Accelerate Media Lead CRM v2 (Option A Email + Sheet)`
+   - **Execute as**: `Me`
+   - **Who has access**: **`Anyone`** *(required so Vercel can POST leads cleanly)*
+4. Click **Deploy**, click **Authorize access**, and accept permissions (including Spreadsheet + Send Email).
+5. Copy the **Web app URL** (`https://script.google.com/macros/s/.../exec`).
 
 ---
 
-## 4. Connect to Your Application
+## 4. Set Environment Variables in Vercel (and `.env.local` for Local Testing)
 
-Open your `.env` file in the project and paste the copied URL:
+In **Vercel → Project Settings → Environment Variables**, add:
 
 ```env
-GOOGLE_SHEETS_WEBHOOK_URL="https://script.google.com/macros/s/AKfycbx.../exec"
+GOOGLE_SHEETS_WEBHOOK_URL="https://script.google.com/macros/s/YOUR_REAL_DEPLOYMENT_ID/exec"
+NOTIFICATION_EMAIL="hello@acceleratemedia.rw"
+NEXT_PUBLIC_SALES_EMAIL="hello@acceleratemedia.rw"
+NEXT_PUBLIC_SUPPORT_EMAIL="hello@acceleratemedia.rw"
+NEXT_PUBLIC_PHONE_NUMBER="+250 796 883 398"
+NEXT_PUBLIC_WHATSAPP_NUMBER="250796883398"
 ```
 
-Restart your Next.js server (`npm run dev` or redeploy on Vercel).
-
----
-
-## 5. How the Client Manages Leads (CRM Features)
-
-The client can now use this Google Sheet as their Phase 1 CRM:
-
-1. **Live Lead Alerts**: Whenever a visitor submits an inquiry, a new row appears in real-time.
-2. **Update Status**: In Column H (**Lead Status**), use dropdown validation for:
-   - `New`
-   - `Contacted`
-   - `Proposal Sent`
-   - `Meeting Scheduled`
-   - `Won`
-   - `Closed`
-3. **Filter & Sort**: Use Google Sheets filters to sort by service (`Branding & Identity`, `Digital Marketing`, `In-Bus Digital Network`, etc.).
-4. **Export**: Export anytime to CSV or Excel (`File` > `Download` > `Comma Separated Values`).
-
----
-
-## 6. Phase 2 Transition Architecture
-
-The integration uses an abstract orchestrator in `src/lib/leads/leadService.ts`. In Phase 2:
-- You can seamlessly swap or combine Google Sheets with PostgreSQL, MongoDB, HubSpot, or Salesforce by modifying only `src/lib/leads/leadService.ts`.
-- No changes to UI components or form routes will be needed!
+Then click **Redeploy** in Vercel so the live preview URL (and `acceleratemedia.rw` once attached) immediately begins syncing all forms:
+- **Campaign Visualiser** (`POST /api/inquiries`)
+- **Get On Board Form** (`POST /api/inquiries`)
+- **Contact Page / Proposal / Planner / Consultation / Media Kit** (`POST /api/leads/*`)

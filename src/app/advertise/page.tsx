@@ -257,7 +257,7 @@ export default function AdvertisePage() {
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="tel:+250788000000"
+              href="tel:+250796883398"
               className="px-7 sm:px-8 py-4 bg-[#0A0F1C] hover:bg-[#0E1526] text-slate-200 font-semibold rounded-xl border border-[#2B3A54] transition-colors text-sm"
             >
               Schedule Direct Executive Call

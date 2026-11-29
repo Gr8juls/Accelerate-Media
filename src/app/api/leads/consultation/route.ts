@@ -1,20 +1,20 @@
-import { NextResponse } from "next/server";
-import { persistLead } from "@/lib/leads/leadRepository";
+import { after, NextResponse } from "next/server";
+import { processInquiry } from "@/lib/leads/leadService";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { 
-      companyName, 
-      contactName, 
-      workEmail, 
-      email, 
-      phone, 
-      preferredDate, 
-      preferredTime, 
+    const {
+      companyName,
+      contactName,
+      workEmail,
+      email,
+      phone,
+      preferredDate,
+      preferredTime,
       notes,
       message,
-      industry 
+      industry,
     } = body;
 
     const targetEmail = workEmail || email;
@@ -26,20 +26,40 @@ export async function POST(request: Request) {
       );
     }
 
-    await persistLead("consultations", {
-      companyName,
-      contactName: contactName || "",
-      workEmail: targetEmail,
-      phone: phone || "",
-      industry: industry || "General Commercial",
-      preferredDate: preferredDate || new Date().toISOString().split("T")[0],
-      preferredTime: preferredTime || "10:00 AM CAT",
-      notes: notes || message || "",
+    const bookingDate = preferredDate || new Date().toISOString().split("T")[0];
+    const bookingTime = preferredTime || "10:00 AM CAT";
+
+    after(async () => {
+      try {
+        await processInquiry(
+          {
+            fullName: String(contactName || companyName).trim(),
+            companyName: String(companyName).trim(),
+            email: String(targetEmail).trim().toLowerCase(),
+            phone: String(phone || "").trim(),
+            industry: String(industry || "General Commercial").trim(),
+            service: `Executive Consultation (${bookingDate} ${bookingTime})`,
+            campaignStartDate: String(bookingDate),
+            message: String(notes || message || "Requested executive media consultation.").trim(),
+          },
+          {
+            collectionName: "consultations",
+            type: "Consultation",
+            extraDbFields: {
+              preferredDate: bookingDate,
+              preferredTime: bookingTime,
+              notes: notes || message || "",
+            },
+          }
+        );
+      } catch (bgErr) {
+        console.error("[API Consultation Background Error]", bgErr);
+      }
     });
 
     return NextResponse.json({
       success: true,
-      message: "Executive consultation booked. Calendar invitation dispatched to work email."
+      message: "Executive consultation booked. Calendar invitation dispatched to work email.",
     });
   } catch (error) {
     console.error("[API Consultation Error]", error);

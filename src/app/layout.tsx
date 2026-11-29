@@ -81,7 +81,6 @@ export const metadata: Metadata = {
     title: "Accelerate Media | Kigali's First In-Bus Digital Network",
     description: "200+ digital buses reaching 300,000+ daily commuters across Kigali.",
     images: ["/og-image.png?v=4"],
-    creator: "@AccelerateMediaRW",
   },
   robots: {
     index: true,
@@ -126,13 +125,14 @@ export default function RootLayout({
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+250-796-883-398",
+          "email": "hello@acceleratemedia.rw",
           "contactType": "corporate sales",
           "areaServed": "RW",
           "availableLanguage": ["English", "French", "Kinyarwanda"]
         },
         "sameAs": [
-          "https://www.linkedin.com/company/accelerate-media-rwanda",
-          "https://twitter.com/AccelerateMediaRW"
+          "https://instagram.com/acceleratemediarw",
+          "https://linkedin.com/company/accelerate-media-rwanda"
         ]
       },
       {

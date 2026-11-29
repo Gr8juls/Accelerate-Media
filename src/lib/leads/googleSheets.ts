@@ -1,10 +1,10 @@
 import { InquiryData } from "@/types/lead";
 
 /**
- * Appends a new inquiry row to Google Sheets via Google Apps Script Webhook.
+ * Appends a new enquiry row to Google Sheets via Google Apps Script Webhook (Option A CRM + Email Alert).
  *
  * Columns: Submission Date | Full Name | Company Name | Email | Phone | Industry |
- *          Campaign Objective | Start Date | Monthly Budget | Additional Notes | Lead Status
+ *          Campaign Objective | Start Date | Monthly Budget | Additional Notes | Lead Status | Type
  */
 export type SheetLeadInput = Partial<InquiryData> & {
   name?: string;
@@ -20,16 +20,26 @@ export async function appendToGoogleSheets(
   lead: SheetLeadInput
 ): Promise<{ success: boolean; error?: string }> {
   const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
+  const isPlaceholder =
+    !webhookUrl ||
+    webhookUrl.includes("AKfycbx...") ||
+    webhookUrl.includes("YOUR_") ||
+    webhookUrl.includes("placeholder");
 
-  if (!webhookUrl) {
+  if (isPlaceholder) {
     console.warn(
-      "[Google Sheets CRM] GOOGLE_SHEETS_WEBHOOK_URL is not defined. Lead logged locally."
+      "[Google Sheets CRM] GOOGLE_SHEETS_WEBHOOK_URL is not configured with a live Apps Script /exec URL. Lead logged locally."
     );
     return {
       success: false,
       error: "Google Sheets webhook URL is not configured. Lead logged locally.",
     };
   }
+
+  const notifyEmail =
+    process.env.NOTIFICATION_EMAIL ||
+    process.env.NEXT_PUBLIC_SALES_EMAIL ||
+    "hello@acceleratemedia.rw";
 
   const payload = {
     submissionDate: lead.submissionDate || new Date().toISOString(),
@@ -41,15 +51,20 @@ export async function appendToGoogleSheets(
     service: lead.service || lead.role || "General",
     campaignStartDate: lead.campaignStartDate || "",
     budget: lead.budget || "",
-    message: lead.message || lead.notes || (lead.referenceNumber ? `Waitlist Ref: ${lead.referenceNumber}` : ""),
+    message:
+      lead.message ||
+      lead.notes ||
+      (lead.referenceNumber ? `Ref: ${lead.referenceNumber}` : ""),
     leadStatus: lead.leadStatus || "New",
     referenceNumber: lead.referenceNumber || "",
-    type: lead.type || (lead.referenceNumber ? "Waitlist" : "Inquiry"),
+    type: lead.type || (lead.referenceNumber ? "Proposal / Lead" : "Inquiry"),
+    notifyEmail,
+    replyToEmail: "hello@acceleratemedia.rw",
   };
 
   try {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000); // 12 s timeout for Apps Script cold starts
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
     const response = await fetch(webhookUrl, {
       method: "POST",

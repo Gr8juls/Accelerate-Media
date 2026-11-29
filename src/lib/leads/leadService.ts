@@ -3,17 +3,38 @@ import { appendToGoogleSheets } from "./googleSheets";
 import { sendInquiryEmails } from "./emailService";
 import { persistLead } from "./leadRepository";
 
+export interface ProcessInquiryOptions {
+  collectionName?:
+    | "proposals"
+    | "consultations"
+    | "planner_submissions"
+    | "media_kit_downloads"
+    | "general_inquiries";
+  type?: string;
+  referenceNumber?: string;
+  extraDbFields?: Record<string, unknown>;
+}
+
 /**
- * Lead Management Service — Phase 1 CRM Architecture
+ * Unified Lead Management Service across all site enquiry & modal routes.
  *
- * Orchestrates the full lifecycle of an advertising inquiry:
- * 1. Timestamps the submission
- * 2. Syncs to Google Sheets (primary lightweight CRM)
- * 3. Persists to MongoDB (secondary backup)
- * 4. Dispatches notification email to Accelerate Media commercial team
- * 5. Dispatches confirmation email to the prospective client
+ * Orchestrates:
+ * 1. Kigali timezone timestamping
+ * 2. Google Sheets CRM sync + Option A Apps Script email alerts (to hello@acceleratemedia.rw)
+ * 3. MongoDB backup persistence (when DATABASE_URL is configured)
+ * 4. Optional direct Next.js Resend/SMTP email dispatch (when RESEND_API_KEY or SMTP_PASS is configured)
  */
-export async function processInquiry(lead: InquiryData): Promise<LeadProcessingResult> {
+export async function processInquiry(
+  lead: InquiryData,
+  options: ProcessInquiryOptions = {}
+): Promise<LeadProcessingResult> {
+  const {
+    collectionName = "general_inquiries",
+    type,
+    referenceNumber,
+    extraDbFields,
+  } = options;
+
   const submissionDate = new Date().toLocaleString("en-GB", {
     timeZone: "Africa/Kigali",
     dateStyle: "medium",
@@ -26,25 +47,23 @@ export async function processInquiry(lead: InquiryData): Promise<LeadProcessingR
     leadStatus: lead.leadStatus || "New",
   };
 
-  // Structured server log for hosting telemetry & traceability
-  console.log("[Lead Service] Processing new advertising inquiry:", {
+  console.log(`[Lead Service] Processing ${collectionName}:`, {
     name: enrichedLead.fullName,
     company: enrichedLead.companyName,
     email: enrichedLead.email,
     industry: enrichedLead.industry,
     objective: enrichedLead.service,
-    startDate: enrichedLead.campaignStartDate,
-    budget: enrichedLead.budget,
+    referenceNumber: referenceNumber || undefined,
     date: enrichedLead.submissionDate,
   });
 
-  // Dispatch Sheets CRM webhook, MongoDB backup, and email notifications in parallel
   const persistBackup = async () => {
     try {
-      const dbResult = await persistLead("general_inquiries", {
+      const dbResult = await persistLead(collectionName, {
         companyName: enrichedLead.companyName,
         contactName: enrichedLead.fullName,
         email: enrichedLead.email,
+        workEmail: enrichedLead.email,
         phone: enrichedLead.phone,
         industry: enrichedLead.industry,
         inquiryType: enrichedLead.service,
@@ -53,6 +72,8 @@ export async function processInquiry(lead: InquiryData): Promise<LeadProcessingR
         message: enrichedLead.message,
         leadStatus: enrichedLead.leadStatus,
         submissionDate: enrichedLead.submissionDate,
+        ...(referenceNumber ? { referenceNumber } : {}),
+        ...(extraDbFields || {}),
       });
       return Boolean(dbResult?.savedToDb);
     } catch (err) {
@@ -62,7 +83,11 @@ export async function processInquiry(lead: InquiryData): Promise<LeadProcessingR
   };
 
   const [sheetsSettled, dbSettled, emailSettled] = await Promise.allSettled([
-    appendToGoogleSheets(enrichedLead),
+    appendToGoogleSheets({
+      ...enrichedLead,
+      type,
+      referenceNumber,
+    }),
     persistBackup(),
     sendInquiryEmails(enrichedLead),
   ]);

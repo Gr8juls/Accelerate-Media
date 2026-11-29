@@ -447,7 +447,7 @@ function LeadModal({
                   <input
                     type="tel"
                     required
-                    placeholder="+250 788 000 000"
+                    placeholder="+250 796 883 398"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full p-2.5 text-xs bg-[#141C2E] border border-[#28364F] rounded-lg text-white focus:border-[#FF004F] transition-colors"

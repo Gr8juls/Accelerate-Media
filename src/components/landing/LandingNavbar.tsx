@@ -96,7 +96,7 @@ const LandingNavbar = memo(function LandingNavbar() {
           </a>
 
           <a
-            href="https://instagram.com/acceleratemedia.rw"
+            href="https://instagram.com/acceleratemediarw"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Accelerate Media on Instagram"

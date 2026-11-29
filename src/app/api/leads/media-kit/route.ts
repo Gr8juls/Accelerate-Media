@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
-import { persistLead } from "@/lib/leads/leadRepository";
+import { after, NextResponse } from "next/server";
+import { processInquiry } from "@/lib/leads/leadService";
 
 export async function POST(request: Request) {
   try {
@@ -15,20 +15,34 @@ export async function POST(request: Request) {
       );
     }
 
-    await persistLead("media_kit_downloads", {
-      companyName,
-      contactName: contactName || "",
-      workEmail: targetEmail,
-      phone: phone || "",
-      industry: industry || "General Commercial",
-      downloadVersion: "2026-Q1-Official",
+    after(async () => {
+      try {
+        await processInquiry(
+          {
+            fullName: String(contactName || companyName).trim(),
+            companyName: String(companyName).trim(),
+            email: String(targetEmail).trim().toLowerCase(),
+            phone: String(phone || "").trim(),
+            industry: String(industry || "General Commercial").trim(),
+            service: "2026 Media Kit Download",
+            message: "Downloaded official Accelerate Media Rwanda 2026 Rate Card / Media Kit.",
+          },
+          {
+            collectionName: "media_kit_downloads",
+            type: "Media Kit",
+            extraDbFields: { downloadVersion: "2026-Q1-Official" },
+          }
+        );
+      } catch (bgErr) {
+        console.error("[API Media Kit Background Error]", bgErr);
+      }
     });
 
     return NextResponse.json({
       success: true,
       downloadUrl: "/docs/accelerate-media-rwanda-rate-card-2026.pdf",
       version: "2026-Q1-Official",
-      message: "Media Kit unlocked. Direct download URL authorized."
+      message: "Media Kit unlocked. Direct download URL authorized.",
     });
   } catch (error) {
     console.error("[API Media Kit Error]", error);

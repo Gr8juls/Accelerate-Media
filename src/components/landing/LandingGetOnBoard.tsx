@@ -196,7 +196,7 @@ const LandingGetOnBoard = memo(function LandingGetOnBoard() {
 
               <div className="flex items-center gap-2 shrink-0">
                 <a
-                  href="https://instagram.com/acceleratemedia.rw"
+                  href="https://instagram.com/acceleratemediarw"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Accelerate Media Instagram"

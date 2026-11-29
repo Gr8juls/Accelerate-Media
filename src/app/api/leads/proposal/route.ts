@@ -1,18 +1,18 @@
-import { NextResponse } from "next/server";
-import { persistLead } from "@/lib/leads/leadRepository";
+import { after, NextResponse } from "next/server";
+import { processInquiry } from "@/lib/leads/leadService";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { 
-      companyName, 
-      contactName, 
-      workEmail, 
-      phone, 
-      industry, 
-      budgetRwf, 
-      selectedRoutes, 
-      notes 
+    const {
+      companyName,
+      contactName,
+      workEmail,
+      phone,
+      industry,
+      budgetRwf,
+      selectedRoutes,
+      notes,
     } = body;
 
     if (!companyName || !contactName || !workEmail || !phone) {
@@ -23,24 +23,45 @@ export async function POST(request: Request) {
     }
 
     const rfpReference = `AM-RFP-${Math.floor(100000 + Math.random() * 900000)}`;
+    const routesSummary = Array.isArray(selectedRoutes) && selectedRoutes.length > 0
+      ? selectedRoutes.join(", ")
+      : "Not specified";
 
-    await persistLead("proposals", {
-      rfpReference,
-      companyName,
-      contactName,
-      workEmail,
-      phone,
-      industry: industry || "General Commercial",
-      budgetRwf: budgetRwf || "Not specified",
-      selectedRoutes: selectedRoutes || [],
-      notes: notes || "",
+    after(async () => {
+      try {
+        await processInquiry(
+          {
+            fullName: String(contactName).trim(),
+            companyName: String(companyName).trim(),
+            email: String(workEmail).trim().toLowerCase(),
+            phone: String(phone).trim(),
+            industry: String(industry || "General Commercial").trim(),
+            service: "Proposal Request (RFP)",
+            budget: String(budgetRwf || "Not specified").trim(),
+            message: `[Ref: ${rfpReference}] Routes: ${routesSummary}${notes ? ` | Notes: ${String(notes).trim()}` : ""}`,
+          },
+          {
+            collectionName: "proposals",
+            type: "RFP Proposal",
+            referenceNumber: rfpReference,
+            extraDbFields: {
+              rfpReference,
+              budgetRwf: budgetRwf || "Not specified",
+              selectedRoutes: selectedRoutes || [],
+              notes: notes || "",
+            },
+          }
+        );
+      } catch (bgErr) {
+        console.error("[API Proposal Background Error]", bgErr);
+      }
     });
 
     return NextResponse.json(
-      { 
-        success: true, 
+      {
+        success: true,
         message: "Proposal request logged successfully. Our corporate accounts team will issue an audited media plan within 24 business hours.",
-        rfpReference
+        rfpReference,
       },
       { status: 200 }
     );

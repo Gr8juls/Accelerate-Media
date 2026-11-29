@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
-import { persistLead } from "@/lib/leads/leadRepository";
+import { after, NextResponse } from "next/server";
+import { processInquiry } from "@/lib/leads/leadService";
 
 export async function POST(request: Request) {
   try {
@@ -13,13 +13,25 @@ export async function POST(request: Request) {
       );
     }
 
-    await persistLead("general_inquiries", {
-      companyName,
-      contactName,
-      email,
-      phone: phone || "",
-      inquiryType: inquiryType || "General Commercial Inquiry",
-      message: message || "",
+    const cleanEmail = String(email).trim().toLowerCase();
+
+    after(async () => {
+      try {
+        await processInquiry(
+          {
+            fullName: String(contactName).trim(),
+            companyName: String(companyName).trim(),
+            email: cleanEmail,
+            phone: String(phone || "").trim(),
+            industry: "Commercial Contact Page",
+            service: String(inquiryType || "General Commercial Inquiry").trim(),
+            message: String(message || "").trim(),
+          },
+          { collectionName: "general_inquiries", type: "Contact Page" }
+        );
+      } catch (bgErr) {
+        console.error("[API Contact Background Error]", bgErr);
+      }
     });
 
     return NextResponse.json(
