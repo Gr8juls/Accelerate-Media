@@ -176,7 +176,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-10 items-center">
             {/* Left Copy & CTA */}
-            <div className="lg:col-span-4 xl:col-span-5 space-y-4 sm:space-y-5">
+            <div className="lg:col-span-5 space-y-4 sm:space-y-5">
               <div
                 className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.08em]"
                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
@@ -207,27 +207,10 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               </div>
             </div>
 
-            {/* Right Column: 4 Crisp Slanted Showcase Panels */}
-            <div className="lg:col-span-8 xl:col-span-7">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-2.5 lg:gap-3 px-0 sm:px-1 md:px-3">
-                {/* Panel 1: Bus Interior ("Kigali ikubone!") */}
-                <div className="group">
-                  <div className="relative aspect-[3/4] md:aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#110D14]">
-                    <div className="absolute inset-0 md:-inset-x-[11%] md:skew-x-[6deg]">
-                      <Image
-                        src="/images/why-in-bus/why-panel-ikubone-v5.webp"
-                        alt="Kigali ikubone displayed on overhead digital bus screen for passengers"
-                        fill
-                        loading="lazy"
-                        decoding="async"
-                        sizes="(max-width: 640px) 46vw, 220px"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Panel 2: Exact Client SCAN & WIN QR Tent + Hand Scanning Photo */}
+            {/* Right Column: 3 Crisp Slanted Showcase Panels */}
+            <div className="lg:col-span-7">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-3.5 lg:gap-4 px-0 sm:px-2 md:px-4">
+                {/* Panel 1: Exact Client SCAN & WIN QR Tent + Hand Scanning Photo */}
                 <div className="group">
                   <div className="relative aspect-[3/4] md:aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F9F2F2]">
                     <div className="absolute inset-0 md:-inset-x-[10%] md:skew-x-[6deg]">
@@ -261,8 +244,8 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                   </div>
                 </div>
 
-                {/* Panel 4: Dark Campaign Results Bar Chart ("240", "68", "32") */}
-                <div className="group">
+                {/* Panel 3: Dark Campaign Results Bar Chart ("240", "68", "32") */}
+                <div className="group col-span-2 w-[calc(50%-6px)] mx-auto sm:col-span-1 sm:w-auto sm:mx-0">
                   <div
                     className="relative aspect-[3/4] md:aspect-[215/360] md:-skew-x-[6deg] rounded-2xl overflow-hidden border-[1.5px] border-white/75 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#08040B]"
                     style={{
@@ -270,24 +253,24 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         "radial-gradient(ellipse 80% 55% at 50% 92%, rgba(255,0,85,0.34) 0%, rgba(120,0,42,0.12) 55%, transparent 80%)",
                     }}
                   >
-                    <div className="absolute inset-y-3 inset-x-3 md:inset-y-2.5 md:inset-x-3 xl:inset-x-4 md:skew-x-[6deg] flex flex-col justify-between text-center select-none">
+                    <div className="absolute inset-y-3 inset-x-3 md:inset-y-3 md:inset-x-3.5 xl:inset-x-4 md:skew-x-[6deg] flex flex-col justify-between text-center select-none">
                       <div>
                         <div
-                          className="text-[13px] min-[375px]:text-[14px] md:text-[11.5px] xl:text-[12.5px] font-black text-white leading-tight"
+                          className="text-[13px] min-[375px]:text-[14px] md:text-[13px] xl:text-[14.5px] font-black text-white leading-tight"
                           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                         >
                           Campaign
                           <br />
                           results
                         </div>
-                        <div className="text-[8.5px] md:text-[8px] text-white/75 font-medium mt-1">
+                        <div className="text-[8.5px] md:text-[9px] text-white/75 font-medium mt-1">
                           Illustrative example
                         </div>
                       </div>
 
                       {/* Three Glowing Crimson-Magenta 3D Glass Bars */}
                       <div className="flex-1 flex flex-col justify-end pt-2 sm:pt-3">
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-1.5 md:gap-1 xl:gap-1.5 items-end h-[116px] min-[375px]:h-[126px] md:h-[124px] xl:h-[140px]">
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-1.5 items-end h-[116px] min-[375px]:h-[126px] md:h-[134px] xl:h-[150px]">
                           {RESULTS_BARS.map((bar) => (
                             <div
                               key={bar.count}
@@ -295,7 +278,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                             >
                               <div className="absolute inset-x-0 top-0 h-1 bg-white/40" />
                               <span
-                                className="text-[11px] sm:text-[11.5px] font-black text-white leading-none tabular-nums"
+                                className="text-[11px] sm:text-[12px] font-black text-white leading-none tabular-nums"
                                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                               >
                                 {bar.count}
@@ -306,7 +289,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                         <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#FF0055] to-transparent my-1.5" />
 
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7.5px] min-[375px]:text-[8px] md:text-[6.5px] xl:text-[7px] text-white/90 font-semibold leading-[1.15] whitespace-pre-line">
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7.5px] min-[375px]:text-[8px] md:text-[7.5px] xl:text-[8.5px] text-white/90 font-semibold leading-[1.15] whitespace-pre-line">
                           {RESULTS_BARS.map((bar) => (
                             <span key={bar.label}>{bar.label}</span>
                           ))}
