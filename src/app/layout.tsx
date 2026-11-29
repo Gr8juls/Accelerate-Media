@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     default: "Accelerate Media Rwanda | Rwanda's First In-Bus Digital Advertising Network",
     template: "%s | Accelerate Media Rwanda"
   },
-  description: "Reach 850,000+ commuters daily through Rwanda's premier in-bus digital advertising network. High-definition synchronized screens across Kigali and 10 regional commercial districts.",
+  description: "Reach 300,000+ daily commuters across 200+ in-bus digital screens in Kigali with Accelerate Media Rwanda.",
   keywords: [
     "Rwanda In-Bus Advertising",
     "Digital Transit Advertising Kigali",
@@ -61,26 +61,26 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png?v=3",
   },
   openGraph: {
-    title: "Accelerate Media Rwanda | In-Bus Digital Advertising Network",
-    description: "Captive commuter attention. 850k+ daily reach across 11 commercial districts. Modernize your brand share of voice.",
+    title: "Accelerate Media | Kigali's First In-Bus Digital Network",
+    description: "200+ digital buses reaching 300,000+ daily commuters across Kigali.",
     url: siteUrl,
     siteName: "Accelerate Media Rwanda",
     locale: "en_RW",
     type: "website",
     images: [
       {
-        url: "/og-thumbnail.png?v=3",
-        width: 800,
-        height: 800,
-        alt: "Accelerate Media Rwanda - In-Bus Digital Advertising Network",
+        url: "/og-image.png?v=4",
+        width: 1200,
+        height: 630,
+        alt: "Accelerate Media — Kigali's First In-Bus Digital Advertising Network",
       }
     ],
   },
   twitter: {
-    card: "summary",
-    title: "Accelerate Media Rwanda | Rwanda's First In-Bus Digital Advertising Network",
-    description: "Reach thousands of commuters daily through high-impact digital screens across Rwanda's leading transport routes.",
-    images: ["/og-thumbnail.png?v=3"],
+    card: "summary_large_image",
+    title: "Accelerate Media | Kigali's First In-Bus Digital Network",
+    description: "200+ digital buses reaching 300,000+ daily commuters across Kigali.",
+    images: ["/og-image.png?v=4"],
     creator: "@AccelerateMediaRW",
   },
   robots: {
@@ -113,7 +113,7 @@ export default function RootLayout({
         "name": "Accelerate Media Rwanda Ltd.",
         "url": siteUrl,
         "logo": `${siteUrl}/logo.png?v=3`,
-        "description": "Rwanda's first and largest in-bus digital advertising network operating across Kigali and 10 regional commercial capitals.",
+        "description": "Rwanda's first in-bus digital advertising network reaching 300,000+ daily commuters across 200+ digital buses in Kigali.",
         "foundingDate": "2023",
         "address": {
           "@type": "PostalAddress",
@@ -139,7 +139,7 @@ export default function RootLayout({
         "@type": "LocalBusiness",
         "@id": `${siteUrl}/#localbusiness`,
         "name": "Accelerate Media Rwanda",
-        "image": `${siteUrl}/og-thumbnail.png?v=3`,
+        "image": `${siteUrl}/og-image.png?v=4`,
         "priceRange": "$$",
         "telephone": "+250 796 883 398",
         "email": "hello@acceleratemedia.rw",
