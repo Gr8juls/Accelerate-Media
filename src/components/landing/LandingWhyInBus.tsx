@@ -139,9 +139,9 @@ const FEATURE_GRID = [
 ];
 
 const RESULTS_BARS = [
-  { count: "240", label: "QR scans", heightClass: "h-[58%]" },
-  { count: "68", label: "Sign-ups", heightClass: "h-[33%]" },
-  { count: "32", label: "Offer\nredemptions", heightClass: "h-[22%]" },
+  { count: "240", label: "QR scans", heightClass: "h-[90%]" },
+  { count: "68", label: "Sign-ups", heightClass: "h-[43%]" },
+  { count: "32", label: "Offer\nredemptions", heightClass: "h-[27%]" },
 ];
 
 const LandingWhyInBus = memo(function LandingWhyInBus() {
@@ -212,16 +212,17 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
               <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-center gap-y-3 sm:gap-y-0 px-0 sm:px-3 md:px-5 py-2 sm:py-4">
                 {/* Card 1 (Left, tucked slightly behind center): KIGALI10 10% OFF */}
                 <div className="group relative z-10 w-[calc(50%-6px)] sm:w-[32%] shrink-0 sm:-mr-5 lg:-mr-6 sm:translate-y-2">
-                  <div className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-[0_14px_34px_-6px_rgba(0,0,0,0.7)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F1EE]">
-                    <div className="absolute inset-0 sm:-inset-x-[8%] sm:inset-y-1 sm:skew-x-[9deg]">
+                  <div className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-[0_14px_34px_-6px_rgba(0,0,0,0.7)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#F7F3EB]">
+                    <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
                       <Image
-                        src="/images/why-in-bus/why-panel-kigali10-v5.webp"
+                        src="/images/why-in-bus/why-panel-kigali10-v6.webp"
                         alt="KIGALI10 10% OFF promo voucher with hands applying promo code on smartphone"
                         fill
+                        quality={95}
                         loading="lazy"
                         decoding="async"
-                        sizes="(max-width: 640px) 46vw, 240px"
-                        className="object-cover sm:object-contain object-center"
+                        sizes="(max-width: 640px) 50vw, 320px"
+                        className="object-contain object-center"
                       />
                     </div>
                   </div>
@@ -229,16 +230,17 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
 
                 {/* Card 2 (Center Tall Foreground Hero): SCAN & WIN */}
                 <div className="group relative z-20 w-[calc(50%-6px)] sm:w-[39%] shrink-0">
-                  <div className="relative aspect-[3/4] sm:aspect-[230/340] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/95 group-hover:border-[#FF0055] shadow-[0_24px_60px_-8px_rgba(0,0,0,0.92)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#F9F2F2]">
-                    <div className="absolute inset-0 sm:-inset-x-[8%] sm:inset-y-1 sm:skew-x-[9deg]">
+                  <div className="relative aspect-[3/4] sm:aspect-[230/340] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/95 group-hover:border-[#FF0055] shadow-[0_24px_60px_-8px_rgba(0,0,0,0.92)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1.5 bg-[#F8F3E9]">
+                    <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
                       <Image
-                        src="/images/why-in-bus/why-panel-scan-win-v5.webp"
+                        src="/images/why-in-bus/why-panel-scan-win-v6.webp"
                         alt="Commuter hand with watch scanning Scan and Win tabletop QR stand on smartphone"
                         fill
+                        quality={95}
                         loading="lazy"
                         decoding="async"
-                        sizes="(max-width: 640px) 46vw, 280px"
-                        className="object-cover sm:object-contain object-center"
+                        sizes="(max-width: 640px) 50vw, 360px"
+                        className="object-contain object-center"
                       />
                     </div>
                   </div>
@@ -247,16 +249,16 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                 {/* Card 3 (Right, tucked slightly behind center): Campaign Results */}
                 <div className="group relative z-10 w-[calc(50%-6px)] mx-auto sm:mx-0 sm:w-[33%] shrink-0 sm:-ml-5 lg:-ml-6 sm:translate-y-3">
                   <div
-                    className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_14px_34px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#08040B]"
+                    className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_14px_34px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 group-hover:-translate-y-1 bg-[#050207]"
                     style={{
                       backgroundImage:
-                        "radial-gradient(ellipse 80% 55% at 50% 92%, rgba(255,0,85,0.34) 0%, rgba(120,0,42,0.12) 55%, transparent 80%)",
+                        "radial-gradient(ellipse 85% 48% at 50% 88%, rgba(255,0,90,0.38) 0%, rgba(110,0,38,0.14) 55%, transparent 82%)",
                     }}
                   >
-                    <div className="absolute inset-y-3.5 inset-x-3 sm:inset-y-3 sm:pl-6 sm:pr-3 md:pl-7 lg:pl-8 md:pr-3.5 sm:skew-x-[9deg] flex flex-col justify-between text-center select-none">
+                    <div className="absolute inset-y-2.5 inset-x-3 sm:inset-y-2.5 sm:pl-6 sm:pr-3 md:pl-7 lg:pl-8 md:pr-3.5 sm:skew-x-[9deg] flex flex-col justify-between text-center select-none">
                       <div>
                         <div
-                          className="text-[13px] sm:text-[11px] md:text-[12px] xl:text-[13.5px] font-black text-white leading-tight"
+                          className="text-[13.5px] sm:text-[11.5px] md:text-[12.5px] xl:text-[14px] font-black text-white leading-tight"
                           style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                         >
                           Campaign
@@ -268,17 +270,26 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                         </div>
                       </div>
 
-                      {/* Three Glowing Crimson-Magenta 3D Glass Bars */}
-                      <div className="flex-1 flex flex-col justify-end pt-1.5 pb-1">
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-1.5 sm:gap-1 items-end h-[96px] min-[375px]:h-[106px] sm:h-[96px] md:h-[110px] lg:h-[106px] xl:h-[126px]">
+                      {/* Three Glowing Beveled 3D Ruby Crystal Glass Prism Bars */}
+                      <div className="flex-1 flex flex-col justify-end pt-1.5 pb-0.5">
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-2 sm:gap-1.5 items-end h-[96px] min-[375px]:h-[104px] sm:h-[108px] md:h-[122px] lg:h-[118px] xl:h-[140px]">
                           {RESULTS_BARS.map((bar) => (
                             <div
                               key={bar.count}
-                              className={`relative w-full ${bar.heightClass} rounded-t-sm bg-gradient-to-b from-[#FF2A70] via-[#C80046] to-[#4A001C] border border-white/35 shadow-[0_0_16px_rgba(255,0,85,0.45)] flex items-end justify-center pb-1 sm:pb-1.5`}
+                              className={`relative w-full ${bar.heightClass} rounded-t-[4px] overflow-hidden border border-[#FF5C9C]/75 shadow-[0_0_22px_rgba(255,0,90,0.52),inset_0_-10px_18px_rgba(255,0,85,0.28)] flex items-end justify-center pb-1.5`}
+                              style={{
+                                background:
+                                  "linear-gradient(155deg, rgba(255,44,116,0.74) 0%, rgba(164,0,58,0.56) 44%, rgba(36,0,15,0.88) 100%)",
+                              }}
                             >
-                              <div className="absolute inset-x-0 top-0 h-1 bg-white/40" />
+                              {/* Top glossy crystal bevel plane & specular hot-spot */}
+                              <div className="absolute inset-x-0 top-0 h-[5px] bg-gradient-to-r from-[#FFE5F1] via-[#FF3883] to-[#8E0038] opacity-95" />
+                              {/* Left sharp crystal rim reflection */}
+                              <div className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-[#FFE8F3] via-[#FF2E7E]/85 to-[#FF0055]/30" />
+                              {/* Right darker 3D crystal side facet */}
+                              <div className="absolute inset-y-0 right-0 w-[5px] bg-gradient-to-l from-black/45 to-transparent" />
                               <span
-                                className="text-[11px] sm:text-[10.5px] md:text-[11px] xl:text-[12px] font-black text-white leading-none tabular-nums"
+                                className="relative z-10 text-[11px] sm:text-[10.5px] md:text-[11px] xl:text-[12.5px] font-black text-white leading-none tabular-nums drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]"
                                 style={{ fontFamily: "var(--font-montserrat), Montserrat, sans-serif" }}
                               >
                                 {bar.count}
@@ -287,9 +298,10 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                           ))}
                         </div>
 
-                        <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#FF0055] to-transparent my-1" />
+                        {/* Dark Glass Plinth Shelf + Crimson Reflection */}
+                        <div className="relative h-[4px] w-full rounded-full bg-[#14020B] border-t border-[#FF4F8E]/80 shadow-[0_6px_16px_rgba(255,0,85,0.65)] my-1.5" />
 
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7px] min-[375px]:text-[7px] sm:text-[6px] md:text-[6.8px] xl:text-[7.8px] text-white/90 font-semibold leading-[1.15] whitespace-pre-line">
+                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7px] min-[375px]:text-[7px] sm:text-[6px] md:text-[6.8px] xl:text-[7.8px] text-white/95 font-semibold leading-[1.15] whitespace-pre-line">
                           {RESULTS_BARS.map((bar) => (
                             <span key={bar.label}>{bar.label}</span>
                           ))}
