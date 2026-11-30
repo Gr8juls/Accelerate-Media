@@ -80,14 +80,14 @@ h1, h2, h3, h4, h5, h6 {
 #hero,
 #why-in-bus,
 #our-network,
-#creative-visualizer,
 #built-for-brands,
 #who-we-work-with,
 #get-on-board {
   contain: layout style paint;
 }
 
-#how-it-works {
+#how-it-works,
+#creative-visualizer {
   contain: layout style;
 }
 
@@ -106,10 +106,16 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Subtle focus indicators for accessibility (WCAG 2.1) */
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid #FF004F;
-  outline-offset: 2px;
+/* Subtle focus indicators for accessibility (WCAG 2.1), layered so utility focus rings cleanly customize bordered controls */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #FF004F;
+    outline-offset: 2px;
+  }
 }
 
 /* Ensure native select dropdown arrows stay hidden across WebKit/Chromium builds */

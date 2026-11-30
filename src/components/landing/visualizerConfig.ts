@@ -5,7 +5,7 @@ export interface CampaignTemplate {
   headlineTop: string;
   headlineBottom: string;
   accent: string;
-  showSkyline?: boolean;
+  bgImageSrc: string;
   showQr?: boolean;
   qrCaption?: string;
   showGrowthChart?: boolean;
@@ -53,8 +53,8 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     tag: "SIGNATURE TRANSIT",
     headlineTop: "",
     headlineBottom: "",
-    accent: "#E60050",
-    showSkyline: true,
+    accent: "#FF4D84",
+    bgImageSrc: "/images/hero/kigali-skyline-aerial.webp",
     showQr: false,
   },
   {
@@ -63,8 +63,8 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     tag: "BANKING & FINTECH",
     headlineTop: "Tegura ejo heza",
     headlineBottom: "ryawe n'ubwizigame",
-    accent: "#E60050",
-    showSkyline: false,
+    accent: "#FF6B9D",
+    bgImageSrc: "/images/sectors/sector-banking.webp",
     showQr: false,
     showGrowthChart: true,
   },
@@ -75,7 +75,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "LAUNCHING ACROSS",
     headlineBottom: "KIGALI",
     accent: "#38BDF8",
-    showSkyline: true,
+    bgImageSrc: "/images/sectors/sector-telecoms.webp",
     showQr: false,
   },
   {
@@ -85,7 +85,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "SPECIAL OFFER",
     headlineBottom: "THIS WEEK ONLY",
     accent: "#F59E0B",
-    showSkyline: false,
+    bgImageSrc: "/images/sectors/sector-consumer.webp",
     showQr: false,
   },
   {
@@ -95,16 +95,27 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "KIGALI'S TRUSTED",
     headlineBottom: "MARKET LEADER",
     accent: "#A78BFA",
-    showSkyline: true,
+    bgImageSrc: "/images/routes/dest-convention-area.webp",
     showQr: false,
+  },
+  {
+    id: "app-qr",
+    label: "App & QR Campaign",
+    tag: "SCAN TO DOWNLOAD",
+    headlineTop: "SCAN & CONNECT",
+    headlineBottom: "ON EVERY JOURNEY",
+    accent: "#34D399",
+    bgImageSrc: "/images/routes/area-commercial-districts.webp",
+    showQr: true,
+    qrCaption: "Scan to download",
   },
 ];
 
 export const ACCENT_SWATCHES = [
-  "#E60050",
+  "#FF4D84",
   "#38BDF8",
   "#F59E0B",
-  "#10B981",
+  "#34D399",
   "#A78BFA",
   "#FFFFFF",
 ];
@@ -132,7 +143,7 @@ export function pickTemplateForObjective(objective: string): CampaignTemplate {
   const lower = objective.toLowerCase();
   if (lower.includes("launch")) return CAMPAIGN_TEMPLATES[2];
   if (lower.includes("sales") || lower.includes("promo")) return CAMPAIGN_TEMPLATES[3];
-  if (lower.includes("app") || lower.includes("qr")) return CAMPAIGN_TEMPLATES[0];
+  if (lower.includes("app") || lower.includes("qr")) return CAMPAIGN_TEMPLATES[5];
   if (lower.includes("event") || lower.includes("civic")) return CAMPAIGN_TEMPLATES[4];
   return CAMPAIGN_TEMPLATES[0];
 }

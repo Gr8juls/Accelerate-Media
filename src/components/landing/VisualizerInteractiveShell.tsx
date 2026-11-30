@@ -92,6 +92,7 @@ interface CustomSelectProps {
   onChange: (value: string) => void;
   buttonClassName: string;
   menuClassName?: string;
+  placement?: "bottom" | "top";
 }
 
 function CustomSelect({
@@ -103,6 +104,7 @@ function CustomSelect({
   onChange,
   buttonClassName,
   menuClassName = "w-full",
+  placement = "bottom",
 }: CustomSelectProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -136,7 +138,9 @@ function CustomSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className={`${buttonClassName} flex items-center justify-between gap-1.5 text-left cursor-pointer`}
+        className={`${buttonClassName} focus:outline-none focus-visible:outline-none ${
+          open ? "border-[#E60050] ring-2 ring-[#E60050]/15 bg-white" : ""
+        } flex items-center justify-between gap-1.5 text-left cursor-pointer`}
       >
         <span className={`truncate ${selected ? "text-slate-900" : "text-slate-400"}`}>
           {selected ? selected.display || selected.label : placeholder}
@@ -153,7 +157,9 @@ function CustomSelect({
         <ul
           role="listbox"
           aria-label={ariaLabel}
-          className={`absolute left-0 top-full mt-1.5 z-50 ${menuClassName} max-h-56 overflow-y-auto rounded-xl bg-white border border-slate-200 shadow-[0_16px_40px_-8px_rgba(15,23,42,0.25)] py-1.5`}
+          className={`absolute left-0 ${
+            placement === "top" ? "bottom-full mb-1.5" : "top-full mt-1.5"
+          } z-50 ${menuClassName} max-h-72 overflow-y-auto rounded-xl bg-white border border-slate-200 shadow-[0_16px_40px_-8px_rgba(15,23,42,0.28)] py-1.5`}
         >
           {options.map((opt) => {
             const isActive = opt.value === value;
@@ -165,7 +171,7 @@ function CustomSelect({
                     onChange(opt.value);
                     setOpen(false);
                   }}
-                  className={`w-full px-3 py-2 text-xs text-left flex items-center justify-between gap-2 transition-colors cursor-pointer ${
+                  className={`w-full px-3 py-2 text-xs text-left flex items-center justify-between gap-2 transition-colors focus:outline-none focus-visible:outline-none focus-visible:bg-slate-100 cursor-pointer ${
                     isActive
                       ? "bg-[#FFF0F5] text-[#E60050] font-bold"
                       : "text-slate-700 hover:bg-slate-50 hover:text-slate-950 font-medium"
@@ -233,8 +239,7 @@ export default function VisualizerInteractiveShell({
   const [activeTemplate, setActiveTemplate] = useState<CampaignTemplate>(CAMPAIGN_TEMPLATES[0]);
   const [customTop, setCustomTop] = useState("");
   const [customBottom, setCustomBottom] = useState("");
-  const [accentHex, setAccentHex] = useState("#E60050");
-  const [showQr] = useState(false);
+  const [accentHex, setAccentHex] = useState(CAMPAIGN_TEMPLATES[0].accent);
   const [showBrandBug, setShowBrandBug] = useState(true);
   const [fitMode, setFitMode] = useState<MediaFitMode>("cover");
 
@@ -506,6 +511,9 @@ export default function VisualizerInteractiveShell({
     customBottom.trim() ||
     activeTemplate.headlineBottom ||
     (activeTemplate.id === "kigali-skyline" ? "Kigali In-Bus Network" : "");
+  const isQrVisible = Boolean(activeTemplate.showQr);
+  const effectiveSubtitleColor =
+    accentHex === "#E60050" ? "#FF5C8D" : accentHex;
   const isVideoMode = isUnlocked && tab === "video";
   const hasUploadedImage = isUnlocked && Boolean(uploadedMedia && !uploadedMedia.isVideo);
   const hasUploadedVideo = isUnlocked && Boolean(uploadedMedia && uploadedMedia.isVideo);
@@ -533,12 +541,13 @@ export default function VisualizerInteractiveShell({
       const { exportBusMockupPng } = await import("./visualizerCanvas");
       await exportBusMockupPng({
         brandLabel: activeBrandLabel,
+        companyBadge: lead.companyName.trim() || undefined,
         headlineTop: dispTop || activeBrandLabel.toUpperCase() || "YOUR BRAND IN KIGALI",
         headlineBottom: dispBottom || "",
         accentHex,
-        showSkyline: Boolean(activeTemplate.showSkyline),
-        showQr,
-        qrCaption: "Scan for info",
+        bgImageSrc: activeTemplate.bgImageSrc,
+        showQr: isQrVisible,
+        qrCaption: activeTemplate.qrCaption || "Scan to download",
         showGrowthChart: Boolean(activeTemplate.showGrowthChart),
         showBrandBug,
         uploadedMedia,
@@ -555,12 +564,14 @@ export default function VisualizerInteractiveShell({
   }, [
     isUnlocked,
     activeBrandLabel,
+    lead.companyName,
     dispTop,
     dispBottom,
     accentHex,
-    activeTemplate.showSkyline,
+    activeTemplate.bgImageSrc,
+    activeTemplate.qrCaption,
     activeTemplate.showGrowthChart,
-    showQr,
+    isQrVisible,
     showBrandBug,
     uploadedMedia,
     fitMode,
@@ -580,7 +591,7 @@ export default function VisualizerInteractiveShell({
     <section
       ref={sectionRef}
       id="creative-visualizer"
-      className="relative bg-[#060308] text-white border-b border-white/10 overflow-hidden scroll-mt-[84px] sm:scroll-mt-[124px]"
+      className="relative bg-[#060308] text-white border-b border-white/10 overflow-x-clip scroll-mt-[84px] sm:scroll-mt-[124px]"
       style={{
         backgroundImage:
           "radial-gradient(ellipse 42% 65% at 14% 20%, rgba(230,0,80,0.22) 0%, rgba(120,0,48,0.08) 52%, transparent 76%)",
@@ -726,7 +737,13 @@ export default function VisualizerInteractiveShell({
                     </span>
                     <button
                       type="button"
-                      onClick={() => setHasStarted(false)}
+                      onClick={() => {
+                        if (savedLead) {
+                          setEditingBrief(false);
+                        } else {
+                          setHasStarted(false);
+                        }
+                      }}
                       className="text-[11px] font-semibold text-slate-500 hover:text-[#E60050] cursor-pointer"
                     >
                       Back
@@ -822,6 +839,7 @@ export default function VisualizerInteractiveShell({
                     onChange={(val) => handleLeadField("objective", val)}
                     options={CAMPAIGN_OBJECTIVES.map((obj) => ({ value: obj, label: obj }))}
                     buttonClassName={INPUT_CLASS}
+                    placement="top"
                   />
 
                   <button
@@ -976,20 +994,23 @@ export default function VisualizerInteractiveShell({
 
                   {tab === "templates" && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {CAMPAIGN_TEMPLATES.map((tpl) => (
-                        <button
-                          key={tpl.id}
-                          type="button"
-                          onClick={() => handleSelectTemplate(tpl)}
-                          className={`p-2.5 rounded-xl border text-left text-xs font-bold cursor-pointer transition-colors ${
-                            activeTemplate.id === tpl.id && !uploadedMedia
-                              ? "bg-[#FFF0F5] border-[#E60050] text-[#E60050]"
-                              : "bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300"
-                          }`}
-                        >
-                          {tpl.label}
-                        </button>
-                      ))}
+                      {CAMPAIGN_TEMPLATES.map((tpl) => {
+                        const isSelected = activeTemplate.id === tpl.id && !uploadedMedia;
+                        return (
+                          <button
+                            key={tpl.id}
+                            type="button"
+                            onClick={() => handleSelectTemplate(tpl)}
+                            className={`p-2.5 rounded-xl border text-left text-xs font-bold cursor-pointer transition-colors focus:outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E60050]/40 ${
+                              isSelected
+                                ? "bg-[#FFF0F5] border-[#E60050] text-[#E60050]"
+                                : "bg-slate-50 border-slate-200 text-slate-800 hover:border-slate-300 hover:bg-slate-100/70"
+                            }`}
+                          >
+                            {tpl.label}
+                          </button>
+                        );
+                      })}
                     </div>
                   )}
 
@@ -1241,54 +1262,87 @@ export default function VisualizerInteractiveShell({
                       "linear-gradient(135deg, #0F0618 0%, #5B0436 52%, #C9004E 100%)",
                   }}
                 >
-                  {activeTemplate.showSkyline && (
-                    <Image
-                      src="/images/routes/dest-convention-area.webp"
-                      alt=""
-                      fill
-                      sizes="(max-width: 1024px) 55vw, 30vw"
-                      className="object-cover opacity-55 pointer-events-none"
-                    />
-                  )}
+                  <Image
+                    src={activeTemplate.bgImageSrc}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 55vw, 35vw"
+                    className="object-cover object-center opacity-70 pointer-events-none"
+                  />
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        "linear-gradient(125deg, rgba(14,7,22,0.82) 0%, rgba(88,4,46,0.52) 58%, rgba(212,0,75,0.28) 100%)",
+                        "linear-gradient(125deg, rgba(10,6,18,0.88) 0%, rgba(68,5,38,0.56) 58%, rgba(212,0,75,0.24) 100%)",
                     }}
                     aria-hidden="true"
                   />
-                  {showBrandBug && (
-                    <div className="relative z-10 inline-flex items-center gap-1.5 w-fit">
-                      <BrandMarkSvg className="h-3.5 w-auto sm:h-5" />
-                      <BrandWordmarkSvg theme="dark" className="h-3 sm:h-4 w-auto" />
-                    </div>
-                  )}
-                  {activeTemplate.showGrowthChart && (
-                    <TrendingUp className="absolute top-3 right-3 z-10 w-4 h-4 text-white/90" />
-                  )}
-                  <div className="relative z-10 mt-auto">
-                    {dispTop && (
-                      <div
-                        className="font-extrabold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
-                        style={{
-                          fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
-                          fontSize: "clamp(10px, 1.45vw, 20px)",
-                        }}
-                      >
-                        {dispTop}
+                  <div className="relative z-10 flex items-start justify-between gap-2">
+                    {showBrandBug ? (
+                      <div className="inline-flex items-center gap-1.5 w-fit">
+                        <BrandMarkSvg className="h-3.5 w-auto sm:h-5" />
+                        <BrandWordmarkSvg
+                          theme="dark"
+                          strokeWidth={10.5}
+                          className="h-3.5 sm:h-4.5 w-auto drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]"
+                        />
                       </div>
+                    ) : (
+                      <span />
                     )}
-                    {dispBottom && (
-                      <div
-                        className="font-black leading-tight uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]"
-                        style={{
-                          color: accentHex,
-                          fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
-                          fontSize: "clamp(10px, 1.45vw, 20px)",
-                        }}
-                      >
-                        {dispBottom}
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {lead.companyName.trim() && (
+                        <span className="px-2 py-0.5 rounded-full bg-black/55 border border-white/25 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-white backdrop-blur-xs truncate max-w-[110px] sm:max-w-[140px]">
+                          {lead.companyName.trim()}
+                        </span>
+                      )}
+                      {activeTemplate.showGrowthChart && (
+                        <span className="p-1 rounded-md bg-black/45 border border-white/20">
+                          <TrendingUp className="w-3.5 h-3.5 text-white" />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 mt-auto flex items-end justify-between gap-3">
+                    <div className={isQrVisible ? "max-w-[70%]" : "max-w-[92%]"}>
+                      {dispTop && (
+                        <div
+                          className="font-extrabold leading-tight drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]"
+                          style={{
+                            fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
+                            fontSize: "clamp(10px, 1.45vw, 20px)",
+                          }}
+                        >
+                          {dispTop}
+                        </div>
+                      )}
+                      {dispBottom && (
+                        <div
+                          className="font-black leading-tight uppercase drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]"
+                          style={{
+                            color: effectiveSubtitleColor,
+                            fontFamily: "var(--font-montserrat), Montserrat, sans-serif",
+                            fontSize: "clamp(10px, 1.45vw, 20px)",
+                          }}
+                        >
+                          {dispBottom}
+                        </div>
+                      )}
+                    </div>
+
+                    {isQrVisible && (
+                      <div className="shrink-0 rounded-md bg-white p-1 sm:p-1.5 shadow-lg text-center w-11 sm:w-14">
+                        <svg viewBox="0 0 11 11" className="w-full h-auto text-slate-900" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="M0 0h3v1H0zm4 0h1v1H4zm2 0h1v1H6zm2 0h3v1H8zM0 1h1v1H0zm2 0h1v1H2zm5 0h1v1H7zm3 0h1v1h-1zM0 2h3v1H0zm4 0h3v1H4zm4 0h3v1H8zM4 3h1v1H4zm2 0h1v1H6zM0 4h1v1H0zm2 0h2v1H2zm5 0h2v1H7zm3 0h1v1h-1zM1 5h1v1H1zm3 0h2v1H4zm3 0h2v1H7zM0 6h2v1H0zm4 0h1v1H4zm2 0h1v1H6zm2 0h1v1H8zm2 0h1v1h-1zM4 7h2v1H4zm3 0h1v1H7zM0 8h3v1H0zm4 0h1v1H4zm2 0h1v1H6zm2 0h2v1H8zM0 9h1v1H0zm2 0h1v1H2zm5 0h2v1H7zm3 0h1v1h-1zM0 10h3v1H0zm4 0h2v1H4zm3 0h1v1H7zm2 0h2v1H9z"
+                          />
+                        </svg>
+                        <div className="mt-0.5 text-[6px] sm:text-[7px] font-black text-[#D10046] leading-none uppercase truncate">
+                          Scan
+                        </div>
                       </div>
                     )}
                   </div>

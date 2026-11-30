@@ -113,7 +113,7 @@ export default function LandingCreativeVisualizer() {
     <section
       id="creative-visualizer"
       onPointerEnter={() => void preloadStudioShell()}
-      className="relative bg-[#060308] text-white border-b border-white/10 overflow-hidden scroll-mt-[84px] sm:scroll-mt-[124px]"
+      className="relative bg-[#060308] text-white border-b border-white/10 overflow-x-clip scroll-mt-[84px] sm:scroll-mt-[124px]"
       style={{
         backgroundImage:
           "radial-gradient(ellipse 42% 65% at 14% 20%, rgba(230,0,80,0.22) 0%, rgba(120,0,48,0.08) 52%, transparent 76%)",

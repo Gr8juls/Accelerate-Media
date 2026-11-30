@@ -2,10 +2,11 @@ import { BUS_PHOTO_DIMENSIONS, type MediaFitMode } from "./visualizerConfig";
 
 interface ExportMockupParams {
   brandLabel: string;
+  companyBadge?: string;
   headlineTop: string;
   headlineBottom: string;
   accentHex: string;
-  showSkyline: boolean;
+  bgImageSrc: string;
   showQr: boolean;
   qrCaption: string;
   showGrowthChart: boolean;
@@ -220,16 +221,16 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
     ctx.fillStyle = bgGrad;
     ctx.fillRect(sx, sy, sw, sh);
 
-    if (params.showSkyline) {
+    if (params.bgImageSrc) {
       try {
-        const skyImg = await loadImg("/images/routes/dest-convention-area.webp");
+        const bgImg = await loadImg(params.bgImageSrc);
         ctx.save();
-        ctx.globalAlpha = params.headlineTop || params.headlineBottom ? 0.65 : 0.85;
+        ctx.globalAlpha = params.headlineTop || params.headlineBottom ? 0.68 : 0.85;
         drawMediaFitted(
           ctx,
-          skyImg,
-          skyImg.naturalWidth,
-          skyImg.naturalHeight,
+          bgImg,
+          bgImg.naturalWidth,
+          bgImg.naturalHeight,
           sx,
           sy,
           sw,
@@ -238,17 +239,36 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
         );
         ctx.restore();
       } catch {
-        // Ignore if skyline optional image unavailable
+        // Ignore if optional template background image unavailable
       }
     }
 
     // Diagonal brand ribbon overlay on bottom-left
     const legGrad = ctx.createLinearGradient(sx, sy, sx + sw * 0.85, sy + sh);
-    legGrad.addColorStop(0, "rgba(14, 7, 22, 0.86)");
-    legGrad.addColorStop(0.55, "rgba(88, 4, 46, 0.56)");
+    legGrad.addColorStop(0, "rgba(10, 6, 18, 0.88)");
+    legGrad.addColorStop(0.55, "rgba(68, 5, 38, 0.56)");
     legGrad.addColorStop(1, "rgba(212, 0, 75, 0.25)");
     ctx.fillStyle = legGrad;
     ctx.fillRect(sx, sy, sw, sh);
+
+    if (params.companyBadge) {
+      ctx.save();
+      ctx.font = `700 ${Math.round(9.5 * k)}px Inter, sans-serif`;
+      const pillText = params.companyBadge.toUpperCase().slice(0, 22);
+      const pillW = ctx.measureText(pillText).width + 18 * k;
+      const pillX = sx + sw - pillW - 16 * k;
+      const pillY = sy + 14 * k;
+      ctx.fillStyle = "rgba(10, 15, 28, 0.72)";
+      drawRoundedRect(ctx, pillX, pillY, pillW, 20 * k, 10 * k);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.fillText(pillText, pillX + pillW / 2, pillY + 13.5 * k);
+      ctx.restore();
+    }
 
     // Optional top-left Accelerate Media bug (using official updated symbol & wordmark)
     if (params.showBrandBug) {
@@ -276,38 +296,38 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
       ctx.restore();
     }
 
-    // Optional upward growth chart (Image 2 style)
-    if (params.showGrowthChart) {
+    // Optional upward growth chart placed cleanly on bottom-right when no QR card is present
+    if (params.showGrowthChart && !params.showQr) {
       ctx.save();
       ctx.strokeStyle = "#FFFFFF";
       ctx.lineWidth = 3 * k;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.moveTo(sx + 22 * k, sy + sh - 30 * k);
-      ctx.lineTo(sx + 44 * k, sy + sh - 46 * k);
-      ctx.lineTo(sx + 58 * k, sy + sh - 38 * k);
-      ctx.lineTo(sx + 84 * k, sy + sh - 62 * k);
+      ctx.moveTo(sx + sw - 78 * k, sy + sh - 22 * k);
+      ctx.lineTo(sx + sw - 56 * k, sy + sh - 38 * k);
+      ctx.lineTo(sx + sw - 42 * k, sy + sh - 30 * k);
+      ctx.lineTo(sx + sw - 18 * k, sy + sh - 54 * k);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Campaign headline text (only when provided)
+    // Campaign headline text aligned cleanly at bottom-left to match live screen preview
     if (params.headlineTop || params.headlineBottom) {
       const maxTextW = params.showQr ? sw * 0.64 : sw * 0.86;
       ctx.save();
       ctx.textAlign = "left";
-      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowColor = "rgba(0,0,0,0.72)";
       ctx.shadowBlur = 8 * k;
       if (params.headlineTop) {
         ctx.fillStyle = "#FFFFFF";
-        ctx.font = `800 ${Math.round(20 * k)}px Montserrat, sans-serif`;
-        ctx.fillText(params.headlineTop, sx + 20 * k, sy + sh * 0.54, maxTextW);
+        ctx.font = `800 ${Math.round(19 * k)}px Montserrat, sans-serif`;
+        ctx.fillText(params.headlineTop, sx + 20 * k, sy + sh * 0.72, maxTextW);
       }
       if (params.headlineBottom) {
-        ctx.fillStyle = params.accentHex === "#E60050" ? "#FFD6E5" : params.accentHex;
+        ctx.fillStyle = params.accentHex === "#E60050" ? "#FF5C8D" : params.accentHex;
         ctx.font = `800 ${Math.round(18 * k)}px Montserrat, sans-serif`;
-        ctx.fillText(params.headlineBottom, sx + 20 * k, sy + sh * 0.69, maxTextW);
+        ctx.fillText(params.headlineBottom, sx + 20 * k, sy + sh * 0.85, maxTextW);
       }
       ctx.restore();
     }
