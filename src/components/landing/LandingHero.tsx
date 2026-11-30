@@ -75,7 +75,7 @@ const LandingHero = memo(function LandingHero() {
           <source media="(max-width: 640px)" srcSet="/images/hero/hero-bus-amamaza-mobile.webp?v=hd2" />
           <img
             src="/images/hero/hero-bus-amamaza-hd.webp?v=hd2"
-            alt="Rwanda's First Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Amamaza Hano"
+            alt="Rwanda's First In-Bus Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Amamaza Hano"
             width={2160}
             height={1614}
             loading="eager"
@@ -119,10 +119,10 @@ const LandingHero = memo(function LandingHero() {
             </span>
           </div>
 
-          {/* 2. Main Headline: DIGITAL / ADVERTISING / NETWORK. */}
+          {/* 2. Main Headline: IN-BUS DIGITAL / ADVERTISING / NETWORK. */}
           <div>
             <h1 className="text-[clamp(18px,5vw,32px)] sm:text-[2.35rem] md:text-[2.75rem] lg:text-[3.35rem] xl:text-[3.75rem] 2xl:text-[4.1rem] font-black leading-[1.04] tracking-tight uppercase [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] font-heading">
-              <span className="text-white block whitespace-nowrap">DIGITAL</span>
+              <span className="text-white block whitespace-nowrap">IN-BUS DIGITAL</span>
               <span className="text-[#FF0055] block whitespace-nowrap">ADVERTISING</span>
               <span className="text-white block whitespace-nowrap">NETWORK.</span>
             </h1>
