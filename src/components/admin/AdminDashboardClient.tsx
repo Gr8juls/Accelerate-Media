@@ -238,8 +238,8 @@ export default function AdminDashboardClient({
       }
 
       setPassword("");
-      setAuthenticated(true);
       await fetchInquiries();
+      setAuthenticated(true);
     } catch {
       setLoginError("Network error while signing in.");
     } finally {
