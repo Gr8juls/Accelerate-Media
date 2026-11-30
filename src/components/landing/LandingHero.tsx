@@ -80,7 +80,7 @@ const LandingHero = memo(function LandingHero() {
             height={1076}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
+            decoding="sync"
             className="w-full h-full object-cover object-[54%_38%] sm:object-[52%_36%]"
           />
         </picture>

@@ -18,7 +18,7 @@ const FOOTER_SOCIALS = [
 
 const LandingFooter = memo(function LandingFooter() {
   return (
-    <footer className="relative bg-[#040206] text-white overflow-hidden">
+    <footer id="landing-footer" className="relative bg-[#040206] text-white overflow-hidden">
       {/* Top Glowing Neon Pink Wave Horizon */}
       <svg
         viewBox="0 0 1440 80"

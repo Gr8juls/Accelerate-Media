@@ -203,16 +203,16 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
             <div className="lg:col-span-7">
               <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-center gap-y-3 sm:gap-y-0 px-0 sm:px-3 md:px-5 py-2 sm:py-4">
                 {/* Card 1 (Left, tucked slightly behind center): KIGALI10 10% OFF */}
-                <div className="group relative z-10 w-[calc(50%-6px)] sm:w-[32%] shrink-0 sm:-mr-5 lg:-mr-6 sm:translate-y-2 transform-gpu">
-                  <div className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-[0_10px_22px_-6px_rgba(0,0,0,0.72)] transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#F7F3EB]">
+                <div className="group relative z-10 w-[calc(50%-6px)] sm:w-[32%] shrink-0 sm:-mr-5 lg:-mr-6 sm:translate-y-2">
+                  <div className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#F7F3EB]">
                     <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
                       <picture className="block w-full h-full">
                         <source media="(max-width: 640px)" srcSet="/images/why-in-bus/why-panel-kigali10-mobile.webp" />
                         <img
                           src="/images/why-in-bus/why-panel-kigali10-v6.webp"
                           alt="KIGALI10 10% OFF promo voucher with hands applying promo code on smartphone"
-                          width={836}
-                          height={1120}
+                          width={540}
+                          height={723}
                           loading="lazy"
                           fetchPriority="low"
                           decoding="async"
@@ -224,16 +224,16 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                 </div>
 
                 {/* Card 2 (Center Tall Foreground Hero): SCAN & WIN */}
-                <div className="group relative z-20 w-[calc(50%-6px)] sm:w-[39%] shrink-0 transform-gpu">
-                  <div className="relative aspect-[3/4] sm:aspect-[230/340] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/95 group-hover:border-[#FF0055] shadow-[0_16px_32px_-8px_rgba(0,0,0,0.88)] transition-[transform,border-color] duration-150 group-hover:-translate-y-1.5 bg-[#F8F3E9]">
+                <div className="group relative z-20 w-[calc(50%-6px)] sm:w-[39%] shrink-0">
+                  <div className="relative aspect-[3/4] sm:aspect-[230/340] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/95 group-hover:border-[#FF0055] shadow-lg transition-[transform,border-color] duration-150 group-hover:-translate-y-1.5 bg-[#F8F3E9]">
                     <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
                       <picture className="block w-full h-full">
                         <source media="(max-width: 640px)" srcSet="/images/why-in-bus/why-panel-scan-win-mobile.webp" />
                         <img
                           src="/images/why-in-bus/why-panel-scan-win-v6.webp"
                           alt="Commuter hand with watch scanning Scan and Win tabletop QR stand on smartphone"
-                          width={836}
-                          height={1120}
+                          width={620}
+                          height={831}
                           loading="lazy"
                           fetchPriority="low"
                           decoding="async"
@@ -245,9 +245,9 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                 </div>
 
                 {/* Card 3 (Right, tucked slightly behind center): Campaign Results */}
-                <div className="group relative z-10 w-[calc(50%-6px)] mx-auto sm:mx-0 sm:w-[33%] shrink-0 sm:-ml-5 lg:-ml-6 sm:translate-y-3 transform-gpu">
+                <div className="group relative z-10 w-[calc(50%-6px)] mx-auto sm:mx-0 sm:w-[33%] shrink-0 sm:-ml-5 lg:-ml-6 sm:translate-y-3">
                   <div
-                    className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-[0_10px_22px_-6px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#050207]"
+                    className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#050207]"
                     style={{
                       backgroundImage:
                         "radial-gradient(ellipse 85% 48% at 50% 88%, rgba(255,0,90,0.38) 0%, rgba(110,0,38,0.14) 55%, transparent 82%)",
@@ -271,7 +271,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                           {RESULTS_BARS.map((bar) => (
                             <div
                               key={bar.count}
-                              className={`relative w-full ${bar.heightClass} rounded-t-[4px] overflow-hidden border border-[#FF5C9C]/75 shadow-[0_0_12px_rgba(255,0,90,0.45)] flex items-end justify-center pb-1.5`}
+                              className={`relative w-full ${bar.heightClass} rounded-t-[4px] overflow-hidden border border-[#FF5C9C]/75 shadow-sm flex items-end justify-center pb-1.5`}
                               style={{
                                 background:
                                   "linear-gradient(155deg, rgba(255,44,116,0.74) 0%, rgba(164,0,58,0.56) 44%, rgba(36,0,15,0.88) 100%)",
@@ -287,7 +287,7 @@ const LandingWhyInBus = memo(function LandingWhyInBus() {
                           ))}
                         </div>
 
-                        <div className="relative h-[4px] w-full rounded-full bg-[#14020B] border-t border-[#FF4F8E]/80 shadow-[0_4px_10px_rgba(255,0,85,0.55)] my-1.5" />
+                        <div className="relative h-[4px] w-full rounded-full bg-[#14020B] border-t border-[#FF4F8E]/80 my-1.5" />
 
                         <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7px] min-[375px]:text-[7px] sm:text-[6px] md:text-[6.8px] xl:text-[7.8px] text-white/95 font-semibold leading-[1.15] whitespace-pre-line">
                           {RESULTS_BARS.map((bar) => (

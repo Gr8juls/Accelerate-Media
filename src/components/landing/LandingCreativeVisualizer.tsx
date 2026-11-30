@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useSyncExternalStore } from "react";
+import React, { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight, FileText } from "lucide-react";
 
@@ -56,38 +56,25 @@ export default function LandingCreativeVisualizer() {
     initialFocusFirstName: false,
   });
 
+  const sectionFacadeRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     if (engaged || hasSavedLead) return;
+    const el = sectionFacadeRef.current;
+    if (!el || !("IntersectionObserver" in window)) return;
 
-    const warmModule = () => {
-      void preloadStudioShell();
-    };
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    let idleId: number | null = null;
-    let timerId: number | null = null;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void preloadStudioShell();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "700px 0px" }
+    );
+    observer.observe(el);
 
-    const scheduleWarm = () => {
-      if (w.requestIdleCallback) {
-        idleId = w.requestIdleCallback(warmModule, { timeout: 2200 });
-      } else {
-        timerId = window.setTimeout(warmModule, 1600);
-      }
-    };
-
-    if (document.readyState === "complete") {
-      scheduleWarm();
-    } else {
-      window.addEventListener("load", scheduleWarm, { once: true });
-    }
-
-    return () => {
-      window.removeEventListener("load", scheduleWarm);
-      if (idleId !== null && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
-      if (timerId !== null) window.clearTimeout(timerId);
-    };
+    return () => observer.disconnect();
   }, [engaged, hasSavedLead]);
 
   const launchStudio = useCallback((opts: { startForm?: boolean; openSpecs?: boolean; focusInput?: boolean }) => {
@@ -111,6 +98,7 @@ export default function LandingCreativeVisualizer() {
 
   return (
     <section
+      ref={sectionFacadeRef}
       id="creative-visualizer"
       onPointerEnter={() => void preloadStudioShell()}
       className="relative bg-[#060308] text-white border-b border-white/10 overflow-x-clip scroll-mt-[84px] sm:scroll-mt-[124px]"

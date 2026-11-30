@@ -76,19 +76,55 @@ h1, h2, h3, h4, h5, h6 {
   animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ─── Performance: isolate layout, style & paint cleanly across sections ─── */
-#hero,
-#why-in-bus,
-#our-network,
-#built-for-brands,
-#who-we-work-with,
-#get-on-board {
+/* ─── Performance: isolate layout, style & paint + skip offscreen section work ─── */
+#hero {
   contain: layout style paint;
 }
 
-#how-it-works,
+#why-in-bus {
+  contain: layout style paint;
+}
+
+#our-network {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1868px;
+}
+
+#built-for-brands {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 661px;
+}
+
+#who-we-work-with {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 580px;
+}
+
+#get-on-board {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 744px;
+}
+
+#how-it-works {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1268px;
+}
+
 #creative-visualizer {
   contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 761px;
+}
+
+#landing-footer {
+  contain: layout style;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 449px;
 }
 
 /* ─── Performance: reduce motion for users who prefer it ─── */

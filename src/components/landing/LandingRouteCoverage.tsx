@@ -152,17 +152,19 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
       <div className="relative bg-[#07040B] pt-10 sm:pt-14 lg:pt-16 pb-4 sm:pb-6 overflow-hidden">
         {/* Background Kigali Dusk Express Bus + Convention Centre Skyline */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
-          <Image
-            src="/images/routes/our-network-bus-banner-hd.webp"
-            alt="Accelerate Media Rwanda branded express transit bus travelling along Kigali avenue with Kigali Convention Centre behind it"
-            fill
-            loading="lazy"
-            fetchPriority="low"
-            decoding="async"
-            quality={88}
-            sizes="100vw"
-            className="object-cover object-[74%_42%] sm:object-[80%_46%] lg:object-right"
-          />
+          <picture className="block w-full h-full">
+            <source media="(max-width: 640px)" srcSet="/images/routes/our-network-bus-banner-mobile.webp" />
+            <img
+              src="/images/routes/our-network-bus-banner-hd.webp"
+              alt="Accelerate Media Rwanda branded express transit bus travelling along Kigali avenue with Kigali Convention Centre behind it"
+              width={1440}
+              height={804}
+              loading="lazy"
+              fetchPriority="low"
+              decoding="async"
+              className="w-full h-full object-cover object-[74%_42%] sm:object-[80%_46%] lg:object-right"
+            />
+          </picture>
           {/* Left-side deep obsidian fade ensuring crisp headline legibility */}
           <div
             className="hidden sm:block absolute inset-0"

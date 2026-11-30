@@ -70,6 +70,25 @@ const LandingNavbar = memo(function LandingNavbar() {
     };
   }, []);
 
+  // Re-align anchor target after two animation frames so offscreen sections using
+  // `content-visibility: auto` settle to exact height on every viewport width.
+  const handleAnchorClick = (href: string) => {
+    setActiveLink(href === "#get-on-board" ? "" : href);
+    setMobileMenuOpen(false);
+    const id = href.replace(/^#/, "");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const expectedTop = window.innerWidth >= 640 ? 124 : 84;
+        const delta = el.getBoundingClientRect().top - expectedTop;
+        if (Math.abs(delta) > 4) {
+          window.scrollBy({ top: delta, behavior: "auto" });
+        }
+      });
+    });
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full select-none transform-gpu [contain:layout_style]">
       {/* ─── White Top Bar: Left Office Address & Right Social Icons ─── */}
@@ -146,7 +165,7 @@ const LandingNavbar = memo(function LandingNavbar() {
               <a
                 key={link.label}
                 href={link.href}
-                onClick={() => setActiveLink(link.href)}
+                onClick={() => handleAnchorClick(link.href)}
                 className={`text-[13.5px] xl:text-[15px] py-1 transition-colors duration-150 whitespace-nowrap ${
                   scrolled ? "" : "[text-shadow:0_1px_6px_rgba(0,0,0,0.8)]"
                 } ${
@@ -164,6 +183,7 @@ const LandingNavbar = memo(function LandingNavbar() {
         <div className="hidden lg:flex items-center shrink-0">
           <a
             href="#get-on-board"
+            onClick={() => handleAnchorClick("#get-on-board")}
             className="px-5 py-2.5 rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-sm font-bold flex items-center gap-2 transition-[transform,background-color] duration-150 shadow-md hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap font-heading"
           >
             <span>Get On Board</span>
@@ -174,6 +194,7 @@ const LandingNavbar = memo(function LandingNavbar() {
         <div className="flex lg:hidden items-center gap-1.5 min-[460px]:gap-2.5 shrink-0">
           <a
             href="#get-on-board"
+            onClick={() => handleAnchorClick("#get-on-board")}
             className="px-2.5 min-[375px]:px-3 min-[460px]:px-4 py-1.5 min-[460px]:py-2 rounded-lg min-[460px]:rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white text-[10.5px] min-[375px]:text-[11px] min-[460px]:text-xs font-bold flex items-center gap-1.5 shadow-[0_4px_12px_rgba(230,0,80,0.45)] whitespace-nowrap font-heading"
           >
             <span>Get On Board</span>
@@ -200,10 +221,7 @@ const LandingNavbar = memo(function LandingNavbar() {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => {
-                    setActiveLink(link.href);
-                    setMobileMenuOpen(false);
-                  }}
+                  onClick={() => handleAnchorClick(link.href)}
                   className={`text-sm font-bold px-4 py-3 min-h-[44px] flex items-center rounded-xl transition-colors font-heading ${
                     isActive
                       ? "text-[#E60050] bg-white/5"
@@ -219,7 +237,7 @@ const LandingNavbar = memo(function LandingNavbar() {
           <div className="pt-3 flex flex-col gap-3">
             <a
               href="#get-on-board"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => handleAnchorClick("#get-on-board")}
               className="flex items-center justify-center gap-2 py-3.5 min-h-[44px] rounded-[10px] bg-[#E60050] hover:bg-[#cc0046] text-white font-bold text-sm transition-[transform,background-color] shadow-lg shadow-[#E60050]/30 active:scale-95 font-heading"
             >
               <span>Get On Board</span>

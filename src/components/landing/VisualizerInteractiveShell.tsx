@@ -1293,7 +1293,7 @@ export default function VisualizerInteractiveShell({
 
                     <div className="flex items-center gap-1.5 shrink-0">
                       {lead.companyName.trim() && (
-                        <span className="px-2 py-0.5 rounded-full bg-black/55 border border-white/25 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-white backdrop-blur-xs truncate max-w-[110px] sm:max-w-[140px]">
+                        <span className="px-2 py-0.5 rounded-full bg-black/75 border border-white/25 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-white truncate max-w-[110px] sm:max-w-[140px]">
                           {lead.companyName.trim()}
                         </span>
                       )}

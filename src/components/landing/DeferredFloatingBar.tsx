@@ -18,47 +18,21 @@ export default function DeferredFloatingBar() {
   useEffect(() => {
     if (activated) return;
 
-    const activate = () => setActivated(true);
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    let idleId: number | null = null;
-    let timerId: number | null = null;
-
-    const scheduleIdle = () => {
-      if (w.requestIdleCallback) {
-        idleId = w.requestIdleCallback(activate, { timeout: 1500 });
-      } else {
-        timerId = window.setTimeout(activate, 900);
-      }
-    };
-
-    if (document.readyState === "complete") {
-      scheduleIdle();
-    } else {
-      window.addEventListener("load", scheduleIdle, { once: true });
-    }
-
     const sentinel = document.getElementById("fab-scroll-sentinel");
-    let observer: IntersectionObserver | null = null;
-    if (sentinel && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry.isIntersecting) activate();
-        },
-        { threshold: 0 }
-      );
-      observer.observe(sentinel);
-    }
+    if (!sentinel || !("IntersectionObserver" in window)) return;
 
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("load", scheduleIdle);
-      if (idleId !== null && w.cancelIdleCallback) w.cancelIdleCallback(idleId);
-      if (timerId !== null) window.clearTimeout(timerId);
-    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          setActivated(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+
+    return () => observer.disconnect();
   }, [activated]);
 
   return activated ? <FloatingContactBar /> : null;
