@@ -12,6 +12,101 @@ function resolveNotificationEmail(): string {
   );
 }
 
+function resolveSmtpConfig() {
+  const host = process.env.SMTP_HOST?.trim();
+  const port = parseInt(process.env.SMTP_PORT || "587", 10);
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  const configured = Boolean(
+    host &&
+      user &&
+      pass &&
+      pass !== "your-app-specific-password" &&
+      pass !== "your-app-password"
+  );
+  return { host, port, user, pass, configured };
+}
+
+/**
+ * Returns true when Vercel/Next.js itself will dispatch emails via Resend or SMTP,
+ * so external webhooks (like Google Apps Script) should skip duplicate MailApp emails.
+ */
+export function hasDirectEmailTransport(): boolean {
+  return Boolean(process.env.RESEND_API_KEY) || resolveSmtpConfig().configured;
+}
+
+async function sendDualEmailsViaSmtp(params: {
+  notificationEmail: string;
+  visitorEmail: string;
+  visitorReplyTo: string;
+  adminSubject: string;
+  adminHtml: string;
+  visitorSubject: string;
+  visitorHtml: string;
+}): Promise<{
+  attempted: boolean;
+  adminSent: boolean;
+  visitorSent: boolean;
+  error?: string;
+}> {
+  const smtp = resolveSmtpConfig();
+  if (!smtp.configured) {
+    return { attempted: false, adminSent: false, visitorSent: false };
+  }
+
+  try {
+    const nodemailer = await import("nodemailer");
+    const fromEmail = `"Accelerate Media Rwanda" <${smtp.user}>`;
+
+    const transporter = nodemailer.createTransport({
+      host: smtp.host,
+      port: smtp.port,
+      secure: smtp.port === 465,
+      connectionTimeout: 4500,
+      greetingTimeout: 4500,
+      socketTimeout: 6000,
+      auth: {
+        user: smtp.user,
+        pass: smtp.pass,
+      },
+    });
+
+    const [adminResult, visitorResult] = await Promise.allSettled([
+      transporter.sendMail({
+        from: fromEmail,
+        to: params.notificationEmail,
+        replyTo: params.visitorEmail,
+        subject: params.adminSubject,
+        html: params.adminHtml,
+      }),
+      transporter.sendMail({
+        from: fromEmail,
+        to: params.visitorEmail,
+        replyTo: params.visitorReplyTo,
+        subject: params.visitorSubject,
+        html: params.visitorHtml,
+      }),
+    ]);
+
+    if (adminResult.status === "rejected") {
+      console.error("[Email Service] Admin SMTP delivery failed:", adminResult.reason);
+    }
+    if (visitorResult.status === "rejected") {
+      console.error("[Email Service] Visitor SMTP delivery failed:", visitorResult.reason);
+    }
+
+    return {
+      attempted: true,
+      adminSent: adminResult.status === "fulfilled",
+      visitorSent: visitorResult.status === "fulfilled",
+    };
+  } catch (err: unknown) {
+    const errorMsg = err instanceof Error ? err.message : String(err);
+    console.error("[Email Service Error]", errorMsg);
+    return { attempted: true, adminSent: false, visitorSent: false, error: errorMsg };
+  }
+}
+
 /**
  * Handles sending automated team alerts and customer acknowledgment emails for enquiries.
  * Supports Resend HTTP API (recommended for Vercel) and Nodemailer SMTP fallback.
@@ -199,72 +294,32 @@ export async function sendInquiryEmails(lead: InquiryData): Promise<{
   }
 
   // Option B: Standard SMTP (Nodemailer)
-  const smtpHost = process.env.SMTP_HOST;
-  const smtpPort = parseInt(process.env.SMTP_PORT || "587", 10);
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
-  const isSmtpConfigured = Boolean(
-    smtpHost &&
-      smtpUser &&
-      smtpPass &&
-      smtpPass !== "your-app-specific-password" &&
-      smtpPass !== "your-app-password"
+  const smtpResult = await sendDualEmailsViaSmtp({
+    notificationEmail,
+    visitorEmail: lead.email,
+    visitorReplyTo: replyEmail,
+    adminSubject,
+    adminHtml,
+    visitorSubject,
+    visitorHtml,
+  });
+
+  if (smtpResult.attempted) {
+    return {
+      adminSent: smtpResult.adminSent,
+      visitorSent: smtpResult.visitorSent,
+      ...(smtpResult.error ? { error: smtpResult.error } : {}),
+    };
+  }
+
+  console.log(
+    `[Email Service] Next.js SMTP/Resend not configured (using Option A Apps Script webhook email to ${notificationEmail}).`
   );
-
-  if (!isSmtpConfigured) {
-    console.log(
-      `[Email Service] Next.js SMTP/Resend not configured (using Option A Apps Script webhook email to ${notificationEmail}).`
-    );
-    return {
-      adminSent: false,
-      visitorSent: false,
-      error: "Next.js SMTP/Resend not configured; notifications rely on Google Apps Script webhook.",
-    };
-  }
-
-  try {
-    const nodemailer = await import("nodemailer");
-    const fromEmail = `"Accelerate Media Rwanda" <${smtpUser}>`;
-
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpPort === 465,
-      connectionTimeout: 4500,
-      greetingTimeout: 4500,
-      socketTimeout: 6000,
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
-
-    const [adminResult, visitorResult] = await Promise.allSettled([
-      transporter.sendMail({
-        from: fromEmail,
-        to: notificationEmail,
-        replyTo: lead.email,
-        subject: adminSubject,
-        html: adminHtml,
-      }),
-      transporter.sendMail({
-        from: fromEmail,
-        to: lead.email,
-        replyTo: replyEmail,
-        subject: visitorSubject,
-        html: visitorHtml,
-      }),
-    ]);
-
-    return {
-      adminSent: adminResult.status === "fulfilled",
-      visitorSent: visitorResult.status === "fulfilled",
-    };
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    console.error("[Email Service Error]", errorMsg);
-    return { adminSent: false, visitorSent: false, error: errorMsg };
-  }
+  return {
+    adminSent: false,
+    visitorSent: false,
+    error: "Next.js SMTP/Resend not configured; notifications rely on Google Apps Script webhook.",
+  };
 }
 
 export interface WaitlistEmailPayload {
@@ -444,57 +499,22 @@ export async function sendWaitlistEmails(data: WaitlistEmailPayload): Promise<{
     }
   }
 
-  const smtpHost = process.env.SMTP_HOST;
-  const smtpPort = parseInt(process.env.SMTP_PORT || "587", 10);
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
-  const isSmtpConfigured = Boolean(
-    smtpHost &&
-      smtpUser &&
-      smtpPass &&
-      smtpPass !== "your-app-specific-password" &&
-      smtpPass !== "your-app-password"
-  );
+  const smtpResult = await sendDualEmailsViaSmtp({
+    notificationEmail,
+    visitorEmail: email,
+    visitorReplyTo: DEFAULT_PUBLIC_EMAIL,
+    adminSubject,
+    adminHtml,
+    visitorSubject,
+    visitorHtml,
+  });
 
-  if (isSmtpConfigured) {
-    try {
-      const nodemailer = await import("nodemailer");
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpPort === 465,
-        connectionTimeout: 4500,
-        greetingTimeout: 4500,
-        socketTimeout: 6000,
-        auth: { user: smtpUser, pass: smtpPass },
-      });
-
-      const fromEmail = `"Accelerate Media Rwanda" <${smtpUser}>`;
-
-      const [adminRes, visitorRes] = await Promise.allSettled([
-        transporter.sendMail({
-          from: fromEmail,
-          to: notificationEmail,
-          replyTo: email,
-          subject: adminSubject,
-          html: adminHtml,
-        }),
-        transporter.sendMail({
-          from: fromEmail,
-          to: email,
-          replyTo: DEFAULT_PUBLIC_EMAIL,
-          subject: visitorSubject,
-          html: visitorHtml,
-        }),
-      ]);
-
-      return {
-        adminSent: adminRes.status === "fulfilled",
-        visitorSent: visitorRes.status === "fulfilled",
-      };
-    } catch (smtpErr) {
-      console.warn("[Waitlist Email] SMTP error:", smtpErr);
-    }
+  if (smtpResult.attempted) {
+    return {
+      adminSent: smtpResult.adminSent,
+      visitorSent: smtpResult.visitorSent,
+      ...(smtpResult.error ? { error: smtpResult.error } : {}),
+    };
   }
 
   console.log(

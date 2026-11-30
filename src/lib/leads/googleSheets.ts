@@ -1,4 +1,5 @@
 import { InquiryData } from "@/types/lead";
+import { hasDirectEmailTransport } from "./emailService";
 
 /**
  * Appends a new enquiry row to Google Sheets via Google Apps Script Webhook (Option A CRM + Email Alert).
@@ -60,6 +61,7 @@ export async function appendToGoogleSheets(
     type: lead.type || (lead.referenceNumber ? "Proposal / Lead" : "Inquiry"),
     notifyEmail,
     replyToEmail: "hello@acceleratemedia.rw",
+    skipEmailNotifications: hasDirectEmailTransport(),
   };
 
   try {

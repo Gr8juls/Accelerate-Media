@@ -67,62 +67,66 @@ function doPost(e) {
       sourceRef
     ]);
 
-    // 2. Send instant alert email to hello@acceleratemedia.rw (Reply goes straight to customer)
-    var teamTo = data.notifyEmail || TEAM_NOTIFY_EMAIL;
-    var teamSubject = "[New Website Enquiry] " + fullName + " (" + companyName + ") — " + service;
-    var teamBody =
-      "New Campaign Enquiry on Accelerate Media Rwanda\n" +
-      "==============================================\n\n" +
-      "Date:      " + submissionDate + "\n" +
-      "Name:      " + fullName + "\n" +
-      "Company:   " + companyName + "\n" +
-      "Email:     " + email + "\n" +
-      "Phone/WA:  " + phone + "\n" +
-      "Source:    " + industry + " (" + sourceRef + ")\n" +
-      "Package:   " + service + "\n" +
-      (budget ? "Budget:    " + budget + "\n" : "") +
-      (campaignStartDate ? "Start:     " + campaignStartDate + "\n" : "") +
-      "\nMessage:\n" + (message || "No extra notes provided.") + "\n\n" +
-      "Tip: Click Reply in Gmail to reply directly to " + email;
+    var skipEmails = Boolean(data.skipEmailNotifications);
 
-    try {
-      MailApp.sendEmail({
-        to: teamTo,
-        subject: teamSubject,
-        body: teamBody,
-        name: BRAND_NAME,
-        replyTo: email || TEAM_NOTIFY_EMAIL
-      });
-    } catch (mailErr) {
-      Logger.log("Team alert email failed: " + mailErr);
-    }
+    // 2. Send instant alert email only when Next.js SMTP / Resend is not already sending directly
+    if (!skipEmails) {
+      var teamTo = data.notifyEmail || TEAM_NOTIFY_EMAIL;
+      var teamSubject = "[New Website Enquiry] " + fullName + " (" + companyName + ") — " + service;
+      var teamBody =
+        "New Campaign Enquiry on Accelerate Media Rwanda\n" +
+        "==============================================\n\n" +
+        "Date:      " + submissionDate + "\n" +
+        "Name:      " + fullName + "\n" +
+        "Company:   " + companyName + "\n" +
+        "Email:     " + email + "\n" +
+        "Phone/WA:  " + phone + "\n" +
+        "Source:    " + industry + " (" + sourceRef + ")\n" +
+        "Package:   " + service + "\n" +
+        (budget ? "Budget:    " + budget + "\n" : "") +
+        (campaignStartDate ? "Start:     " + campaignStartDate + "\n" : "") +
+        "\nMessage:\n" + (message || "No extra notes provided.") + "\n\n" +
+        "Tip: Click Reply in Gmail to reply directly to " + email;
 
-    // 3. Send automatic confirmation email to customer
-    if (email && email.indexOf("@") !== -1) {
       try {
-        var replyTo = data.replyToEmail || TEAM_NOTIFY_EMAIL;
-        var clientSubject = "We received your Accelerate Media enquiry — " + companyName;
-        var clientBody =
-          "Hello " + (fullName || "there") + ",\n\n" +
-          "Thank you for contacting Accelerate Media Rwanda regarding " + service + " for " + companyName + ".\n\n" +
-          "Our commercial team is reviewing your enquiry and will respond within 24 hours.\n\n" +
-          "Need an immediate response?\n" +
-          "• WhatsApp / Call: " + WHATSAPP_DISPLAY + " (https://wa.me/250796883398)\n" +
-          "• Email: " + TEAM_NOTIFY_EMAIL + "\n\n" +
-          "Best regards,\n" +
-          "Accelerate Media Rwanda Ltd.\n" +
-          "P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda\n" +
-          "https://acceleratemedia.rw";
-
         MailApp.sendEmail({
-          to: email,
-          subject: clientSubject,
-          body: clientBody,
+          to: teamTo,
+          subject: teamSubject,
+          body: teamBody,
           name: BRAND_NAME,
-          replyTo: replyTo
+          replyTo: email || TEAM_NOTIFY_EMAIL
         });
-      } catch (clientMailErr) {
-        Logger.log("Visitor confirmation email failed: " + clientMailErr);
+      } catch (mailErr) {
+        Logger.log("Team alert email failed: " + mailErr);
+      }
+
+      // 3. Send automatic confirmation email to customer
+      if (email && email.indexOf("@") !== -1) {
+        try {
+          var replyTo = data.replyToEmail || TEAM_NOTIFY_EMAIL;
+          var clientSubject = "We received your Accelerate Media enquiry — " + companyName;
+          var clientBody =
+            "Hello " + (fullName || "there") + ",\n\n" +
+            "Thank you for contacting Accelerate Media Rwanda regarding " + service + " for " + companyName + ".\n\n" +
+            "Our commercial team is reviewing your enquiry and will respond within 24 hours.\n\n" +
+            "Need an immediate response?\n" +
+            "• WhatsApp / Call: " + WHATSAPP_DISPLAY + " (https://wa.me/250796883398)\n" +
+            "• Email: " + TEAM_NOTIFY_EMAIL + "\n\n" +
+            "Best regards,\n" +
+            "Accelerate Media Rwanda Ltd.\n" +
+            "P.O. Box 5595, KG 9 Ave, House No. 11 (near RDB), Kigali, Rwanda\n" +
+            "https://acceleratemedia.rw";
+
+          MailApp.sendEmail({
+            to: email,
+            subject: clientSubject,
+            body: clientBody,
+            name: BRAND_NAME,
+            replyTo: replyTo
+          });
+        } catch (clientMailErr) {
+          Logger.log("Visitor confirmation email failed: " + clientMailErr);
+        }
       }
     }
 
