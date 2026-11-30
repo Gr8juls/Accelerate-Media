@@ -42,12 +42,12 @@ const KigaliRouteMap = memo(function KigaliRouteMap() {
             {/* Exact Client Map Artwork (1200x786 aspect ~ 1.526:1) */}
             <div className="relative w-full aspect-[1392/912] max-w-[920px] mx-auto select-none overflow-hidden rounded-xl">
               <picture className="block w-full h-full">
-                <source media="(max-width: 640px)" srcSet="/images/routes/kigali-exact-map-mobile.webp" />
+                <source media="(max-width: 640px)" srcSet="/images/routes/kigali-exact-map-mobile.webp?v=hd2" />
                 <img
-                  src="/images/routes/kigali-exact-map.webp"
+                  src="/images/routes/kigali-exact-map.webp?v=hd2"
                   alt="Kigali Network Coverage Map showing City Centre, Northern, Eastern, Western, Southern, and Airport Shuttle routes"
-                  width={1200}
-                  height={786}
+                  width={1680}
+                  height={1101}
                   loading="lazy"
                   fetchPriority="low"
                   decoding="async"

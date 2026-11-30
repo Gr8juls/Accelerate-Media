@@ -127,7 +127,7 @@ const FEATURE_GRID = [
   },
   {
     icon: MessagesSquare,
-    title: "Local-language messaging",
+    title: "Local language messaging",
     desc: "Speak to passengers in Kinyarwanda with a message written for Kigali.",
   },
   {
@@ -137,169 +137,87 @@ const FEATURE_GRID = [
   },
 ];
 
-const RESULTS_BARS = [
-  { count: "240", label: "QR scans", heightClass: "h-[90%]" },
-  { count: "68", label: "Sign-ups", heightClass: "h-[43%]" },
-  { count: "32", label: "Offer\nredemptions", heightClass: "h-[27%]" },
-];
-
 const LandingWhyInBus = memo(function LandingWhyInBus() {
   return (
-    <div id="why-in-bus" className="relative overflow-hidden bg-[#070509] scroll-mt-20 sm:scroll-mt-[124px]">
+    <div id="why-in-bus" className="relative overflow-hidden bg-[#070107] scroll-mt-20 sm:scroll-mt-[124px]">
       {/* ════════════════════════════════════════════════════════════════════
-          BAND 1: WHY IN-BUS ADVERTISING — Dark Showcase & 4 Slanted Panels
+          BAND 1: WHY IN-BUS ADVERTISING — Glowing 3-Panel Glass Showcase
       ════════════════════════════════════════════════════════════════════ */}
       <section
-        className="relative pt-10 sm:pt-14 pb-12 sm:pb-16 bg-[#070509] text-white overflow-hidden"
+        className="relative pt-7 sm:pt-9 pb-10 sm:pb-12 bg-[#070107] text-white overflow-hidden"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 52% 65% at 54% 20%, rgba(255,0,85,0.22) 0%, rgba(160,0,70,0.06) 52%, transparent 76%)",
+            "radial-gradient(ellipse 68% 58% at 50% 58%, rgba(255,0,90,0.22) 0%, rgba(150,0,58,0.09) 48%, transparent 78%)",
         }}
       >
-        {/* Subtle Glowing Floor Wave */}
+        {/* Subtle Glowing Floor Waves */}
         <svg
-          viewBox="0 0 1440 72"
+          viewBox="0 0 1440 120"
           fill="none"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 w-full h-10 sm:h-14 pointer-events-none z-0"
+          className="absolute inset-x-0 bottom-0 w-full h-16 sm:h-24 pointer-events-none z-0 opacity-80"
           aria-hidden="true"
         >
           <path
-            d="M-20,38 C360,72 920,24 1460,54"
+            d="M-40,36 C240,104 520,118 720,118 C920,118 1200,104 1480,36"
             stroke="#FF0055"
-            strokeWidth="2.5"
-            strokeOpacity="0.85"
+            strokeWidth="2.2"
+            strokeOpacity="0.65"
+          />
+          <path
+            d="M-40,68 C280,116 540,124 720,114 C900,104 1180,116 1480,68"
+            stroke="#FF337A"
+            strokeWidth="1.2"
+            strokeOpacity="0.4"
           />
         </svg>
 
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-10 items-center">
-            {/* Left Copy & CTA */}
-            <div className="lg:col-span-5 space-y-4 sm:space-y-5">
-              <div className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.08em] font-heading">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-10 xl:px-14 relative z-10">
+          {/* Section Header */}
+          <div className="text-center max-w-4xl mx-auto space-y-2 sm:space-y-2.5 mb-3 sm:mb-4">
+            <div className="inline-flex items-center justify-center gap-3">
+              <span className="hidden sm:inline-block w-10 h-[2px] rounded-full bg-[#FF0055]/80" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-extrabold text-[#FF0055] uppercase tracking-[0.12em] font-heading">
                 WHY IN-BUS ADVERTISING
-              </div>
-
-              <h2 className="text-[clamp(1.25rem,4vw,1.75rem)] sm:text-[2rem] lg:text-[2.2rem] xl:text-[2.65rem] 2xl:text-[2.95rem] font-black uppercase leading-[1.06] tracking-tight font-heading">
-                <span className="text-white block">A HIGH-IMPACT</span>
-                <span className="text-white block">CHANNEL TO</span>
-                <span className="text-white block">REACH, ENGAGE</span>
-                <span className="text-white block">
-                  AND <span className="text-[#FF0055]">DRIVE ACTION</span>
-                </span>
-              </h2>
-
-              <div className="pt-1">
-                <a
-                  href="#our-network"
-                  className="inline-flex items-center justify-center min-h-[40px] sm:min-h-[44px] px-5 sm:px-6 py-2.5 rounded-lg bg-[#E60050] hover:bg-[#cc0046] text-white font-semibold text-xs sm:text-sm shadow-[0_6px_16px_-4px_rgba(230,0,80,0.5)] hover:-translate-y-0.5 transition-[transform,background-color] duration-150 whitespace-nowrap"
-                >
-                  Explore the network
-                </a>
-              </div>
+              </span>
+              <span className="hidden sm:inline-block w-10 h-[2px] rounded-full bg-[#FF0055]/80" aria-hidden="true" />
             </div>
 
-            {/* Right Column: Staggered Overlapping 3-Card Showcase Podium */}
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-center gap-y-3 sm:gap-y-0 px-0 sm:px-3 md:px-5 py-2 sm:py-4">
-                {/* Card 1 (Left, tucked slightly behind center): KIGALI10 10% OFF */}
-                <div className="group relative z-10 w-[calc(50%-6px)] sm:w-[32%] shrink-0 sm:-mr-5 lg:-mr-6 sm:translate-y-2">
-                  <div className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/85 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#F7F3EB]">
-                    <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
-                      <picture className="block w-full h-full">
-                        <source media="(max-width: 640px)" srcSet="/images/why-in-bus/why-panel-kigali10-mobile.webp" />
-                        <img
-                          src="/images/why-in-bus/why-panel-kigali10-v6.webp"
-                          alt="KIGALI10 10% OFF promo voucher with hands applying promo code on smartphone"
-                          width={540}
-                          height={723}
-                          loading="lazy"
-                          fetchPriority="low"
-                          decoding="async"
-                          className="w-full h-full object-contain object-center"
-                        />
-                      </picture>
-                    </div>
-                  </div>
-                </div>
+            <h2 className="text-[clamp(1.35rem,3.4vw,2.55rem)] font-black uppercase leading-[1.06] tracking-tight font-heading">
+              <span className="text-white">A HIGH-IMPACT CHANNEL TO REACH, ENGAGE AND </span>
+              <span className="text-[#FF0055]">DRIVE ACTION</span>
+            </h2>
+          </div>
 
-                {/* Card 2 (Center Tall Foreground Hero): SCAN & WIN */}
-                <div className="group relative z-20 w-[calc(50%-6px)] sm:w-[39%] shrink-0">
-                  <div className="relative aspect-[3/4] sm:aspect-[230/340] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/95 group-hover:border-[#FF0055] shadow-lg transition-[transform,border-color] duration-150 group-hover:-translate-y-1.5 bg-[#F8F3E9]">
-                    <div className="absolute inset-0 sm:-inset-x-[6%] sm:inset-y-0.5 sm:skew-x-[9deg]">
-                      <picture className="block w-full h-full">
-                        <source media="(max-width: 640px)" srcSet="/images/why-in-bus/why-panel-scan-win-mobile.webp" />
-                        <img
-                          src="/images/why-in-bus/why-panel-scan-win-v6.webp"
-                          alt="Commuter hand with watch scanning Scan and Win tabletop QR stand on smartphone"
-                          width={620}
-                          height={831}
-                          loading="lazy"
-                          fetchPriority="low"
-                          decoding="async"
-                          className="w-full h-full object-contain object-center"
-                        />
-                      </picture>
-                    </div>
-                  </div>
-                </div>
+          {/* Full-Width Glowing 3-Panel Glass Showcase (KIGALI10 · SCAN & WIN · Campaign Results) */}
+          <div className="relative w-full max-w-[1060px] xl:max-w-[1100px] mx-auto">
+            <picture className="block w-full">
+              <source
+                media="(max-width: 640px)"
+                srcSet="/images/why-in-bus/why-in-bus-showcase-glass-v3-mobile.webp"
+              />
+              <img
+                src="/images/why-in-bus/why-in-bus-showcase-glass-v3.webp"
+                alt="Why In-Bus Advertising interactive showcase featuring KIGALI10 10% OFF mobile promo code, SCAN and WIN QR code scan, and illustrative campaign results with 240 QR scans, 68 sign-ups, and 32 offer redemptions"
+                width={1376}
+                height={524}
+                loading="eager"
+                fetchPriority="low"
+                decoding="async"
+                className="w-full h-auto block select-none"
+              />
+            </picture>
+          </div>
 
-                {/* Card 3 (Right, tucked slightly behind center): Campaign Results */}
-                <div className="group relative z-10 w-[calc(50%-6px)] mx-auto sm:mx-0 sm:w-[33%] shrink-0 sm:-ml-5 lg:-ml-6 sm:translate-y-3">
-                  <div
-                    className="relative aspect-[3/4] sm:aspect-[210/285] sm:-skew-x-[9deg] rounded-2xl overflow-hidden border-[1.5px] border-white/80 group-hover:border-[#FF0055] shadow-md transition-[transform,border-color] duration-150 group-hover:-translate-y-1 bg-[#050207]"
-                    style={{
-                      backgroundImage:
-                        "radial-gradient(ellipse 85% 48% at 50% 88%, rgba(255,0,90,0.38) 0%, rgba(110,0,38,0.14) 55%, transparent 82%)",
-                    }}
-                  >
-                    <div className="absolute inset-y-2.5 inset-x-3 sm:inset-y-2.5 sm:pl-6 sm:pr-3 md:pl-7 lg:pl-8 md:pr-3.5 sm:skew-x-[9deg] flex flex-col justify-between text-center select-none">
-                      <div>
-                        <div className="text-[13.5px] sm:text-[11.5px] md:text-[12.5px] xl:text-[14px] font-black text-white leading-tight font-heading">
-                          Campaign
-                          <br />
-                          results
-                        </div>
-                        <div className="text-[8.5px] sm:text-[7.5px] md:text-[8px] xl:text-[9px] text-white/75 font-medium mt-0.5 sm:mt-1">
-                          Illustrative example
-                        </div>
-                      </div>
-
-                      {/* Three Glowing Beveled 3D Ruby Crystal Glass Prism Bars */}
-                      <div className="flex-1 flex flex-col justify-end pt-1.5 pb-0.5">
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-2 sm:gap-1.5 items-end h-[96px] min-[375px]:h-[104px] sm:h-[108px] md:h-[122px] lg:h-[118px] xl:h-[140px]">
-                          {RESULTS_BARS.map((bar) => (
-                            <div
-                              key={bar.count}
-                              className={`relative w-full ${bar.heightClass} rounded-t-[4px] overflow-hidden border border-[#FF5C9C]/75 shadow-sm flex items-end justify-center pb-1.5`}
-                              style={{
-                                background:
-                                  "linear-gradient(155deg, rgba(255,44,116,0.74) 0%, rgba(164,0,58,0.56) 44%, rgba(36,0,15,0.88) 100%)",
-                              }}
-                            >
-                              <div className="absolute inset-x-0 top-0 h-[5px] bg-gradient-to-r from-[#FFE5F1] via-[#FF3883] to-[#8E0038] opacity-95" />
-                              <div className="absolute inset-y-0 left-0 w-[2px] bg-gradient-to-b from-[#FFE8F3] via-[#FF2E7E]/85 to-[#FF0055]/30" />
-                              <div className="absolute inset-y-0 right-0 w-[5px] bg-gradient-to-l from-black/45 to-transparent" />
-                              <span className="relative z-10 text-[11px] sm:text-[10.5px] md:text-[11px] xl:text-[12.5px] font-black text-white leading-none tabular-nums font-heading">
-                                {bar.count}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="relative h-[4px] w-full rounded-full bg-[#14020B] border-t border-[#FF4F8E]/80 my-1.5" />
-
-                        <div className="grid grid-cols-[1fr_1fr_1.15fr] gap-0.5 items-start text-[7px] min-[375px]:text-[7px] sm:text-[6px] md:text-[6.8px] xl:text-[7.8px] text-white/95 font-semibold leading-[1.15] whitespace-pre-line">
-                          {RESULTS_BARS.map((bar) => (
-                            <span key={bar.label}>{bar.label}</span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          {/* Centered Glowing Pill CTA Matching Reference Composition */}
+          <div className="flex justify-center mt-3 sm:mt-4 relative z-10">
+            <a
+              href="#get-on-board"
+              className="group inline-flex items-center justify-center gap-2.5 min-h-[46px] sm:min-h-[50px] px-7 sm:px-10 py-2.5 rounded-full bg-gradient-to-r from-[#FF085D] via-[#F20056] to-[#E60050] hover:from-[#FF1E6E] hover:to-[#D4004A] text-white font-bold text-sm sm:text-base shadow-[0_0_28px_-2px_rgba(255,0,90,0.65)] hover:shadow-[0_0_36px_0px_rgba(255,0,90,0.85)] hover:-translate-y-0.5 active:translate-y-0 transition-[transform,box-shadow,background-color] duration-150 whitespace-nowrap font-heading"
+            >
+              <span>Plan Your Campaign</span>
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform duration-150 shrink-0" />
+            </a>
           </div>
         </div>
       </section>

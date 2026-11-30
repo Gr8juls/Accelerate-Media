@@ -93,7 +93,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                     className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-md sm:-skew-y-[1.6deg] bg-[#0C0814]"
                   >
                     <Image
-                      src="/images/hero/kigali-skyline-aerial.webp"
+                      src="/images/hero/kigali-skyline-aerial.webp?v=hd2"
                       alt="Kigali sunset hills previewed on side digital display"
                       fill
                       loading="lazy"
@@ -113,7 +113,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                     className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border-2 border-white/95 border-r-[5px] border-r-[#FF5EA4] shadow-lg sm:-skew-y-[1.2deg] bg-[#0A0812]"
                   >
                     <Image
-                      src="/images/clients/kigali-convention-showcase.webp"
+                      src="/images/clients/kigali-convention-showcase.webp?v=hd2"
                       alt="Aerial dusk view of illuminated Kigali Convention Centre previewed on 3D in-bus digital screen"
                       fill
                       loading="lazy"
@@ -157,7 +157,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
                     className="relative w-full aspect-[16/10] rounded-xl overflow-hidden border-[2px] border-[#FF9AC5]/90 border-r-[4px] border-r-[#FF2E86] shadow-md sm:-skew-y-[1deg] bg-[#0C0814]"
                   >
                     <Image
-                      src="/images/routes/area-commercial-districts.webp"
+                      src="/images/routes/area-commercial-districts.webp?v=hd2"
                       alt="Kigali commercial district evening skyline on secondary angled screen"
                       fill
                       loading="lazy"
@@ -186,7 +186,7 @@ const LandingWhoWeWorkWith = memo(function LandingWhoWeWorkWith() {
             </span>
             <div className="relative w-36 h-16 flex items-center justify-center">
               <Image
-                src="/images/brand/nft-consult-transparent.webp"
+                src="/images/brand/nft-consult-transparent.webp?v=hd2"
                 alt="NFT Consult Rwanda — Official Client"
                 fill
                 loading="lazy"

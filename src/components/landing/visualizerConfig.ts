@@ -54,7 +54,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "",
     headlineBottom: "",
     accent: "#FF4D84",
-    bgImageSrc: "/images/hero/kigali-skyline-aerial.webp",
+    bgImageSrc: "/images/hero/kigali-skyline-aerial.webp?v=hd2",
     showQr: false,
   },
   {
@@ -64,7 +64,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "Tegura ejo heza",
     headlineBottom: "ryawe n'ubwizigame",
     accent: "#FF6B9D",
-    bgImageSrc: "/images/sectors/sector-banking.webp",
+    bgImageSrc: "/images/sectors/sector-banking.webp?v=hd2",
     showQr: false,
     showGrowthChart: true,
   },
@@ -75,7 +75,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "LAUNCHING ACROSS",
     headlineBottom: "KIGALI",
     accent: "#38BDF8",
-    bgImageSrc: "/images/sectors/sector-telecoms.webp",
+    bgImageSrc: "/images/sectors/sector-telecoms.webp?v=hd2",
     showQr: false,
   },
   {
@@ -85,7 +85,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "SPECIAL OFFER",
     headlineBottom: "THIS WEEK ONLY",
     accent: "#F59E0B",
-    bgImageSrc: "/images/sectors/sector-consumer.webp",
+    bgImageSrc: "/images/sectors/sector-consumer.webp?v=hd2",
     showQr: false,
   },
   {
@@ -95,7 +95,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "KIGALI'S TRUSTED",
     headlineBottom: "MARKET LEADER",
     accent: "#A78BFA",
-    bgImageSrc: "/images/routes/dest-convention-area.webp",
+    bgImageSrc: "/images/routes/dest-convention-area.webp?v=hd2",
     showQr: false,
   },
   {
@@ -105,7 +105,7 @@ export const CAMPAIGN_TEMPLATES: CampaignTemplate[] = [
     headlineTop: "SCAN & CONNECT",
     headlineBottom: "ON EVERY JOURNEY",
     accent: "#34D399",
-    bgImageSrc: "/images/routes/area-commercial-districts.webp",
+    bgImageSrc: "/images/routes/area-commercial-districts.webp?v=hd2",
     showQr: true,
     qrCaption: "Scan to download",
   },

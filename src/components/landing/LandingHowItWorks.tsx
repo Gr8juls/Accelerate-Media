@@ -77,11 +77,11 @@ const SUMMARY_METRICS = [
 
 const EVIDENCE_THUMBNAILS = [
   {
-    src: "/images/how-it-works/pop-amamaza-thumb.webp",
+    src: "/images/how-it-works/pop-amamaza-thumb.webp?v=hd2",
     alt: "On-bus campaign spot-check showing Amamaza Hano on overhead bus screen",
   },
   {
-    src: "/images/how-it-works/pop-your-brand-here-thumb.webp",
+    src: "/images/how-it-works/pop-your-brand-here-thumb.webp?v=hd2",
     alt: "On-bus campaign spot-check showing Your Brand Here on overhead bus screen",
   },
 ];
@@ -110,7 +110,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
         {/* Right-side fade-in Bus Interior Photo */}
         <div className="hidden md:block absolute inset-y-0 right-0 w-[56%] lg:w-[54%] z-0 select-none pointer-events-none">
           <Image
-            src="/images/hero/hero-bus-amamaza-hd.webp"
+            src="/images/hero/hero-bus-amamaza-hd.webp?v=hd2"
             alt="Accelerate Media bus commuters looking at overhead digital display reading Amamaza Hano"
             fill
             loading="lazy"
@@ -300,7 +300,7 @@ const LandingHowItWorks = memo(function LandingHowItWorks() {
                   {/* Full-Bleed Close-Up In-Bus Photo ("YOUR BRAND HERE") */}
                   <div className="relative w-full aspect-[4/3] -my-3 bg-slate-900">
                     <Image
-                      src="/images/how-it-works/pop-your-brand-here.webp"
+                      src="/images/how-it-works/pop-your-brand-here.webp?v=hd2"
                       alt="Close-up in-bus Proof of Play screen verification showing Your Brand Here"
                       fill
                       loading="lazy"

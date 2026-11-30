@@ -72,12 +72,12 @@ const LandingHero = memo(function LandingHero() {
       {/* ─── Full-Bleed Bus Interior Background with Overhead AMAMAZA HANO Screen & Commuters ─── */}
       <div className="absolute inset-x-0 top-8 sm:top-11 bottom-0 z-0 select-none pointer-events-none">
         <picture className="block w-full h-full">
-          <source media="(max-width: 640px)" srcSet="/images/hero/hero-bus-amamaza-mobile.webp" />
+          <source media="(max-width: 640px)" srcSet="/images/hero/hero-bus-amamaza-mobile.webp?v=hd2" />
           <img
-            src="/images/hero/hero-bus-amamaza-hd.webp"
+            src="/images/hero/hero-bus-amamaza-hd.webp?v=hd2"
             alt="Rwanda's First Digital Advertising Network – Kigali Commuters and Overhead Digital Screen displaying Amamaza Hano"
-            width={1440}
-            height={1076}
+            width={2160}
+            height={1614}
             loading="eager"
             fetchPriority="high"
             decoding="sync"
@@ -99,7 +99,7 @@ const LandingHero = memo(function LandingHero() {
           className="absolute inset-x-0 bottom-0 h-32 sm:h-60 lg:h-68 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.62) 34%, rgba(0,0,0,0.92) 72%, #070509 100%)",
+              "linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.62) 34%, rgba(0,0,0,0.92) 72%, #070107 100%)",
           }}
         />
       </div>

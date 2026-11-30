@@ -170,7 +170,7 @@ export async function exportBusMockupPng(params: ExportMockupParams): Promise<vo
   if (!ctx) return;
 
   // 1. Base cleaned Kigali close-up bus photo
-  const baseImg = await loadImg("/images/visualizer/bus-closeup-clean.webp");
+  const baseImg = await loadImg("/images/visualizer/bus-closeup-clean.webp?v=hd2");
   ctx.drawImage(baseImg, 0, 0, width, height);
 
   ctx.save();

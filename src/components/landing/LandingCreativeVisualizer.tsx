@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
+import React, { useState, useCallback, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight, FileText } from "lucide-react";
 
@@ -56,27 +56,6 @@ export default function LandingCreativeVisualizer() {
     initialFocusFirstName: false,
   });
 
-  const sectionFacadeRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (engaged || hasSavedLead) return;
-    const el = sectionFacadeRef.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          void preloadStudioShell();
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "700px 0px" }
-    );
-    observer.observe(el);
-
-    return () => observer.disconnect();
-  }, [engaged, hasSavedLead]);
-
   const launchStudio = useCallback((opts: { startForm?: boolean; openSpecs?: boolean; focusInput?: boolean }) => {
     setLaunchState({
       initialHasStarted: Boolean(opts.startForm),
@@ -98,9 +77,9 @@ export default function LandingCreativeVisualizer() {
 
   return (
     <section
-      ref={sectionFacadeRef}
       id="creative-visualizer"
       onPointerEnter={() => void preloadStudioShell()}
+      onFocusCapture={() => void preloadStudioShell()}
       className="relative bg-[#060308] text-white border-b border-white/10 overflow-x-clip scroll-mt-[84px] sm:scroll-mt-[124px]"
       style={{
         backgroundImage:
@@ -208,12 +187,12 @@ export default function LandingCreativeVisualizer() {
             style={{ aspectRatio: "1248 / 1008" }}
           >
             <picture className="block w-full h-full pointer-events-none">
-              <source media="(max-width: 640px)" srcSet="/images/visualizer/bus-closeup-clean-mobile.webp" />
+              <source media="(max-width: 640px)" srcSet="/images/visualizer/bus-closeup-clean-mobile.webp?v=hd2" />
               <img
-                src="/images/visualizer/bus-closeup-clean.webp"
+                src="/images/visualizer/bus-closeup-clean.webp?v=hd2"
                 alt="Close-up commuter perspective inside Kigali bus looking at Advertise Here overhead display"
-                width={1248}
-                height={1008}
+                width={1872}
+                height={1512}
                 loading="lazy"
                 fetchPriority="low"
                 decoding="async"

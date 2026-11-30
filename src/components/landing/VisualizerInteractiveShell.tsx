@@ -1158,12 +1158,12 @@ export default function VisualizerInteractiveShell({
             onDragLeave={() => setIsDragging(false)}
           >
             <picture className="block w-full h-full pointer-events-none">
-              <source media="(max-width: 640px)" srcSet="/images/visualizer/bus-closeup-clean-mobile.webp" />
+              <source media="(max-width: 640px)" srcSet="/images/visualizer/bus-closeup-clean-mobile.webp?v=hd2" />
               <img
-                src="/images/visualizer/bus-closeup-clean.webp"
+                src="/images/visualizer/bus-closeup-clean.webp?v=hd2"
                 alt="Close-up commuter perspective inside Kigali bus looking at Advertise Here overhead display"
-                width={1248}
-                height={1008}
+                width={1872}
+                height={1512}
                 loading="lazy"
                 fetchPriority="low"
                 decoding="async"

@@ -6,31 +6,31 @@ import DeferredKigaliRouteMap from "./DeferredKigaliRouteMap";
 const KEY_DESTINATIONS = [
   {
     title: "Kigali CBD &\nBusiness Districts",
-    image: "/images/routes/area-commercial-districts.webp",
+    image: "/images/routes/area-commercial-districts.webp?v=hd2",
     imgPosition: "object-[55%_center]",
     alt: "Real skyline photograph of Kigali Central Business District and commercial towers",
   },
   {
     title: "Convention\nArea",
-    image: "/images/routes/dest-convention-area.webp",
+    image: "/images/routes/dest-convention-area.webp?v=hd2",
     imgPosition: "object-[38%_54%]",
     alt: "Real twilight photograph of the illuminated Kigali Convention Centre dome, fountain plaza, and Radisson Blu",
   },
   {
     title: "Shopping &\nRetail Hubs",
-    image: "/images/routes/dest-shopping-retail-hubs.webp",
+    image: "/images/routes/dest-shopping-retail-hubs.webp?v=hd2",
     imgPosition: "object-[52%_center]",
     alt: "Real photograph of Kigali Business Centre (KBC) shopping and retail complex in Kimihurura",
   },
   {
     title: "Universities\n& Colleges",
-    image: "/images/routes/area-universities-schools.webp",
+    image: "/images/routes/area-universities-schools.webp?v=hd2",
     imgPosition: "object-[58%_35%]",
     alt: "Real photograph of University of Rwanda campus building and students in Kigali",
   },
   {
     title: "Airport\nShuttle Route",
-    image: "/images/routes/dest-airport-shuttle.webp",
+    image: "/images/routes/dest-airport-shuttle.webp?v=hd2",
     imgPosition: "object-[34%_42%]",
     alt: "Real exterior photograph of Kigali International Airport main terminal and landmark entrance sign",
   },
@@ -153,12 +153,12 @@ const LandingRouteCoverage = memo(function LandingRouteCoverage() {
         {/* Background Kigali Dusk Express Bus + Convention Centre Skyline */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <picture className="block w-full h-full">
-            <source media="(max-width: 640px)" srcSet="/images/routes/our-network-bus-banner-mobile.webp" />
+            <source media="(max-width: 640px)" srcSet="/images/routes/our-network-bus-banner-mobile.webp?v=hd2" />
             <img
-              src="/images/routes/our-network-bus-banner-hd.webp"
+              src="/images/routes/our-network-bus-banner-hd.webp?v=hd2"
               alt="Accelerate Media Rwanda branded express transit bus travelling along Kigali avenue with Kigali Convention Centre behind it"
-              width={1440}
-              height={804}
+              width={2160}
+              height={1206}
               loading="lazy"
               fetchPriority="low"
               decoding="async"
